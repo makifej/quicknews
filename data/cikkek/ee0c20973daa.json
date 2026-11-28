@@ -1,0 +1,49 @@
+{
+  "id": "ee0c20973daa",
+  "slug": "can-you-confidently-ship-to-production-from-your-phone",
+  "forras_id": "dailydev",
+  "forras_nev": "Expo Blog (daily.dev)",
+  "url": "https://expo.dev/blog/ship-to-production-from-your-phone",
+  "publikalva": "2026-11-26T20:30:00+00:00",
+  "cim": "Can you confidently ship to production from your phone?",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 46 pont, tendencia 20%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/0fe1596f692e3e7ea3d8bf7bc5c2e80e?_a=AQAEuop"
+  },
+  "cim_eredeti": "Can you confidently ship to production from your phone?",
+  "szoveg_eredeti": "I spotted a UI bug in my app during a walk, fixed it from ChatGPT on my phone, verified it on a cloud simulator, and shipped it to production as an over-the-air update all through the ChatGPT mobile app.\n\nIn this post, I'll walk you through how it works and show you how to set up the exact same workflow in your own Expo app, so you can ship changes straight from ChatGPT, Claude, or Grok Bot.\n\nThe app is OpenMulticam, a camera app I built that records from the front and back iPhone cameras at the same time. While I was using it on a walk, I noticed the two liquid glass buttons in the top bar looked clipped whenever you pressed and dragged them.\n\nInstead of making a mental note to open my Mac later, I switched over to ChatGPT on my phone, turned on the Expo connector, and asked it to look into those two buttons in OpenMulticam and verify the fix in Expo Simulators.\n\nA few minutes later, the pull request landed: pull request #15.\n\nIf you open it, you'll see three things: the actual style fix, a regression test covering both changes, and side-by-side video proof from Expo Simulators.\n\nThe agent ran the exact same drag gesture on two cloud iPhones, one on main and one on the fix branch, and dropped both recordings straight into the PR. You can also view the full recording from the expo.dev dashboard, or from the Expo Services mobile app.\n\nAfter I reviewed and merged pull request 15, the release moved through two separate channels. First, Expo Update published the fix to a verify channel to load the live over-the-air update on a cloud iPhone in Expo Simulators and confirm the release itself works before anyone else gets it.\n\nOnce that check looked good, I told ChatGPT to push it out. A second workflow published the same fix to the production channel, which is what the App Store build listens to. With that, the OpenMulticam bug was fixed worldwide.\n\nAt a high level, here's what the workflow looks like:\n\nThe blue lines are the one-time connections you set up. The grey arrows are what Expo handles every time you ask for a fix:\n\nYou'll need an Expo app hosted on GitHub, an Expo account with Expo Simulators access (Expo Update is on every plan including Free, and Expo Simulators is on paid plans), and an Apple Developer account for the build on your phone. Once those are ready, the whole setup is three connections and one prompt.\n\nThe connector is the Expo MCP server, authenticated with your Expo account:\n\nSign in with the Expo account that owns your project.\n\nIn expo.dev, open your project and go to Project settings > GitHub. Install the Expo GitHub app if prompted, pick your repository, and connect it (the GitHub tutorial walks through each screen).\n\nThis link is how Expo pulls your repository at an exact commit. Without it, the chat can't kick off a workflow or start a build for your project.\n\nThe Expo connector can read your project, run workflows, and spin up simulator sessions, but it doesn't push branches or open pull requests on GitHub. That write access comes from your chat app's own GitHub integration.\n\nUse whatever your chat app already supports natively. If you're on ChatGPT, that's Codex - and this is where a lot of people trip up, because ChatGPT's GitHub integration and Codex are two separate things:\n\nConnect GitHub to Codex and grant it access only to the repositories you want it to touch (OpenAI covers both in Connecting GitHub to ChatGPT and Codex Cloud). Other chat apps, like Grok, have their own GitHub connection. If you're using a client that doesn't have one, a fine-grained GitHub token scoped to that single repo (Contents and Pull requests only) works as a fallback.\n\nThe rest of the chart lives inside your repo. To set it up, open your project in your coding agent and paste this prompt:\n\nThe agent checks before overwriting existing settings, pauses when it needs your Apple sign-in for the build, and drops a \"Ship a fix from chat\" section into AGENTS.md so every future chat session follows the same release rules. It also checks whether you have Expo Skills installed, which teach your agent the current conventions for Expo Update, Expo Workflows, and Expo Simulators.\n\nIf you're using Expo Update, here are the two workflow files that go in .eas/workflows/, in case you want to inspect them or paste them in directly:",
+  "begyujtve": "2026-11-28T11:20:47.586701+00:00",
+  "prioritas": {
+    "pont": 46,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 40,
+      "hirertek": 50,
+      "egyediseg": 85,
+      "hitelesseg": 68,
+      "aktualitas": 56,
+      "kozossegi": 51
+    },
+    "elofeszures": 68,
+    "tanult": 38,
+    "indok": "Praktikus egyéni munkafolyamat bemutatója mobilról történő kódfrissítéshez ChatGPT-vel Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 20%-ot fogadtál el.",
+    "tema": "vibe coding mobile workflow",
+    "cim_hu": "Éles kódfrissítés közvetlenül mobiltelefonról a ChatGPT segítségével",
+    "lead_hu": "Egy fejlesztő bemutatta, hogyan javított ki egy applikációs hibát és küldte azt azonnal gyártásba pusztán a ChatGPT mobilalkalmazását és felhős szimulátort használva.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-11-28T11:21:12+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-11-28T11:21:46+00:00"
+}
