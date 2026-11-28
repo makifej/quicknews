@@ -779,6 +779,8 @@ function qnKep(k){ return (typeof k === 'string' && (/^\/assets\/[\w.\/-]+$/.tes
   var be = document.querySelector('meta[name="qn-hirlevel"]'), elonezet = /[?&]hirlevel=elonezet/.test(location.search);
   if (!be && !elonezet) return;
   if (/^\/(admin|leiratkozas)/.test(location.pathname)) return;
+  // Heni 2026-11-28: az app olvasójában beragadt az alján és lezárta az oldalt; az appban soha nem nyílik meg
+  if (window.qnPlatform === 'app' || /QuicknewsApp/i.test(navigator.userAgent)) return;
   var t = function(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) { return null; } };
   var s = function(k, v){ try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch(e) { return null; } };
   if (!elonezet && (t('qn-hl-kesz') || Date.now() - Number(t('qn-hl-zarva') || 0) < 14 * 864e5)) return;
