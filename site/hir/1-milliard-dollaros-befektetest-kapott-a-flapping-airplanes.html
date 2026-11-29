@@ -29,7 +29,7 @@
    beépített böngészője) vagy ?src=app indítás: tag=app, minden más: tag=web. */
 (function(){var u=navigator.userAgent,a=false;try{if(/[?&]src=app(&|$)/.test(location.search))sessionStorage.setItem('qn-src','app');a=sessionStorage.getItem('qn-src')==='app'}catch(e){}
 a=a||/QuicknewsApp/i.test(u)||(/; wv[)]/.test(u)&&!/FBAN|FBAV|FB_IAB|Instagram|Bytedance|musical_ly|TikTok|Line[/]|GSA[/]|Snapchat|Pinterest|LinkedIn/i.test(u));
-window.qnPlatform=a?'app':'web';var s=document.createElement('script');s.defer=true;s.src='https://umami-analytics-eight-gules.vercel.app/script.js';
+window.qnPlatform=a?'app':'web';/* Heni 2026-11-29: az app elemzés-olvasójában a weboldal fejléce, rovatsora, app-sávja, lábléce, chatje és sütisávja az első pillanattól rejtve (eddig csak betöltés után tűnt el, közben rá lehetett koppintani) */if(a&&/^[/]elemzes[/]./.test(location.pathname)){document.documentElement.classList.add('qn-app-olvaso');var st=document.createElement('style');st.textContent='.qn-app-olvaso header.fejlec,.qn-app-olvaso nav.rovatsor,.qn-app-olvaso .app-banner-keret,.qn-app-olvaso footer.lablec,.qn-app-olvaso .chat-indit,.qn-app-olvaso .chat,.qn-app-olvaso .suti-sav,.qn-app-olvaso .ugras{display:none!important}';document.head.appendChild(st)}var s=document.createElement('script');s.defer=true;s.src='https://umami-analytics-eight-gules.vercel.app/script.js';
 s.setAttribute('data-website-id','c7372e5a-c3dd-4c0c-8ad9-58d780ef55ff');s.setAttribute('data-tag',window.qnPlatform);document.head.appendChild(s)})();</script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
