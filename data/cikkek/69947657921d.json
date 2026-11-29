@@ -1,0 +1,49 @@
+{
+  "id": "69947657921d",
+  "slug": "test-agents-using-agents",
+  "forras_id": "dailydev",
+  "forras_nev": "Daily Dose of Data Science | Avi Chawla | Substack (daily.dev)",
+  "url": "https://blog.dailydoseofds.com/p/test-agents-using-agents-528",
+  "publikalva": "2026-11-27T22:07:18+00:00",
+  "cim": "Test Agents Using Agents",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/fetch/s--3UCHiBNI--/f_auto,pg_1,q_auto/https://substackcdn.com/image/fetch/%24s_%21Tw5X%21%2Cw_1200%2Ch_675%2Cc_fill%2Cf_jpg%2Cq_auto:good%2Cfl_progressive:steep%2Cg_auto/https%253A%252F%252Fsubstack-post-media.s3.amazonaws.com%252Fpublic%252Fimages%252Ff93849be-1746-4083-bb52-b6c875791a0d_1264x1108.gif?_a=BAMAMiiw0"
+  },
+  "cim_eredeti": "Test Agents Using Agents",
+  "szoveg_eredeti": "In 2 days, the price of lifetime access to DailyDoseofDS will increase by 50%.\n\nIt gives you lifetime access to DailyDoseofDS at just 2x the yearly price instead of 3x.\n\n​Secure your Lifetime Access before pricing increases here →​\n\nPay once and get lifetime access to our existing all-in-one hands-on AI Engineering blueprints + everything we’ll release in the future:\n\nThe 13-part RL course, which teaches the core RL algorithms and how AI teams use RL today.\n\nThe 17-part course that covers how to build Agentic systems.\n\nOur 18-part MLOps course that goes from first principles to production.\n\nOur 14-part LLMOps course, which teaches you to evaluate, fine-tune, and serve LLMs, so you can own an LLM app after launch.\n\nOur 7-part course on building RAG systems.\n\nLLM fine-tuning techniques and implementations.\n\nOur courses on graph neural networks, PySpark, model interpretability, model calibration, causal inference, and more.\n\nMathematical deep dives on core DS topics, clustering, etc.\n\nFrom-scratch implementations of several core ML algorithms.\n\n50+ more existing industry-relevant topics.\n\nYou will get all 140+ existing resources plus every new weekly deep dive for life.\n\n​Secure your Lifetime Access before pricing increases here →​\n\nP.S. Our last sale was ~12 months ago. We don’t run such sales often, so you might not get such discounts again soon.\n\n​Join 100k+ people that we helped get promoted, get a better job, or start their own company →​\n\nP.P.S. If you are an existing monthly or yearly member and wish to upgrade to lifetime, please reply to this email.\n\nTraditional testing relies on fixed inputs and exact outputs. But agents speak in language, and there’s no single “correct” response.\n\nThat’s why we test Agents using other Agents by simulating Users and Judges.\n\nToday, let’s understand Agent Testing by building a pipeline to test Agents with other Agents using Scenario.\n\nLangWatch Scenario to build the eval pipeline.\n\nA User Simulator Agent that acts like a real user.\n\n2) Let your Agent and User Simulator Agent interact with each other.\n\n3) Evaluate the exchange using the Judge Agent based on the specified criteria.\n\nFor this demonstration, let’s build a Travel Planner Agent using CrewAI.\n\nIt will accept a user query and respond with travel suggestions, a brief itinerary, and an estimated budget.\n\nIn the Scenario library, your Agent class should:\n\nDefine a call() method that takes the input and returns the output.\n\nFinally, in our test, we simulate a conversation b/w Travel Agent and User Simulator Agent using the scenario.run method.\n\nAfter the exchange, a Judge Agent evaluates it using the specified criteria. LangWatch Scenario orchestrates everything!\n\nWe specify a name for this test (the name parameter).\n\nWe specify that this test is about (the description parameter).\n\nTravel Agent: The Agent we want to test.\n\nUser Simulator Agent: The Agent that will mimic a real user.\n\nJudge Agent: The Agent that will evaluate the conversation based on the criteria specified in natural language.\n\nFinally, we run the test as follows: uv run pytest -s test_travel_agent.py\n\nAs depicted above, the Judge Agent declared it a failed run since it cannot be determined if the location is <4 hrs away, but this was specified in the criteria when we declared the Judge Agent.\n\nTesting revealed a gap, and we can fix this by prompting the Agent to ask for the location if the user did not specify it.\n\nAnd that’s how you can build pipelines for Agent testing.\n\nThe LangWatch Scenario open-source framework orchestrates this process. It is a library-agnostic Agent testing framework based on simulations.\n\nActivation checkpointing is one technique that’s common to the training procedure of almost all popular large models, GPTs, LLaMAs, etc.\n\nIn a gist, it’s super helpful to reduce the memory overhead of large neural networks.\n\nOn a side note, while activation checkpointing is one way, we covered 15 techniques to optimize neural network training here: 15 Ways to Optimize Neural Network Training (With Implementation).\n\nActivation checkpointing is based on two key observations on how neural networks work:\n\nThe activations of a specific layer can be solely computed using the activations of the previous layer. For instance, in the image below, “Layer B” activations can be computed from “Layer A” activations only:\n\nUpdating the weights of a layer only depends on two things:\n\nThe gradients computed in the next (right) layer (or rather, the running gradients).\n\nActivation checkpointing exploits these two observations to optimize memory utilization.\n\nStep 1) Divide the network into segments before the forward pass:\n\nStep 2) During forward pass, store the activations of the first layer only in each segment. Discard the rest when they have been used to compute the activations of their subsequent layer.\n\nStep 3) Now comes backpropagation. To update the weights of a layer, we need its activations. Thus, we recompute those activations using the first layer in that segment.\n\nFor instance, as shown in the image below, to update the weights of the red layers, we recompute their activations using the activations of the cyan layer, which are already available in memory.\n\nThis is how Activation checkpointing works.\n\nTo summarize, the idea is that we don’t need to store all the intermediate activations in memory.\n\nInstead, storing a few of them and recomputing the rest only when they are needed can significantly reduce the memory requirement.\n\nTypically, activation checkpointing can reduce memory usage to sqrt(M), where M is the memory usage without activation checkpointing.\n\nOf course, as we compute some activations twice, this does come at the cost of increased run-time, which can typically range between 15-25%.\n\nSo there’s always a tradeoff between memory and run-time.\n\nThat said, another advantage is that it allows us to use a larger batch size, which can counter the increased run-time.\n\nTo utilize this, import the necessary libraries and functions:\n\nAs demonstrated above, in the forward method, we use the checkpoint_sequential method to use activation checkpointing and divide the network into two segments.\n\nNext, we can proceed with network training as we usually would.\n\nWhile activation checkpointing is one way, we covered 15 techniques to optimize neural network training here: 15 Ways to Optimize Neural Network Training (With Implementation).\n\nAt the end of the day, all businesses care about impact. That’s it!\n\nWe have discussed several other topics (with implementations) that align with such topics.\n\nLearn everything about MCPs in this ​crash course with 9 parts →​\n\nLearn how to build Agentic systems in a crash course with 14 parts.\n\nLearn how to build real-world RAG apps and evaluate and scale them in this crash course.\n\nLearn sophisticated graph architectures and how to train them on graph data.\n\nSo many real-world NLP systems rely on pairwise context scoring. Learn scalable approaches here.\n\nLearn how to run large models on small devices using ​Quantization techniques.\n\nLearn how to generate prediction intervals or sets with strong statistical guarantees for increasing trust using ​Conformal Predictions.\n\nLearn how to identify causal relationships and answer business questions using causal inference in this crash course.\n\nLearn how to scale and implement ML model training in this practical guide.\n\nLearn techniques to reliably test new models in production.\n\nLearn how to build privacy-first ML systems using ​Federated Learning.\n\nLearn 6 techniques with implementation to compress ML models.\n\nAll these resources will help you cultivate key skills that businesses and companies care about the most.",
+  "begyujtve": "2026-11-29T19:19:55.572655+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 10,
+      "hirertek": 5,
+      "egyediseg": 80,
+      "hitelesseg": 72,
+      "aktualitas": 42,
+      "kozossegi": 31
+    },
+    "elofeszures": 71,
+    "tanult": 63,
+    "indok": "Ez egy fizetős oktatóanyag reklámja, nem valódi hír",
+    "tema": "ai course promotion",
+    "cim_hu": "AI kurzus promóció és áremelés",
+    "lead_hu": "Egy online adattudományi hírlevél Lifetime hozzáférési akciójáról szóló hirdetés, hírérték nélkül.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-11-29T19:20:11+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-11-29T19:20:13+00:00"
+}

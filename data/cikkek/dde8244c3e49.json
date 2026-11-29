@@ -1,0 +1,49 @@
+{
+  "id": "dde8244c3e49",
+  "slug": "on-reviewing-ai-generated-code",
+  "forras_id": "dailydev",
+  "forras_nev": "Foojay.io (daily.dev)",
+  "url": "https://foojay.io/today/reviewing-ai-generated-code",
+  "publikalva": "2026-11-27T00:00:00+00:00",
+  "cim": "On reviewing AI-generated code",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 35 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/30deaf19e2e2a2f40feb193c92daf733?_a=AQAEuop"
+  },
+  "cim_eredeti": "On reviewing AI-generated code",
+  "szoveg_eredeti": "This article was originally published on blog.frankel.ch.\n\nI see a lot of posts from developers who insist on reviewing every single line of code that AI agents write. I understand the approach, because that’s what we, including me, have been doing for years. However, it doesn’t scale and most developers admit it.\n\nI don’t think it’s the right answer to AI-generated code. An agent produces code much faster than anybody can read it. Human review doesn’t get better when there is more to read, quite the opposite. Research on peer code review found that defect detection drops sharply beyond a few hundred lines per hour. The study predates AI, but nothing has changed in our brains since then. If the agent writes a thousand lines while you grab a coffee, you’ll read them badly, or more likely not at all.\n\nThe usual conclusion is that one must accept a loss of control in exchange for productivity. I used to think so myself. I now tend to think that it’s not the right way to look at it, because reading the code was never the goal. Reading was just the way we got guarantees about code. Focusing on the reading part is wrong.\n\nI started my career along with Java and the JVM. It means I’ve rubbed shoulders as a junior with senior developers who had experience in C. They were keen to point out that Java developers don’t know when their objects are freed: garbage collection decides for them.\n\nWhen the JVM came out, C and C++ developers generally found it reckless. How can you run a serious system without knowing when memory is released? And yet, the last two decades have proven them wrong, especially in large-scale systems. The JVM has passed with flying colors, and languages without a GC, e.g., Rust, have chosen to enforce memory management at compile time.\n\nThe objection was relevant at the time, though. However, since then, we built machinery that made the opaque part observable: GC logs, heap dumps, profilers, and a whole industry of tuning. We didn’t lose control over memory. We moved it from the source code to the observation of the running system.\n\nThe second time we let go of reading was the rise of Open Source dependencies. I challenge anyone to claim that they read their whole transitive dependency tree. A Spring Boot application pulls in hundreds of JARs; a Node.js application, thousands of packages. Do you read them?\n\nControl went to lock files, Software Bills of Materials, vulnerability scanners, and a policy for choosing dependencies. When that machinery is missing, which often is the case, you get left-pad: eleven lines of JavaScript removed from npm broke thousands of builds in 2016. The lesson is not that depending on code you haven’t read is wrong; it’s that you need to set up the machinery before you stop reading.\n\nI admit there’s a difference with AI: GC and Maven are deterministic (to an extent). A Large Language Model isn’t. However, it means that the machinery matters even more in the case of AI. It also means that the usual argument, “the compiler is smarter than me anyway”, doesn’t apply. The agent isn’t a better compiler. It’s a fast and tireless junior that you can’t trust blindly.\n\nTo me, control isn’t lost but partitioned.\n\nTools own the mechanical: formatting and style, nullness, common bug patterns, whether the tests are sensitive to changes, and whether the behavior that the tests exercise still works. These are checks that a human does badly and a machine does perfectly, every time, in seconds. Spending human attention on them is a waste, with or without AI.\n\nTools are blind to several classes of problems:\n\nEach of these blind spots requires a human to look at the right place. Knowing where to look is the whole point.\n\nNote: The next generation of senior developers\n\nJuniors become seniors by reading code, a lot of it, including bad code. If nobody reads code anymore, where do the next seniors come from? I don’t have the answer.\n\nI can’t generalize, but here are the guardrails I’m using to limit potential issues.\n\nNote that the order in which guardrails fire matters. The earlier a problem is caught, the cheaper it is to fix.\n\nControl over the text was never the goal. Control over the outcome is. The developers who review every line are right that control matters, but wrong about where to spend it. Decide what you must read, automate what you don’t, and know what the automation cannot see.\n\nOriginally published at A Java Geek on November 22nd, 2026.\n\nEnter a server address, like foojay.social.\n\nFound a mistake, or something to add? Edit this page on GitHub\n\nTechnologist focusing on cloud-native technologies, DevOps, CI/CD pipelines, and system observability. His focus revolves around creating technical content, delivering talks, and engaging with developer communities to promote the adoption of modern software …",
+  "begyujtve": "2026-11-29T19:19:55.572881+00:00",
+  "prioritas": {
+    "pont": 35,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 30,
+      "egyediseg": 70,
+      "hitelesseg": 62,
+      "aktualitas": 30,
+      "kozossegi": 50
+    },
+    "elofeszures": 63,
+    "tanult": 66,
+    "indok": "Személyes véleménycikk az AI által írt kódok átnézésének nehézségeiről Forrás-tapasztalat: -8.",
+    "tema": "ai code review opinion",
+    "cim_hu": "Miért nem működik az AI által generált kódok hagyományos átnézése",
+    "lead_hu": "Egy fejlesztői véleménycikk szerint az emberi kódátnézés nem skálázható, mivel az AI-ágensek sokkal gyorsabban írják a kódot, mint ahogy azt el tudnánk olvasni.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-11-29T19:20:11+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-11-29T19:20:13+00:00"
+}
