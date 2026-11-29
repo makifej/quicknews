@@ -7,6 +7,9 @@ const HIRDETESEK = {
   "boo-nyertes-tudatos-ember": "https://ai.budalaszlo.hu/landing/aikonyv/quicknews",
   // Heni 2026-11-23: az Adverr applikációfejlesztés hirdetése a cikkoldalakon, a „Miért számít” doboz helyén
   "adverr-app": "https://adverr.hu/sajat_fejlesztesu_alkalmazasok",  // Heni 2026-11-23: „maradjon csak ez”
+  // Heni 2026-11-29: a Scoop Chat két képe a cikkhelyen, az adverr mellett váltakozva
+  "scoop-chat-fagyi": "https://quicknews.hu/scoop-chat",
+  "scoop-chat-koltozes": "https://quicknews.hu/scoop-chat",
 };
 const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal"];
 const GA_ID = "G-MXSE5QFHHY";
