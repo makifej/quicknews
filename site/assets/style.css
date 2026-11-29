@@ -2148,3 +2148,43 @@ html.os-android .app-banner .ab-asztal { display: none; }
 /* Heni 2026-11-25: teljes képernyőn a videó két széle levágódott (object-fit: cover maradt). Teljes képernyőn az egész kép látszik. */
 .gyu-video:fullscreen { object-fit: contain !important; aspect-ratio: auto !important; border-radius: 0 !important; background: #000 !important; }
 .gyu-video:-webkit-full-screen { object-fit: contain !important; aspect-ratio: auto !important; border-radius: 0 !important; background: #000 !important; }
+
+/* Scoop Chat landing (/scoop-chat, 2026-11-29) */
+.scoop { max-width: 960px; padding-top: 40px; padding-bottom: 64px; }
+.scoop-hos { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+.scoop-felirat { margin: 0 0 8px; font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--kiemelo-szin, var(--kiemelo)); }
+.scoop-hos h1 { margin: 0 0 12px; font-size: 48px; line-height: 56px; font-weight: 800; }
+.scoop-alcim { margin: 0 0 12px; font-size: 22px; line-height: 32px; font-weight: 700; text-wrap: balance; }
+.scoop-bev { margin: 0 auto 24px; font-size: 17px; line-height: 28px; color: var(--szoveg-2); max-width: 600px; }
+.scoop-ar { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin: 0 0 16px; }
+.scoop-ar b { font-size: 36px; line-height: 44px; font-weight: 800; }
+.scoop-ar span { font-size: 14px; color: var(--szoveg-3); }
+.scoop-gombok { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.scoop-gomb { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 28px; border-radius: 999px; font-size: 17px; line-height: 24px; font-weight: 700; text-decoration: none; transition: transform 500ms var(--gorbe); }
+.scoop-gomb:hover { transform: translateY(-1px); }
+.scoop-gomb:active { transform: scale(0.98); }
+.scoop-vasarlas { background: var(--kiemelo); color: var(--kiemelo-szoveg); }
+.scoop-letoltes { border: 1px solid var(--keret-eros); color: var(--szoveg); background: var(--bg-2); }
+.scoop-rendszer { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--szoveg-3); }
+.scoop-kep { margin: 0 0 32px; }
+.scoop-kep img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--keret); box-shadow: 0 16px 48px var(--arnyek); }
+.scoop-kep figcaption { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--szoveg-3); text-align: center; }
+.scoop-blokk { margin: 48px 0 0; }
+.scoop-blokk h2, .scoop-zaro h2 { margin: 0 0 16px; font-size: 28px; line-height: 36px; font-weight: 800; }
+.scoop-funkciok { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.scoop-funkciok li { padding: 16px 20px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--keret); }
+.scoop-funkciok h3 { margin: 0 0 4px; font-size: 17px; line-height: 24px; font-weight: 700; }
+.scoop-funkciok p { margin: 0; font-size: 15px; line-height: 22px; color: var(--szoveg-2); }
+.scoop-adat p, .scoop-hamarosan p { font-size: 17px; line-height: 28px; color: var(--szoveg-2); margin: 0; }
+.scoop-lista { margin: 0; padding-left: 20px; font-size: 17px; line-height: 28px; color: var(--szoveg-2); }
+.scoop-video { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+.scoop-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.scoop-zaro { margin: 56px 0 0; padding: 32px 24px; text-align: center; border-radius: 24px; background: var(--bg-2); border: 1px solid var(--keret); }
+@media (max-width: 640px) {
+  .scoop { padding-top: 24px; }
+  .scoop-hos h1 { font-size: 36px; line-height: 44px; }
+  .scoop-alcim { font-size: 19px; line-height: 28px; }
+  .scoop-funkciok { grid-template-columns: 1fr; }
+  .scoop-gombok { flex-direction: column; }
+  .scoop-gomb { width: 100%; }
+}
