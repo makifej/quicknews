@@ -2203,19 +2203,9 @@ html.os-android .app-banner .ab-asztal { display: none; }
 .scoop-ar { align-items: center; }
 .scoop-ar span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--kiemelo); color: var(--kiemelo-szoveg); font-size: 15px; line-height: 22px; font-weight: 800; letter-spacing: 0.02em; }
 
-/* Cikk-képsor (Heni 2026-11-29: lapozós, mint a Gyakorlati útmutatók) */
+/* Cikk-képsor (Heni 2026-11-29: asztali gépen magától pörgő képek, nyíl és pötty nélkül; mobilon csak az első kép) */
 .cg { position: relative; border-radius: var(--sugar); overflow: hidden; background: #0e0e0e; }
-.cg-sor { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
-.cg-sor::-webkit-scrollbar { display: none; }
-.cg-dia { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 16 / 9; }
+.cg-sor { display: flex; overflow: hidden; }
+.cg-dia { flex: 0 0 100%; margin: 0; aspect-ratio: 16 / 9; }
 .cg-dia img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cg-nyil { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; cursor: pointer; transition: background-color .3s; }
-.cg-nyil svg { width: 22px; height: 22px; }
-.cg-nyil:hover { background: rgba(0,0,0,.8); }
-.cg-elozo { left: 10px; } .cg-kov { right: 10px; }
-.cg-pontok { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 2px; }
-.cg-pont { width: 22px; height: 22px; padding: 8px; border: 0; border-radius: 999px; background: rgba(255,255,255,.55); background-clip: content-box; cursor: pointer; transition: width .5s cubic-bezier(.32,.72,0,1), background-color .5s; }
-.cg-pont[aria-current="true"] { width: 40px; background-color: var(--kiemelo); }
-.cg-nyil:focus-visible, .cg-pont:focus-visible { outline: 2px solid var(--kiemelo); outline-offset: 2px; }
-@media (max-width: 640px) { .cg-nyil { width: 36px; height: 36px; } .cg-elozo { left: 6px; } .cg-kov { right: 6px; } }
-@media (prefers-reduced-motion: reduce) { .cg-pont, .cg-nyil { transition: none; } }
+@media (max-width: 640px) { .cg-dia:not(:first-child) { display: none; } }
