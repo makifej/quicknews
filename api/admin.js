@@ -163,11 +163,28 @@ async function pushAdat() {
 // Heni 2026-11-23: az Adverr applikációfejlesztés hirdetés (cikkoldalak, web és app) kattintásai is: ?h=adverr-app
 const HIRD_NEV = { "boo-nyertes-tudatos-ember": ["Tudatos ember az AI korában (BOO-nyertes)", "2026-12-16"],
                    "adverr-app": ["Adverr applikációfejlesztés (cikkoldalak)", ""] };
+// Heni 2026-11-29: a Scoop Chat két hirdetésképe (fagyi, költözés) együtt, képenkénti bontással: ?h=scoop-chat
+const SCOOP_KEPEK = { "scoop-chat-fagyi": "Fagyi", "scoop-chat-koltozes": "Költözés" };
 async function hirdetesAdat(kert) {
-  const h = HIRD_NEV[kert] ? kert : "boo-nyertes-tudatos-ember";
+  if (kert === "scoop-chat") {
+    const ki = { hirdetes: "scoop-chat", nev: "Scoop Chat hirdetés", ig: "", osszesen: 0, helyek: {}, napok: {}, kepek: {} };
+    for (const k of Object.keys(SCOOP_KEPEK)) {
+      const r = await hirdetesAdatEgy(k);
+      // csak a valódi helyek számítanak (a 2026-11-29-i két kézi próbahívás „ismeretlen” helyen ment, az kimarad)
+      const valodi = ["web-cikk", "web-fooldal", "app"].reduce((a, x) => a + (r.helyek[x] || 0), 0);
+      ki.osszesen += valodi; ki.kepek[SCOOP_KEPEK[k]] = valodi;
+      for (const [a, b] of Object.entries(r.helyek)) ki.helyek[a] = (ki.helyek[a] || 0) + b;
+      for (const [a, b] of Object.entries(r.napok)) ki.napok[a] = (ki.napok[a] || 0) + b - (a === "2026-11-29" ? (r.helyek.ismeretlen || 0) : 0);
+    }
+    return ki;
+  }
+  return hirdetesAdatEgy(kert);
+}
+async function hirdetesAdatEgy(kert) {
+  const h = HIRD_NEV[kert] || SCOOP_KEPEK[kert] ? kert : "boo-nyertes-tudatos-ember";
   const osszesen = Number((await kv("GET", `qn:hird:${h}`)) || 0);
   const par = async (k) => { const l = (await kv("HGETALL", k)) || []; const o = {}; for (let i = 0; i < l.length; i += 2) o[l[i]] = Number(l[i + 1]); return o; };
-  return { hirdetes: h, nev: HIRD_NEV[h][0], ig: HIRD_NEV[h][1], osszesen, helyek: await par(`qn:hird:${h}:hely`), napok: await par(`qn:hird:${h}:nap`) };
+  return { hirdetes: h, nev: (HIRD_NEV[h] || [SCOOP_KEPEK[h]])[0], ig: (HIRD_NEV[h] || ["", ""])[1], osszesen, helyek: await par(`qn:hird:${h}:hely`), napok: await par(`qn:hird:${h}:nap`) };
 }
 
 // a pultból kért műveletek (szerkesztés, hirdetés indítása, címsorcsere): a Mac 3 percenként hajtja végre őket

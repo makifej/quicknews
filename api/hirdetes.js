@@ -13,6 +13,31 @@ const HIRDETESEK = {
 };
 const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal"];
 const GA_ID = "G-MXSE5QFHHY";
+// Heni 2026-11-29: „mérjük eseményként hányan kattintanak a scoop hirdetésre, mindenhol”. Minden hirdetéskattintás
+// (web cikkhely, web főoldal, app) ezen a végponton megy át, ezért innen megy az Umamiba egy esemény, hozzájárulástól
+// és platformtól függetlenül.
+const UMAMI_URL = "https://umami-analytics-eight-gules.vercel.app/api/send";
+const UMAMI_WEBSITE = "c7372e5a-c3dd-4c0c-8ad9-58d780ef55ff";
+const UMAMI_NEV = { "scoop-chat-fagyi": "Scoop Chat hirdetés", "scoop-chat-koltozes": "Scoop Chat hirdetés" };
+
+async function umamiEsemeny(req, h, hely) {
+  const nev = UMAMI_NEV[h];
+  if (!nev) return;
+  const ua = req.headers["user-agent"] || "";
+  if (/bot|crawl|spider|preview|facebookexternalhit|slurp/i.test(ua)) return;
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 2500);
+  try {
+    await fetch(UMAMI_URL, {
+      method: "POST", signal: ctrl.signal,
+      headers: { "Content-Type": "application/json", "User-Agent": ua || "Mozilla/5.0 (QuicknewsApp)" },
+      body: JSON.stringify({ type: "event", payload: {
+        website: UMAMI_WEBSITE, hostname: "quicknews.hu", language: "hu-HU", screen: "",
+        url: "/api/hirdetes?h=" + h, referrer: req.headers.referer || "", title: "Hirdetés",
+        name: nev, data: { kep: h.replace("scoop-chat-", ""), hely, platform: hely === "app" ? "app" : "web" } } }),
+    });
+  } catch (e) { /* a mérés elakadása ne akadályozza az átirányítást */ } finally { clearTimeout(t); }
+}
 
 async function kv(...parancs) {
   const r = await fetch(process.env.KV_REST_API_URL, {
@@ -41,6 +66,7 @@ module.exports = async (req, res) => {
       await kv("HINCRBY", `qn:hird:${h}:hely`, hely, 1);
       await kv("HINCRBY", `qn:hird:${h}:nap`, budapestNap(), 1);
     } catch (e) { /* a számláló elakadása ne akadályozza az átirányítást */ }
+    await umamiEsemeny(req, h, hely);
     if (hely === "app" && process.env.GA4_API_SECRET) {
       try {
         await fetch(`https://www.google-analytics.com/mp/collect?measurement_id=${GA_ID}&api_secret=${process.env.GA4_API_SECRET}`, {
