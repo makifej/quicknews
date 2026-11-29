@@ -2203,9 +2203,8 @@ html.os-android .app-banner .ab-asztal { display: none; }
 .scoop-ar { align-items: center; }
 .scoop-ar span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--kiemelo); color: var(--kiemelo-szoveg); font-size: 15px; line-height: 22px; font-weight: 800; letter-spacing: 0.02em; }
 
-/* Cikk-képsor (Heni 2026-11-29: asztali gépen magától pörgő képek, nyíl és pötty nélkül; mobilon csak az első kép) */
+/* Cikk-képsor (Heni 2026-11-29: asztalon és mobilon magától pörgő képek, nyíl és pötty nélkül) */
 .cg { position: relative; border-radius: var(--sugar); overflow: hidden; background: #0e0e0e; }
 .cg-sor { display: flex; overflow: hidden; }
 .cg-dia { flex: 0 0 100%; margin: 0; aspect-ratio: 16 / 9; }
 .cg-dia img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 640px) { .cg-dia:not(:first-child) { display: none; } }
