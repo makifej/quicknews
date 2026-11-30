@@ -1,0 +1,49 @@
+{
+  "id": "52a03c77c98b",
+  "slug": "keep-it-ssa-stupid",
+  "forras_id": "dailydev",
+  "forras_nev": "Farid Zakaria’s Blog (daily.dev)",
+  "url": "https://fzakaria.com/2026/11/28/keep-it-ssa-stupid",
+  "publikalva": "2026-11-28T00:00:00+00:00",
+  "cim": "Keep it SSA, stupid",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 33 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/s--OHB84bZF--/f_auto/v1722860399/public/Placeholder%2010"
+  },
+  "cim_eredeti": "Keep it SSA, stupid",
+  "szoveg_eredeti": "Ever since I have been coding agentically the last few months, looking less and less at the actual code, I have been looking to better understand my relationship with code itself.\n\nI seem to still “prefer” language implementations because I steer the agents through them, using the language as a scaffold for reasoning and communication.\n\nDoes it even matter? I know it’s an overused analogy but I don’t care about which instructions the compilers emit, as long as the meaning is preserved and performance is acceptable.\n\nI tried taking this to an extreme: I wanted to see if I could work entirely with the low-level representation, bypassing human-readable languages altogether.\n\nIn my last post I built borrIR, a borrow checker and toolchain for raw LLVM IR.\n\nMost of the motivation was pure commitment to agentic programming: if our dutiful clankers are writing all the code anyway, why keep a human-facing front-end?\n\nBeyond the sensationalized motivation, I had a deeper gut feeling that there could be a benefit to working directly with a lower-level representation of code.\n\nHave you tried to code in OCaml or Haskell? It’s wonderful but it definitely requires more cognitive effort to keep track of all the types and abstractions in your head.\n\nCould the same be true for our clankers?\n\nAre all tokens of equal density in the context?\n\nIn 2013 a team at Google published word2vec. It turns every word into a vector, a list of numbers learned from the company the word keeps. By treating words as vectors, we can perform arithmetic on their meanings and discover relationships between them: king−man+woman=queen\n\nThis continues to be my basic understanding of how LLMs work. An LLM still starts this way. Every token is looked up in a table and comes out as one vector.\n\nIn our embeddings not all vectors are equally informative. Some words have dense, specific representations, while others are more diffuse and context-dependent. Take queen for example: its vector is highly specific and informative whereas bank is more ambiguous and context-dependent. One vector has to cover multiple senses, so the model relies on the surrounding context to disambiguate it.\n\nWhen variable names are reused for different values, the model has to rely on context to disambiguate them, just like it does with polysemous words in natural language.\n\nCompilers face a similar challenge when reasoning about programs with mutable variables, and by and large, gave up. GCC, LLVM, Go, V8 and HotSpot all lower your program into static single assignment before they try to reason about it.\n\nTip In SSA every value gets one name, once. Nothing is mutated in place and nothing shadows an outer variable. A name means the same thing everywhere it appears.\n\nIf mutable assignments are hard for compilers to reason about, they are likely hard for LLMs to reason about as well.\n\nThis is my hypothesis: LLMs will find SSA-style code easier to reason about than code with mutable variables.\n\nThe evaluation setup was designed to test whether LLMs find SSA-style code easier to reason about than code with mutable variables. In order to make a fair comparison, each program was written in three different notations:\n\nI generated 40 different small programs. Each one threads three variables through eight steps of branches and helper calls, and each one exists in three notations that return the same value:1\n\nEach variant was given to Claude Haiku with every tool turned off and asked the same question: what integer does target(seed) return?\n\nThe program was then made intentionally more complex with clutter that does not affect the final result: inner blocks that shadow variables, dead branches, and decoy functions.\n\nThe smaller model struggled more with the mutable Rust notation, making more mistakes and showing a clearer benefit from the SSA form in single-assignment Rust or LLVM IR.\n\nTurns out that the clutter made no difference for the model’s performance on mutable Rust. The accuracy remained around 80% regardless of the amount of clutter and the failure was on account of the similarity between consecutive steps, which made it easy to confuse the current value of a variable with its previous value.\n\nThat is the whole raison d’être of single-assignment Rust and SSA: each value gets a fresh name, so there is no ambiguity.\n\nHere are two consecutive steps from one of the programs:\n\nThe density of assignments to acc is high, which increases the likelihood of confusion between consecutive steps along with the complexity of the expressions on the right-hand side, which makes it easy to lose track of which value belongs to which step.\n\nacc = (acc.wrapping_add(aux ^ 14)) & 2047; is an add, an xor, a mask and a write. IR puts one operation on each line. This needs a lot more lines to represent the same computation but it makes each step unambiguous and easier for the model to track.\n\nAt the scale of my evaluation, a larger model does handle the ambiguity better but a larger benchmark would likely reveal the limits of even larger models, especially as the programs grow in complexity and the density of assignments increases.\n\nThe main downside of raw IR is verbosity, but this verbosity is exactly what helps the model avoid confusion between consecutive steps.\n\nThe disparity between the two implementations in token output seems to diminish over time. Confused? So was I.\n\nI gave both Claude Haiku and Claude Sonnet the same tiny starter program in Rust and in borrIR (raw zero-libc LLVM IR), then asked for 10 cumulative features in a row.2\n\nIn a standalone file, raw LLVM IR is 3–5× more verbose than Rust. After multiple sequential feature turns, however, the overhead diminishes: 1.15× on Sonnet and 1.49× on Haiku.\n\nHaiku finished the LLVM IR session 30 seconds faster than the Rust one (174s vs. 205s) as the cherry on top.\n\nMaybe the downside is not as significant as it initially appears, at least for writing code.\n\nThere is something here that I will continue to ponder. Just because LLMs are approaching super-intelligence does not preclude them from benefiting from simpler representations like SSA. The Dunning-Kruger effect is strong for me, so I am usually emboldened to question basic principles and assumptions that others might take for granted.\n\nAnother analogy I draw from is how CPUs are able to do incredibly complex computations efficiently by breaking them down into simpler, well-defined micro-operations. We can think of SSA as providing a similar kind of simplification for LLMs when reasoning about code.\n\nMy goal is to author the next project purely in LLVM IR and see where it takes me.\n\nIn the meantime, be nice to our clankers. Keep it SSA, stupid.",
+  "begyujtve": "2026-11-30T15:06:30.193309+00:00",
+  "prioritas": {
+    "pont": 33,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 25,
+      "egyediseg": 90,
+      "hitelesseg": 62,
+      "aktualitas": 32,
+      "kozossegi": 44
+    },
+    "elofeszures": 66,
+    "tanult": 50,
+    "indok": "Személyes blogbejegyzés és elmélkedés a programozási nyelvekről az ágens alapú kódolás korában. Forrás-tapasztalat: -8.",
+    "tema": "agentic coding programming language essay",
+    "cim_hu": "Elmélkedés a programozási nyelvek szerepéről az AI-ágensek korában",
+    "lead_hu": "Egy fejlesztő személyes esszéjében azt vizsgálja, hogyan változik meg a kódhoz való viszonya, amikor a tényleges megvalósítás helyett már AI-ágensek irányítására használja a nyelveket.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-11-30T15:07:15+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-11-30T15:07:29+00:00"
+}

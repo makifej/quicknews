@@ -1,0 +1,49 @@
+{
+  "id": "125a5230214b",
+  "slug": "granite-embedding-vision-r2-fast-flexible-visual-document-search",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/ibm-granite/granite-embedding-748m-vision-r2",
+  "publikalva": "2026-11-30T15:00:45+00:00",
+  "cim": "Granite Embedding Vision R2: Fast, Flexible Visual Document Search",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 65 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/642ae74b25442667e9bd72ed/GjU0U5mcRNgaghCau9npb.png"
+  },
+  "cim_eredeti": "Granite Embedding Vision R2: Fast, Flexible Visual Document Search",
+  "szoveg_eredeti": "TL;DR: Granite Embedding Vision R2 searches page images without OCR, using one 748M-parameter model for fast single and multi-vector search or reranking. It encodes 35.3 pages/s on one H200—faster than any of the 20 other retrievers we tested—at 0.721 average nDCG across eight benchmarks, with about 149 KiB of stored multi-vectors per page. Apache 2.0 licensed. Try it with your PDFs.\n\nGet started: Download the model, try it with your PDFs, read the tech report, or\n\nYour PDF’s best answer often sits in a chart, a table, or a scanned page, exactly the parts a text pipeline struggles with. OCR, layout detection, table extraction, chunking: by the time the page is searchable, the chart has turned into its caption.\n\nGranite Embedding Vision R2 skips the pipeline and searches the page image itself. It’s fast: 35.3 pages per second on one NVIDIA H200, faster than any of the 20 other visual document retrievers we measured. At that throughput, encoding one million pages would take about eight hours on a single H100, excluding PDF rendering and index construction. Across eight benchmarks it averages 0.721 nDCG.\n\nYou also don’t have to decide up front how to search. Each page comes out as one compact vector for quick lookups and about 600 small vectors that line up query words with regions of the page, so you can search with either or both. Ask about an elephant’s trunk, and you can see the word land on the trunk in the drawing. Here’s how it works, and what the speed, storage, and retrieval results mean for your documents.\n\nFinding a promising page and deciding whether it really answers the question are different jobs. This model produces two representations in one forward pass: a single vector for fast, cheap search, and multi-vectors for finer-grained matching.\n\nYou encode each page once and get both representations. Keep both, and you can switch between these setups without re-encoding your collection.\n\nFinding the right page matters, and so does getting a million pages ready to search. For a large collection, encoding speed determines how soon you can start asking questions—and how much GPU time you spend getting there.\n\nWe compared our two heads with 20 recent visual document retrievers under 9B parameters, all in the same evaluation harness. Throughput was measured on one NVIDIA H200 in bf16, including each model’s image preprocessing, using ViDoRe v1 and v2. Granite's 35.3 pages/s measurement used a batch size of 32 with FlashAttention-2 enabled. Retrieval quality is the unweighted mean of nDCG scores across eight benchmarks: nDCG@10 for ViDoRe v3 and nDCG@5 for the other seven.\n\nEach tab plots quality against one cost: speed, where further right is better, or index size, where further left is better because smaller indexes are cheaper to store. Granite is the fastest model in both the multi-vector and single-vector groups, and it has the smallest multi-vector index. Every model that scores higher encodes pages more slowly, and every multi-vector model that scores higher also needs more storage.\n\nFor many use cases, a small drop in nDCG is a fair trade for faster indexing and a 2.5× smaller index. If both models meet your retrieval needs, speed and storage become the reasons to choose Granite.\n\nWhy it's fast. Three choices keep the cost per page down. The NaFlex tower reads at most 2,880 patches per page at the page's own aspect ratio, rather than padding pages out to a grid of fixed tiles. The window Q-Former then cuts the visual tokens by 4× before they reach the text encoder, so a page becomes about 600 tokens. And the text encoder that reads them is a 110M-parameter ModernBERT trunk. On a fast GPU such as the H200, image preprocessing on the CPU becomes the bottleneck, so the model's image processor runs it on the GPU by default. The model uses FlashAttention-2 by default when it is installed. With that configuration, we measured 35.3 pages/s.\n\nAmong single-vector models, ours is the fastest, so it is also on the Pareto front: faster than EmbeddingGemma-2 (35.3 against 28.2 pages/s) and within 0.005 of its score. For large collections, we recommend using it as the first stage of hybrid search.\n\nMulti-vector retrieval is precise but storage-hungry, so the number of vectors per page and their width matter as much as accuracy at enterprise scale.\n\nThese sizes cover the stored embedding vectors. A deployed search system also needs space for index structures, metadata and any retained page images; that overhead depends on your database and configuration.\n\nOf the 14 multi-vector models we compared, ours has the smallest index per page, which puts it on the size–quality Pareto front too. The two models next to it trade size for parameters: ColNomic-7B scores 0.030 higher at 179 KiB per page but has 9× the parameters and encodes 8.9 pages/s, and ColQwen2.5 needs the same 179 KiB and scores 0.014 lower.\n\nSpeed and index size compound at enterprise scale. Here is what a collection of one million pages costs to index with each of the three sub-1B multi-vector models that score above 0.70:\n\nThese are projections from measured encoding rates and average vector sizes on one H200, not a million-page end-to-end run. PDF rendering, database ingestion and search-index construction add work beyond page encoding.\n\nAll of these configurations come from one forward pass of the same model. nDCG@5 on ViDoRe v1 (10 datasets) and v2 (4 datasets), one query at a time on an H100:\n\nAsk about an elephant’s trunk. Does the model match the words, the drawing, or both?\n\nWe asked, “What do elephants use their trunks and tusks for?” against six pages: one about elephants, one with curtains, and four business documents. The elephant page ranks first by a clear margin.\n\nThe top-left panel shows each query token’s best-matching location—the matches used in MaxSim scoring. The other panels show similarity across the page: “elephants” responds to both text and drawing, while “trunks” and the two tokens making up “tusks” show high similarity around the corresponding illustrated features. The strongest matches are to text, but the heatmaps also reveal associations between query words and visual content.\n\nRead these as a view into the scoring, rather than exact answer locations. Each page token carries contextual information, so a match can sometimes land outside the relevant content.\n\nReal document collections mix languages and contain imperfect scans. We tested whether queries in one language could retrieve pages written in another, and whether light scan noise, blur and skew would disrupt retrieval. The examples below let you compare the resulting rankings on four synthetic business documents.\n\nDocuments rarely arrive in one language and perfect condition. Can a German query find an English report? Does a little scan noise change the ranking?\n\nTo illustrate cross-language retrieval, we use four synthetic business documents, each with questions in the document’s own language and in another language. We also repeated the same-language questions on simulated scans, adding light noise, softness and skew. Explore the examples below to compare the rankings.\n\nThe correct page ranks first in all 20 searches, including cross-language queries and lightly degraded scans. These examples illustrate the model's behavior, rather than establishing multilingual or scan robustness; the larger benchmarks provide a more systematic evaluation.\n\nThese searches compare the four business pages only; the heatmap view adds the encyclopedia page and bedroom photograph. This is a small sanity check, not evidence of robustness across languages or scan conditions—the broader benchmark results below provide the larger test.\n\nThe model is a vision-language encoder: page images are turned into visual tokens that the text encoder reads alongside text, with full bidirectional attention.\n\nThree design choices keep page encoding fast: reading pages at close to their native aspect ratio, compressing visual tokens before the",
+  "begyujtve": "2026-11-30T15:04:05.868103+00:00",
+  "prioritas": {
+    "pont": 65,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 60,
+      "hirertek": 65,
+      "egyediseg": 90,
+      "hitelesseg": 90,
+      "aktualitas": 98,
+      "kozossegi": 53
+    },
+    "elofeszures": 89,
+    "tanult": 51,
+    "indok": "Az IBM nyílt Granite Embedding modellt adott ki vizuális dokumentumkeresésre OCR nélkül. Forrás-tapasztalat: -5.",
+    "tema": "ibm granite embedding vision r2",
+    "cim_hu": "Megjelent az IBM Granite Embedding Vision R2 modellje a vizuális dokumentumkereséshez",
+    "lead_hu": "Az IBM közzétette az Apache 2.0 licencű Granite Embedding Vision R2 modellt, amely OCR nélkül, közvetlenül a dokumentumok képanyagai alapján végez rendkívül gyors és pontos keresést.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-11-30T15:07:15+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-11-30T15:07:26+00:00"
+}
