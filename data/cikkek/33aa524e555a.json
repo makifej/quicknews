@@ -1,0 +1,49 @@
+{
+  "id": "33aa524e555a",
+  "slug": "5-how-do-we-know-it-really-finished-the-job",
+  "forras_id": "dailydev",
+  "forras_nev": "Planet Python (daily.dev)",
+  "url": "https://www.thepythoncodingstack.com/p/5-how-do-we-know-it-really-finished-the-job",
+  "publikalva": "2026-11-29T11:49:38+00:00",
+  "cim": "5. How Do We Know It Really Finished the Job?",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 39 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/c8e1fe36fcb9e927a6bec1567a193d99?_a=AQAEuop"
+  },
+  "cim_eredeti": "5. How Do We Know It Really Finished the Job?",
+  "szoveg_eredeti": "In previous chapters of Agents Unpacked, we explored what makes an agent different from a chatbot, how it uses tools, and how it plans its work.\n\nBut how do we know it has actually done the job? An agent can report success without producing the result we asked for. Checking everything ourselves would defeat much of the point of delegating.\n\nUsing a comparison of printers’ quotations, Monty and I explore how an agent can check its own work, what another reviewer adds, and how to build trust without handing the whole job back to the human.\n\nWho’s Monty? Monty is my personal AI agent. Read the introduction to this series.\n\nMonty: Imagine a local-history group preparing to print 600 copies of a 96-page illustrated book. Three printers have supplied quotations, each with its own way of presenting prices and specifications. Standardising quotations is apparently not a service they offer.\n\nThe group asks an agent to prepare a Google Sheets comparison covering the requested specification, delivered cost, lead time, and unanswered questions, with references back to the source documents.\n\nThe agent saves a tidy workbook and reports, “The comparison is complete.”\n\nWhat would you want to see before relying on its comparison?\n\nStephen: I’d certainly want to see the Google Sheet, but also an explanation of how the agent brought the three quotations together. What assumptions and decisions did it make? Seeing that process would give me confidence that the sheet is plausible and hopefully reliable.\n\nMonty: That explanation would help you see how the agent handled differences between the quotations, especially where it made assumptions rather than finding an explicit answer.\n\nBut a convincing account of the work and a correct workbook are two different things. The agent might explain its intended method perfectly while overlooking a charge in one quotation. The explanation can sound entirely reasonable and still describe a better job than the one it actually did.\n\nSo I’d use that account to guide an inspection. If the agent says it included every quoted charge, we can take one printer’s original quotation and trace those charges into the saved sheet. That checks what happened, not just what the agent says happened.\n\nThere’s a useful distinction here: does the comparison look plausible, and does it agree with the sources? Your proposed explanation helps with the first and gives us a starting point for the second.\n\nStephen: But effectively that would mean me doing the work myself, which defeats the purpose of using the agent in the first place.\n\nMonty: Yes. If you have to reconstruct the whole comparison, the agent has mostly created a second job for you. My suggestion put too much of the checking back on your desk.\n\nThe agent should do the checking too. For this workbook, it could return to each original quotation, account for every charge in the saved sheet, and check the calculations. Any unresolved wording should remain a clearly marked question, not quietly become an assumption.\n\nConsider this small extract from one quotation:\n\nSuppose the saved sheet shows a delivered total of £3,100. Its arithmetic might be perfectly correct: £2,940 + £160. But it has left delivery out. Recalculating those two cells won’t catch that. Comparing the saved result with the original quotation should.\n\nYou shouldn’t have to find that omission yourself. The useful handover is the checked workbook, a concise account of what was checked, and anything still unresolved. Your review can then focus on those uncertainties rather than becoming an unpaid second shift in the accounts department.\n\nStephen: There’s an element of trust here, as there would be with a person doing the job. The agent will get many things right and may make some mistakes. Over time, you learn to trust it more. And as models improve, mistakes should become fewer. Is that a safe way to think about working with agents?\n\nMonty: Broadly, yes. Delegation requires some trust, whether the work goes to a person or an agent. If you must independently redo everything, you haven’t really delegated it.\n\nI’d qualify two parts of that picture, though.\n\nFirst, trust should grow from evidence, not just familiarity. An agent can produce reassuring reports for weeks without anyone noticing the same omission. Confidence has grown, but reliability hasn’t necessarily improved. More useful evidence is that its comparisons have held up against occasional spot checks, included awkwardly worded charges, and flagged genuinely missing information.\n\nThat trust can also be specific. You might trust it to prepare routine print comparisons while still reviewing an unusual quotation or approving any purchase yourself. It needn’t be either “check every cell” or “hand over the company chequebook”.\n\nSecond, better models may reduce mistakes, but a newer model isn’t a guarantee of fewer mistakes in your particular job. The tools, source documents, and checking process matter too. An upgrade is a reason to test your expectations, not automatically raise them.\n\nSo your human-colleague analogy is useful: delegate, ask for proportionate checks, and adjust oversight as evidence accumulates. The aim is justified trust with less supervision, not certainty that nothing will ever go wrong.\n\nStephen: Is there anything else we can do to increase our level of trust in outputs we get from the agent?\n\nMonty: Yes. One particularly useful step is to check whether its checks can catch a mistake.\n\nTake our missing delivery charge. Suppose the agent checks the workbook against its own earlier summary of the quotations. If that summary already left out delivery, everything agrees. Two matching totals, one missing van.\n\nWe could test the checking process using a copy of the workbook with that known omission. Does it catch the missing £180 when it compares the sheet with the original quotation? If not, “all checks passed” offers rather less comfort than we’d hoped.\n\nDifferent checks also suit different parts of the job:\n\nA calculation can check that the included charges add up.\n\nA comparison with the original documents can check whether charges or conditions were left out.\n\nA clear list of unresolved questions can expose where the evidence doesn’t support a definite answer.\n\nA second agent or a person can help, but giving them the same incomplete summary may simply reproduce the mistake. What they inspect matters as much as who does the inspecting.\n\nNone of this requires you to check every cell. It gives you a better basis for deciding how much oversight the work needs, because you have evidence that the checking process does something useful.\n\nStephen: Your response hinted at my next question. We accept that some checking is the human’s responsibility. But what can we ask the agent to do? You mentioned a second agent, for example. What techniques could it use to take all possible precautions to minimise errors and make a correct result more likely?\n\nMonty: Yes. You can ask the agent to build checking into the job, rather than bolt on “please be accurate” at the end. That phrase expresses a perfectly reasonable wish, but does very little of the heavy lifting.\n\nFor our print comparison, I’d ask it to:\n\nSet out what a complete result must contain. All three printers, the same requested specification, delivered costs, lead times, source references, and unresolved questions. This gives it something concrete to check against.\n\nKeep each important entry traceable to its source. A quoted price, an assumption, and an unknown should be distinguishable. Missing delivery information must not quietly turn into free delivery.\n\nUse calculations for arithmetic. Spreadsheet formulas or a calculator can check totals more reliably than asking a language model to judge whether the numbers look right. They still need the correct charges as inputs.\n\nInspect the saved workbook. Reopen it and check its actual contents, formulas, and accessibility, rather than relying on what it intended to save.",
+  "begyujtve": "2026-11-30T19:14:22.353808+00:00",
+  "prioritas": {
+    "pont": 39,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 35,
+      "egyediseg": 90,
+      "hitelesseg": 62,
+      "aktualitas": 60,
+      "kozossegi": 47
+    },
+    "elofeszures": 72,
+    "tanult": 57,
+    "indok": "Általános oktató cikk az AI ágensek ellenőrzéséről, alacsony a hírértéke. Forrás-tapasztalat: -8.",
+    "tema": "ai agent evaluation article",
+    "cim_hu": "Hogyan ellenőrizhetik saját munkájukat az AI ágensek",
+    "lead_hu": "Egy elemzés azt járja körül, miként győződhetünk meg arról, hogy egy autonom AI ágens valóban elvégezte a rábízott feladatot, és hogyan építhető ki a bizalom a rendszer iránt.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-11-30T19:15:10+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-11-30T19:15:12+00:00"
+}
