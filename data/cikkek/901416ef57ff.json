@@ -1,6 +1,6 @@
 {
   "id": "901416ef57ff",
-  "slug": "tavolrol-indithato-claude-code-munkamenet-macen-okostelefonrol",
+  "slug": "mobilrol-is-indithatok-a-macen-futo-claude-code-munkamenetek",
   "forras_id": "dailydev",
   "forras_nev": "RUBYLAND (daily.dev)",
   "url": "https://code.dblock.org/2026/11/29/starting-claude-code-sessions-on-my-mac-from-my-phone.html",
@@ -14,22 +14,25 @@
   "forrasok": [],
   "szoveg_eredeti": "I already set remoteControlAtStartup: true in my Claude Code settings, so every session I start in a terminal shows up in the Claude mobile app, and I can poke at it from the subway. However, to start a new session requires Remote Control server mode.\n\nThis runs a small server, and my Mac shows up under Devices in the Code tab of the mobile app (and on claude.ai/code) by its hostname, dblockdotorg2, with a green dot. Tap it, and there’s the directory, the sessions running on it, and a New session button. Type a prompt, and you get a new Claude Code session running on the Mac, in ~/source, with my usual settings, CLAUDE.md, skills, and memory. It allows 32 concurrent sessions by default (--capacity), and pre-creates one so there’s somewhere to type right away.\n\nThe catch is that it’s a process you have to keep running. Close the terminal tab, reboot, or lose the network for about 10 minutes, and it’s gone. To keep things alive I use launch agents.\n\nIn my setup ~/source isn’t a git repository, so --spawn worktree isn’t an option, and every new session starts in the same directory. That’s fine, I tell Claude which project to work on, and it finds the checkout by its remote.\n\nThe plist lives in my dotfiles, and scripts/osx/schedule.sh symlinks and loads every agent in that folder. By hand, it’s this.\n\nRestart it with launchctl kickstart -k gui/$(id -u)/com.dblock.claude-remote-control, and remove it with launchctl bootout gui/$(id -u)/com.dblock.claude-remote-control.",
   "modell": "gemini-3.5-flash",
-  "cim": "Távolról indítható Claude Code munkamenet Macen okostelefonról",
-  "lead": "A Claude Code távvezérlő szerverével és egy macOS launch agenttel közvetlenül a mobilappból is nyitható új fejlesztői munkamenet a számítógépen.",
-  "osszefoglalo": "Daniel Doubrovkine megmutatta, hogyan futtatható folyamatosan a **Claude Code** távvezérlő szervere macOS alatt. A `claude remote-control` parancs kiadásával a Mac megjelenik az okostelefonos alkalmazás Eszközök menüpontjában, így új munkafolyamatok indíthatók közvetlenül a mobilon keresztül.\n\nA rendszer alapértelmezetten **32 egyidejű munkamenetet** tesz lehetővé, a terminál bezárása vagy a hálózat megszakadása esetén viszont leáll a folyamat. Ennek áthidalására a fejlesztő egy launch agent segítségével automatikusan újrainduló háttérszolgáltatásként konfigurálta a parancsot.\n\nA beállítás révén a mobilról indított feladatok automatikusan hozzáférnek a Mac helyi fájljaihoz, a meglévő beállításokhoz és a projektek előzményeihez.",
-  "miert_szamit": "Fejlesztőként vagy AI-eszközöket használó szakemberként **bárhonnan indíthatsz és kezelhetsz kódolási feladatokat** az asztali gépeden, nem kell a számítógép előtt ülnöd a munkamenetek elindításához.",
+  "cim": "Mobilról is indíthatók a Macen futó Claude Code munkamenetek",
+  "lead": "A Claude Code távoli vezérlési funkciója és egy macOS háttérfolyamat segítségével telefonról is indítható kódolási feladat a számítógépen.",
+  "osszefoglalo": "A Claude mobilalkalmazás és a webes felület lehetővé teszi, hogy a felhasználók a telefonjukról érjék el a számítógépükön futó [Claude Code](https://claude.ai/code) munkameneteket. Ehhez a **`claude remote-control` parancsot** kell futtatni a kívánt mappában, így a Mac megjelenik az alkalmazás eszközlistáján. Az eszköz alapértelmezetten legfeljebb 32 párhuzamos munkamenetet engedélyez.\n\nA parancs alapértelmezés szerint leáll a terminál bezárásakor, a rendszer újraindításakor vagy hálózati kimaradás esetén. Ennek áthidalására a fejlesztő egy **macOS launch agent konfigurációt** használ, ami automatikusan újraindítja a háttérfolyamatot, így a távoli elérés folyamatosan rendelkezésre áll. A beállítás a helyi beállításokat, a meglévő CLAUDE.md fájlokat és a mentett memóriát is eléri.\n\nA távoli indítással a telefonon beírt utasítások közvetlenül a Mac munkafüggvényeiben futnak le, ami lehetővé teszi a fejlesztési feladatok elindítását utazás közben is.",
+  "miert_szamit": "A fejlesztők a számítógépüktől távol, akár **mobilról is elindíthatnak összetettebb kódolási folyamatokat** a saját fejlesztői környezetükben.",
   "cimkek": [
-    "Claude",
     "Claude Code",
     "macOS",
-    "fejlesztés"
+    "Claude",
+    "automatizálás"
   ],
   "kategoria": "eszköz",
   "forras_tipus": "bemutato",
   "fontossag": 3,
   "video_szoveg": "",
   "relevans": true,
-  "kiprobalhato": null,
+  "kiprobalhato": {
+    "nev": "Claude Code",
+    "url": "https://claude.ai/code"
+  },
   "linkelendo_nevek": [
     "Claude Code"
   ],
@@ -56,25 +59,21 @@
     "ido": "2026-11-30T07:06:31+00:00"
   },
   "jovahagyas_kell": true,
-  "forditva": "2026-11-30T08:01:49+00:00",
+  "forditva": "2026-11-30T08:06:49+00:00",
   "megjelent": "2026-11-30T07:59:13.704Z",
   "tenyellenorzes": {
     "ok": true,
-    "ido": "2026-11-30T08:01:51+00:00",
-    "esemeny": "Daniel Doubrovkine leírta a blogján, hogyan futtatja folyamatosan a Claude Code távvezérlő szerverét (Remote Control server mode) macOS alatt egy launch agent segítségével, így okostelefonról is tud új kódolási munkameneteket indítani a Macjén.",
+    "ido": "2026-11-30T08:06:51+00:00",
+    "esemeny": "Daniel Doubrovkine (dblock) bemutatta, hogyan használja a Claude Code távoli vezérlési (Remote Control) szerver módját macOS launch agent segítségével, így telefonról is indíthat új kódolási munkameneteket a saját Mac számítógépén.",
     "forrasok": [
       "https://code.dblock.org/2026/11/29/starting-claude-code-sessions-on-my-mac-from-my-phone.html"
     ],
-    "hibak": [
-      "Az összefoglaló első bekezdésében gépelési hiba található: 'keresztűl' a helyes 'keresztül' helyett."
-    ],
+    "hibak": [],
     "kereses": [],
-    "javitva": true,
-    "javitas_elotti": {
-      "cim": "Távolról indítható Claude Code munkamenet Macen okostelefonról",
-      "lead": "A Claude Code távvezérlő szerverével és egy macOS launch agenttel közvetlenül a mobilappból is nyitható új fejlesztői munkamenet a számítógépen.",
-      "osszefoglalo": "Daniel Doubrovkine megmutatta, hogyan futtatható folyamatosan a **Claude Code** távvezérlő szervere macOS alatt. A `claude remote-control` parancs kiadásával a Mac megjeleni az okostelefonos alkalmazás Eszközök menüpontjában, így új munkafolyamatok indíthatók közvetlenül a mobilon keresztűl.\n\nA rendszer alapértelmezetten **32 egyidejű munkamenetet** tesz lehetővé, a terminál bezárása vagy a hálózat megszakadása esetén viszont leáll a folyamat. Ennek áthidalására a fejlesztő egy launch agent segítségével automatikusan újrainduló háttérszolgáltatásként konfigurálta a parancsot.\n\nA beállítás révén a mobilról indított feladatok automatikusan hozzáférnek a Mac helyi fájljaihoz, a meglévő beállításokhoz és a projektek előzményeihez.",
-      "miert_szamit": "Fejlesztőként vagy AI-eszközöket használó szakemberként **bárhonnan indíthatsz és kezelhetsz kódolási feladatokat** az asztali gépeden, nem kell a számítógép előtt ülnöd a munkamenetek elindításához."
-    }
-  }
+    "javitva": false
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-11-30T08:07:33+00:00",
+  "linkek_ellenorizve": true
 }
