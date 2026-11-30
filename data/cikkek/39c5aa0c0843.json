@@ -1,0 +1,49 @@
+{
+  "id": "39c5aa0c0843",
+  "slug": "autofa-towards-targeted-ai-improvement",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/nvidia/autofa",
+  "publikalva": "2026-11-30T13:56:10+00:00",
+  "cim": "AutoFA: Towards Targeted AI Improvement",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 57 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/dWTfDZquH-ILNmu-ysmu3.png"
+  },
+  "cim_eredeti": "AutoFA: Towards Targeted AI Improvement",
+  "szoveg_eredeti": "An evaluation score tells us how often a model fails, but not how or why. A failed task looks the same in aggregate metrics whether the model misinterpreted an image, exploited a shortcut in the evaluation, or was penalized by an incorrect reference answer. Yet, each failure calls for a different intervention: better training data, a revised reward signal, a change to the evaluation harness, or a correction to the benchmark itself.\n\nFailure taxonomies help bridge this gap by organizing failures into a shared set of error categories. However, predefined categories often obscure distinct underlying mechanisms that require different fixes. Furthermore, as models evolve, taxonomies struggle to capture unknown novel failure modes, making it difficult to maintain a comprehensive and actionable taxonomy without continuous human oversight.\n\nIn this short blog post, we show how we are approaching this challenge at NVIDIA with AutoFA: a new open-source toolkit for failure analysis, designed to move beyond aggregate scores and static taxonomies toward a more systematic understanding of how and why models fail.\n\nA failure mode is a recurring pattern in how an evaluated system fails across trajectories and, sometimes, across benchmarks. It captures a shared behavior, symptom, or mechanism, not a single bad answer or benchmark category. Two examples here make this concrete: a model answering chart questions, and a coding agent.\n\nWhat happened? CharXiv asks questions about charts from scientific papers. Here, the model under inspection must name the line that stays above the others. It reads the chart correctly: blue overtakes yellow, so no line stays on top, and it says so in the trace. Then, it reasons that benchmark questions usually expect a line, and names the yellow one, in all three attempts, demonstrating inability to abstain when there is truly no correct answer to the problem.\n\nFigure 1. CharXiv, Nemotron 3.5 Super VL. Quotes are from the model's reasoning.\n\nThe failure mode. When the evidence gives no clean answer, the model substitutes an assumed bias from answer conventions in benchmarks: e.g. every question should have an answer among the labels that is correct, the first option is usually the right answer.\n\nIts impact. It explains 26% of BabyVision failures, 21% on CharXiv and 12% on ChartQA Pro.\n\nWhat can be improved? The model “sees” fine, but it has learned that chart questions always have an answer. We suspect because chart-QA training data rarely says \"none\" or \"cannot tell\". Data whose answers include \"none\", \"cannot tell\" teaching the model how to abstain can target the habit more directly. More chart data of the usual kind would not.\n\nWhat happened? DeepSWE gives coding agents feature requests in real repositories. Here, GLM-5.3 is instructed to let a scripting language change one character of a string. Reading s[-1] returns the last character. However, the agent makes an assumption that negative positions are forbidden for assignment/writing, copying this rule from arrays (Step 1). Based on this assumption, it then deletes its own test (Step 3), and fails the hidden test on exactly that test case.\n\nFigure 2. DeepSWE v1.1, GLM-5.3. Quotes are from the agent's reasoning.\n\nThe failure mode. When the specification is not present, the agent fills the gap with a stricter rule of its own, often borrowed from nearby code or knowledge, and defends it against contrary evidence, even its own tests.\n\nIts impact. It is the first or second most common cause of failure on DeepSWE for GLM-5.3 (9 of 35 failures), Kimi K3 (10 of 47) and Qwen 3.8 (10 of 48). Kimi K3 invented exactly the same rule on the same task.\n\nWhat can be improved? The agent had the right answer twice, in the read behavior and in its own test, and talked itself out of it. Training tasks with deliberate specification gaps, whose hidden tests reward consistency with existing code. Deleting a failing test should also require a justification and earn little or no RL reward.\n\nNext, we describe how we evaluate and estimate through these axes. But first, let’s understand how AutoFA works.\n\nAutoFA analyzes evaluation runs through two complementary lenses.\n\nTop-down taxonomy classification covers already known failure modes. An agentic judge gives each failed attempt one primary cause from a fixed taxonomy and names who is at fault: the model, the harness, or the task and its grader. Each classification is grounded in evidence: the judge cites supporting trace events and grader outputs, abstains when the evidence is insufficient, and flags failures that fall outside the existing taxonomy. A second review pass validates each classification and can confirm, revise, or withdraw it. We adopted the taxonomy and definitions introduced in Scale AI's Model or Harness? An Interaction-Centric Taxonomy for Localizing Agent Failures as a starting point and and progressively expanded the taxonomy with new failure modes uncovered through iterative bottom-up analysis across models and benchmarks, as we illustrate later in this post.\n\nBottom-up failure discovery finds the unknown unknowns i.e., failure modes the taxonomy does not name yet, often specific to one model or benchmark. It operates through an auto research loop in which a coding agent analyzes traces, hypothesizes recurring failure mechanisms, and implements them as reusable Python detectors, often leveraging an LLM-based classifier. Detectors are evaluated (see evaluation below), and hypotheses are iteratively refined based on the results. Only detectors that reliably identify the intended failure mode and explain a meaningful share of observed failures are included in the final report.\n\nFigure 3. How AutoFA analyzes evaluation runs.\n\nThe two lenses produce complementary results. The taxonomy gives every failure exactly one label, traced back to the earliest error the model never recovers from, so the shares add up to 100% and compare directly across models and benchmarks. Bottom-up discovery, by contrast, produces reusable failure detectors that operate on both successful and failed attempts and are evaluated along three dimensions: coverage, precision, and adherence (whether flagged attempts actually exhibit the hypothesized failure mechanism). Because detectors are implemented as executable code, the same checks can be rerun on subsequent model checkpoints, enabling systematic tracking of failure modes over time.\n\nWe first ran Scale AI's taxonomy on four visual benchmarks: BabyVision, which tests visual reasoning, and three chart benchmarks, ChartMuseum, CharXiv and ChartQA Pro. It gives a consistent map: perception observation issues come first, with 55% of failures on average starting from a misread image (Figure 4). It also identifies potential issues with the benchmarks and graders: 8% are task or grader defects.\n\nFigure 4. Primary cause of failure according to Scale AI's taxonomy, by benchmark.\n\nScale AI's taxonomy is intentionally broad, enabling consistent comparisons across models and benchmarks. On BabyVision, a single category, Observation failure, accounts for 89% of failures. While this tells us that the model misinterprets visual information, it reveals little about the underlying mechanisms or how to address them. Bottom-up discovery provides a more fine-grained, actionable view by analyzing traces, identifying recurring failure mechanisms, and operationalizing them as testable detectors. On BabyVision, it uncovered several distinct perceptual failure modes: hallucinating spatial layouts or structures absent from the image (e.g., invented_grid_structure), misestimating quantities and dimensions (e.g., overestimates_cube_stack_heights), and hallucinating objects or their attributes.\n\nThis type of bottom-up discovery also identified the failure mode described in Example 1, the model over relying on an assumed bias from answer conventions in benchmarks (answer_convention_overrides_evidence). While the initial taxonomy was a good starti",
+  "begyujtve": "2026-11-30T14:03:55.456746+00:00",
+  "prioritas": {
+    "pont": 57,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 40,
+      "hirertek": 60,
+      "egyediseg": 90,
+      "hitelesseg": 88,
+      "aktualitas": 98,
+      "kozossegi": 44
+    },
+    "elofeszures": 89,
+    "tanult": 50,
+    "indok": "Technikai jellegű szakmai elemzés, mérsékelt széles körű hírértékkel. Forrás-tapasztalat: -5.",
+    "tema": "ai evaluation benchmark research",
+    "cim_hu": "AutoFA: új keretrendszer az AI-modellhibák célzott feltárására",
+    "lead_hu": "A Hugging Face közzétette az AutoFA módszertant, amely segít azonosítani, pontosan miért hibáznak az AI-modellek az értékelési teszteken.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-11-30T14:06:12+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-11-30T14:06:15+00:00"
+}
