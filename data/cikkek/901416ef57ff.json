@@ -1,0 +1,49 @@
+{
+  "id": "901416ef57ff",
+  "slug": "starting-claude-code-sessions-on-my-mac-from-my-phone",
+  "forras_id": "dailydev",
+  "forras_nev": "RUBYLAND (daily.dev)",
+  "url": "https://code.dblock.org/2026/11/29/starting-claude-code-sessions-on-my-mac-from-my-phone.html",
+  "publikalva": "2026-11-29T00:00:00+00:00",
+  "cim": "Starting Claude Code Sessions on My Mac from My Phone",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 45 pont, tendencia 17%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/55875c03fa6d206cd4817a530aa01d8b?_a=AQAEuop"
+  },
+  "cim_eredeti": "Starting Claude Code Sessions on My Mac from My Phone",
+  "szoveg_eredeti": "I already set remoteControlAtStartup: true in my Claude Code settings, so every session I start in a terminal shows up in the Claude mobile app, and I can poke at it from the subway. However, to start a new session requires Remote Control server mode.\n\nThis runs a small server, and my Mac shows up under Devices in the Code tab of the mobile app (and on claude.ai/code) by its hostname, dblockdotorg2, with a green dot. Tap it, and there’s the directory, the sessions running on it, and a New session button. Type a prompt, and you get a new Claude Code session running on the Mac, in ~/source, with my usual settings, CLAUDE.md, skills, and memory. It allows 32 concurrent sessions by default (--capacity), and pre-creates one so there’s somewhere to type right away.\n\nThe catch is that it’s a process you have to keep running. Close the terminal tab, reboot, or lose the network for about 10 minutes, and it’s gone. To keep things alive I use launch agents.\n\nIn my setup ~/source isn’t a git repository, so --spawn worktree isn’t an option, and every new session starts in the same directory. That’s fine, I tell Claude which project to work on, and it finds the checkout by its remote.\n\nThe plist lives in my dotfiles, and scripts/osx/schedule.sh symlinks and loads every agent in that folder. By hand, it’s this.\n\nRestart it with launchctl kickstart -k gui/$(id -u)/com.dblock.claude-remote-control, and remove it with launchctl bootout gui/$(id -u)/com.dblock.claude-remote-control.",
+  "begyujtve": "2026-11-30T07:04:57.247400+00:00",
+  "prioritas": {
+    "pont": 45,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 35,
+      "egyediseg": 95,
+      "hitelesseg": 68,
+      "aktualitas": 60,
+      "kozossegi": 75
+    },
+    "elofeszures": 87,
+    "tanult": 90,
+    "indok": "Egyéni fejlesztői trükk a Claude Code távoli elérésére okostelefonról. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 17%-ot fogadtál el.",
+    "tema": "claude code remote control mobile setup",
+    "cim_hu": "Így indítható el a Claude Code munkafolyamat Macen közvetlenül mobilról",
+    "lead_hu": "Egy fejlesztő megosztotta a módszerét, amellyel a Claude Code Remote Control funkcióját használva közvetlenül okostelefonról indíthat és kezelhet terminál munkameneteket a számítógépén.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-11-30T07:06:31+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-11-30T07:07:34+00:00"
+}
