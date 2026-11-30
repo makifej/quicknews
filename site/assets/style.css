@@ -2208,3 +2208,28 @@ html.os-android .app-banner .ab-asztal { display: none; }
 .cg-sor { display: flex; overflow: hidden; }
 .cg-dia { flex: 0 0 100%; margin: 0; aspect-ratio: 16 / 9; }
 .cg-dia img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Scoop Chat hero rövidebben (Heni 2026-11-30: „nagyon hosszan lóg”): ikonsor, ár és gomb egy sorban, egy sor apróbetű */
+.scoop { padding-top: 24px; }
+.scoop-hos { margin-bottom: 24px; }
+.scoop-hos h1 { margin-bottom: 4px; }
+.scoop-hos .scoop-alcim { margin-bottom: 16px; }
+.scoop-ikonok { list-style: none; margin: 0 auto 20px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 18px; max-width: 640px; }
+.scoop-ikonok li { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 64px; margin: 0; padding: 0; }
+.scoop-ikonok li::before, .scoop-ikonok li::marker { content: none; }
+.scoop-ikon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.scoop-ikon svg { display: block; }
+.scoop-ikon-nev { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--szoveg-2); white-space: nowrap; }
+.scoop-vasar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; }
+.scoop-vasar .scoop-koszi { flex-basis: 100%; }
+.scoop-vasar .scoop-ar { margin: 0; }
+.scoop-vasar .scoop-ar b { font-size: 30px; line-height: 38px; }
+.scoop-apro { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--szoveg-3); }
+.scoop-blokk-bev { margin: 0 0 16px; font-size: 17px; line-height: 28px; color: var(--szoveg-2); }
+#rendszer .scoop-aktival { margin: 12px 0 0; max-width: none; }
+@media (max-width: 640px) {
+  .scoop-ikonok { gap: 12px 8px; max-width: 320px; }
+  .scoop-ikonok li { width: 68px; }
+  .scoop-vasar { flex-direction: column; gap: 12px; }
+  .scoop-vasar .scoop-gombok { width: 100%; }
+}
