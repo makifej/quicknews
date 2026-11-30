@@ -488,6 +488,7 @@ if(/quicknews-android-admin/.test(navigator.userAgent))document.documentElement.
 <div class="ads-kap" id="apk-mert"><div><b>APK letöltések</b><span class="ads-al">Betöltés…</span></div></div>
 <div class="ads-kap" id="hird-mert"><div><b>Hirdetés-banner kattintások</b><span class="ads-al">Betöltés…</span></div></div>
 <div class="ads-kap" id="hird-mert-scoop"><div><b>Scoop Chat hirdetés kattintások</b><span class="ads-al">Betöltés…</span></div></div>
+<div class="ads-kap" id="hird-mert-megveszem"><div><b>Scoop Chat: Megveszem gomb</b><span class="ads-al">Betöltés…</span></div></div>
 <div class="ads-kap" id="hird-mert-adverr"><div><b>Adverr app-hirdetés kattintások</b><span class="ads-al">Betöltés…</span></div></div>
 <div class="ads-kap" id="app-push"><div><b>Push-értesítések</b><span class="ads-al">Betöltés…</span></div></div>
 <p class="a-bev">Az Android-app push-értesítései. Válassz egy hírt vagy írj saját szöveget, nézd meg az előnézetet, és küldd ki most vagy időzítve.</p>
@@ -1243,8 +1244,11 @@ async function hirdMertAdverr(){const n=document.getElementById("hird-mert-adver
 async function hirdMertScoop(){const n=document.getElementById("hird-mert-scoop");if(!n)return;try{const j=await lekér("/api/admin?mi=hirdetes_katt&h=scoop-chat");
  const kp=Object.entries(j.kepek||{}).map(([k,v])=>`${esc(k)}: ${(Number(v)||0).toLocaleString("hu-HU")}`).join(" · ");
  hirdKartya(n,j,"Scoop Chat hirdetés","Cikkoldalak, főoldal és rovatok a weboldalon, cikkek, főoldal és rovatok az appban, 2026. november 29. óta"+(kp?" · képenként: "+kp:""),[["web-cikk","Cikkoldal","#ff7a45"],["web-fooldal","Főoldal","#ffb224"],["web-rovat","Rovatok","#b38cff"],["app","App","#3ddc84"]])}catch(e){n.innerHTML=`<div><b>Scoop Chat hirdetés kattintások</b><span class="ads-al">Most nem elérhető.</span></div>`}}
+// Heni 2026-11-30: a Scoop Chat landing Megveszem gombjának kattintásai (fent a hero, lent a záró rész)
+async function hirdMertMegveszem(){const n=document.getElementById("hird-mert-megveszem");if(!n)return;try{const j=await lekér("/api/admin?mi=hirdetes_katt&h=scoop-chat-megveszem");
+ hirdKartya(n,j,"Scoop Chat: Megveszem gomb","quicknews.hu/scoop-chat, a Stripe-fizetés előtti kattintás, 2026. november 30. óta",[["landing-fent","Fent (hero)","#ffb224"],["landing-lent","Lent","#b38cff"]])}catch(e){n.innerHTML=`<div><b>Scoop Chat: Megveszem gomb</b><span class="ads-al">Most nem elérhető.</span></div>`}}
 async function aptolt(){let d;try{d=await lekér(U.push)}catch(e){d={hiba:"Az értesítések most nem érhetők el."}}
- apkMert();hirdMert();hirdMertScoop();hirdMertAdverr();
+ apkMert();hirdMert();hirdMertScoop();hirdMertMegveszem();hirdMertAdverr();
  const I=document.getElementById("ap-idozitett"),E=document.getElementById("ap-elozmeny");
  if(d.hiba){E.innerHTML=`<div class="hibasav">${esc(d.hiba)}</div>`;I.innerHTML="";return}
  document.getElementById("ap-fcm").hidden=!!d.fcm;
