@@ -11,7 +11,7 @@ const HIRDETESEK = {
   "scoop-chat-fagyi": "https://quicknews.hu/scoop-chat",
   "scoop-chat-koltozes": "https://quicknews.hu/scoop-chat",
 };
-const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal"];
+const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal", "web-rovat"];
 const GA_ID = "G-MXSE5QFHHY";
 // Heni 2026-11-29: „mérjük eseményként hányan kattintanak a scoop hirdetésre, mindenhol”. Minden hirdetéskattintás
 // (web cikkhely, web főoldal, app) ezen a végponton megy át, ezért innen megy az Umamiba egy esemény, hozzájárulástól

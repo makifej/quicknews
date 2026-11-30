@@ -171,7 +171,7 @@ async function hirdetesAdat(kert) {
     for (const k of Object.keys(SCOOP_KEPEK)) {
       const r = await hirdetesAdatEgy(k);
       // csak a valódi helyek számítanak (a 2026-11-29-i két kézi próbahívás „ismeretlen” helyen ment, az kimarad)
-      const valodi = ["web-cikk", "web-fooldal", "app"].reduce((a, x) => a + (r.helyek[x] || 0), 0);
+      const valodi = ["web-cikk", "web-fooldal", "web-rovat", "app"].reduce((a, x) => a + (r.helyek[x] || 0), 0);
       ki.osszesen += valodi; ki.kepek[SCOOP_KEPEK[k]] = valodi;
       for (const [a, b] of Object.entries(r.helyek)) ki.helyek[a] = (ki.helyek[a] || 0) + b;
       for (const [a, b] of Object.entries(r.napok)) ki.napok[a] = (ki.napok[a] || 0) + b - (a === "2026-11-29" ? (r.helyek.ismeretlen || 0) : 0);
