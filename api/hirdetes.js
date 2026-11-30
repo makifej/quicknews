@@ -10,8 +10,11 @@ const HIRDETESEK = {
   // Heni 2026-11-29: a Scoop Chat két képe a cikkhelyen, az adverr mellett váltakozva
   "scoop-chat-fagyi": "https://quicknews.hu/scoop-chat",
   "scoop-chat-koltozes": "https://quicknews.hu/scoop-chat",
+  // Heni 2026-11-30: „mérjük hányan kattintottak a scoop megveszem gombjára” (a landing gombja ezen át megy a Stripe-ra;
+  // ha a build/scoop_chat.json vasarlas_url-je változik, itt is cserélni kell)
+  "scoop-chat-megveszem": "https://buy.stripe.com/8x24gAgyobw0e8s3Rj5c406",
 };
-const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal", "web-rovat"];
+const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal", "web-rovat", "landing-fent", "landing-lent"];
 const GA_ID = "G-MXSE5QFHHY";
 // Heni 2026-11-29: „mérjük eseményként hányan kattintanak a scoop hirdetésre, mindenhol”. Minden hirdetéskattintás
 // (web cikkhely, web főoldal, app) ezen a végponton megy át, ezért innen megy az Umamiba egy esemény, hozzájárulástól

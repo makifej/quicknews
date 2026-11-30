@@ -162,7 +162,8 @@ async function pushAdat() {
 // hirdetés-banner kattintások (api/hirdetes.js számolja): összesen, helyenként, naponta (Heni 2026-11-17)
 // Heni 2026-11-23: az Adverr applikációfejlesztés hirdetés (cikkoldalak, web és app) kattintásai is: ?h=adverr-app
 const HIRD_NEV = { "boo-nyertes-tudatos-ember": ["Tudatos ember az AI korában (BOO-nyertes)", "2026-12-16"],
-                   "adverr-app": ["Adverr applikációfejlesztés (cikkoldalak)", ""] };
+                   "adverr-app": ["Adverr applikációfejlesztés (cikkoldalak)", ""],
+                   "scoop-chat-megveszem": ["Scoop Chat: Megveszem gomb", ""] };
 // Heni 2026-11-29: a Scoop Chat két hirdetésképe (fagyi, költözés) együtt, képenkénti bontással: ?h=scoop-chat
 const SCOOP_KEPEK = { "scoop-chat-fagyi": "Fagyi", "scoop-chat-koltozes": "Költözés" };
 async function hirdetesAdat(kert) {
