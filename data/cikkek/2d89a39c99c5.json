@@ -1,0 +1,49 @@
+{
+  "id": "2d89a39c99c5",
+  "slug": "airbnbs-same-day-bug-fix-pipeline-for-prod-llms",
+  "forras_id": "dailydev",
+  "forras_nev": "ByteByteGo (daily.dev)",
+  "url": "https://blog.bytebytego.com/p/airbnbs-same-day-bug-fix-pipeline",
+  "publikalva": "2026-11-30T16:30:57+00:00",
+  "cim": "Airbnb’s Same-Day Bug Fix Pipeline for Prod LLMs",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 44 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/cebf071e025e33d2dc44f3754979d7e7?_a=AQAEuop"
+  },
+  "cim_eredeti": "Airbnb’s Same-Day Bug Fix Pipeline for Prod LLMs",
+  "szoveg_eredeti": "Anyone on your team can vibe-code an internal app now. But how is it secured? WorkOS built Atlas to solve exactly that: company sign-in and access controls are baked into every app from the first deploy, so you never rebuild auth app by app.\n\nAtlas also covers every connection, API, and integration. Admins approve which tools an app can reach, and builders use them without putting an API key in the app. No key rotation. No permissions to manage across a fleet of apps.\n\nAirbnb’s central problem was that improving an LLM took too long because the team couldn’t quickly find out whether a change actually helped or made things worse.\n\nThey had to build a new solution that combined a more reliable evaluation process with smaller model updates. They also made changes to test the complete production pipeline for LLM changes.\n\nIn this article, we’ll look at how the Airbnb engineering team built such a solution. Here’s what we’ll cover:\n\nWhy measuring an LLM’s quality is difficult\n\nHow to fix a narrow problem with a small model update\n\nDisclaimer: This post is based on publicly shared details from various sources. References at the end. Please comment if you notice any inaccuracies.\n\nWhenever you change a production system, you need evidence that the new version works better.\n\nWith an LLM, you might change its training, introduce a different model, or adjust how inputs are processed. However, before you release that change, you need to find out whether it improves the intended behavior and whether it damages anything that previously worked.\n\nThis checking process is called evaluation. We run the system on a collection of test inputs and assess the answers it produces. Each individual test case is often called a sample, while the version of the system being tested is called a candidate.\n\nAssessing an answer requires some definition of a good result. One approach uses a reference answer, which represents an expected or acceptable response. Another uses an LLM judge, meaning a model that examines an answer and scores it according to specified criteria. A judge can also use a reference answer as part of its assessment.\n\nThese approaches introduce a complication: the evaluation process can itself produce changing results.\n\nFor example, an ordinary accuracy calculation returns the same number when we give it the same predictions and correct labels. However, an LLM judge might assign different scores to an identical answer across repeated runs. If we also use an LLM to generate reference answers, those references may change whenever we regenerate them.\n\nConsequently, a higher evaluation score can have several explanations. The candidate may have improved, the judge may have scored it differently, or the reference answers may have changed.\n\nAirbnb needed to separate changes in the system’s behavior from changes introduced by the measurement process. Otherwise, engineers could spend time investigating improvements or regressions that were largely artifacts of evaluation.\n\nThere are two kinds of uncertainty, and we need to separate them to understand them properly. Their technical names are aleatoric uncertainty and epistemic uncertainty, but we can get to know the difference better by using some examples.\n\nAleatoric uncertainty comes from ambiguity in the task or input. Imagine you are asking an LLM for a suitable place to stay without specifying whether you value quiet surroundings, proximity to attractions, or a low price. Several recommendations could be reasonable because the request doesn’t specify a clearly preferred answer.\n\nA more capable judge cannot recover a preference that was never provided. We would need additional information or an evaluation approach that accepts multiple reasonable outcomes.\n\nEpistemic uncertainty comes from limitations in the model or judge’s knowledge and capabilities. Here, an answer may be verifiably right or wrong, but the judge lacks the information or expertise needed to assess it reliably. Improving the judge or giving it better evidence can help address this kind of uncertainty.\n\nBoth can occur in the same example. A request might leave user preferences unspecified while the judge also lacks the domain knowledge needed to verify the response.\n\nThis is quite important because the appropriate fixes for the two scenarios are different. If you treat every disagreement as a judge failure, it can lead you to improve the evaluator endlessly when the task itself remains ambiguous. Treating every disagreement as unavoidable ambiguity can hide weaknesses in the judge model.\n\nAirbnb also observed substantial variation in its evaluation process. Roughly three-quarters of its generated reference answers differed across labeling runs on identical inputs, and the same judge’s scores varied by around 1% across runs on the same dataset. The improvements the team was trying to detect were often only 1 to 3%.\n\nDifferent reference strings don’t automatically mean incorrect references. Two answers can express the same idea differently. Nevertheless, changing the reference introduces another moving part into the comparison.\n\nBefore interpreting small score changes, Airbnb needed a measurement process that could hold these moving parts steady.\n\nOne possible response to an inconsistent judge is to ask it the same question repeatedly and combine its judgments. This can help find out unstable examples. If the scores remain close together, the judge is relatively consistent on that example. If they vary widely, the example deserves closer investigation.\n\nHowever, repetition can be costly when you multiply it across many samples, candidate systems, and judges. It also has another limitation. If you repeatedly ask a judge, you can reveal its most common opinion without establishing that the opinion is correct.\n\nAirbnb found an opportunity to avoid much of this repeated work. More than half of the model outputs across candidates were identical strings. Many experimental changes affected only a subset of the test inputs.\n\nIf two candidates produced exactly the same answer for the same sample, evaluating that answer again created unnecessary work and another opportunity for the judge to disagree with itself.\n\nTherefore, the team introduced per-sample caching. A cache stores a previously computed result so that later requests can reuse it when the relevant inputs match.\n\nReference answers: These were identified by the sample and the configuration used to generate the reference. Repeated evaluations could reuse the same reference.\n\nJudge scores: These were identified by the sample, the model’s output, the judge configuration, and the metric being evaluated. An identical evaluation request could reuse its existing score.\n\nThe configuration is part of the cache identity because it affects what the result means.\n\nChanging the judge or the scoring metric creates a different evaluation request, so an old score should not automatically be reused. Similarly, an answer that merely resembles an earlier answer is not necessarily a match.\n\nCaching improves both the efficiency of evaluation and the usefulness of its results.\n\nFirst, it makes repeated measurements reproducible. When the relevant inputs and configurations are unchanged, the framework returns the same stored result. The evaluation no longer changes simply because it asked the same judge to assess the same answer again.\n\nThis doesn’t make the underlying LLM deterministic or guarantee that the stored judgment is correct. A mistaken judgment can also be cached. What caching provides is a stable measurement that engineers can inspect and compare.\n\nSecond, it avoids repeating completed work. When a candidate changes only some answers, existing evaluations remain reusable wherever the inputs match. Engineers can concentrate new evaluation work on the differences between candidates. This also makes partial progress durable. Previously completed evaluations remain available in the cache, allowing the restarted job",
+  "begyujtve": "2026-12-01T11:19:50.008345+00:00",
+  "prioritas": {
+    "pont": 44,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 40,
+      "egyediseg": 80,
+      "hitelesseg": 62,
+      "aktualitas": 72,
+      "kozossegi": 42
+    },
+    "elofeszures": 72,
+    "tanult": 44,
+    "indok": "Technikai jellegű esettanulmány és szponzorált tartalom keveréke az Airbnb prod LLM infrastruktúrájáról. Forrás-tapasztalat: -8.",
+    "tema": "airbnb llm pipeline security",
+    "cim_hu": "Így javítja az Airbnb az éles LLM-modellek hibáit egyetlen nap alatt",
+    "lead_hu": "Az Airbnb bemutatta a termelésben lévő nyelvi modelljeinek hibajavítási folyamatát, miközben az automatizált belső alkalmazások biztonságára is egyre nagyobb hangsúlyt fektetnek.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-01T11:20:04+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-01T11:20:10+00:00"
+}
