@@ -57,7 +57,7 @@ module.exports = async (req, res) => {
     if (!gk0 || !process.env.KV_REST_API_URL) return jsonValasz(res, 503, { ok: false, uzenet: "A jóváhagyás most nem érhető el." });
     const b = await torzs(req);
     const slug = String(b.slug || ""), d = String(b.d || ""), t = String(b.t || "");
-    if (!/^[a-z0-9-]{3,120}$/.test(slug) || !["mehet", "elvet", "general", "cim", "kep"].includes(d)) return jsonValasz(res, 400, { ok: false, uzenet: "Hibás kérés." });
+    if (!/^[a-z0-9-]{3,120}$/.test(slug) || !["mehet", "elvet", "general", "cim", "kep", "feltolt"].includes(d)) return jsonValasz(res, 400, { ok: false, uzenet: "Hibás kérés." });
     // r: az újranyitás sorszáma (egy elvetett elemzés újra jóváhagyásra kerülhet, új aláírással)
     const r = Math.max(0, parseInt(b.r, 10) || 0);
     const vart = crypto.createHmac("sha256", gk0).update(`elemzes|${slug}|urlap` + (r ? `|${r}` : "")).digest("hex");
@@ -68,6 +68,17 @@ module.exports = async (req, res) => {
       const kep1 = Math.max(0, Math.min(2, parseInt(b.kep, 10) || 0));
       await kv("RPUSH", "qn:elemzes:dontes", JSON.stringify(d === "cim" ? { slug, d, cim: cim1, ido: new Date().toISOString() } : { slug, d, kep: kep1, ido: new Date().toISOString() }));
       return jsonValasz(res, 200, { ok: true, resz: true, uzenet: d === "cim" ? "A cím elmentve. A képről külön dönthetsz." : "A kép elmentve. A címről külön dönthetsz." });
+    }
+    if (d === "feltolt") {
+      // Heni 2026-12-01: saját borító feltöltése a képgenerálás mellett. A kép a KV-be kerül, a Mac átveszi, 16:9-re vágja,
+      // ez lesz az 1. jelölt és a jóváhagyott borító (build/elemzes_dontes.py).
+      const b64 = String(b.b64 || "");
+      if (!b64 || b64.length > 4000000) return jsonValasz(res, 400, { ok: false, uzenet: "A kép túl nagy vagy üres (legfeljebb kb. 3 MB)." });
+      if (!b64.startsWith("/9j/")) return jsonValasz(res, 400, { ok: false, uzenet: "Ezt a képet nem tudom feldolgozni." });
+      const kk = `qn:elemzes:kep:${slug}:${Date.now()}`;
+      await kv("SET", kk, b64, "EX", 60 * 60 * 24 * 7);
+      await kv("RPUSH", "qn:elemzes:dontes", JSON.stringify({ slug, d, kulcs: kk, ido: new Date().toISOString() }));
+      return jsonValasz(res, 200, { ok: true, resz: true, uzenet: "Megkaptam a képet, ez lesz a borító. Pár perc, és az előnézetben is ez látszik. A címről és a Mehetről külön dönthetsz." });
     }
     if (d === "general") {
       // képgenerálás: nem végleges döntés, a Mac 3 új borítót generál, és új jóváhagyó levelet küld (új aláírással)
@@ -89,6 +100,13 @@ module.exports = async (req, res) => {
   }
   const gk = process.env.GEP_KULCS || "";
   if (!gk || !process.env.KV_REST_API_URL) return oldal(res, 503, "Nincs beállítva", "A jóváhagyás most nem érhető el.");
+  if (u.searchParams.get("mi") === "kep") {
+    // a Mac lekéri a feltöltött saját borítót (X-Gep-Kulcs)
+    if (!egyezik(req.headers["x-gep-kulcs"] || "", gk)) { res.statusCode = 403; return res.end("{}"); }
+    const kk = String(u.searchParams.get("k") || "");
+    if (!/^qn:elemzes:kep:[a-z0-9-]{3,120}:\d+$/.test(kk)) return jsonValasz(res, 400, { hiba: "rossz kulcs" });
+    return jsonValasz(res, 200, { b64: (await kv("GET", kk)) || "" });
+  }
   if (u.searchParams.get("mi") === "dontesek") {
     if (!egyezik(req.headers["x-gep-kulcs"] || "", gk)) { res.statusCode = 403; return res.end("{}"); }
     const lista = (await kv("LRANGE", "qn:elemzes:dontes", 0, -1)) || [];
