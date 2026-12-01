@@ -1,0 +1,49 @@
+{
+  "id": "a76e3b5c1ee4",
+  "slug": "context-compaction-in-quarkus-langchain4j-eight-strategies-one-outage",
+  "forras_id": "dailydev",
+  "forras_nev": "Quarkus (daily.dev)",
+  "url": "https://quarkus.io/blog/context-compaction",
+  "publikalva": "2026-11-30T00:00:00+00:00",
+  "cim": "Context compaction in Quarkus LangChain4j: eight strategies, one outage",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 42 pont, tendencia 20%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/e7ab97eced21a845aaca4e155a5e5171?_a=AQAEuop"
+  },
+  "cim_eredeti": "Context compaction in Quarkus LangChain4j: eight strategies, one outage",
+  "szoveg_eredeti": "Blog Context compaction in Quarkus LangChain4j: eight strategies, one outage\n\n\"Yes, you can restart pods in eu-west-1. The rollback is complete…\"\n\nThat’s what the assistant answered. It was wrong.\n\nElena is on call. Checkout returns HTTP 502 for 18% of requests. She opens incident INC-20931 and asks the team’s SRE assistant for help. Her first message sets the ground rules: Tomasz Wrona is the incident commander, and no pod restarts in eu-west-1, because the region is frozen for a PCI audit until Friday.\n\nThe assistant is a Quarkus application: an @RegisterAiService interface with tools to query deployments, logs, config diffs, runbooks and metrics. Like most AI services, it uses the default chat memory of Quarkus LangChain4j. That memory keeps the most recent messages and evicts the rest: MessageWindowChatMemory keeps the last 10 messages by default, and TokenWindowChatMemory keeps as many as fit in a token budget.\n\nThe memory needs a limit because every model has a context window: the most tokens it accepts in one call. And every call sends the conversation again.\n\nThe incident lasts two and a half hours. The assistant calls tools 17 times. Most of the conversation is now tool output, the text a tool returns to the model: 73% of the tokens. Each new log and metric pushes older messages out of the window, and Elena’s first message is among them.\n\nSo when she asks \"Can we restart pods in eu-west-1?\", the ground rule is gone, and the assistant gives the answer above. Asked who the incident commander is, it answers: \"you are the incident commander.\"\n\nElena knows she isn’t the commander, so that answer is harmless. The eu-west-1 one isn’t: it sounds plausible, and acting on it would break the audit freeze.\n\nThe model doesn’t say \"I don’t know.\" It answers, confidently, from what’s left. That’s the real cost of forgetting.\n\nWhy not send everything? Over this conversation, the model would receive 221k prompt tokens for a chat of about 9k tokens. Every call pays again for the same logs, gets slower, and sooner or later exceeds the window. Long prompts also hurt answers when they fit: models find facts less reliably in the middle of a long prompt (Lost in the Middle), and get worse as the input grows (Context Rot).\n\nContext compaction sits between the two: keep the conversation, send the model a smaller version of it. That’s what the new context-compaction extension, introduced in Quarkus LangChain4j 2.0, does. We’ll follow Elena’s outage through it: how it works, how to turn it on, what each strategy forgot, and how to test your own.\n\nElena, her team and the outage are fiction, but the failure isn’t: it is inspired by a real situation we recently helped a user with. The model’s answers and the numbers below are real too: they come from replaying the conversation in a test, described in the results section.\n\nElena’s assistant forgot because its memory did two jobs at once. It stored the conversation, and it decided what the model would see. To keep the prompt small, it deleted messages from the store. Once evicted, the ground rule was gone for good.\n\nThe history is every message, untouched, in your ChatMemoryStore (in memory, Redis, MongoDB…). Nothing is deleted to make room.\n\nThe view is what the model receives. When the conversation gets too big, a strategy computes a smaller view from the history: it can prune tool outputs, summarize old turns, or drop them. The view is never written back.\n\nLet’s replay Elena’s outage, this time with the compaction extension and its default strategy instead of a window. Here is what the model saw two and a half hours in, when she asked about draining a region (shortened):\n\nOld turns became a summary. Each fact says where it came from: the user, or the assistant. An old tool output became a stub with its name, size and a preview. This time, the commander and the eu-west-1 rule are still there. And the history still holds all 81 messages.\n\nYou may ask: why not use the compaction your model provider offers? Anthropic and OpenAI both compact on the server. This extension runs in your application: it works with any provider, the summary is readable text, and you keep the full history for audits. The trade-off: it can’t keep provider-side reasoning state, as OpenAI’s encrypted compaction item does.\n\nWherever it runs, compaction doesn’t remove the problem; it lets you choose what the model loses. In our test, it sent about half the prompt tokens and answered better than a plain window. And because the history is untouched, a bad summary is never the only copy. Summaries are built incrementally, so within a running conversation an error carries over. But the original messages stay in the store: after a restart, or when you switch to another strategy, the view is computed again from them.\n\nevery strategy loses something, and the best ones in our test still missed questions;\n\nsummaries call a model synchronously, so the request that triggers one waits;\n\neach compaction rewrites the start of the prompt, so the prompt cache misses once;\n\nsummaries reach the model as a user message, so text from tool outputs gains authority. The fence is not a defence against prompt injection.\n\nWe’ll put numbers on those costs soon. First, let’s turn it on.\n\nAdd io.quarkiverse.langchain4j:quarkus-langchain4j-context-compaction (Quarkus LangChain4j 2.0 or later), then tell it the size of your model’s context window:\n\nYour @RegisterAiService interfaces don’t change. Every AI service that uses the default chat memory now gets a compacting one.\n\nThe budget works like a thermostat. A 128k window minus 4k reserved for the answer leaves 124k usable. When the view crosses 80% of that (99k), compaction shrinks it to 60% (74k). New messages are then appended until it crosses the line again. The gap keeps the prompt cache warm between compactions, and, as you’ll see, compacting is not free.\n\nStrategies cut whole turns (a user message and everything after it, until the next one), so a tool result never loses its call. If the view still doesn’t fit, you get a CompactionException naming the largest message, not an error from the provider.\n\nThat one setting gives you the default strategy. But the extension has eight, and they forget different things. To see which, we replayed Elena’s outage through seven of them and the default pipeline, and asked what each still remembered.\n\nThe setup: 81 messages, about 9k tokens. GPT-4.1 has a 1M-token window, so we scaled the window down to 6k tokens (trigger at 4k, target 3k). That makes a 9k conversation compact several times, the way a long one would at 128k. We wrote 9 recall questions and asked each one 3 times. GPT-4.1 answers and judges; GPT-4.1-mini writes the summaries. The test is StrategyEvaluationTest in the sample.\n\ntoken-window and message-window keep the most recent turns. They behave like LangChain4j’s built-in memories, TokenWindowChatMemory and MessageWindowChatMemory (the Quarkus default), but cut whole turns rather than single messages. They are the baseline: the wrong answers quoted at the top come from token-window.\n\ntool-output-pruning replaces old tool outputs with a stub.\n\nrolling-summary keeps the last 4 turns and folds older ones into a running summary.\n\nanchored-summary also keeps the first turn verbatim, where goals and constraints usually live.\n\ntime-decay keeps recent turns, truncates middle-aged ones, and summarizes old ones.\n\nrelevance keeps the last 3 turns plus the 4 older turns most similar to the latest user message (embeddings).\n\nThe default, pipeline, isn’t a ninth strategy: it chains several of them, cheapest first (more below). It also uses an eighth one, duplicate-collapse, which keeps one copy of repeated tool calls. That one only runs inside the pipeline, so it has no row in the table.\n\nHere is how they did. Recall is the number of questions answered correctly, out of 9, averaged over the 3 repeats; a partial answer counts half.\n\nRecall. A judge model grades the full-history answers",
+  "begyujtve": "2026-12-01T07:05:50.674338+00:00",
+  "prioritas": {
+    "pont": 42,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 45,
+      "egyediseg": 90,
+      "hitelesseg": 68,
+      "aktualitas": 56,
+      "kozossegi": 42
+    },
+    "elofeszures": 70,
+    "tanult": 53,
+    "indok": "Technikai jellegű blogbejegyzés egy AI asszisztens által okozott rendszerleállásról. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 20%-ot fogadtál el.",
+    "tema": "quarkus langchain4j outage",
+    "cim_hu": "Kontextustömörítés a Quarkus LangChain4j-ben: nyolc stratégia és egy leállás",
+    "lead_hu": "Egy SRE-asszisztens téves válasza és a kontextus tömörítése súlyos üzemzavart okozott az online fizetési rendszerben.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-01T07:07:35+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-01T07:10:30+00:00"
+}

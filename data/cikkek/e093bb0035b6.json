@@ -1,0 +1,49 @@
+{
+  "id": "e093bb0035b6",
+  "slug": "state-of-open-source-on-hugging-face-fall-2026",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+  "publikalva": "2026-11-30T22:15:02+00:00",
+  "cim": "State of Open Source on Hugging Face: Fall 2026",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 68 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/62543749b777cd32720675c2/SnilgYSOf23n9dCGV1AqM.png"
+  },
+  "cim_eredeti": "State of Open Source on Hugging Face: Fall 2026",
+  "szoveg_eredeti": "This post examines the open source AI landscape overall and highlights changes since Summer 2026. Our regular State of Open Source required increased frequency; this post builds on earlier analyses conducted in Summer 2026, Spring 2026, and in 2025.\n\nWe share our analysis of the overarching open source ecosystem: both community activity on Hugging Face across metrics as well as adjacent topics, such as publications, off of the Hugging Face platform.\n\nOpen models are now being embraced at record speed: Qwen's Qwen3.8-27B earned more than 13,000 Hugging Face likes in its first month — the fastest uptake of any model release ever — passing 18,000 within three months. The majority of the most-liked open models now come from labs based in China: Qwen, Kimi, DeepSeek. Open models overall now trail the proprietary frontier by only a few months at roughly a tenth of the cost.\n\nThe Western open frontier launched a slew of community favorites this fall: Thinking Machines, Mistral, Meta, NVIDIA, and Reflection accumulated likes quickly.\n\nSovereignty and open source became default partners, with flagship releases from Mistral in France, Apertus in Switzerland, and South Korea’s champions.\n\nAnd the open wave is spreading beyond chatbots: both robotics datasets and evaluations datasets on Hugging Face grew fifteen-fold in a year.\n\nThe community and repositories are growing faster than ever. The Hub now hosts over three million public models, one million datasets, and one and half million spaces, with estimated repository growth this year being approximately two million repositories in ten months.\n\nOpen models are competing with leading proprietary systems across coding and tool use, while putting substantial pressure on the price of capable AI. AI World's Composite Leaderboard places leading open releases roughly two to five months behind proprietary models reaching comparable scores, depending on the benchmark. Meanwhile, open models offer competitive capabilities at substantially lower token prices. GLM-5.2, for example, overtook Claude Fable 5 on Design Arena’s single-turn HTML web design evaluation, with listed output-token prices of $4.40 per million versus $50, essentially being a tenth in terms of the cost. The frontier is advancing in affordability as well as capability, making more applications viable within the same budget.\n\nOpen models have firmly established themselves at or near-frontier in coding and agentic evaluations. In Moonshot’s published evaluation of Kimi K3, the model scores 93.5% on GPQA Diamond, matching GPT-5.5 and approaching GPT-5.6 Sol’s 94.1%. On Terminal-Bench 2.1, it reaches 88.3%, alongside Claude Fable 5 at 88.0% and GPT-5.6 Sol at 88.8%, although these developer-reported terminal results use different harnesses. Independent software engineering evaluations show similar competitiveness: on DeepSWE’s September leaderboard, which uses the same mini-swe-agent harness across models, GLM-5.3 and Kimi K3 both resolve 69% of tasks, compared with Fable 5’s 70% and the leaders’ 74%. Here, the cost advantage also holds at the task level: GLM-5.3 averages $3.99 per task against Fable 5’s $13.41, roughly 70% less for a one-percentage-point difference in completion rate.\n\nCatch-up remains uneven, particularly in scientific research. The October release of Artificial Analysis’s Intelligence Index v5 introduced Terminal-Bench-Science and a harder subset of the CritPt physics benchmark, together accounting for a quarter of the index. At launch, the strongest models with released weights, DeepSeek V4.1 Flash 1017 and GLM-5.3, scored 32 overall against Claude Opus 5.5’s 58. On Terminal-Bench-Science, which tests agents on 70 scientific research workflows, DeepSeek V4.1 Flash 1017 led models with downloadable weights at 13%, compared with GPT-6 Astra’s 63%; most tested open models scored below 10%. We expect this gap to narrow however: on domain specific benchmarks such as BioMysteryBench, Kimi K3.1 scores 80.6% compared to Claude Opus 5.5’s 89.3%, and open techniques such as midtraining with scientific data or domain specific harnesses are rapidly narrowing the gap while maintaining scientific openness.\n\nIn May 2026, Hugging Face surpassed 1.1 million datasets, reflecting the critical importance of shareable data to keep growing AI capabilities in the open. Dataset uploading remains highly decentralized, with 81% of datasets coming from individual users and 19% from organizations. While organizations account for just a small fraction of dataset uploads, they are responsible for half of the Hub’s 3.8 billion all-time downloads, which nearly tripled between February 2025 and September 2026.\n\nOne of the most notable shifts is the explosion of robotics datasets. Robotics went from ranking 40th of about 50 model tasks in 2022 to 2nd in 2026, with robotics datasets — uploaded by thousands of people recording their own robots — now outnumbering every other task category apart from text generation.\n\nThe most popular modalities on the Hub range from text, image, audio and video to tabular, time-series, 3D, document and geospatial data. Text remains the largest category, with 63,199 new datasets tagged between August and October, followed by tabular (48,633) and video (22,728). Interestingly, the fastest growing modality is geospatial, with these datasets increasing almost 19-fold year over year. This trend suggests an expanding interest in making real-world geographic and environmental data available for AI development.\n\nModel popularity has scaled with growth in general interest in open models. We examine a combination of metrics, including downloads, derivatives, and likes, for top models.\n\nOpen model popularity combined with increasing numbers of builders is skyrocketing numbers of likes on newly released models in record speed.\n\nGeographically, in 2026 the most liked models quickly became majority models developed in China. U.S. models fluctuated in and out of top popularity. Black Forest Lab’s Flux-1 remains highly liked, with new Flux variants and announcements boosting the original repository’s engagement.\n\nThe speed by which builders are engaging with new models is unprecedented; the now-most-liked model on Hugging Face, Qwen 3.8 27B, released in August 2026, reached almost 19k likes in less than three months. Similarly, Kimi K3, released in July 2026, saw vertical growth in the first month of release. Comparatively, prior to these 2026 releases, engagement steadily climbed then plateaued.\n\nQwen remains the most popular model for builders to create derivatives on top of, with now over 170k derivatives.\n\nOpen weight models are highly relied upon for conducting research, particularly in top publication venues.\n\nAt the last NeurIPS, ICLR, and ICML, more published papers named open weight models than closed and three times the publications leverage open only rather than closed only.\n\nhttps://huggingface.co/spaces/irenesolaiman/safety-open-weights-conferences\n\nOf the most popular open harnesses, OpenClaw, Hermes, and opencode remain the most starred on GitHub.\n\nOpen harnesses are most used in combination with open models. According to OpenRouter, DeepSeek and GLM’s latest model releases account for similar traffic and together reach one fifth of requests. Of the top models, open models account for one third of all requests through harnesses.\n\nDevelopers are turning open models into a widening range of applications on Hugging Face, from image editors and speech tools to document search, dashboards, and interactive research environments. Our analysis of public Spaces metadata shows a substantial shift in what developers build: agents, tools, and Model Context Protocol (MCP) infrastructure accounted for approximately 20% of classifiable new Spaces in January–September 2026, up from 3% in 2024. Data, document, and search applications represented another 16%, while developer tools, training, and evaluations accounted for 15%.\n\nWe also note that creative app",
+  "begyujtve": "2026-12-01T07:04:09.369739+00:00",
+  "prioritas": {
+    "pont": 68,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 65,
+      "hirertek": 70,
+      "egyediseg": 90,
+      "hitelesseg": 92,
+      "aktualitas": 83,
+      "kozossegi": 57
+    },
+    "elofeszures": 90,
+    "tanult": 45,
+    "indok": "A Hugging Face átfogó elemzése a nyílt forráskódú AI-ökoszisztéma jelenlegi helyzetéről. Forrás-tapasztalat: -5.",
+    "tema": "hugging face open source report",
+    "cim_hu": "A nyílt forráskódú AI helyzete: közzétette legújabb jelentését a Hugging Face",
+    "lead_hu": "Rekordméretű elterjedést mutatnak a nyílt modellek a Hugging Face friss elemzése szerint, amely a közösségi aktivitást és publikációkat vizsgálta.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-01T07:07:35+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-01T07:11:22+00:00"
+}

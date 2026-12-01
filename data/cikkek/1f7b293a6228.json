@@ -1,0 +1,49 @@
+{
+  "id": "1f7b293a6228",
+  "slug": "how-we-built-an-ai-agent-you-can-trust-with-your-production-tables",
+  "forras_id": "dailydev",
+  "forras_nev": "ClickHouse (daily.dev)",
+  "url": "https://clickhouse.com/blog/how-we-built-an-ai-agent-you-can-trust-with-your-production-tables",
+  "publikalva": "2026-12-01T00:00:33.620000+00:00",
+  "cim": "How we built an AI agent you can trust with your production tables",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 43 pont, tendencia 20%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/f3180a75f2fc37e460dcbb936ac5e853?_a=AQAEuop"
+  },
+  "cim_eredeti": "How we built an AI agent you can trust with your production tables",
+  "szoveg_eredeti": "If you have been working on databases for a while, you know schema changes are a fact of life. Whether you're improving an existing workload or adding a new use case, your schema could change as often as your data. But how do you know which changes matter, and when do you actually need to make the change? How do you roll them out without any downtime?\n\nIn ClickHouse, the schema has a heavy influence on performance, especially because the schema dictates how your data is stored, from your primary key to your compression. Your schema matters a lot in ClickHouse.\n\nToday we are announcing ClickHouse Cloud's first end-to-end AI-assisted experience for making those changes: Schema Advisor, now in Private Preview. Schema Advisor guides you from recommendation → impact analysis → deployment, with trust embedded throughout the workflow. It’s an AI experience you can rely on, regardless of your level of ClickHouse expertise.\n\nGetting the schema right is one of the highest leverage things you can do in ClickHouse. A better ORDER BY can turn a full table scan into reading a handful of granules. The right compression can cut your storage bill. But for anyone who has had to do it, it’s often easier said than actually prioritized and executed. To do this properly, you need to:\n\nBut this takes time and sometimes tech debt is difficult to prioritize over feature development. And none of these steps can be compromised.\n\nWhat can we do to make the experience better for ClickHouse users?\n\nOption 1: Use AI. Agents would be the obvious choice - have LLMs generate the recommendation and then apply the change. This ensures we can support any schema changes because it doesn’t require us to explicitly map out every different schema change possible. But in our early prototyping, we found how easy it was for an LLM to hallucinate when recommending a schema change. The agent might suggest syntax that doesn’t actually exist (ALTER TABLE ... MODIFY PRIMARY KEY was one of them) or execute the wrong diagnostic query resulting in unnecessary compute spend. What’s worse is depending on your level of ClickHouse knowledge, you might not catch it before the damage is done 😱\n\nOption 2: Deploy the schema change for you. Alternatively we can also help our users by building a deployment flow, much like the generic schema migration tools out there. Users would have to tell us the SQL and have us apply it. It’s familiar and deterministic. But it assumes you already know the exact change you want and how to execute it. The issue we have found with generic tooling is there’s no way for them to take into account all the different ways ClickHouse might work and might miss impactful nuances.\n\nSeparately, these options have gaps. AI could potentially hallucinate. Deployment helps the user execute but provides no judgement or understanding of ClickHouse. What our users need is a full end to end flow that supports them on the part of schema migration that they don’t have a good process for, regardless of their skill level.\n\nThat’s how we ended up building Schema Advisor where deterministic tests generate the recommendations, LLMs figure out the plan to make the change, and then hands the plan over to a durable workflow to prove it and apply it. LLM for the plan. Trusted and tested workflow execution for everything else.\n\nFrom there, you can go to impact analysis (recommendation) or skip straight to deployment.\n\nThroughout this process - you stay in control as the human in the loop to approve each step before moving on to the next one. If the results show the change isn't worth making, you can dismiss the recommendation.\n\nTo make sure our users have high confidence in trusting Schema Advisor, we included these design approaches.\n\nNow trust is not just in the user facing process but also how we ensure what’s under the hood is just as great as what’s in the cabin.\n\nThere are some limitations to be noted in our Private Preview stage, and features may change as we learn from early users. We do not support (yet):\n\nSign up for the waitlist in the ClickHouse Cloud UI under the Previews page on Organization settings. For more information, check out our documentation. We are excited to give you access and get your thoughts 🙂",
+  "begyujtve": "2026-12-01T07:05:50.673419+00:00",
+  "prioritas": {
+    "pont": 43,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 40,
+      "egyediseg": 90,
+      "hitelesseg": 70,
+      "aktualitas": 89,
+      "kozossegi": 32
+    },
+    "elofeszures": 75,
+    "tanult": 27,
+    "indok": "Fejlesztői blogbejegyzés adatbázis-kezelő MI-ágensekről. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 20%-ot fogadtál el.",
+    "tema": "clickhouse ai agent database",
+    "cim_hu": "Hogyan készült az adatbázis-kezelő MI-ágens a ClickHouse rendszereihez",
+    "lead_hu": "A ClickHouse mérnökei részletezik, miként építettek megbízható MI-ágenst az adatbázis-sémák automatikus és leállásmentes módosítására.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-01T07:07:35+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-01T07:09:12+00:00"
+}

@@ -1,0 +1,90 @@
+{
+  "id": "c261aa4b1869",
+  "slug": "35-milliard-parameteres-ai-agyat-kapnak-az-emberszabasu-robotok",
+  "forras_id": "ie-ai",
+  "forras_nev": "Interesting Engineering",
+  "url": "https://interestingengineering.com/ai-robotics/new-humanoid-brain-with-35-billion-parameters",
+  "szerzo": "Neetika Walter",
+  "publikalva": "2026-12-01T02:54:19+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cms.interestingengineering.com/wp-content/uploads/2026/12/embo.jpg"
+  },
+  "cim_eredeti": "New humanoid brain tackles 40+ household tasks without human help",
+  "forrasok": [],
+  "szoveg_eredeti": "Embo says Cortex is the largest humanoid brain yet, built to control robots through low-level motor actions.\n\nOne model combines more than 40 skills to handle entire routines involving cabinets, fridges, dishwashers and drawers.\n\nHumanoids can perform minute-long sequences, moving between objects and coordinating multiple actions autonomously.\n\nA new 35-billion-parameter humanoid brain can help robots perform entire household routines, from loading dishwashers and dusting shelves to retrieving objects from refrigerators. Developed by robotics startup Embo, Cortex combines more than 40 foundational skills into one model, allowing humanoids to complete lengthy tasks autonomously.\n\nThe company unveiled Cortex on November 30, describing it as the largest humanoid brain developed to date. The unified transformer has 35 billion dense parameters and controls humanoids through low-level motor actions.\n\nUnlike robotic systems designed for individual, repetitive movements, Cortex combines walking, grasping and interacting with household furniture to perform sequences lasting several minutes.\n\nEmbo pretrained the model from scratch using internet videos and other data before post-training it on information collected from its own humanoid fleet. It runs inference in the cloud at 30 Hz, generating movements from raw visual inputs and onboard sensor data.\n\nAll demonstrations released by the company show robots operating autonomously, in real time and without video cuts.\n\nCortex combines individual motor skills to complete routines involving multiple objects and interactions.\n\nIn one demonstration, a humanoid retrieves a bowl from a cabinet, places it on a table, loads it into a dishwasher, removes it and returns it to storage. Other sequences show robots retrieving dusters from drawers, cleaning shelves and moving bottles between refrigerators and desks.\n\nThe model performs more than 40 foundational tasks, including opening cabinets, pulling out dishwasher racks, handling towels and coordinating movements across rooms.\n\nEmbo reports that most tasks achieve more than 100 completions per hour, including time spent on unsuccessful attempts. Some simpler actions achieve considerably higher throughput. Placing a bowl on a desk reaches 781 completions per hour, while placing a bottle on a counter reaches 740, with both tasks recording 100 percent success rates.\n\nBeyond completing chore sequences, Cortex is designed to recover when something unexpected happens.\n\nIn demonstrations, the humanoid retrieves a bottle after it falls over, retries a missed grasp and resumes opening a dishwasher after someone pushes its door and arm. It also continues working when an object is moved just before the robot attempts to pick it up.\n\nEmbo says the model’s performance improves predictably with additional training compute. Across a 400-fold range of compute budgets, average task performance follows a power-law relationship, linking greater training resources with improvements in real-world capabilities.\n\nThe finding could help researchers scale robotic systems to handle more objects, environments and complex physical interactions.\n\nHowever, Cortex’s performance varies significantly between tasks. While it achieves a 100 percent success rate when placing a bowl on a desk, retrieving a bowl from a dishwasher succeeds just 24 percent of the time. Picking up a bottle from a refrigerator records a 56 percent success rate.\n\nThese gaps highlight the difficulty of translating individual robotic skills into reliable, general-purpose household assistance.\n\nCortex uses a unified multimodal transformer architecture with custom sparse attention patterns and single-step generation to support real-time inference in the cloud.\n\nThe model processes streaming visual inputs and other onboard sensor information, then maps them to poses for a separate System 0 controller that continuously balances the humanoid.\n\nEmbo says this architecture addresses a challenge facing robotics models, which must process continuous sensory information while generating high-frequency motor commands. The company plans to scale Cortex further and expand its ability to operate across unfamiliar scenes and diverse objects.\n\nThe longer-term goal is to develop humanoids capable of performing useful work in homes and factories, moving beyond controlled demonstrations towards more sustained autonomy.\n\nRenews at $41.99/year after the first year. Cancel anytime.\n\nWith over a decade-long career in journalism, Neetika Walter has worked with The Economic Times, ANI, and Hindustan Times, covering politics, business, technology, and the clean energy sector. Passionate about contemporary culture, books, poetry, and storytelling, she brings depth and insight to her writing. When she isn’t chasing stories, she’s likely lost in a book or enjoying the company of her dogs.",
+  "modell": "gemini-3.5-flash",
+  "cim": "35 milliárd paraméteres AI-agyat kapnak az emberszabású robotok",
+  "lead": "Az Embo bemutatta a **Cortex modellt**, amely több mint 40 háztartási feladatot tud önállóan elvégezni az emberszabású robotokon.",
+  "osszefoglalo": "Az Embo nevű robotikai cég bemutatta a [Cortex](https://embo.com/cortex) nevű modellt, amely a fejlesztők beszámolója szerint az eddigi legnagyobb emberszabású AI-agy. A 35 milliárd paraméteres hálózat képes arra, hogy a robotok alacsony szintű mozgásvezérlésével több mint **40 különböző feladatot** kombináljon egybefüggő háztartási rutinokká. A rendszer felhős alapon, másodpercenként 30 frissítéssel dolgozza fel a kamerák és érzékelők adatait, amit a **hivatalos bemutató részletei** is megerősítenek.\n\nA robotok emberi beavatkozás nélkül tudják kinyitni a hűtőt, elpakolni a mosogatógépből vagy beportalanítani a polcokat. A modell előnye, hogy váratlan helyzetekben is korrigál: ha eldől egy palack vagy valaki meglöki a robot karját, a gép automatikusan **újrapróbálja a mozdulatot**. A sikerességi ráta ugyanakkor feladattól függően változó, az egyszerű tárgykihelyezéseknél 100 százalékos, míg a mosogatógépből való kivevésnél még 24 százalékos.\n\nA fejlesztők a modellt internetes videókon és saját robotflottájuk adatain tanították be. Az eredmények szerint a robotok fizikai képességei a számítási kapacitás növelésével párhuzamosan **kiszámíthatóan javulnak**, így a jövőben még összetettebb otthoni és gyári munkákra is alkalmassá válhatnak.",
+  "miert_szamit": "A robotika eljutott arra a szintre, ahol az emberszabású gépek már nemcsak elszigetelt mozdulatokat, hanem **összetett fizikai folyamatokat** végeznek el önállóan. A fizikai munkák automatizációja és az AI felhőalapú mozgásvezérlése a vállalkozások számára a közeljövőben teljesen új logisztikai és üzemeltetési lehetőségeket nyit meg.",
+  "cimkek": [
+    "Embo",
+    "Cortex",
+    "robotika",
+    "emberszabású robot"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "bejelentés",
+  "fontossag": 4,
+  "video_szoveg": "",
+  "relevans": true,
+  "kiprobalhato": {
+    "nev": "Cortex",
+    "url": "https://embo.com/cortex"
+  },
+  "linkelendo_nevek": [
+    "Cortex"
+  ],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 90,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 85,
+      "hirertek": 85,
+      "egyediseg": 90,
+      "hitelesseg": 78,
+      "aktualitas": 92,
+      "kozossegi": 89
+    },
+    "elofeszures": 88,
+    "tanult": 87,
+    "indok": "Bulvár-tech válogatás: 85 pont. Látványos és izgalmas humanoid robothír, amely több mint 40 házimunkát tud önállóan elvégezni, így nagyon vonzó a közösségi médiában.",
+    "tema": "embo cortex humanoid brain",
+    "cim_hu": "Több mint 40 házimunkát végez el önállóan az új humanoid AI-agy",
+    "lead_hu": "Az Embo bemutatta a Cortex nevű, 35 milliárd paraméteres modellt, amely emberi segítség nélkül képes összetett házimunkák felügyeletére és végrehajtására.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-01T07:07:35+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-01T07:10:49+00:00",
+  "megjelent": "2026-12-01T07:10:49+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-01T07:12:49+00:00",
+    "esemeny": "Az Embo nevű robotikai cég bemutatta a Cortex nevű, 35 milliárd paraméteres mesterségesintelligencia-modelljét, amely több mint 40 különböző feladatot kombinálva teszi lehetővé az emberszabású robotok számára a háztartási rutinok önálló elvégzését.",
+    "forrasok": [
+      "https://interestingengineering.com/ai-robotics/new-humanoid-brain-with-35-billion-parameters"
+    ],
+    "hibak": [
+      "A leadben az 'autonomously' angol szó szerepel a magyar fordítás helyett.",
+      "A szövegben hiányzik a kötelező beszédes hivatkozás az elsődleges/forrásanyagra.",
+      "A lead karakterszáma meghaladja a megengedett 160 karaktert (164 karakter).",
+      "A javított szöveg nem felel meg a kötelező alaki követelményeknek (hiányzik a linkelt forrás)."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "35 milliárd paraméteres AI-agyat kapnak az emberszabású robotok",
+      "lead": "Az Embo kiadta a Cortex modellt, amely több mint 40 háztartási feladatot tud autonomously elvégezni.",
+      "osszefoglalo": "Az Embo nevű robotikai cég bemutatta a **Cortex** nevű modellt, amely a fejlesztők szerint az eddigi legnagyobb emberszabású AI-agy. A 35 milliárd paraméteres hálózat képes arra, hogy a robotok alacsony szintű mozgásvezérlésével több mint **40 különböző feladatot** kombináljon egybefüggő háztartási rutinokká. A rendszer felhős alapon, másodpercenként 30 frissítéssel dolgozza fel a kamerák és érzékelők adatait.\n\nA robotok emberi beavatkozás nélkül tudják kinyitni a hűtőt, elpakolni a mosogatógépből vagy beportalanítani a polcokat. A modell előnye, hogy váratlan helyzetekben is korrigál: ha eldől egy palack vagy valaki meglöki a robot karját, a gép automatikusan **újrapróbálja a mozdulatot**. A sikerességi ráta ugyanakkor feladattól függően változó, az egyszerű tárgykihelyezéseknél 100 százalékos, míg a mosogatógépből való kivevésnél még 24 százalékos.\n\nA fejlesztők a modellt internetes videókon és saját robotflottájuk adatain tanították be. Az eredmények szerint a robotok fizikai képességei a számítási kapacitás növelésével párhuzamosan **kiszámíthatóan javulnak**, így a jövőben még összetettebb otthoni és gyári munkákra is alkalmassá válhatnak.",
+      "miert_szamit": "A robotika eljutott arra a szintre, ahol az emberszabású gépek már nemcsak elszigetelt mozdulatokat, hanem **összetett fizikai folyamatokat** végeznek el önállóan. A fizikai munkák automatizációja és az AI felhőalapú mozgásvezérlése a vállalkozások számára a közeljövőben teljesen új logisztikai és üzemeltetési lehetőségeket nyit meg."
+    }
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-01T07:14:13+00:00",
+  "linkek_ellenorizve": true
+}

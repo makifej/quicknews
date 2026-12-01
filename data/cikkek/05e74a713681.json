@@ -1,0 +1,49 @@
+{
+  "id": "05e74a713681",
+  "slug": "ai-coding-agents-in-healthcare-without-touching-client-data",
+  "forras_id": "dailydev",
+  "forras_nev": "Atomic Spin (daily.dev)",
+  "url": "https://spin.atomicobject.com/ai-coding-agents-healthcare",
+  "publikalva": "2026-11-30T13:00:14+00:00",
+  "cim": "AI Coding Agents in Healthcare Without Touching Client Data",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 38 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/cce37f917b81214f4a568d77bec65c05?_a=AQAEuop"
+  },
+  "cim_eredeti": "AI Coding Agents in Healthcare Without Touching Client Data",
+  "szoveg_eredeti": "On most of my recent projects, I wired Claude into nearly all of my workflow. It reads the repo, pulls tickets from the board, and follows instructions I’ve written to break features into tasks, pitch me an implementation plan, and work the way I like, down to commit preferences and automated QA. That setup is a big part of how our team moves fast.\n\nThen I joined a project inside a large healthcare company’s development environment, and I couldn’t use it the same way. In fact, I couldn’t let AI touch any of their content.\n\nWhen you’re added to a big organization’s tools, your access is set up for a person. And that access often reaches well past your own workspace. Now, a developer knows to stay in their own project. But an agent running with that same access doesn’t know where your work ends and another team’s begins. In healthcare, that other team’s code could include internal IP, validated systems, or data you have no business touching.\n\nHere’s how I kept most of the speed of an agentic workflow while staying inside the lines.\n\nOur team was added to the client’s Azure DevOps (AzDO) at a level where we could see far more than our own repo and board. That’s common in large organizations with many teams.\n\nEven with an internally approved agent, connecting it to Azure DevOps means giving it a token tied to my account, and AzDO tokens can’t be limited to a single project. Further, I didn’t want an agent in their system, period. In AzDO, there is not only code, but also task boards and deployment pipelines, some of which can make changes directly in the client’s live Azure environment. So I decided early on that the agent wouldn’t connect to it at all.\n\nWe didn’t drill into the other projects to check what was in them, and that was the point. We didn’t know whether they held PHI, internal IP, or something else, and there was no way we were going to let an agent be a part of that discovery. As consultants, it’s crucial to respect our client’s systems and boundaries. And in the age of agent-driven development, it’s more important than ever to hold to that value. On that note, write access was an even clearer no. If an agent creates a ticket or pushes a change in another team’s space, that’s not a mistake you get to undo quietly.\n\nThe rule: Agentic development should respect the bounds of your client’s norms. And, if allowed, your agent’s scope should match your project, not your account’s access.\n\nThe agent still needs context to be useful. So we keep a knowledge base in a repository that’s ours, separate from the client’s systems and IP. It holds Atomic Object’s shared practices, our own notes and assertions about the project, and meeting transcripts I captured with Wispr Flow.\n\nNothing in it connects back to the client’s tools or work. The agent can read and write there freely, because everything in it is something we authored and let in there on purpose.\n\nThis has paid off beyond coding. Before a client meeting, I can ask the agent to pull together what we know, what’s open, and what we need to ask. It can help track my in-progress deliverables or draft documents. That’s been especially helpful on a project where much of the early work was discovery, like researching tooling options.\n\nThe hardest thing to give up was board access. On other projects, the agent could see the whole project board: epics, features, tickets, and where each was at any time. Without that, I’d have to re-explain the context every time I picked something up.\n\nSo I wrote a skill (/task-to-kb-todos) that does the handoff for me. When I start new work, it asks me for the epic, feature, story, and task from our board. Then, after asking follow-up Qs, it writes its own card in our knowledge base, one level more detailed than the task: an implementation plan with a status of ready, doing, or done.\n\nFor the next few days of work on that task, the agent has accessible content about what I’ve done and what I’m doing. I keep the part of the workflow I care about most — the agent pitching a plan and helping me work through it — and the client’s board and delivered material stay untouched.\n\nThe trade-off is a little manual work at the start of each task, and the agent no longer sees the client’s content. On a healthcare client’s systems, I’ll take that trade, no question.\n\nIf you lead technology at a health system, payer, or med device company, the partners you bring in are increasingly working with AI agents. The cleanest option is an internally approved enterprise AI platform. That way, consultants can work with an agent that is already approved and has the proper safeguards within their system. If you’re not there yet, here are a few questions worth asking before partnering:\n\nA good partner should have answers before you ask. Agentic development can still move fast inside a healthcare enterprise. It just has to be set up around your organization’s boundaries from the start.\n\nWe’ll send our latest tips, learnings, and case studies from the Atomic braintrust on a monthly basis.\n\nYour email address will not be published. Required fields are marked *\n\nSave my name, email, and website in this browser for the next time I comment.\n\nΔ document.getElementById( \"ak_js_1\" ).setAttribute( \"value\", ( new Date() ).getTime() );",
+  "begyujtve": "2026-12-01T07:05:50.674144+00:00",
+  "prioritas": {
+    "pont": 38,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 35,
+      "egyediseg": 85,
+      "hitelesseg": 62,
+      "aktualitas": 73,
+      "kozossegi": 44
+    },
+    "elofeszures": 79,
+    "tanult": 51,
+    "indok": "Személyes blogbejegyzés és tapasztalat megosztása MI-fejlesztői eszközök használatáról. Forrás-tapasztalat: -8.",
+    "tema": "ai coding healthcare privacy",
+    "cim_hu": "Hogyan használhatók az MI-kódoló ágensek az egészségügyben az adatok védelmével",
+    "lead_hu": "Egy szoftverfejlesztő bemutatja, hogyan lehet MI-alapú kódolási asszisztenseket használni szigorúan szabályozott egészségügyi környezetben az adatok megérintése nélkül.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-01T07:07:35+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-01T07:07:47+00:00"
+}

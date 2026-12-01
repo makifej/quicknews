@@ -1,0 +1,49 @@
+{
+  "id": "58843c778221",
+  "slug": "how-to-verify-your-gitlab-duo-agent-platform-sandbox-rules",
+  "forras_id": "dailydev",
+  "forras_nev": "GitLab (daily.dev)",
+  "url": "https://about.gitlab.com/blog/verify-duo-agent-platform-sandbox-rules",
+  "publikalva": "2026-11-30T12:00:00+00:00",
+  "cim": "How to verify your GitLab Duo Agent Platform sandbox rules",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 41 pont, tendencia 20%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/986df4aaffd1668df19cd21b6f9f7bd6?_a=AQAEuop"
+  },
+  "cim_eredeti": "How to verify your GitLab Duo Agent Platform sandbox rules",
+  "szoveg_eredeti": "Learn how to check network and filesystem rules for GitLab Duo Agent Platform flows with a deterministic probe flow, in flexible and strict modes.\n\nAI agents that run code on your behalf raise an obvious question: What can they reach? An agent that can call any domain or write anywhere on the filesystem can leak source code, tokens, or data, or pull in a malicious package, putting your projects and credentials at risk.\n\nGitLab Duo Agent Platform limits that risk with a remote execution sandbox. The sandbox restricts network and filesystem access for flows that run on a GitLab Runner to a fixed baseline plus the domains you approve.\n\nIn this article, you'll learn which agent-config.yml settings change what the sandbox enforces, and how to test the sandbox with a flow that prints its own evidence.\n\nTop-level group owners (or instance administrators on GitLab Self-Managed) set the baseline, and projects can extend it with a configuration file.\n\nThe rules are simple to state and easy to get wrong. Does a project's allowlist apply, or is it ignored? Does a denylist entry beat a recommended domain? What changes between flexible and strict mode?\n\nGitLab's own security analysis of AI agent sandboxes makes a related point: Every service on an allowlist adds to what a workload can reach because an agent that takes over one of those services borrows its connectivity. So the practical next step is to check what your allowlist does.\n\nThe sandbox uses Anthropic Sandbox Runtime (SRT) to wrap each flow run. It enforces two sets of rules:\n\nThe sandbox applies when the image includes SRT, the session runs on a runner, and the job can create user and mount namespaces. If one of those conditions fails, the flow still runs, but without the sandbox. The job log shows a warning, such as Warning: SRT found but can't create sandbox (insufficient privileges), running command directly, and network policy settings no longer apply. A flow can run fine and still be unprotected.\n\nYou can enforce sandbox requirements and prevent flows from operating unprotected by enabling Don't run flows when the sandbox is unavailable. Introduced in GitLab 19.6, this configuration can be activated by top-level group owners under Execution environment sandbox in their group's GitLab Duo settings, or by instance administrators via the Admin area on GitLab Self-Managed and GitLab Dedicated.\n\nWhen activated, any flow unable to initialize the sandbox will automatically fail the job rather than proceeding without protection. Key details include:\n\nTo review step-by-step instructions, refer to the Require flows to run in the sandbox documentation.\n\nThe sandbox became generally available in GitLab 18.8. The network_policy setting arrived in 18.10, and group and instance network controls in 18.11.\n\nThe configuration file lives at .gitlab/duo/agent-config.yml. GitLab reads it only from the default branch, so changes take effect after they merge. You can't use predefined CI/CD variables inside the file. For the full list of keys, see the agent-config.yml reference.\n\nTo change the Docker image the flow runs in, set the image key:\n\nWithout the image key, the flow uses the default GitLab Duo Agent Platform image. It's based on Red Hat Universal Base Image (UBI) 9 Minimal, runs as root, and includes SRT, git, glab, GitLab Duo CLI, and common language runtimes (Node.js, Python, Go, Ruby, and Java). The runtime inventory lists the pinned versions.\n\nThe sandbox applies to a custom image only if SRT is installed in it. Without SRT, the flow can reach any domain the runner can reach and can access the full filesystem, so neither your network policy nor the filesystem rules apply. If you need isolation with a custom image, install SRT and configure a network policy, or restrict traffic at the runner with firewall rules or network policies.\n\nA custom image also needs git and curl. Minimal images, such as Alpine variants, might need you to install them in setup_script.\n\nFor compliance requirements such as the Federal Risk and Authorization Management Program (FedRAMP), GitLab also provides a hardened image based on Red Hat UBI 9 Minimal. It runs as a non-root user (the default image runs as root) and needs no outbound internet access when the flow runs:\n\nBecause setup_script also runs as a non-root user on that image, it can't install system packages. To add packages, extend the image with your own layer. On the hardened image, SRT creates the sandbox through an unprivileged user namespace, so the runner host must allow them (see Check your runner). For more details, visit the Configure images documentation.\n\nTo install dependencies before the flow starts, list the commands under the setup_script key:\n\nCommands run in order, before the flow. Pay attention to where they run: setup_script executes before SRT is applied and outside it. The commands can see every variable in the flow environment, including the triggering user's OAuth token and the service token. Anyone who can change this file can influence what runs in another user's environment.\n\nKeep the script short. Use Code Owners and approval rules so security reviewers must approve every change to this file. For example, add this CODEOWNERS entry:\n\nTo restrict which domains the flow can reach, add a network_policy block:\n\nTurn on include_recommended_allowed only when you need it. It opens access to a broad set of package registries, source hosts, and cloud domains, and any of those endpoints could serve as a route for data to leave. The Sandbox Probe project, described later, turns this setting on deliberately. Because pypi.org is on the recommended list, the project denylist has a recommended domain to override. Domains can use wildcards such as *.example.com, but a bare * isn't allowed.\n\nOne group-level checkbox controls how project settings combine with the group's settings: Allow projects to extend network sandbox settings. When the checkbox is on, the group uses flexible mode. When it's off, the group uses strict mode:\n\nIn the probe, a domain on both lists (pypi.org) was blocked, so denied domains win over allowed ones. The proxy decides each request like this:\n\nOn GitLab.com, flows use GitLab-hosted runners by default. If you bring your own runner, give it the gitlab--duo tag. Without the tag, jobs stay queued. Use an executor that supports Docker images (docker, docker-autoscaler, or kubernetes). The shell executor isn't supported.\n\nThe sandbox needs the job to create user and mount namespaces. Privileged mode is one way to meet that requirement, but it isn't always enough. For example, a runner host that sets user.max_user_namespaces to 0 still blocks the sandbox.\n\nReading the rules tells you what should happen. To see what does happen, I built the Sandbox Probe agentic flow. The flow is deterministic. The agent only executes two scripts from your project and posts each output as a note on the issue where you mentioned it. It doesn't choose checks or interpret results.\n\nCheck the Sandbox line first. The report opens with a line that says ACTIVE or NOT ACTIVE. ACTIVE means the sandbox settings are present and a write outside the allowed paths was blocked. NOT ACTIVE means the flow probably ran without the sandbox, so the other results don't describe a sandboxed run.\n\nsandbox-probe.sh runs 14 checks in three groups:\n\nThe project's own agent-config.yml uses only the network_policy shown earlier. It sets no image and no setup_script on purpose, so every check runs inside the sandbox.\n\nI ran the probe in both modes on Oct. 16, 2026. Both runs matched all 14 expected outcomes. On Nov. 17, 2026, I re-ran flexible mode with the version of the probe that adds the Sandbox line and the targets file. It also matched all 14 outcomes, and the report opened with Sandbox: ACTIVE.\n\nTo test your own sandbox rules, follow these steps:\n\nTo test your own domains, edit .gitlab/duo/probe-targets.txt on the default branch of your fork. Add one domain per line, with an optional ex",
+  "begyujtve": "2026-12-01T07:05:50.673945+00:00",
+  "prioritas": {
+    "pont": 41,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 40,
+      "egyediseg": 85,
+      "hitelesseg": 70,
+      "aktualitas": 72,
+      "kozossegi": 30
+    },
+    "elofeszures": 73,
+    "tanult": 30,
+    "indok": "Technikai jellegű dokumentáció és útmutató a GitLab Duo ágens környezetéről. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 20%-ot fogadtál el.",
+    "tema": "gitlab duo agent sandbox security",
+    "cim_hu": "Hogyan ellenőrizhetők a biztonsági szabályok a GitLab Duo Agent Platformon",
+    "lead_hu": "A GitLab bemutatja, miként védi meg az elkülönített homokozó környezet a forráskódokat és a rendszerállományokat az MI-ágensek futtatása során.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-01T07:07:35+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-01T07:10:00+00:00"
+}

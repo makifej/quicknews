@@ -1,0 +1,49 @@
+{
+  "id": "02382aef34b0",
+  "slug": "meet-claude-bughunter-an-open-source-bug-bounty-skill-bundle-for",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/11/30/elementalsoul-claude-bughunter-bug-bounty-skills-claude-code/",
+  "publikalva": "2026-12-01T06:15:49+00:00",
+  "cim": "Meet Claude-BugHunter: An Open-Source Bug Bounty Skill Bundle for Claude Code",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 54 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/11/WP-BLOG-BANNER-111oo-9-scaled.png"
+  },
+  "cim_eredeti": "Meet Claude-BugHunter: An Open-Source Bug Bounty Skill Bundle for Claude Code",
+  "szoveg_eredeti": "An Indian cyber security engineer Sachin Sharma (ElementalSoul) has open-sourced Claude-BugHunter , a Claude Code skill bundle for bug bounty and external red-team work. The Claude-BugHunter Claude Code skill bundle ships 85 skills and 16 slash commands at version 2.1.0. Its core hunt-* skills are distilled from 681 disclosed-report patterns across 24 vulnerability classes. It replaces one giant ‘security prompt’ with topic-triggered skills, scope checks and a validation gate. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n TL;DR \n\n Size: 85 skills, 16 slash commands, 58 hunt-* skills, 681 report patterns (433 individually cited reports). \n\n Runs on: Any laptop running Claude Code, OpenCode, Codex CLI, Hermes Agent or Google AntiGravity. The cbh CLI needs Python 3.9+. Burp Suite and Docker are optional.\n\n Performance: Only 1 small public eval so far (3 OWASP Juice Shop challenges, Claude Opus 4.8).\n\n Best: 3/3 challenges solved (100%) with skills on.\n\n What is Claude-BugHunter? \n\n Claude-BugHunter is an Agent Skills bundle that makes a coding agent follow a bug hunter’s workflow. Skills load automatically by topic. You describe the target in plain English and the relevant skill activates.\n\n The GitHub repo stacks 4 layers : \n\n Think: bb-methodology and redteam-mindset set the workflow and operator discipline.\n\n Hunt webapps: 58 hunt-* skills with detection patterns, payloads, bypass tables and chain templates.\n\n Hit the perimeter: enterprise chains for M365/Entra, Okta, vCenter, SharePoint, SSL-VPN appliances and cloud IAM.\n\n Ship it: triage, reporting and evidence hygiene, including PII redaction.\n\n How does the 6-phase workflow work? \n\n The architecture doc maps skills to 6 phases: Scope, Recon, Hunt, Validate, Capture and Report. The workflow is non-linear, so you can enter mid-engagement.\n\n Before submission, triage-validation runs a 7-Question Gate . Q1 asks whether an attacker can use the bug right now, step by step. One wrong answer kills the finding. The gate also checks scope and known-invalid bug classes.\n\n A deterministic engine/ handles orchestration. Its scope checks run in code, not model judgment, and fail closed on ambiguity. The cbh CLI runs recon, classify, triage and report steps outside Claude Code. That suits CI and scheduled runs.\n\n Integrations include a Burp Suite MCP server and a HackerOne MCP for duplicate search and program scope. HackerOne credentials are optional.\n\n What is inside the skill catalog? \n\n Category Skills Examples Hunt (web app vuln classes) 58 XSS, SQLi, SSRF, IDOR, SSTI, XXE, CORS Enterprise platform 10 M365/Entra, Okta, vCenter, enterprise VPN Reporting and validation 7 triage-validation, evidence-hygiene, report-writing Recon and OSINT 5 web2-recon, offensive-osint, recon-scope-triage Methodology and mindset 5 bb-methodology, bug-bounty, redteam-mindset \n\n The newest addition, regression-hunting , diffs a fresh recon manifest against the last snapshot. Per the changelog , it flags new assets, tech drift and status-code flips like 403 to 200.\n\n How well does it perform? \n\n The repo ships a skills-on versus skills-off eval baseline . The model was held constant at Claude Opus 4.8. The target was OWASP Juice Shop, with 3 challenges.\n\n Condition Solved Median turns Median cost Skills off 3/3 2 $0.178 Skills on 3/3 3 $0.254 \n\n The developer call this a ceiling effect. Juice Shop is memorized, so the skills added overhead rather than value. A harder PortSwigger Academy tier exists in the harness, with 9 standard and 6 hard labs configured. Its results are not yet published.\n\n How does it compare? \n\n Metrics Claude-BugHunter claude-bug-bounty Trail of Bits Skills SecSkills Focus Bug bounty, external red team Bug bounty, recon to report Code audit, smart contracts, verification Offense, defense (DFIR, SOC) Size 85 skills, 16 commands 33 commands, 9 agents 43 plugins listed Not disclosed Validation gate 7-Question Gate 7-Question Gate Not disclosed Not disclosed Harnesses Claude Code, OpenCode, Codex CLI, Hermes, AntiGravity Claude Code, Codex, OpenCode, AntiGravity, CLI Claude Code, Codex Claude Code License MIT code, CC BY 4.0 content MIT CC BY-SA 4.0 MIT \n\n Claude-BugHunter vendors 8 skills from claude-bug-bounty, so the 2 share the 7-Question Gate. \n\n How do you install it?\n\n The recommended path is the Claude Code plugin marketplace:\n\n Copy Code Copied Use a different Browser \n\n /plugin marketplace add elementalsouls/Claude-BugHunter\n/plugin install claude-bughunter@elementalsouls \n\n A copy install ( bash scripts/install.sh or pwsh ./scripts/install.ps1 ) also adds the hunt engagement scaffolder. The --all flag copies skills into every detected harness. Slash commands and the /hunt engine stay Claude Code only. Code is MIT, while skill content is CC BY 4.0 .\n\n Key Takeaways \n\n 85 skills and 16 commands bring bug bounty methodology to Claude Code.\n\n 58 hunt skills come from 681 disclosed HackerOne report patterns.\n\n Scope checks run in deterministic code and fail closed.\n\n The only eval shows 3/3 solves either way, with higher cost on.\n\n External surface only, and for authorized targets only.\n\n Check out the GitHub repo , docs site , architecture and eval baseline . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on  Twitter  and don’t forget to join our  150k+ML SubReddit  and Subscribe to  our Newsletter . Wait! are you on telegram?  now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.?  Connect with us \n\n The post Meet Claude-BugHunter: An Open-Source Bug Bounty Skill Bundle for Claude Code appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-01T07:05:45.147502+00:00",
+  "prioritas": {
+    "pont": 54,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 40,
+      "hirertek": 55,
+      "egyediseg": 90,
+      "hitelesseg": 71,
+      "aktualitas": 95,
+      "kozossegi": 65
+    },
+    "elofeszures": 92,
+    "tanult": 88,
+    "indok": "Nyílt forráskódú kiberbiztonsági kiegészítő csomag Claude Code-hoz. Forrás-tapasztalat: -6.",
+    "tema": "claude code security tools",
+    "cim_hu": "Megjelent a Claude-BugHunter kiberbiztonsági eszközcsomag a Claude Code-hoz",
+    "lead_hu": "Egy indiai kiberbiztonsági mérnök 85 készségből álló nyílt forráskódú kiegészítőt tett közzé a Claude Code-hoz sérülékenységek feltárására.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-01T07:07:35+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-01T07:07:47+00:00"
+}
