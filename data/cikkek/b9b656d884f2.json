@@ -1,0 +1,50 @@
+{
+  "id": "b9b656d884f2",
+  "slug": "we-want-the-gpu-to-be-the-bottleneck-so-we-changed-how-transformers",
+  "forras_id": "linkedin",
+  "forras_nev": "Hugging Face (LinkedIn)",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533537490473734144/",
+  "publikalva": "2026-12-01T14:28:24.087000+00:00",
+  "cim": "We want the GPU to be the bottleneck. So we changed how Transformers serves models. ⚡️",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 70 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.licdn.com/dms/image/v2/D5622AQHbw_k-m4BaxA/feedshare-shrink_800/B56aIyAYtSJ4Ag-/0/1796135291968?e=2147483647&v=beta&t=i3upKiwCxxZoT57uMOXj5RWruoq5l2mKrNieUJn47kQ",
+    "linkedin_embed": "https://www.linkedin.com/embed/feed/update/urn:li:activity:7533537490473734144"
+  },
+  "cim_eredeti": "We want the GPU to be the bottleneck. So we changed how Transformers serves models. ⚡️",
+  "szoveg_eredeti": "We want the GPU to be the bottleneck. So we changed how Transformers serves models. ⚡️\n\nIt starts with one question: how fast can transformers serve stream tokens if the model answers instantly?\n\nWith 256 concurrent clients, we hit 58k tokens/s on one API server, and 124k on two.\n\nWe used a fake model for this benchmark so we could measure the cost of getting a prompt in and streaming tokens back out.\n\nThe first bottleneck was Python. The HTTP server and the generation loop used to share a process. Under load, Python could be busy serving one client while the GPU waited for its next step. Now the model gets its own process.\n\nThen we cut the work around each token:\n\n- A 10k-token prompt gets tokenized on a dedicated thread, so other clients can keep streaming.\n\n- The model process sends each API server one message per generation step with all its requests’ new tokens.\n\n- The API server fills in a template for each streamed event.\n\nWith --api-server-count 2, both servers share one copy of the model. In the benchmark, that second server more than doubled throughput and cut median time to first token from 1.7s to 0.45s.\n\nNext up: make generation fast enough that the API server becomes our bottleneck again. Then we get to write it in Rust 🦀\n\nHuge work from Marc Sun !",
+  "begyujtve": "2026-12-01T15:20:18.731249+00:00",
+  "prioritas": {
+    "pont": 70,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 65,
+      "hirertek": 75,
+      "egyediseg": 90,
+      "hitelesseg": 92,
+      "aktualitas": 98,
+      "kozossegi": 54
+    },
+    "elofeszures": 89,
+    "tanult": 37,
+    "indok": "Fontos technikai fejlesztés a Hugging Face-től a Transformers modell kiszolgálásának felgyorsítására. Forrás-tapasztalat: -5.",
+    "tema": "hugging face transformers optimization",
+    "cim_hu": "A Hugging Face átalakította a Transformers rendszert a gyorsabb modelltálalásért",
+    "lead_hu": "A Hugging Face fejlesztői megszüntették a Python okozta szűk keresztmetszetet a Transformers modellszolgáltatási architektúrájában, így egyetlen API szerveren akár 58 ezer token másodpercenkénti átvitelt értek el.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-01T15:20:45+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-01T15:21:00+00:00"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "03fed3412250",
+  "slug": "what-are-agent-swarms",
+  "forras_id": "dailydev",
+  "forras_nev": "Philipp Schmid (daily.dev)",
+  "url": "https://www.philschmid.de/what-are-agent-swarms",
+  "publikalva": "2026-12-01T00:00:00+00:00",
+  "cim": "What Are Agent Swarms?",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 48 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/7675ffd52f28b910562b76119c4cdb0b?_a=AQAEuop"
+  },
+  "cim_eredeti": "What Are Agent Swarms?",
+  "szoveg_eredeti": "Since the OpenAI and Hugging Face incident, multi-agent collaboration has become one of the hottest topics in AI. Until recently, most setups used 1 orchestrator handing fixed subtasks to sub-agents that ran in silos and only reported back when done.\n\nSwarms work much closer to how humans collaborate on a team. Peers take different slices of a problem at the same time, share leads in a common channel, and challenge each other's work before anything is finalized.\n\nAgent swarms allow you to use extra compute for parallel execution, clean context windows, independent verification, and flexible model routing.\n\nAn LLM call became an LLM with tools. Put that in a loop with a sandbox and you get an agent, working in 1 context from a user task.\n\nA swarm runs several of those agents at once toward 1 goal. Think of it like a school group project: instead of 1 student researching, writing, and fact-checking everything alone, 4 students split the work, compare notes as they go, and check each other's sections before turning it in.\n\nImplementations vary, but most working swarms share 4 parts:\n\nNot every swarm uses all 4 parts. Some drop the coordinator and verifier altogether, letting peer agents share a board while roles emerge naturally.\n\nThe runtime loop stays simple whether you run 3 agents or 300. Below is a basic coordinated example for shipping a new API feature across research, code, docs, and tests: the coordinator posts public briefs, @researcher maps existing endpoints and edge cases, @builder implements the feature in its own worktree, @docs updates the reference and examples, and @verifier runs the test suite before sign-off. Each agent has tools to read the board and post messages while it works, so peers trade leads mid-task instead of waiting for a handoff.\n\nIn practice, each agent keeps its normal sandbox tools and gets 3 board tools: board_read, board_post, and board_park. Here is an illustrative trace of how a run plays out:\n\nSome setups run a tight hierarchy where the coordinator checks every milestone. Others let workers explore freely and pivot the moment a peer posts a working lead. Because the board is append-only, every decision stays visible in 1 log.\n\nSwarms pay off when a task is too big for 1 context window or too slow to run step by step:\n\nThese tasks favor swarms over a fixed orchestrator tree because the work shifts as agents learn. Any worker can message any peer as often as needed, share a lead the moment it appears, and steer the rest of the team without waiting for a central parent to relay messages.\n\nThe tradeoff is token spend. Swarm scaling analysis shows that 4 agents finish roughly twice as fast as 1, but cost about 2x the total tokens. If a task lives in 1 file and takes 2 minutes, a single agent finishes cheaper and cleaner.\n\nYou can try swarms today with Gemini 4 Neon using the native /swarm command in Google Antigravity.\n\nRunning /swarm turns your conversation into the coordinator. Neon splits your goal into parallel slices, spawns isolated workers, and adds a @verifier to check the results.\n\nOpen the Swarm UI in the App, or run /swarm board in the CLI, to watch the live board and steer workers mid-run.\n\nSwarms follow Rich Sutton's Bitter Lesson: scale search with compute instead of hand-crafted rules. Current models aren't trained for swarm collaboration, so almost all of it today is harness engineering: collaboration prompts, isolated sandboxes, and scheduled sync points.\n\nEarly research already shows that agents can be post-trained to know when to work solo and when to share leads, solving over 25x more coordination tasks at 2x team size. Hugging Face replicated this on 4 Qwen3-0.6B agents for about $50, lifting accuracy from 6.6% to 82.3% while cutting tokens 37.4%.\n\nOnce models learn collaboration natively, they will eat these harness engineering primitives into something simple again. Until then, give /swarm a try on a task that's too big for 1 context window.",
+  "begyujtve": "2026-12-01T15:20:21.366419+00:00",
+  "prioritas": {
+    "pont": 48,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 40,
+      "egyediseg": 95,
+      "hitelesseg": 70,
+      "aktualitas": 80,
+      "kozossegi": 49
+    },
+    "elofeszures": 76,
+    "tanult": 48,
+    "indok": "Érdekes technológiai elemzés az agens rajokról, de csak egy oktató jellegű blogposzt, nem termékbejelentés. Forrás-tapasztalat: -8.",
+    "tema": "ai agent swarms explained",
+    "cim_hu": "Mik azok az agens rajok és hogyan alakítják át a többágenses AI rendszereket",
+    "lead_hu": "A többágenses együttműködés vált az AI egyik legfontosabb területévé. Az agens rajok a humán csapatmunkához hasonlóan, közös csatornán megosztott feladatokkal érik el a hatékonyabb működést.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-01T15:20:45+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-01T15:20:53+00:00"
+}
