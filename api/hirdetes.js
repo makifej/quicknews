@@ -14,7 +14,7 @@ const HIRDETESEK = {
   // ha a build/scoop_chat.json vasarlas_url-je változik, itt is cserélni kell)
   "scoop-chat-megveszem": "https://buy.stripe.com/8x24gAgyobw0e8s3Rj5c406",
 };
-const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal", "web-rovat", "landing-fent", "landing-lent"];
+const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal", "web-rovat", "landing-fent", "landing-lent", "landing-en-fent", "landing-en-lent"];
 const GA_ID = "G-MXSE5QFHHY";
 // Heni 2026-11-29: „mérjük eseményként hányan kattintanak a scoop hirdetésre, mindenhol”. Minden hirdetéskattintás
 // (web cikkhely, web főoldal, app) ezen a végponton megy át, ezért innen megy az Umamiba egy esemény, hozzájárulástól
