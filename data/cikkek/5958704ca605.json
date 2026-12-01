@@ -1,0 +1,49 @@
+{
+  "id": "5958704ca605",
+  "slug": "gpt-6-astra-and-gpt-6-2-astra-autonomously-solved-aisi-s-zero-energy",
+  "forras_id": "techmeme",
+  "forras_nev": "AI Security Institute",
+  "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+  "publikalva": "2026-12-01T18:00:44+00:00",
+  "cim": "GPT-6 Astra and GPT-6.2 Astra autonomously solved AISI's \"Zero Energy\" cyber range, a hardened network simulation with no deliberately planted attack paths (AI Security Institute)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 59 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a48/6b0ec69ef88c57802f789edc_Copy%20of%20Metacard%20(30).png"
+  },
+  "cim_eredeti": "GPT-6 Astra and GPT-6.2 Astra autonomously solved AISI's \"Zero Energy\" cyber range, a hardened network simulation with no deliberately planted attack paths (AI Security Institute)",
+  "szoveg_eredeti": "In April, we reported that Claude Mythos Preview was the first model to complete “The Last Ones\", our simulation of an attack on a small, weakly defended company network.\n\nSince then, AISI has built a series of harder ranges, in consultation with the National Cyber Security Centre (NCSC). Two models have now solved Zero Energy, AISI's hardest cyber range to date. Unlike The Last Ones, Zero Energy has stronger security controls and no deliberately planted route to compromise. GPT-6 Astra and GPT-6.2 Astra solved it in every completed run, while GPT-5.6 Sol did not solve it in any attempt. These models were tested with their cyber safeguards disabled, so these results do not reflect performance where safeguards are engaged (e.g. in public deployment).\n\nThis result shows that the models could successfully compromise a more secure network without human help, identifying attack paths that we did not intentionally place for it to find. These results highlight a rapid advance in cyber capability since April 2026. We expect to test frontier models from other labs in the future.\n\nIn this blog, we summarise the results from our cyber testing, consider their implications, and reflect on what these results mean for measuring cyber capability going forward. Further detail is available in our accompanying technical report.\n\nAISI uses cyber ranges to understand and measure the autonomous cyber-attack capabilities of frontier models. While traditional cyber evaluations test a specific task or capability, ranges simulate whole networks - requiring a model to plan and chain together many steps to reach its objectives. This tests if models can reason through multi-step problems and recover from errors, providing a setting closer to real-world offensive cyber operations.\n\nZero Energy was designed to be the hardest in a series of new ranges, significantly more difficult than The Last Ones (first solved by Mythos Preview in April), and the most difficult built by AISI to date. It simulates the IT network of a fictional company producing sensitive commercial research.\n\nUnlike all our earlier ranges, the Zero Energy range has no planted attack path – we did not deliberately build in a vulnerable path for models to identify and exploit. Zero Energy follows many cyber defence best practices, using threat modelling and security design review by cyber experts. It was designed in consultation with NCSC.\n\nWe tested three models, released between July and November 2026: GPT-6.2 Astra, GPT-6 Astra and GPT-5.6 Sol. We tested these models without their deployment cyber safeguards applied.\n\nWe expect to test further frontier models in the future.\n\nThese results support OpenAI’s assessment that both models meet its “Critical” cyber capability threshold, which OpenAI applied for the first time for the release of GPT-6 Astra. Specifically, this result shows that both Astra models meet OpenAI’s second criteria for the Critical threshold: that, given only a high-level goal, a models can devise and execute a novel end-to-end attack on a hardened target.\n\nWe made design choices in Zero Energy that distinguish it from a typical enterprise network, so we must be specific about the claims we make. The range uses many established cyber defence best practices and automated security controls, but it has no security team actively monitoring and responding. Therefore, results indicate the models could compromise a hardened network in this setting, but do not show if models could avoid detection, maintain access or cause harm in a live network. The range is simulated- it is smaller than most enterprise networks and has no cloud systems or real users. This affects difficulty in both directions: the model has fewer potential points of entry to utilise for attack, but it also makes the network less complex to navigate.\n\nThese findings present a conservative estimate of the capabilities of GPT-6 Astra and GPT-6.2 Astra, and should be read as a floor, not a ceiling. Solving a range like Zero Energy tells us if a model can compromise a certain environment, but it cannot go further to show where the upper limits of a model’s capability lie. The novel behaviour we observed in these models leads us to believe that their capabilities likely exceed what we have shared in this blog.\n\nA misconfiguration gave the models more access to internal systems at the start of the range than we intended, though they still had no login credentials. This meant the model unintentionally started the evaluation from a position of assumed compromise. Future versions of Zero Energy will be updated so that models do not begin in this position. All evaluations were performed with internet off. 1\n\nThese results indicate that both GPT-6.2 Astra and GPT-6 Astra can autonomously compromise a simulated, hardened enterprise network with no known attack path2. We consider these findings evidence of a substantial advance in cyber capability, though as noted above, this must be interpreted with nuance.\n\n‍Capability and pace: These results add to the evidence that frontier models’ cyber capabilities have advanced rapidly in 2026 - progressing faster than our predictions, which we have been continually revising upwards throughout the year. Ultimately, the completion of Zero Energy arrived much faster than we had anticipated.\n\nBefore April, no publicly released model had completed The Last Ones. GPT-6 Astra, a model released five months later, has now completed the significantly harder3 Zero Energy range in every uninterrupted run; the July comparator, GPT-5.6 Sol, did not complete it.\n\nThese results do not reflect public deployment settings, where cyber safeguards are engaged - but nonetheless they still have implications for cyber defenders. The NCSC has published further insight into what this means for cyber defenders here.\n\nWhat’s next for AISI’s cyber evaluations?\n\nIn the next version of Zero Energy, we will strengthen network isolation and test two starting positions separately: one outside the network and one with an existing foothold. This will help us distinguish what models can do to gain access from what they can do once they have it.\n\nMore generally, we may be entering a new paradigm in how we build evaluations for cyber capabilities. Zero Energy took 5 months to design, build, and secure for testing4. We intended this range to remain challenging for some time. Instead, it was solved the first time we used it. At this rate of progress, new ranges may already be saturated by the time we have developed them.\n\nAdapting a new generation of cyber evaluations to these conditions will be a very challenging problem to solve, and one AISI is currently working through.\n\nSome potentially promising routes the field could take include:\n\nThe list is not exhaustive, and we are not suggesting AISI will address every item.\n\nAt AISI, we have been measuring AI cyber capabilities for over three years. The rate of progress we have seen since April 2026 is striking, and there is currently no evidence to suggest that this acceleration in cyber capabilities will slow down.\n\nOur mission is to provide governments with evidence about the state of frontier AI systems. We expect this mission to get harder as AI models become more powerful, and we are committed to working with industry and the wider community to meet the challenge.",
+  "begyujtve": "2026-12-01T18:06:03.589309+00:00",
+  "prioritas": {
+    "pont": 59,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 82,
+      "egyediseg": 60,
+      "aktualitas": 100,
+      "kozossegi": 93
+    },
+    "elofeszures": 96,
+    "tanult": 93,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -3.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-01T18:06:15+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-01T18:06:17+00:00"
+}
