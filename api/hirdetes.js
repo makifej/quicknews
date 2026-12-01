@@ -60,7 +60,9 @@ function budapestNap() {
 module.exports = async (req, res) => {
   const u = new URL(req.url, "https://quicknews.hu");
   const h = u.searchParams.get("h") || "";
-  const cel = HIRDETESEK[h];
+  let cel = HIRDETESEK[h];
+  // Heni 2026-12-01: az angol landing Megveszem gombja USD-s ($2.99) Stripe-linkre visz, a magyar marad a 990 Ft-os
+  if (h === "scoop-chat-megveszem" && /^landing-en-/.test(u.searchParams.get("hely") || "")) cel = "https://buy.stripe.com/bJe28s1Du8jO6G0gE55c407";
   if (!cel) { res.statusCode = 404; res.end("nincs ilyen hirdetés"); return; }
   const hely = HELYEK.includes(u.searchParams.get("hely")) ? u.searchParams.get("hely") : "ismeretlen";
   if (req.method === "GET") {
