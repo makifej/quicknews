@@ -149,16 +149,18 @@
         },
         {
           "type": "header",
-          "key": "accept-language",
-          "value": "(.*[ ,;])?[Hh][Uu]([-_,;].*)?"
-        },
-        {
-          "type": "header",
           "key": "user-agent",
           "value": ".*([Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|facebookexternalhit|Facebot|Google|Lighthouse|preview).*"
         }
       ],
-      "destination": "/scoop-chat-en"
+      "destination": "/scoop-chat-en",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "[A-Z]{2}"
+        }
+      ]
     },
     {
       "source": "/scoop-chat",
