@@ -13,8 +13,10 @@ const HIRDETESEK = {
   // Heni 2026-11-30: „mérjük hányan kattintottak a scoop megveszem gombjára” (a landing gombja ezen át megy a Stripe-ra;
   // ha a build/scoop_chat.json vasarlas_url-je változik, itt is cserélni kell)
   "scoop-chat-megveszem": "https://buy.stripe.com/8x24gAgyobw0e8s3Rj5c406",
+  // Heni 2026-12-01: sikeres vásárlás (a fizetés utáni ?megvasarolva=1 oldal jelzi, keepalive fetch), nem vezet sehova
+  "scoop-chat-vasarlas": "https://quicknews.hu/scoop-chat",
 };
-const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal", "web-rovat", "landing-fent", "landing-lent", "landing-en-fent", "landing-en-lent"];
+const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal", "web-rovat", "landing-fent", "landing-lent", "landing-en-fent", "landing-en-lent", "landing-hu", "landing-en"];
 const GA_ID = "G-MXSE5QFHHY";
 // Heni 2026-11-29: „mérjük eseményként hányan kattintanak a scoop hirdetésre, mindenhol”. Minden hirdetéskattintás
 // (web cikkhely, web főoldal, app) ezen a végponton megy át, ezért innen megy az Umamiba egy esemény, hozzájárulástól
@@ -72,6 +74,21 @@ module.exports = async (req, res) => {
       await kv("HINCRBY", `qn:hird:${h}:nap`, budapestNap(), 1);
     } catch (e) { /* a számláló elakadása ne akadályozza az átirányítást */ }
     await umamiEsemeny(req, h, hely);
+    // Heni 2026-12-01: GA4-esemény a Scoop Chat vásárlás gombjára (mindkét nyelv) és a sikeres vásárlásra. Szerveroldalon,
+    // Measurement Protocollal, az átirányítás előtt: így a sütihozzájárulás nélküli (pl. angol) látogatók kattintása is beér.
+    const ga4 = (nev, param) => process.env.GA4_API_SECRET && fetch(`https://www.google-analytics.com/mp/collect?measurement_id=${GA_ID}&api_secret=${process.env.GA4_API_SECRET}`, {
+      method: "POST", body: JSON.stringify({ client_id: `web.${Date.now()}.${Math.floor(Math.random() * 1e9)}`,
+        events: [{ name: nev, params: { ...param, engagement_time_msec: 1 } }] }) }).catch(() => {});
+    const botE = /bot|crawl|spider|preview|facebookexternalhit|slurp/i.test(req.headers["user-agent"] || "");
+    if (!botE && h === "scoop-chat-megveszem") {
+      const en = /^landing-en-/.test(hely);
+      await ga4("scoop_chat_buy_click", { lang: en ? "en" : "hu", position: /lent$/.test(hely) ? "lent" : "fent",
+        price: en ? "2.99 USD" : "990 HUF", value: en ? 2.99 : 990, currency: en ? "USD" : "HUF" });
+    }
+    if (!botE && h === "scoop-chat-vasarlas") {
+      const en = hely === "landing-en";
+      await ga4("scoop_chat_purchase", { lang: en ? "en" : "hu", value: en ? 2.99 : 990, currency: en ? "USD" : "HUF" });
+    }
     if (hely === "app" && process.env.GA4_API_SECRET) {
       try {
         await fetch(`https://www.google-analytics.com/mp/collect?measurement_id=${GA_ID}&api_secret=${process.env.GA4_API_SECRET}`, {
