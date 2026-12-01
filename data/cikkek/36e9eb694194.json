@@ -1,0 +1,49 @@
+{
+  "id": "36e9eb694194",
+  "slug": "mistral-ai-releases-mistral-multimodal-embed-a-1-2b-open-embedder",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/",
+  "publikalva": "2026-12-01T16:09:13+00:00",
+  "cim": "Mistral AI Releases Mistral Multimodal Embed, a 1.2B Open Embedder",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 79 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-111oo-scaled.png"
+  },
+  "cim_eredeti": "Mistral AI Releases Mistral Multimodal Embed, a 1.2B Open Embedder",
+  "szoveg_eredeti": "Mistral AI released Mistral Multimodal Embed , codenamed Clipstral. It is a 1.24B-parameter open-weight model for images, videos and multilingual text. All 3 input types land in one shared embedding space. The weights ship under Apache 2.0, with inference code and a technical report . For developers, one encoder now covers text-to-image search, text-to-video search, zero-shot classification and deduplication. \n\n TL;DR \n\n Size: 1.24B parameters (409M vision, 50M video, 783M text). No fixed text context limit. 1,024-dim embeddings.\n\n Runs on: A single NVIDIA H100 or H200, on-premise or in a VPC. The model card also tests CPU in float32. No minimum VRAM is published.\n\n Performance: Leads all open models up to 4B on image and video retrieval, and is second on classification.\n\n Best: 80.2 mean R@1 on image retrieval across 6 benchmarks (Qwen3-VL-Embedding-2B: 77.5).\n\n Worst: 40.3% on V* fine-detail classification, where chance is 36.0% and humans reach 98.6%.\n\n What is Mistral Multimodal Embed? \n\n Mistral Multimodal Embed is a dual-encoder embedding model from Mistral AI. It maps images, videos and text into one vector space. Every input becomes an L2-normalized, 1,024-dimension vector, per the model card . A dot product between 2 vectors therefore equals their cosine similarity. Search, classification and deduplication reduce to a nearest-neighbour lookup.\n\n An image and a caption is not encoded jointly, but you can average embeddings for late fusion.\n\n How does Clipstral work? \n\n Vision tower (409M): A 24-layer ViT with patch size 14 and 2D rotary embeddings. It reads images at native resolution and aspect ratio, then max-pools patch tokens into one vector.\n\n Video encoder (50M): Each of 16 evenly spaced frames passes through the same ViT. A 4-layer transformer with 3D rotary embeddings then attends across all patches of all frames.\n\n Text tower (783M): A 14-layer causal transformer with a 131k-entry multilingual tokenizer. The embedding is read at the end-of-sequence token.\n\n Training ran in 2 contrastive stages. First, the vision and text towers learned from image-text pairs. Next, a video stage aligned the spatio-temporal encoder, followed by fine-tuning on mixed image and video data. Mistral team states that video training improved image scores rather than hurting them.\n\n The research team’s ablation supports the patch-level video design. At matched compute, joint patch tokens scored 62.9 on video retrieval. A per-frame variant scored 60.7.\n\n How does it score on benchmarks? \n\n Mistral tested 37 zero-shot benchmarks: 6 image retrieval, 18 image classification, 5 video retrieval and 8 video classification. It compared 13 open-weight encoders up to 4B, plus Qwen3-VL-Embedding-8B as a reference. Each model kept its best score across 4 resolutions and 3 transforms. All scores below are self-reported by Mistral.\n\n Image retrieval: 80.2 mean R@1, first among models up to 4B. Qwen3-VL-Embedding-2B scores 77.5.\n\n Video retrieval: 64.0 mean R@1, also first. Qwen3-VL-Embedding-2B scores 61.9.\n\n Image classification: 79.2 top-1, second to Meta’s PE-Core-G at 81.6.\n\n Video classification: 57.0 top-1, just behind Qwen3-VL-Embedding-2B at 57.8.\n\n Long captions: 71.2 mean R@1 across DOCCI, ActivityNet Captions, PVD and DiDeMo.\n\n The 8B Qwen reference still leads retrieval, at 82.7 on images and 66.2 on video.\n\n Multilingual retrieval is the clearest gap. On XM3600 across 36 languages, Clipstral scores 59.7 R@1. The report lists PE-Core-G at 14.8 on the same test. English alone scores 57.8.\n\n Resolution barely matters: video R@1 moves only between 62.9 and 63.8 across tested resolutions. PE-Core-L, by contrast, drops from 55.2 to 38.2 at 1036 px.\n\n Mistral Multimodal Embed vs Qwen3-VL-Embedding-2B, EmbeddingGemma 2 and PE-Core-G \n\n Feature Mistral Multimodal Embed Qwen3-VL-Embedding-2B EmbeddingGemma 2 PE-Core-G Developer Mistral AI Alibaba Qwen Google DeepMind Meta Parameters 1.24B 2B 440M (text + vision), 740M full 1.88B vision + 0.47B text Embedding dim 1,024 64 to 2,048 (MRL) 768 (MRL to 128) 1,280 Text context No fixed limit 32K 8K 72 tokens Modalities Text, image, video Text, image, screenshot, video, mixed Text, code, image, video, audio Image, text (video evals reported) Languages Multilingual (36 evaluated) 30+ 100+ Not disclosed License Apache 2.0 Apache 2.0 Apache 2.0 Apache 2.0 Image retrieval R@1 ( Mistral eval ) 80.2 77.5 75.8 71.0 Video retrieval R@1 (Mistral eval) 64.0 61.9 61.0 60.9 Image classification top-1 (Mistral eval) 79.2 69.5 69.0 81.6 Video classification top-1 (Mistral eval) 57.0 57.8 49.9 55.1 Vendor’s own headline score XM3600: 59.7 R@1 MMEB-V2: 73.2 MMEB v2 Image: 57.28 ImageNet-1k zero-shot: 85.4 Hardware Single H100/H200; CPU tested Not disclosed Consumer GPUs, CPUs, laptops, mobile Not disclosed \n\n Rows marked “Mistral eval” come from Mistral’s harmonized protocol and are self-reported. Mistral lists Qwen3-VL-Embedding-2B at 2.13B, EmbeddingGemma 2 at 0.44B and PE-Core-G at 2.42B. Other rows use each vendor’s own page. \n\n How do you deploy Mistral Multimodal Embed? \n\n Mistral team states that Clipstral runs on a single NVIDIA H100 or H200 GPU , on-premise or in a VPC. The model was tested on CPU in float32 and NVIDIA GPUs in bfloat16. It supports transformers 4.57 through 5.23 and loads with trust_remote_code=True .\n\n The model exposes get_text_features , get_image_features and get_video_features . Default preprocessing resizes the longer image side to 448 px and keeps aspect ratio. Videos use 16 frames at 224 px.\n\n Mistral’s docs mark the model as generally available, version 1.0. They publish no price, API model ID or GPU memory figure. Fine-tuning for domain retrieval runs through Mistral Forge. The Hub already lists 10 community quantizations. Mistral also hosts interactive demos .\n\n Key Takeaways \n\n Clipstral is a 1.24B Apache 2.0 embedder for images, video and multilingual text.\n\n It leads open models up to 4B on image (80.2) and video (64.0) retrieval.\n\n It reaches 59.7 R@1 across 36 languages on XM3600.\n\n Classification is second place, and fine detail stays weak (40.3% on V*).\n\n It runs on 1 H100 or H200, with no API pricing published yet.\n\n Check out the technical report , the model card and the GitHub repo . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on  Twitter  and don’t forget to join our  150k+ML SubReddit  and Subscribe to  our Newsletter . Wait! are you on telegram?  now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.?  Connect with us \n\n The post Mistral AI Releases Mistral Multimodal Embed, a 1.2B Open Embedder appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-01T16:21:24.661158+00:00",
+  "prioritas": {
+    "pont": 79,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 85,
+      "hirertek": 85,
+      "egyediseg": 95,
+      "hitelesseg": 78,
+      "aktualitas": 98,
+      "kozossegi": 75
+    },
+    "elofeszures": 92,
+    "tanult": 61,
+    "indok": "A Mistral új nyílt multimodális beágyazó modellje jelentős fejlesztői eszköz a kép-, videó- és szöveges keresésekhez. Forrás-tapasztalat: -6.",
+    "tema": "mistral multimodal embed launch",
+    "cim_hu": "Új, nyílt forráskódú multimodális modellt adott ki a Mistral AI",
+    "lead_hu": "A Clipstral kódnevű, 1,2 milliárd paraméteres Mistral Multimodal Embed modell egyetlen közös vektortérbe rendezi a képeket, videókat és a többnyelvű szöveges adatokat Apache 2.0 licenc alatt.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-01T16:21:45+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-01T16:21:51+00:00"
+}
