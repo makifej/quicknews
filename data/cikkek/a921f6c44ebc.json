@@ -1,0 +1,49 @@
+{
+  "id": "a921f6c44ebc",
+  "slug": "control-agents-in-jetbrains-ides-right-from-your-phone",
+  "forras_id": "dailydev",
+  "forras_nev": "JetBrains (daily.dev)",
+  "url": "https://blog.jetbrains.com/air/2026/12/air-mobile-app",
+  "publikalva": "2026-12-01T00:00:00+00:00",
+  "cim": "Control Agents in JetBrains IDEs Right From Your Phone",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 58 pont, tendencia 17%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/aadaa330bd2a53bfd8cd95803bf90102?_a=AQAEuop"
+  },
+  "cim_eredeti": "Control Agents in JetBrains IDEs Right From Your Phone",
+  "szoveg_eredeti": "Air, the agentic layer for JetBrains IDEs, is now available as a handy mobile app for both iOS and Android. The app connects to the Air plugin in your JetBrains IDE, so you can start an agent, walk away from your desk, and give it new input on your phone whenever it requests it.\n\nEven in Auto mode, local agents still stop and wait for you. They ask for permission to run a command, give you a choice of options for their next steps, or simply finish their current task and wait for the next prompt. If you run several agents at once, they can all be waiting on you at the same time. Most of these stops need a yes, or you’re given a choice of options, and you don’t necessarily have to look at the code to give one.\n\nNow you can give that input from your phone. The app also tells you when an agent needs you or has finished, so you know where your agents are without having to go back to your computer.\n\nThe app is free. It works with Air in any JetBrains IDE, version 2026.3 or later, including IntelliJ IDEA, PyCharm, WebStorm, GoLand, PhpStorm, RubyMine, RustRover, CLion, DataGrip, and Rider. You need a JetBrains Account, the latest update of the Air plugin, and Remote Control enabled to get everything up and running.\n\nThe phone and the IDE share the same session. Approve a command on the phone, and the IDE reflects it as approved. Start a session on the phone, and it runs in your IDE.\n\nEvery agent you run in the Air chat is available on your phone: Junie, Codex, GitHub Copilot, OpenCode, Gemini, Pi, other agents you’ve installed through Air, and Claude with an API key or JetBrains AI.\n\nOn the Agents page in Air, you choose whether each agent runs in the chat or in the terminal. Agents set to the terminal don’t appear on the phone, and you can’t steer them from there.\n\nThis affects Claude with a Claude Pro or Max subscription. Anthropic doesn’t allow its subscriptions in third-party chats, so Air runs Claude with a subscription in Terminal mode only, and those sessions stay on your computer. To steer Claude in IDE from your phone, run it in the Air chat with an API key or JetBrains AI.\n\nYou pair each IDE once. Before you start, it’s important to check that:\n\nAfter that, the app reconnects to the IDE on its own whenever the IDE is running. You’ll see the code again if you sign out of the app, reinstall it, remove the IDE from the app, or revoke the phone in the IDE. Each new IDE you add gets its own code. The first time you open or start a session, the app asks for permission to send notifications. Be sure to allow it, or you won’t hear from your agents while you’re away!\n\nIf your IDE doesn’t appear on the Remote tab, check that the IDE is running, that Allow remote connections is selected, that the Air plugin is up to date, and that you signed in with the same JetBrains Account on both devices. This often happens when one device uses a personal account and the other a work account.\n\nThe phone reaches your agents only while the IDE is running and the computer is awake. On the Remote Control settings page, set Keep this machine awake to Only while plugged in or Always. The default is Never, and a laptop still sleeps when you close the lid. If you already keep your computer awake with another tool, that works too. On Linux, the option isn’t available, but your system’s power settings do the same job.\n\nOpen a project in your IDE, then pick up your phone:\n\nWhat’s sent between my phone and my computer?\n\nThe conversation with the agent, including any code snippets and diffs it shows. Your repository and credentials stay on your machine. The connection is end-to-end encrypted, and so are notifications: Apple, Google, and JetBrains servers see only encrypted data.\n\nDo my phone and my computer need to be on the same network?\n\nNo. The IDE and the phone both connect out to a relay that JetBrains runs. The relay only passes encrypted data along and keeps sessions in memory, not on disk.\n\nWhat happens when my laptop goes to sleep?\n\nThe app shows the IDE as offline. You can still read your pre-existing sessions, and they catch up when the IDE reconnects, without the need to pair again. To keep using your agents from your phone, your computer needs to stay awake while you’re away. Enabling the Keep this machine awake option helps with that, but closing a laptop lid still puts it to sleep.\n\nWill I get a notification for every little thing?\n\nNo. A notification comes only after about 30 seconds of no IDE or app activity, so you don’t get one for something you’re already looking at. If you read the session somewhere else, the notification disappears.\n\nYou can’t edit files or run terminal commands yourself, and Terminal-mode sessions don’t appear. A system password dialog or a macOS permission prompt still needs you at your computer. For a full code review, open the changes in the IDE.\n\nYes. The app and remote control are free. The agents themselves are billed as they are in your IDE today, through your API key, your plan, or the JetBrains AI credits you already use.\n\nYes, for example, your work laptop and your home desktop. You switch between them in the app.\n\nI lost my phone. How do I disconnect it?\n\nIn the IDE, go to Settings | AI | Air | Remote Control and click Revoke next to your phone, which should be listed under Paired devices.\n\nWhy not use each agent’s own mobile app?\n\nThe Air app is a remote control for your IDE. Every agent you use in the Air chat is in one app, so you don’t need a separate app for each of them.\n\nIt lists agents that run in the cloud instead of on your computer. For now, they’re available only to organizations with JetBrains AI seats and cloud agents enabled, so with a personal account, the Cloud tab stays empty. We wanted to deliver Remote Control first, and we’ll keep working on cloud agents in the app.\n\nYes. If you use Air through your company’s JetBrains organization, your admins can turn Remote Control off in JetBrains Console. If they do, the Remote Control settings page in your IDE tells you so. If you have a personal JetBrains Account, this doesn’t apply to you.\n\nDownload the app, pair it with your IDE, and give an agent its next task from your phone. Then tell us in the comments how you like it and which features you’d like us to add. The team reads the comments and answers them. We want the Air mobile app to be a pleasant and joyful experience, and your feedback helps us make that a reality!\n\nBy submitting this form, I agree that JetBrains s.r.o. (\"JetBrains\") may use my name, email address, and location data to send me newsletters, including commercial communications, and to process my personal data for this purpose. I agree that JetBrains may process said data using third-party services for this purpose in accordance with the JetBrains Privacy Policy. I understand that I can revoke this consent at any time in my profile. In addition, an unsubscribe link is included in each email.\n\nYou can now pick GitHub Copilot as the agent for Air tasks in your IDE and in the cloud. Tasks run on your existing Copilot plan, not on JetBrains AI credits.\n\nLocal agents share your machine. Remote ones get isolation by default. We looked into how these five setups compare and how Air sandboxes cloud agents.\n\n“Just because you can build 100 things doesn’t mean you should.” Engineering teams share what they’re learning about building with AI agents.\n\nAgentic workflows used to live on one developer's laptop. With Air Teams, you configure a workflow once, and the whole team can run, validate, and improve it.",
+  "begyujtve": "2026-12-02T11:07:12.237935+00:00",
+  "prioritas": {
+    "pont": 58,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 65,
+      "egyediseg": 90,
+      "hitelesseg": 72,
+      "aktualitas": 53,
+      "kozossegi": 68
+    },
+    "elofeszures": 83,
+    "tanult": 72,
+    "indok": "Praktikus új eszköz a JetBrains IDE-kben dolgozó fejlesztők számára mobilalkalmazás formájában. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 17%-ot fogadtál el.",
+    "tema": "jetbrains air mobile agent",
+    "cim_hu": "Mobilról is vezérelhetők a JetBrains fejlett MI-ágensei",
+    "lead_hu": "Megjelent az Air mobilalkalmazás iOS-re és Androidra, amely lehetővé teszi a fejlesztőknek, hogy okostelefonról kövessék és jóváhagyják a JetBrains fejlesztőkörnyezetekben futó MI-ágensek lépéseit.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-02T11:07:38+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-02T11:07:47+00:00"
+}

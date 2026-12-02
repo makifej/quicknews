@@ -1,0 +1,49 @@
+{
+  "id": "bdbc7a1bf092",
+  "slug": "rag-vs-memo-rag-clearly-explained",
+  "forras_id": "dailydev",
+  "forras_nev": "Daily Dose of Data Science | Avi Chawla | Substack (daily.dev)",
+  "url": "https://blog.dailydoseofds.com/p/rag-vs-memo-rag-clearly-explained",
+  "publikalva": "2026-11-29T22:20:10+00:00",
+  "cim": "RAG vs. MeMo RAG, clearly explained!",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 28 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/f1c16d688e0cdf546be53bedf46f285e?_a=AQAEuop"
+  },
+  "cim_eredeti": "RAG vs. MeMo RAG, clearly explained!",
+  "szoveg_eredeti": "[23 hours left] Thanksgiving SALE for Lifetime Accounts\n\n​How LLM routing actually works in production​\n\nOnly 24 hours remain for you to get lifetime access to Daily Dose of Data Science at 2x the yearly price instead of 3x.\n\nSecure your Lifetime Access at a discount here →\n\nIt gives you lifetime access to our all-in-one hands-on blueprints designed specifically to succeed in AI Engineering roles:\n\nThe 13-part RL course, which teaches the core algorithms and how AI teams use RL today, so you can work on post-training instead of only calling models.\n\nThe 17-part Agentic systems course, plus a 6-part LangChain and LangGraph series, which teach you to design, build, and ship agents the way AI engineering teams do.\n\nOur 18-part MLOps course, which teaches you to deploy, monitor, and update models, the work that separates an ML engineer from a notebook data scientist.\n\nOur 14-part LLMOps course, which teaches you to evaluate, fine-tune, and serve LLMs, so you can own an LLM app after launch.\n\nThe full 9-part MCP course, which teaches you to connect agents to tools and data.\n\nOur 21-part RAG course, which teaches you to build retrieval systems that are fast and accurate, and to diagnose them when they aren’t.\n\nLLM fine-tuning techniques and implementations.\n\nOur courses on graph neural networks, PySpark, model interpretability, model calibration, causal inference, and more.\n\nMathematical deep dives on core DS topics, clustering, etc.\n\nFrom-scratch implementations of several core ML algorithms.\n\n50+ more existing industry-relevant topics.\n\nYou will get all 140+ existing resources plus every new weekly deep dive for life.\n\nSecure your Lifetime Access at a discount here →\n\nP.S. Our last sale was ~12 months ago. We don’t run such sales often, so you might not get such discounts again soon.\n\nJoin 100k+ people that we helped get promoted, get a better job, or start their own company →\n\nP.P.S. If you are an existing monthly or yearly member and wish to upgrade to lifetime, please reply to this email.\n\nRAG is great, but it has a major problem:\n\nIt treats every chunk as an isolated piece of text. The retriever picks the chunks that look most similar to your question, and the LLM only sees what got picked.\n\nThat works when the answer sits in one place. But many real questions need facts from several documents, and the fact that connects them often looks nothing like the question.\n\nSo the retriever skips it, and the LLM answers with a missing link.\n\nMemory as a Model (MeMo), a new paper from MIT and NUS, fixes this by learning those connections ahead of time. It trains the knowledge into a separate, smaller model instead of retrieving it at query time.\n\n↳ an LLM turns your documents into question-answer pairs, including cross-document ones where clues from several documents point to the same entity\n\n↳ a small memory model is fine-tuned on those pairs without ever seeing the documents, so everything it knows lives in its weights\n\n↳ at query time, your main LLM stays frozen. it splits the question into sub-questions, asks the memory model, and writes the final answer from its short replies\n\nThe links between documents are learned once during training, so nothing has to find every piece at query time.\n\nAnd since the main LLM only gets short answers instead of raw chunks, irrelevant documents barely hurt it. It also works with closed models like Gemini, because the two models only exchange text.\n\nOn multi-hop and long-story benchmarks, it beat a strong graph-based RAG setup.\n\nThis isn’t a replacement for RAG though. Training the memory model takes real compute, and new data means retraining, so it fits knowledge that rarely changes.\n\nThe best setup combines the two. Stable, densely linked knowledge like legal archives or reference docs goes into the memory model, and fresh data stays in retrieval.\n\nA memory model can hold stable, densely linked knowledge, but fresh data still stays in retrieval. Our 21-part RAG Systems course develops that retrieval stack from the first pipeline through preloading, agentic retrieval, and verification:\n\n​Part 1: Build the complete RAG workflow, including chunking, embeddings, retrieval, and reranking →​\n\n​Part 2: Evaluate quality with RAG-specific metrics →​\n\n​Part 3: Reduce RAG latency with faster retrieval and generation paths →​\n\n​Part 4: Extend RAG beyond text to multiple data types →​\n\n​Part 5: Understand CLIP embeddings, multimodal prompting, and tool calling →​\n\n​Part 6: Build a multimodal RAG system over real-world data →​\n\n​Part 7: Use Graph RAG for relationships that ordinary chunk retrieval misses →​\n\n​Part 8: Improve retrieval with ColBERT and ColBERTv2 →​\n\n​Part 9: Build vision-driven retrieval with ColPali →​\n\n​Part 10: Apply the first set of techniques for production RAG systems →​\n\n​Part 11: Complete the production RAG techniques and implementation patterns →​\n\n​Part 12: Reduce prefill latency by reusing KV caches without a shared prefix →​\n\n​Part 13: Preload a corpus before queries arrive and examine the production constraints →​\n\n​Part 14: Compress preloaded caches and measure where the approaches break →​\n\n​Part 15: Implement Block-Attention, Cartridges, and production preloading →​\n\n​Part 16: Build an agentic retrieval loop with BM25 and dense retrieval →​\n\n​Part 17: Decide what a retrieval loop should clear, compact, and keep once the window fills →​\n\n​Part 18: Decide whether you need a dedicated vector database, including operational costs that benchmarks miss →​\n\n​Part 19: Measure how much recall approximate search gives up once ten million vectors no longer fit in memory →​\n\n​Part 20: Show why retrieval quality falls after launch while operational metrics stay green →​\n\n​Part 21: Verify every answer against its evidence at query time, as a classification problem →​\n\n👉 Over to you: Would you put stable reference knowledge in a memory model, and leave fresh data in retrieval?\n\nYour agent runs everything on a frontier LLM, so you add a routing layer that sends several easy calls to a 15x cheaper LLM.\n\nThe router is working as expected, but the bill is still the same as before.\n\nOn a high-level, model routing works as follows:\n\nWhile this looks simple, under the hood, a lot more engineering must go into this layer before you can actually realize any savings.\n\nAnd the reason is in how agents consume tokens.\n\nA typical agent task is never one LLM call. Instead, one prompt fires several LLM calls in sequence, like planning, tool use, and analyzing results.\n\nEach call sends the accumulated context back through the model, so the input grows every step.\n\nTo avoid redundantly processing the same tokens on every call, providers built prompt caching.\n\nEssentially, the input a model has already seen costs about 90% less than fresh input.\n\nThe problem is that this cache is specific to a model.\n\nSo every time the router switches models mid-task, the accumulated warm cache gets thrown away, and the full context is re-billed at cold rates.\n\nThis means a cache-hot expensive model can still cost less than a cache-cold cheap model.\n\nProduction routers solve this by making the routing decision once per task instead of once per call.\n\nThe first call routes normally, and the chosen model gets pinned to a session ID. Every call after that goes to the same model, so the cache stays warm and the context stays coherent.\n\nWhen the task changes, the pin resets, and routing starts fresh.\n\nThe savings don’t disappear, but rather they move one level up.\n\nEach new task still gets routed by difficulty, so easy tasks land on a cheap model and hard ones on an expensive model.\n\nThe pin only stops switching inside a task, which is exactly where switching costs more than it saves.\n\nThis is called model affinity, and it’s the last layer of a 4-stage production routing layer that runs on every request.\n\nThe prompt goes through a safety check. Jailbreaks and unsafe inputs get caught before they reach the router, and every call is logged and traced from th",
+  "begyujtve": "2026-12-02T11:07:12.238440+00:00",
+  "prioritas": {
+    "pont": 28,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 15,
+      "hirertek": 10,
+      "egyediseg": 70,
+      "hitelesseg": 58,
+      "aktualitas": 23,
+      "kozossegi": 31
+    },
+    "elofeszures": 61,
+    "tanult": 54,
+    "indok": "Ez egy hírlevél kedvezményes akciójának promóciós anyaga oktatási tartalom álcája alatt.",
+    "tema": "rag memo rag tutorial promo",
+    "cim_hu": "Oktatóanyag jelent meg a RAG és a MeMo RAG rendszerek közötti különbségekről",
+    "lead_hu": "A Daily Dose of Data Science legújabb útmutatójában az LLM-átirányítási módszereket és a RAG architektúrák működését részletezi a fejlesztők számára.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-02T11:07:38+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-02T11:07:47+00:00"
+}
