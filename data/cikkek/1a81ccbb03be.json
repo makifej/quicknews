@@ -1,0 +1,49 @@
+{
+  "id": "1a81ccbb03be",
+  "slug": "review-evaluates-artificial-intelligence-for-pet-and-spect-alzheimers",
+  "forras_id": "google-news-ai",
+  "forras_nev": "Bioengineer.org",
+  "url": "https://bioengineer.org/review-evaluates-artificial-intelligence-for-pet-and-spect-alzheimers-imaging/",
+  "publikalva": "2026-12-02T09:21:19+00:00",
+  "cim": "Review Evaluates Artificial Intelligence for PET and SPECT Alzheimer’s Imaging",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 41 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://bioengineer.org/wp-content/uploads/2026/12/stackrss-featured-795.png"
+  },
+  "cim_eredeti": "Review Evaluates Artificial Intelligence for PET and SPECT Alzheimer’s Imaging",
+  "szoveg_eredeti": "Review Evaluates Artificial Intelligence for PET and SPECT Alzheimer’s Imaging\n\nA review article published on March 26, 2026, in Annals of Nuclear Medicine synthesizes how artificial intelligence is being applied to positron emission tomography (PET) and single-photon emission computed tomography (SPECT) in Alzheimer’s disease. Authored by Ioannis Tsougos and colleagues, the review reports no new original data and instead evaluates studies spanning classical machine learning, radiomics, and deep learning across diagnosis, automated quantification, image enhancement, and prognostic modeling. Alzheimer’s disease is the leading cause of dementia worldwide, and its neuropathological hallmarks—extracellular beta-amyloid plaques, intracellular neurofibrillary tangles of hyperphosphorylated tau protein, and associated neuroinflammatory responses—precede clinical symptom onset by years or decades. While PET and SPECT visualize these processes in vivo, the authors conclude that artificial intelligence will prove useful less through incremental gains in headline accuracy than through reliable, comparable, and longitudinally stable outputs across scanners, tracers, and diverse clinical cohorts.\n\nThe review begins by detailing recent radiopharmaceutical advances alongside the persistent constraints of conventional image interpretation. Beta-amyloid tracers including 11C-PiB, 18F-florbetapir, 18F-florbetaben, and 18F-flutemetamol show high sensitivity and specificity for plaque detection, while tau ligands such as 18F-AV-1451 (flortaucipir), 18F-MK-6240, and 11C-PBB3 enable in vivo assessment of neurofibrillary tangles for Braak-like staging and differential diagnosis. Ligands targeting TSPO—including 11C-PK11195, 18F-DPA714, and 11C-PBR28—visualize microglial activation. Yet visual interpretation remains subjective and dependent on reader expertise, particularly in early or borderline cases. Semi-quantitative standardized uptake value ratios (SUVRs) compare target regions against reference areas such as the cerebellum or pons, but they rely on assumptions about reference-region stability, lack universal cut-offs, and miss diffuse pathology. Region-of-interest analyses also suffer from partial-volume effects and cross-site preprocessing differences, while automated template tools such as SPM, 3D-SSP, and eZIS assume normality and still require expert oversight.\n\nTo map how computational tools address these constraints, the authors contrast classical machine learning with deep learning and organize applications around five clinical objectives. Classical machine learning relies on human-designed features—such as regional SUV or SUVR metrics, uptake ratios, and radiomics descriptors of texture, intensity, and shape—analyzed by algorithms like support vector machines, making performance heavily dependent on feature selection and prior assumptions about relevant brain regions. Deep learning instead extracts representations directly from imaging volumes. Convolutional neural networks (CNNs) form the core architecture for capturing three-dimensional, multiregional tracer patterns, while autoencoders and variational autoencoders aid denoising and low-count analysis, transformers capture long-range dependencies for reconstruction and multimodal fusion, and graph neural networks model metabolic or functional connectivity. Across these architectures, the review groups methods into classification, automated segmentation via U-Net-style or transformer models, direct quantification of SUVR or Centiloid values, image synthesis for attenuation correction or low-dose recovery, and prognostic modeling.\n\nReliable development and testing of these pipelines depend heavily on data curation, image preprocessing, and cross-site standardization. Most PET and SPECT artificial intelligence models draw on large longitudinal cohorts such as ADNI, AIBL, OASIS-3, and DIAN, whereas open healthy-control PET repositories such as CERMEP-IDB-MRXFDG remain rare and open perfusion SPECT dementia datasets are scarce. The authors emphasize that preprocessing choices directly shape quantitative outputs: attenuation correction in PET/MR is sensitive to bone and air segmentation artifacts, data-driven frame- or list-mode motion correction stabilizes amyloid and tau measurements, and spatial normalization affects voxel-wise maps. To reduce scanner and tracer variability, the field relies on EANM/EARL accreditation for FDG-PET, Centiloid scaling on a 0 to 100 scale for amyloid PET, post-hoc statistical harmonization such as ComBat, and deep learning harmonization. Rigorous benchmarking further requires subject-wise data splits, external site testing, transparent reporting under frameworks like TRIPOD-AI, and federated learning when raw images cannot be shared centrally.\n\nIn cerebral perfusion SPECT, the review traces a shift from multivariate pattern analysis to end-to-end deep learning and continuous severity estimation. Earlier support-vector work anchored in ADNI and evaluated on an external 99mTc-HMPAO SPECT cohort achieved balanced separation of Alzheimer’s disease from normal controls and stable from prodromal mild cognitive impairment, though it produced more false positives in stable mild cognitive impairment, underscoring the need for external validation. Subsequent deep learning studies adopted transfer learning to overcome smaller SPECT sample sizes. In one highlighted study by Ni and colleagues in 2021, a CNN pretrained on thousands of ADNI FDG-PET scans and fine-tuned on 247 99mTc-ECD SPECT scans reached an area under the curve of approximately 0.90 for distinguishing Alzheimer’s disease from normal controls and predicted continuous Mini-Mental State Examination scores with an R-squared of about 0.71. Template-space z-score CNNs have also distinguished Lewy body dementia from Alzheimer’s disease via cingulate-island perfusion patterns, building on earlier eZIS ratio methods by Imabayashi and colleagues, while Inception-based CNNs paired with Grad-CAM saliency maps have addressed Alzheimer’s disease versus vascular dementia.\n\nBecause SPECT operates with lower photon statistics than PET, artificial intelligence is also being investigated for low-count imaging, reconstruction, and cross-vendor calibration. Projection-domain deep denoising has outperformed image-domain approaches in myocardial perfusion SPECT cohorts, establishing task-based evaluation practices that translate to brain perfusion protocols. For systems lacking computed tomography hardware, CNNs trained to generate attenuation-corrected brain SPECT images directly from non-attenuation-corrected inputs have demonstrated promising quantitative recovery, and direct sinogram-to-image architectures such as SPECTnet show the feasibility of learning reconstruction end to end. Early translational reports also describe deep learning contrast and noise improvements on 99mTc-ECD brain SPECT. Still, differences in scanner models, collimators, and reconstruction kernels remain major sources of domain shift. While template-space normalization reduces variability, the review notes that explicit statistical harmonization such as ComBat, deep domain adaptation, and deep learning attenuation correction are needed alongside held-out external site testing and task-based endpoints including diagnostic accuracy and region-wise perfusion bias.\n\nA systematic review and meta-analysis pooling 36 deep learning FDG-PET studies reported pooled areas under the curve of 0.98 for separating Alzheimer’s disease from cognitively normal participants, 0.95 for Alzheimer’s disease versus mild cognitive impairment, and 0.94 for mild cognitive impairment versus cognitively normal controls, though the analysis also highlighted between-study heterogeneity and the need for stronger external validation. Beyond diagnosis, deep learning models trained on FDG-PET have added prognostic value for predicting cognitive decline beyond clinical covariates in pre-dementia cohorts. Es",
+  "begyujtve": "2026-12-02T09:34:59.262572+00:00",
+  "prioritas": {
+    "pont": 41,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 30,
+      "egyediseg": 90,
+      "hitelesseg": 72,
+      "aktualitas": 95,
+      "kozossegi": 34
+    },
+    "elofeszures": 75,
+    "tanult": 26,
+    "indok": "Összefoglaló tudományos cikk az MI orvosi képalkotásban való használatáról új adatok nélkül alacsony hírértékkel. Forrás-tapasztalat: -7.",
+    "tema": "ai in alzheimer imaging",
+    "cim_hu": "Összefoglaló tanulmány értékelte az MI szerepét az Alzheimer-kór diagnosztikájában",
+    "lead_hu": "Az Annals of Nuclear Medicine folyóiratban megjelent áttekintés a gépi tanulás és a mélytanulás PET és SPECT képalkotásban szerzett tapasztalatait elemzi, de új kutatási adatokat nem közöl.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-02T09:35:07+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-02T09:35:18+00:00"
+}
