@@ -1,0 +1,74 @@
+{
+  "id": "638f0c0d62eb",
+  "slug": "onvezeto-ketkereku-robot-szaguld-a-terepen-az-rai-institute-ai-javal",
+  "forras_id": "ie-ai",
+  "forras_nev": "Interesting Engineering",
+  "url": "https://interestingengineering.com/ai-robotics/robot-bike-conquers-rugged-mountain",
+  "szerzo": "Jijo Malayil",
+  "publikalva": "2026-12-02T13:14:25+00:00",
+  "media": {
+    "tipus": "youtube",
+    "video_id": "dx8HOOTfwDE",
+    "kep": "https://cms.interestingengineering.com/wp-content/uploads/2026/12/Untitled-Design-1.jpg"
+  },
+  "cim_eredeti": "Robot bike navigates rough mountain trails at speeds over 11 mph",
+  "forrasok": [],
+  "szoveg_eredeti": "The technology combines real-time terrain perception with balance control.\n\nThe development aims to address the challenges of autonomous off-road navigation.\n\nThe researchers tested the technology on the Ultra Mobility Vehicle (UMV).\n\nRAI Institute has developed an autonomous navigation system that lets a two-wheeled robot ride unstructured outdoor trails at high speeds.\n\nThe technology combines real-time terrain perception with balance control, enabling the robot to navigate sharp turns, uneven surfaces, loose gravel, and other obstacles.\n\nUnlike conventional systems that separate path planning from locomotion control, the approach integrates both processes to improve responsiveness and stability.\n\nThe development aims to address the challenges of autonomous off-road navigation, where changing terrain, wheel slippage, and limited onboard computing resources can affect robot performance.\n\nThe new autonomous navigation system allows a two-wheeled robot to ride along unstructured outdoor trails at speeds exceeding 5 meters per second (11.2 mph).\n\nCalled Terrain Embedded Navigation (TENa), the system integrates local path planning and movement control into a single AI policy. It works alongside Semantic Maps (SemMap), a perception system that uses camera and LiDAR data to identify traversable surfaces and map surrounding terrain.\n\nThe researchers tested the technology on the Ultra Mobility Vehicle (UMV), a two-wheeled bicycle robot with four actuated degrees of freedom. These include rear-wheel drive, fork steering, and two upper-body torso joints used for balance. The robot uses an UP Xtreme i12 computer for motor control, state estimation, and locomotion, alongside an NVIDIA Jetson AGX Orin with 64GB of memory for perception. Its sensors include a ZED X Mini stereo camera and two LiDAR units.\n\nTENa uses reinforcement learning to train a policy that jointly optimizes navigation and locomotion. It processes the robot’s balance state alongside a local terrain map containing ground elevation and trail boundaries, rather than relying on commands from a separate planner.\n\nMeanwhile, SemMap uses a DINOv3-S vision backbone to classify terrain and estimate traversability from camera images. It combines these visual assessments with LiDAR measurements to create a 15 × 15-meter local map with 0.1-meter resolution. The perception system updates the map at 30 Hz, helping the robot respond to changing terrain and unexpected obstacles while moving.\n\nDuring outdoor testing on Zurich’s Allmend Trail, the robot completed six autonomous runs covering a total distance of 946 meters in total. It achieved an average speed of 3.26 m/s (7.3 mph) and a peak speed exceeding 5 m/s (11.2 mph). The researchers reported that this was 2.3 times faster than a previously documented human-teleoperated baseline for the same platform.\n\nIn indoor testing, the robot completed 130 consecutive laps at an average speed of 3.54 m/s (7.9 mph) and operated uninterrupted for 891 seconds. It also demonstrated parkour-style movements, including slalom navigation, slope traversal, and a 1.2-meter gap jump followed by a landing on stairs. The reported real-world success rate for these tests was 80 percent.\n\nIn simulation, the unified approach was tested against conventional hierarchical navigation systems across 850 procedurally generated trail environments. The researchers reported that it achieved speeds approximately 50 percent higher while experiencing between six and 15 times fewer failures, depending on terrain difficulty.\n\nOn the most challenging simulated trails, the unified policy achieved a 91 percent survival rate, compared with 46 percent for the best-performing hierarchical approach.\n\nThe researchers see potential applications in search and rescue, agricultural and forestry inspections, and autonomous delivery. However, they identified limitations in the current 2.5D mapping system, which can mistake soft vegetation for solid obstacles or miss thin objects such as exposed tree roots.\n\nFuture work could explore visual representations learned directly from camera feeds and additional lateral-roll capabilities to improve the robot’s stability, particularly during jumps and post-airtime recovery.\n\nRenews at $41.99/year after the first year. Cancel anytime.\n\nJijo is an automotive and business journalist based in India. Armed with a BA in History (Honors) from St. Stephen's College, Delhi University, and a PG diploma in Journalism from the Indian Institute of Mass Communication, Delhi, he has worked for news agencies, national newspapers, and automotive magazines. In his spare time, he likes to go off-roading, engage in political discourse, travel, and teach languages.",
+  "modell": "gemini-3.5-flash",
+  "cim": "Önvezető kétkerekű robot száguld a terepen az RAI Institute AI-jával",
+  "lead": "Az RAI Institute kutatói olyan mesterséges intelligenciát fejlesztettek, amellyel egy kétkerekű robot óránkénti 18 kilométeres sebességgel halad a terepen.",
+  "osszefoglalo": "Az **RAI Institute** kifejlesztette a Terrain Embedded Navigation (TENa) nevű rendszert, amely lehetővé teszi kétkerekű robotok számára a nehéz terepen való önálló navigációt. Az új megközelítés egyetlen AI-modellben egyesíti a helyi útvonaltervezést és az egyensúlyozó mozgásvezérlést, így a rendszer sokkal gyorsabban reagál a terepviszonyok változásaira.\n\nA robot a SemMap nevű érzékelőrendszert használja, amely kamerák és LiDAR-szenzorok segítségével másodpercenként 30-szor frissíti a környezet 15-ször 15 méteres térképét. A Zurich Allmend ösvényén végzett szabadtéri teszteken az [Ultra Mobility Vehicle (UMV)](https://rai-inst.com/resources/blog/designing-wheeled-robotic-systems/) nevű tesztplatform több mint 18 km/h-s csúcssebességet ért el, ami több mint kétszerese az emberi távirányítású tesztek sebességének.\n\nBeltéri teszteken a szerkezet slalomozott, lejtőkön haladt át, és sikeresen átugrott egy 1,2 méteres réseket is. A fejlesztők szerint a technológia a jövőben a kereső-mentő akciókban, mezőgazdasági ellenőrzéseknél és az autonóm csomagszállításban kaphat szerepet.",
+  "miert_szamit": "A mozgásvezérlés és az útvonaltervezés egyetlen AI-modellbe vonása megmutatja, hogyan lehet **kétkerekű autonóm robotokat** extrém terepviszonyok között is stabilan működtetni.",
+  "cimkek": [
+    "robotika",
+    "RAI Institute",
+    "autonóm jármű",
+    "AI mozgásvezérlés"
+  ],
+  "kategoria": "kutatás",
+  "forras_tipus": "elemzes",
+  "fontossag": 3,
+  "video_szoveg": "A videóban a kétkerekű UMV robot látható, amint nagy sebességgel egyenetlen erdei ösvényeken navigál és egyensúlyozik.",
+  "relevans": true,
+  "kiprobalhato": null,
+  "linkelendo_nevek": [],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 81,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 65,
+      "hirertek": 75,
+      "egyediseg": 90,
+      "hitelesseg": 78,
+      "aktualitas": 98,
+      "kozossegi": 79
+    },
+    "elofeszures": 88,
+    "tanult": 93,
+    "indok": "Bulvár-tech válogatás: 82 pont. A terepen nagy sebességgel egyensúlyozó és száguldozó önvezető robotmotor képe és a hozzá tartozó videó rendkívül látványos és kattintásmágnes tartalom.",
+    "tema": "autonomous bike navigation",
+    "cim_hu": "Önvezető kétkerekű robot száguld a nehéz hegyi terepeken",
+    "lead_hu": "A RAI Institute olyan autonóm navigációs rendszert fejlesztett ki, amellyel egy kétkerekű robot óránkénti 18 kilométeres sebességgel képes egyenetlen terepen haladni.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-02T13:22:08+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-02T13:22:15+00:00",
+  "megjelent": "2026-12-02T13:22:15+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-02T13:22:24+00:00",
+    "esemeny": "Az RAI Institute kutatói kifejlesztették a TENa nevű AI-navigációs rendszert, amellyel az Ultra Mobility Vehicle (UMV) nevű kétkerekű robot önállóan tud közlekedni nehéz terepen, akár 18 km/h feletti sebességgel.",
+    "forrasok": [
+      "https://interestingengineering.com/ai-robotics/robot-bike-conquers-rugged-mountain"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "linkek_ellenorizve": true
+}
