@@ -1,0 +1,80 @@
+{
+  "id": "7157adca3fe0",
+  "slug": "az-amazon-nyilt-kodolasi-ai-modellt-adott-ki-ergo-neven",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/",
+  "szerzo": "Asif Razzaq",
+  "publikalva": "2026-12-02T06:25:46+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8989-scaled.png"
+  },
+  "cim_eredeti": "Amazon Releases Ergo: 1.1T Open-Weight MoE Model for Agentic Coding",
+  "forrasok": [],
+  "szoveg_eredeti": "Amazon Frontier Model Research (FMR) has released Amazon Ergo , an open-weight model for software engineering and agentic workflows. The Amazon Ergo open-weight model is a 1.1T-parameter mixture-of-experts (MoE) transformer with 55B active parameters per token. It ships on Hugging Face under a commercial-use license, with day-one vLLM and SGLang support . For developers, this is Amazon’s first frontier-class model you can download, fine-tune and self-host. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n TL;DR \n\n Size: 1.1T total parameters, 55B active per token; 1M-token context, 128K max output.\n\n Runs on: 4x NVIDIA GB300 (MXFP4) minimum in a single node, or 8x B200/B300/GB200; Blackwell or newer required for MXFP4/MXFP8. Weights: 626 GB (MXFP4), 1.17 TB (MXFP8), 2.22 TB (BF16).\n\n Performance: Top U.S. open-weight model on 7 coding benchmarks Amazon reports; second to Kimi K3.1 Pro on most public ones.\n\n Best: 65.4 on FMR-Bench AI SWE, 6.8 points ahead of Kimi K3.1 Pro (Amazon internal benchmark).\n\n Worst: 46.2 on Terminal-Bench 4.0, 17.1 points behind Kimi K3.1 Pro (63.3).\n\n What is Amazon Ergo? \n\n Amazon Ergo is a text-only MoE model from Amazon FMR, built for long-running coding and agent tasks. Each MoE layer has 256 routed experts, 8 active per token, and 1 shared expert . The model supports a 1M-token context window and up to 128K output tokens.\n\n It always reasons before answering. On Bedrock, you set reasoning_effort from low to max ; none returns an error .\n\n How was Ergo trained? \n\n Amazon says it built its training stack from scratch in 11 months. Pretraining ran on AWS GPU clusters at a reported 96% goodput, with no loss spikes. Post-training used mixed accelerators, including Trainium.\n\n On held-out code, the Ergo base model reached 0.1559 nats per byte, versus 0.1564 for Kimi K3.1 Pro. Amazon also estimates 19.6x the compute efficiency of Kimi K2 Base on held-out code. Both figures are Amazon’s own measurements .\n\n How does Ergo perform on coding benchmarks? \n\n Amazon claims Ergo ranks first among U.S. open-weight models on all 7 coding benchmarks it reports. That qualifier matters. Against all open-weight models, Moonshot’s Kimi K3.1 Pro beats Ergo on DeepSWE, Terminal-Bench 4.0 and ProgramBench.\n\n Ergo’s clearest wins come from Amazon’s internal FMR-Bench, built from held-out tasks across Amazon businesses:\n\n AI SWE: 65.4 vs 58.6 (Kimi K3.1 Pro)\n\n Ultra Long Horizon: 20.5 vs 13.1\n\n Code Quality rubric: 32.1 vs 28.1\n\n On public agentic coding benchmarks, results are mixed:\n\n DeepSWE: 74.2 vs 77.9 (Kimi K3.1 Pro)\n\n FrontierSWE v2: 31.5, the top open-weight score\n\n Terminal-Bench 4.0: 46.2 vs 63.3\n\n ProgramBench: 23.5 vs 24.1\n\n Amazon also reports Ergo finishing AI SWE tasks in 14.3 minutes at $1.41 on average. Kimi K3.1 Pro averaged 21.7 minutes and $1.58.\n\n How does Ergo compare with other open-weight models? \n\n Feature Amazon Ergo Kimi K3.1 Pro GLM-5.3 Mistral Large 4 Developer Amazon FMR Moonshot AI Z.ai Mistral AI Total params 1.1T 2.8T 753B ~1T (1.05T in docs ) Active params 55B 104B Not disclosed 49B (52B incl. embeddings) Context 1M 1,048,576 1,048,576 1M Modality Text Text + image Text Text + image License Amazon Ergo Open-Weights License Kimi K3.1 Pro License GLM-5.3 License Mistral Ecosystem Open-Weight License Min. self-host setup 4x GB300 (MXFP4) Not disclosed Not disclosed Not disclosed DeepSWE (Amazon table) 74.2 77.9 69.5 59.1 Terminal-Bench 4.0 (Amazon table) 46.2 63.3 36.9 30.1 Hosted price (in/out, per 1M) $1 / $3 ( Bedrock ) Not disclosed Not disclosed Not disclosed \n\n Benchmark rows use Amazon’s published table . Vendor cards report different numbers: Kimi lists 65.7 on Terminal-Bench 4.0 and 75.5 on DeepSWE v1.1; GLM-5.3 lists 66.9 on DeepSWE v1.1. \n\n How can developers deploy Ergo? \n\n There are 3 weight variants: MXFP4 (default), MXFP8 and BF16 . The SGLang cookbook lists 4x GB300 as the smallest MXFP4 footprint. MXFP8 needs 8 Blackwell GPUs, and full BF16 needs 16.\n\n Self-hosting works with vLLM, SGLang, Transformers and Docker Model Runner. Amazon SageMaker AI supports fine-tuning and hosting.\n\n On Amazon Bedrock, Ergo runs on Trainium3 at over 400 output tokens per second. Global pricing is $1 input, $0.03 cached input and $3 output per million tokens. A Turbo mode on Trainium3SR reaches about 2,200 tokens per second in limited preview. Bedrock applies zero data retention. Ergo also works with Claude Code, Codex, OpenCode and Kiro.\n\n Key Takeaways \n\n Ergo is a 1.1T MoE with 55B active parameters and 1M context.\n\n Weights are free for commercial use, fine-tuning and redistribution.\n\n Leads U.S. open-weight models on 7 coding benchmarks Amazon reports.\n\n Kimi K3.1 Pro still wins on DeepSWE and Terminal-Bench 4.0.\n\n Bedrock pricing is $1/$3 per million tokens at 400+ tokens per second.\n\n Check out the model weights on Hugging Face , the launch post and the Bedrock model card . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on  Twitter  and don’t forget to join our  150k+ML SubReddit  and Subscribe to  our Newsletter . Wait! are you on telegram?  now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.?  Connect with us \n\n The post Amazon Releases Ergo: 1.1T Open-Weight MoE Model for Agentic Coding appeared first on MarkTechPost .",
+  "modell": "gemini-3.5-flash",
+  "cim": "Az Amazon nyílt kódolási AI-modellt adott ki Ergo néven",
+  "lead": "Az Amazon 1,1 billió paraméteres nyílt súlyú AI-modellt tett közzé, amelyet kifejezetten összetett programozási feladatokra terveztek.",
+  "osszefoglalo": "Az Amazon Frontier Model Research kiadta az **Amazon [Ergo](https://huggingface.co/Amazon-FMR/Ergo)** nevű, nyílt súlyú AI-modelljét. A 1,1 billió összes és 55 milliárd aktív paraméterrel rendelkező, szakértők keverékére (MoE) épülő architektúra 1 millió tokenes kontextusablakot kezel. A nyílt licencű modell letölthető, finomhangolható és saját szerveren is futtatható a Hugging Face felületén keresztül.\n\nA modell kifejezetten hosszan tartó kódolási és ügynökalapú folyamatokra készült, és válaszadás előtt minden esetben belső gondolkodási lépéseket hajt végre. Az Amazon mérései szerint az Ergo vezeti az amerikai nyílt súlyú modellek mezőnyét a kódolási teszteken, bár a globális versenyben a [Kimi K3.1 Pro](https://platform.moonshot.cn/docs/guide/k3-1-pro) bizonyos nyilvános méréseken megelőzi.\n\nA fejlesztők a vLLM és SGLang keretrendszerekkel maguk is üzemeltethetik a modellt, amelyhez a legkisebb beállítási igény 4 darab NVIDIA GB300 GPU. Az Amazon Bedrock felhőszolgáltatásban is elérhető, ahol 1 millió bemeneti token ára 1 dollár, a kimeneti tokeneké pedig 3 dollár.",
+  "miert_szamit": "A nyílt súlyú modellnek köszönhetően a vállalkozások **saját infrastruktúrán üzemeltethetnek csúcskategóriás kódoló AI-t**, így az érzékeny forráskódok elhagyása nélkül automatizálhatók a fejlesztési folyamatok.",
+  "cimkek": [
+    "Amazon",
+    "Ergo",
+    "kódolás",
+    "nyílt forráskód"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "elemzes",
+  "fontossag": 4,
+  "video_szoveg": "",
+  "relevans": true,
+  "kiprobalhato": {
+    "nev": "Ergo",
+    "url": "https://huggingface.co/Amazon-FMR/Ergo"
+  },
+  "linkelendo_nevek": [
+    "Amazon Ergo"
+  ],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 84,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 90,
+      "hirertek": 95,
+      "egyediseg": 95,
+      "hitelesseg": 78,
+      "aktualitas": 98,
+      "kozossegi": 76
+    },
+    "elofeszures": 88,
+    "tanult": 56,
+    "indok": "Az Amazon megjelentetett egy óriási, 1,1 trillió paraméteres nyílt súlyú modellt kódolási feladatokra. Forrás-tapasztalat: -6.",
+    "tema": "amazon ergo open weight model",
+    "cim_hu": "Az Amazon kiadta első nyílt súlyú csúcsmodelljét Ergo néven",
+    "lead_hu": "Az Amazon bemutatta az Ergo nevű, 1,1 trillió paraméteres nyílt súlyú MoE modelljét kódolási és ágens feladatokra. Ez a cég első letölthető és saját szerveren futtatható csúcskategóriás modellje.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-02T07:06:31+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-02T07:07:58+00:00",
+  "megjelent": "2026-12-02T07:07:58+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-02T07:08:47+00:00",
+    "esemeny": "Az Amazon Frontier Model Research kiadta az Amazon Ergo nevű, 1,1 billió paraméteres nyílt súlyú AI-modelljét, amely kifejezetten szoftverfejlesztésre és ügynökalapú feladatokra készült.",
+    "forrasok": [
+      "https://huggingface.co/Amazon-FMR/Ergo",
+      "https://aws.amazon.com/blogs/aws/introducing-amazon-ergo-a-fast-cost-effective-open-weights-model/"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-02T07:10:06+00:00",
+  "linkek_ellenorizve": true
+}
