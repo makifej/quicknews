@@ -1,0 +1,49 @@
+{
+  "id": "0277b0e1e864",
+  "slug": "prior-labs-releases-tabpfn-4-a-tabular-foundation-model-that-uses-10m",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/02/prior-labs-tabpfn-4-tabular-foundation-model-10-million-rows/",
+  "publikalva": "2026-12-02T08:38:21+00:00",
+  "cim": "Prior Labs Releases TabPFN-4: A Tabular Foundation Model That Uses 10M Rows as Context in One Forward Pass",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 74 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8989-2-scaled.png"
+  },
+  "cim_eredeti": "Prior Labs Releases TabPFN-4: A Tabular Foundation Model That Uses 10M Rows as Context in One Forward Pass",
+  "szoveg_eredeti": "Prior Labs has released TabPFN-4 , the next version of its tabular foundation model. TabPFN-4 can use 10 million rows as context in a single forward pass. That is 10x the 1M-row ceiling of TabPFN-3.5 . For developers, the pitch is large tables with no per-dataset training and no tuning loop. The model is live through the Prior Labs API .\n\n TL;DR \n\n Size: Context of up to 10M rows (scaling test used 500 columns).\n\n Runs on: Hosted Prior Labs API. Timings measured on 1 NVIDIA RTX PRO 6000. No open weights or quantized variants yet.\n\n Performance: Ranks first on 9 of 10 benchmark rows in Prior Labs’ preview report (self-reported, single seed).\n\n Best: BeyondArena tables with 100k+ rows: 1,560 Elo vs 1,268 for the next-best model, RealMLP.\n\n Worst: TabArena: 1,984 Elo, behind LimiX-2 at 1,994.\n\n What is TabPFN-4? \n\n TabPFN-4 is a tabular foundation model from Prior Labs that predicts on new tables through in-context learning. You pass labeled training rows and unlabeled test rows together. The model returns predictions in one forward pass, with no gradient updates.\n\n As per the Co-CEO Frank Hutter’s LinkedIn post, the first TabPFN handled datasets of up to 1,000 rows. TabPFN-4 is now pitched directly at large tables, where gradient-boosted trees have dominated.\n\n How does TabPFN-4 scale to 10 million rows? \n\n Prior tabular foundation models scale quadratically with row count. Doubling the rows roughly quadruples the cost. The research team describes a ‘novel sub-quadratic architecture.’ \n\n The scaling test used synthetic data, 500 columns, 1,000 test rows and 1 NVIDIA RTX PRO 6000: \n\n TabPFN-4 at 10M rows: 38 minutes, measured.\n\n TabPFN-3.5: 48 minutes at 1M rows, measured. About 65 hours at 10M rows, extrapolated quadratically.\n\n Kumo-Tabular L: 13 minutes at 262k rows, then out of GPU memory. About 127 hours at 10M rows, extrapolated.\n\n Those figures produce the claimed ~100x speedup over TabPFN-3.5 and ~200x over Kumo-Tabular L. The report notes that one estimator was timed and scaled by the default estimator count. The model page lists 0.234 s per 1,000 rows, or 0.044 s with caching.\n\n TabPFN-4 also accepts 3 new inputs: sample weights, group IDs and label reliability. Group IDs tell the model which rows share context. Lenders can weight loans by outstanding balance. Insurers can use policy length as a sample weight.\n\n How does TabPFN-4 perform on benchmarks? \n\n All scores below are Elo, self-reported by Prior Labs. TabPFN-4 used 4 estimators and 1 seed. Competitors are the best entry from each model family.\n\n BeyondArena, 100k+ rows: 1,560 vs RealMLP 1,268, TabPFN-3.5 1,164 and Kumo-Tabular 1,159. The blog chart lists XGBoost at 1,168.\n\n BeyondArena overall: 1,521 vs Kumo-Tabular 1,427.\n\n ScoringBench (CRPS): 2,257 vs Kumo-Tabular 2,228.\n\n RamanBench: 1,619 vs Kumo-Tabular 1,556.\n\n TabArena: 1,984 vs LimiX-2 at 1,994. The report says the top models sit within each other’s error bars.\n\n On BeyondArena’s temporal split, TabPFN-4 scored 1,403 vs 1,173 for Kumo-L. TabPFN-4 received group IDs as a feature on BeyondArena.\n\n Prior Labs also ran 38 closed Kaggle competitions with 1 default late submission each. TabPFN-4 placed first on 7 of 13 prize-money competitions. Kumo-Tabular placed first on 5, and TabPFN-3.5 on 4. On retail forecasting, Prior Labs reports 10 to 16% gains over Chronos-2 and Toto 2.\n\n How can developers use TabPFN-4? \n\n Access today runs through the API, with a Python SDK, REST API and MCP. The pricing page says the free API tier includes TabPFN-4-Plus with Thinking mode. Daily and monthly limits apply but are not published. TabPFN-4-Plus adds built-in text handling and is the API default.\n\n Amazon SageMaker, Azure AI Foundry and SAP AI Core are listed as coming soon. On-premise deployment requires contacting Prior Labs. Paid tier prices are not public. Prior Labs also plans to release Autofit, an open-source data science agent, as a Claude Code plugin.\n\n TabPFN-4 vs competing tabular foundation models \n\n Feature TabPFN-4 TabPFN-3.5 NVIDIA Kumo-Tabular L LimiX-2 Org Prior Labs Prior Labs NVIDIA Stable AI / Tsinghua Released Dec 1, 2026 (API) Sept 2026 ( arXiv ) Sept 23, 2026 ( HF ) Sept 16, 2026 Parameters Not disclosed Not disclosed ~215M 400M Max context rows 10M ( blog ) 1M Not stated (OOM above 262k on 1 RTX PRO 6000, per Prior Labs ) Not stated Max features Not disclosed 20,000 Not stated (trained on up to 100) Not stated Weights / license API only; open weights planned 2027 Open, non-commercial Open, OpenMDW-1.1 Open, non-commercial Time at 10M rows ( report ) 38 min (measured) ~65 h (extrapolated) ~127 h (extrapolated) Not tested BeyondArena 100k+ Elo 1,560 1,164 1,159 Not reported TabArena Elo ( report ) 1,984 1,855 1,972 1,994 ScoringBench Elo 2,257 1,938 2,228 2,050 Pricing Free API tier; paid tiers on request ( pricing ) Free non-commercial weights Open weights Free non-commercial weights \n\n Elo scores come from Prior Labs’ TabPFN-4 report, so all models share one setup. LimiX-2’s own model card reports 1,935 TabArena Elo on a different leaderboard run. \n\n Key Takeaways \n\n TabPFN-4 uses 10M rows as context in one forward pass.\n\n It predicted 10M rows in 38 minutes on 1 RTX PRO 6000.\n\n It leads BeyondArena 100k+ tables at 1,560 Elo.\n\n LimiX-2 still edges it on TabArena, 1,994 vs 1,984.\n\n API only for now.\n\n Check out the technical report preview , the launch blog and the API docs . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on  Twitter  and don’t forget to join our  150k+ML SubReddit  and Subscribe to  our Newsletter . Wait! are you on telegram?  now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.?  Connect with us \n\n The post Prior Labs Releases TabPFN-4: A Tabular Foundation Model That Uses 10M Rows as Context in One Forward Pass appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-02T08:50:49.759759+00:00",
+  "prioritas": {
+    "pont": 74,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 75,
+      "hirertek": 85,
+      "egyediseg": 95,
+      "hitelesseg": 76,
+      "aktualitas": 99,
+      "kozossegi": 57
+    },
+    "elofeszures": 86,
+    "tanult": 37,
+    "indok": "Jelentős technológiai előrelépés a tabuláris adatok kezelésében, 10 millió soros kontextusablakkal. Forrás-tapasztalat: -6.",
+    "tema": "prior labs tabpfn 4 release",
+    "cim_hu": "Megjelent a TabPFN 4: 10 millió soros kontextust tud kezelni a tabuláris alapmodell",
+    "lead_hu": "A Prior Labs kiadta a TabPFN 4 modellt, amely egyetlen folyamatban akár 10 millió sornyi adatot is képes kontextusként feldolgozni. A modell már elérhető a cég API-ján keresztül.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-02T08:51:04+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-02T08:51:05+00:00"
+}
