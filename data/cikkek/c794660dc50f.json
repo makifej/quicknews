@@ -1,0 +1,49 @@
+{
+  "id": "c794660dc50f",
+  "slug": "molmo-3-bringing-3d-understanding-and-grounding-to-an-open-vision",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/allenai/molmo3",
+  "publikalva": "2026-12-03T15:55:32+00:00",
+  "cim": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 80 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mpLewATi6p_otMCAqA1eR.png"
+  },
+  "cim_eredeti": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+  "szoveg_eredeti": "📄 Tech Report | 🤗 Models and data | 💻 Code | 🌐 Demo | ✨ Explainer\n\nWe're introducing Molmo 3, a vision-language family of models with open weights, data, and code that brings together scene geometry understanding, 3D grounding, and spatial and embodied reasoning while retaining Molmo 2's general image and video understanding capabilities.\n\nMolmo 3 is the last of four releases as part of our Beyond the Model package, a week of open research releases to enable greater transparency and accountability in AI.\n\nA vision-language model can accurately describe an image but still struggle to understand its 3D geometry—how far away an object is, for example, or whether a point is visible from another angle. These limitations can impact performance in applications like robotics, augmented reality, and 3D reconstruction, which depend on understanding not just what appears in an image but where it is in space.\n\nMolmo 3 addresses these challenges by combining a broad range of spatial capabilities in a single model. It can estimate the distance to an object, identify the orientation of a surface, and locate the same point across different camera views, even recognizing when that point is concealed. It can also identify objects from natural-language descriptions using points, segmentation masks, or 3D bounding boxes. Given photos of a kettle, for instance, Molmo 3 can show you how to use it, including points to grab and directions to move it in.\n\nIn our evaluations, Molmo 3 outperforms closed models including Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction, and leads the evaluated vision-language models on our 2D and 3D multi-view pointing benchmarks. It also leads the general-purpose open-weight models we evaluated, including Qwen3.8-27B and Qwen3-VL, on 2D pointing and, on average, spatial and embodied question answering. On segmentation, it leads the open-weight vision-language models we compared that support the task. As the backbone of a vision-language-action policy, Molmo 3 4B matches similarly sized Qwen models on standard robot manipulation benchmarks and performs better on more spatially challenging tasks.\n\nWe're releasing Molmo 3 4B and 8B along with the data used to train them, and the training code—giving researchers the resources to study, customize, and build on these capabilities.\n\nTo see how Molmo 3 understands depth, surface orientation, and 3D space, explore our interactive explainer.\n\nMolmo 3 builds on the attention-based pointing architecture introduced in MolmoPoint, which uses special tokens to identify locations in an image rather than generating coordinates as text. This approach makes pointing more accurate and efficient. In our experiments, replacing the pointing head with text-generated coordinates reduced performance.\n\nWe extended this architecture to support native segmentation, allowing Molmo 3 to identify and outline entire objects or regions in an image without relying on a separate segmentation model. A special mask token shares components with the pointing head, while a lightweight refinement step improves the accuracy of mask boundaries. Molmo 3 can also accept depth maps as input, providing additional information about the distances to objects and surfaces.\n\nMolmo 3’s mask decoder. A special mask token supplies queries that are scored against image features at several scales. A refinement step uses weights predicted from image features to smooth the mask or sharpen its boundaries.\n\nTo make grounding more reliable, Molmo 3 also estimates the likelihood that an object or location described in a query is present. Users can adjust the confidence threshold that determines whether the model returns a grounding result or indicates that no match was found.\n\nWe trained Molmo 3 4B and 8B in two stages to develop these capabilities while preserving general visual understanding. The first stage focuses on foundational skills using images, while the second adds video and multi-image inputs. This second stage combines Molmo 2's supervised fine-tuning data, examples from the first stage, and new grounding, geometry, and embodied data, drawing on 22.32 million unique training examples.\n\nTraining a model across this range of tasks requires reliable data from many sources. But existing spatial datasets cover different capabilities and formats, while images with 3D annotations often come from narrow domains such as indoor environments or driving scenes.\n\nTo address these gaps, we built 11 new datasets using human annotation, synthetic generation, and data curation. Together, they cover everything from depth and surface orientation to spatial questions and instructions grounded in points and motions.\n\nFor three datasets – DepthPoints, NormPoints, and MultiViewPoints – we developed a way to extract reliable examples from imperfect 3D sources. We systematically propose and verify examples at the individual point level using geometric evidence, including local depth measurements, calibrated multi-view observations, and agreement between independent estimators.\n\nWe applied this approach across more than 30 source datasets spanning RGB-D, LiDAR, SLAM, stereo video, robotics, and simulation. This allows us to retain reliable annotations even when the original sources contain noisy or incomplete geometry. For example, accepted surface-normal estimates have a median angular error of just 0.79° relative to laser scans.\n\nLocal depth measurements, calibrated camera views, and agreement between independent estimators help verify labels from incomplete or noisy 3D sources.\n\nFor DoPoints, our dataset that grounds step-by-step instructions in specific locations and directions of movement (e.g., showing where to grip a toilet brush and how to move it to clean a toilet bowl), we combined model-generated instructions with human annotations. Each part mentioned in a step gets a point marking its location in the image and a motion: holding, moving in a direction across the image, pressing inward, or pulling outward. A vision-language model proposes the instructional steps, while human annotators identify the corresponding points and motions. A model then reviews the annotations, and a person resolves unclear cases.\n\nThe resulting dataset contains 24,000 object renders with 75,000 annotated points from 552 annotators, along with 23,000 task frames containing another 66,000 points. Our experiments show that human-annotated points and motions outperform those generated by a vision-language model, particularly when predicting directions of movement.\n\nDoPoints pairs step-by-step instructions with marked points and directions of movement. The figure shows the data pipeline and two annotated examples.\n\nWe also created a spatial question-answering dataset, Molmo3-SR, from parsed 3D scenes. Properties such as distance and visibility are calculated directly from scene geometry, while a language model turns those facts into questions. This ensures the answers come from the underlying geometry rather than the language model itself. We combined these examples with additional curated data to cover a broader range of spatial capabilities.\n\nSpatial question generation and data condensation. Measurements from 3D scenes, such as distance and visibility, provide the facts for questions. The examples cover perspective, state reasoning, planning, affordances, and trajectories.\n\nAnother challenge is helping Molmo 3 apply its 3D understanding to a wider variety of images and descriptions than those found in existing 3D datasets.\n\nTo do this, we developed a 2D-to-3D data augmentation method that enables Molmo 3 to learn from 2D grounding examples even in the absence of 3D annotations. We add placeholder 3D values to these examples but exclude them from the training loss, allowing the model to learn object localization from diverse 2D data and corresponding 3D properties from examples with real geometric annotations.\n\nTraining examples for segmentation and 3D",
+  "begyujtve": "2026-12-03T16:03:12.344191+00:00",
+  "prioritas": {
+    "pont": 80,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 78,
+      "hirertek": 85,
+      "egyediseg": 95,
+      "hitelesseg": 92,
+      "aktualitas": 99,
+      "kozossegi": 70
+    },
+    "elofeszures": 100,
+    "tanult": 62,
+    "indok": "Jelentős nyílt kódú vizuális nyelvi modellcsalád jelent meg 3D és térbeli megértési képességekkel. Forrás-tapasztalat: -4.",
+    "tema": "molmo 3 release",
+    "cim_hu": "Megjelent a Molmo 3: nyílt 3D térbeli megértéssel bővült a vizuális AI-modell",
+    "lead_hu": "Megérkezett a Molmo 3 nyílt súlyokkal, adatokkal és kóddal. Az új modellcsalád a 3D-s térbeli és fizikai érvelést ötvözi a korábbi kép- és videómegértési képességekkel.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-03T16:05:05+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-03T16:05:06+00:00"
+}
