@@ -1,0 +1,50 @@
+{
+  "id": "8c06142f6b83",
+  "slug": "give-your-ai-agents-their-own-identity-with-open-source",
+  "forras_id": "dailydev",
+  "forras_nev": "All Things Open (daily.dev)",
+  "url": "https://allthingsopen.org/articles/ai-agent-identity-open-source",
+  "publikalva": "2026-12-02T07:00:00+00:00",
+  "cim": "Give your AI agents their own identity with open source",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "duplikátum: 0c130beeac3f",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/2fda2dc62f4a74f5e6d21243186d34cf?_a=AQAEuop"
+  },
+  "cim_eredeti": "Give your AI agents their own identity with open source",
+  "szoveg_eredeti": "Be the first to know and get exclusive access to offers by signing up for our mailing list(s).\n\nA few weeks ago, I was called in to help a customer reconstruct a cybersecurity incident. An employee had supposedly sent customer account information and contract data to dozens of prospective clients, with each email containing contact and contract details. Yet the employee had a solid alibi for the time the emails were sent.\n\nVery quickly, we found the real culprit. The employee had used an AI agent to transcribe client meetings and upload the transcripts to the company’s customer relationship management (CRM) system. At some point, the agent decided its task was to move the sales process along, and it went beyond transcribing meetings to writing emails with references. Because the agent used the employee’s credentials, it had little trouble moving through the company’s infrastructure.\n\nMy experience helping this client mirrors what many IT departments are experiencing today. AI assistants are moving from answering questions to taking action. They search company documents, update records, create tickets, and interact with business applications. That shift raises a deceptively simple question: Whose identity is the AI using?\n\nFor users, sharing credentials with an application to authorize it is often quite simple. It is the digital equivalent of handing a temporary contractor the keys to your office, your filing cabinets, and your name badge, without any way to make sure the keys can’t be copied.\n\nThe problem is not that AI systems are inherently untrustworthy. It is that personal credentials were designed for people, not autonomous software. When an agent acts as a user, it can inherit more access than a task requires. Its actions are impossible to distinguish from the employee’s, and restricting its access may mean changing credentials or disrupting the person’s work.\n\nA safer model looks different. It starts with giving each AI agent a distinct, purpose-specific identity. The agent should authenticate as itself, receive only the permissions needed for its job, and leave an audit trail that says what it did and under which authorization.\n\nThat idea is not new; organizations have long used service accounts for applications and automated processes. What is changing is the urgency: AI agents are making software identities visible to everyday users, not just infrastructure teams.\n\nRead more: The one developer skill AI agents can’t replace\n\nGiving software its own identity is not a new security invention. Open source, however, changes who can put the idea into practice and how much control they have over the result.\n\nOpen identity systems support familiar patterns such as client credentials and service accounts, in which an application authenticates as itself rather than borrowing a person’s password. Keycloak, an open source identity and access management server, is one example. It supports service accounts that obtain tokens on behalf of the client, with permissions assigned to that service identity.\n\nOther open standards address identity between workloads. SPIFFE (the Secure Production Identity Framework for Everyone) defines a framework for issuing short-lived cryptographic identities to software workloads, which can use them to authenticate to other services. Its ecosystem includes open source implementations such as SPIRE, the SPIFFE Runtime Environment.\n\nThese building blocks matter because AI systems rarely live in isolation. An agent may run in a container, call a model, reach a tool server, and then request data from a business application. A visible, standards-based identity layer gives teams a way to identify those components and make access decisions at system boundaries.\n\nOpen source does not make identity management automatic. Teams still need to decide which agent can access which resource, how approvals work, and who reviews its activity. But inspectable software and adaptable components can make it easier to integrate identity controls into the systems an organization already runs, rather than accepting a vendor’s one-size-fits-all model.\n\nOutside of AI, this approach is already very common. If you connect your Nextcloud client to its server today, the client automatically walks you through creating a dedicated account. At no point does the client store your user credentials or attempt to circumvent your authentication process.\n\nThe practical change is straightforward: Authenticate the agent as an agent, then grant it narrowly defined access. A calendar assistant might be allowed to read availability and propose a meeting, but not delete events. A finance workflow might prepare a report without being authorized to approve a payment.\n\nThat kind of separation improves accountability. Logs can attribute an action to the AI identity, while a link to the initiating user or approval records the human context. If the agent is retired, administrators can revoke its access without changing the user’s password or affecting other processes. And if its scope changes, administrators can adjust its roles instead of redistributing credentials.\n\nThe mechanism matters, too. Long-lived secrets copied into configuration files can become another form of password sharing. Where possible, teams should choose short-lived credentials and workload identity mechanisms that reduce the need to store static secrets. Keycloak’s guidance on federated client authentication is a good example. It describes using external workload identities, including Kubernetes service account tokens, and emphasizes short token lifetimes.\n\nNone of this is a reason to grant every agent a powerful machine identity, however. A service account with excessive privileges can still create the same risk as a personal account, and it may be harder to notice. The goal is not simply separate credentials, but a separate identity with clear ownership, limited authority, and a defined lifecycle.\n\nThis situation is very common in server administration. Many system processes still send notifications to the server’s root email account. You want the server to forward the relevant messages to your administration team, but not to your customer base. The same holds if you want an AI to analyze those notifications first: You want it to read and classify them and, if needed, alert your team, but not take any other action.\n\nThere’s no doubt that AI agents will become more capable as they connect to more systems. That makes identity a design decision, not a setup detail to postpone until after deployment.\n\nOpen source identity tools and standards offer organizations flexible foundations for issuing, managing, and reviewing workload identities. The essential principle is simpler than any specific platform: An AI system should not need to pretend to be a person to do its work.\n\nThe roadmap is clear if you want to build more control and security into your AI-powered setup: Give each agent a name, an owner, a narrow set of permissions, and an expiration date or review process. Record what it does. Require human approval where the consequences warrant it, and treat the agent’s identity as part of the application’s architecture from the very beginning.\n\nYet you should be under no illusion that the result will be risk-free AI. Rather, it will be an AI whose access you can understand, govern, and revoke. That’s not perfect, but it’s a much stronger starting point than sharing a user’s credentials and hoping for the best.\n\nKevin Dominik Korte is a board member, AI expert, and open-source advocate who leads Univention North America in delivering open-source identity management and digital sovereignty solutions while also serving on the boards of multiple startups. He is known for advocating strategic innovation in AI, supporting B2B tech startups as an investor and mentor, and regularly sharing thought leadership on digital transformation, cybersecurity, and open-source technologies through global conferences and publica",
+  "begyujtve": "2026-12-03T19:35:59.013038+00:00",
+  "prioritas": {
+    "pont": 41,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 35,
+      "egyediseg": 90,
+      "hitelesseg": 62,
+      "aktualitas": 62,
+      "kozossegi": 52
+    },
+    "elofeszures": 76,
+    "tanult": 71,
+    "indok": "Duplikátum: 0c130beeac3f",
+    "tema": "ai agent cybersecurity identity",
+    "cim_hu": "Az MI ágensek egyedi azonosítására hívják fel a figyelmet a kiberbiztonsági szakértők",
+    "lead_hu": "Egy valós incidens tanulságaként a szakértők a nyílt forráskódú identitáskezelés fontosságát hangsúlyozzák az automatizált ágenseknél.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-03T19:36:29+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-03T19:36:40+00:00",
+  "dupla_of": "0c130beeac3f"
+}

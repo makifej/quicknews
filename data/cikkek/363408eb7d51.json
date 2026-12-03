@@ -1,0 +1,49 @@
+{
+  "id": "363408eb7d51",
+  "slug": "the-most-useful-thing-my-local-llm-does-happens-on-a-schedule-i-set",
+  "forras_id": "dailydev",
+  "forras_nev": "XDA Developers (daily.dev)",
+  "url": "https://www.xda-developers.com/the-most-useful-thing-my-local-llm-does-happens-on-a-schedule-i-set-once-and-forgot-about",
+  "publikalva": "2026-12-01T19:00:21+00:00",
+  "cim": "The most useful thing my local LLM does happens on a schedule I set once and forgot about",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 39 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/61267cb35fab3a79c054028f0c99391f?_a=AQAEuop"
+  },
+  "cim_eredeti": "The most useful thing my local LLM does happens on a schedule I set once and forgot about",
+  "szoveg_eredeti": "We're living in a rather strange time when agentic AI is beginning to take over the tedious parts of our workflows, and yet, it seems that it isn't fully there. Something as mundane as keeping my applications up to date still requires a surprising amount of manual intervention. Updates quietly pile up in the background, and every time I launch an application, I'm greeted with another dropdown that gets in the way of actually using it. When you're regularly testing new software and features as I do, it gets a little tiresome.\n\nMy PC had 48 updates waiting at last count, and sure, winget can install all of them in one go. The problem, however, is that it doesn't know that my AI agent relies on Git, or that my game streaming needs a controller driver that it's about to replace. All of that takes some discretion and diligence, and that's exactly the kind of job for my local Qwen model. So, I put it on a schedule and decided to stop thinking about it.\n\nI've already spent a lot of time tinkering with Hermes Agent to handle chores that I'd rather avoid on my PC. It's free, open-source, and it comes with a built-in scheduler that made it an obvious pick for tasks that need to run on time.\n\nWith Hermes Agent as the harness, I use Qwen3.6-35B-A3B in Unsloth's UD-IQ4_XS quant running on llama-server, with my RTX 4070 Ti Super doing most of the work, and part of the model offloaded to my system RAM. I gave llama-server a 128K context window, though my Hermes config caps the model at 64K, which is plenty for a list of updates. The sampler settings I use are the ones Qwen recommends for general tasks.\n\nThe job itself is a single hermes cron create command with a plain-English prompt. Hermes runs every scheduled job in a fresh session with no memory of past chats, so the prompt spells everything out, including running winget upgrade, installing the safe updates one at a time, holding back drivers of any kind, major version jumps, and the tools my local AI stack depends on, like Git, Python, and Node.js. I've scheduled it to run weekly, so it doesn't require chatting with a model to run.\n\nMany installers stop to ask for administrator permission, and when the job runs autonomously, nobody's around to approve them. To fix this, I had the Hermes gateway run with admin privileges, which lets winget install updates without stalling on a UAC prompt. Hermes then refuses to take commands from a regular terminal, so every subsequent command has to come from an admin window too. It's a sensible guardrail for an agent with admin rights.\n\nBy default, Hermes also saves each run's output to a folder in AppData, which I'd never open. So I got a free PowerShell module called BurntToast to fix that issue by putting the summary in a Windows notification instead.\n\nRather than waiting for Sunday, which I scheduled the task for, I triggered the job with hermes cron run. For this test, I capped it at five installs while still asking it to review all 48 updates.\n\nIts first terminal command failed with a \"stdin is not a tty\" error, which is a Git Bash quirk on Windows, but impressively enough, Qwen managed to work around it on its own. It took about nine minutes to review the list and get through the five updates, with Qwen generating at around 58 tokens per second and processing prompts at roughly 1,000 tokens per second.\n\nWhen the updates finished, the summary listed five updated apps, which included AdGuard Home, Antigravity, CapFrameX, CrystalDiskInfo and CrystalDiskMark, which are all the apps that I use and rely on, but never bother to update for one reason or another.\n\nQwen excluded Git, Node.js, and Ollama as protected tools, and flagged Epic Online Services, OpenRGB, ripgrep, and Teams for major version jumps, which I asked to exclude as major jumps tend to bring disruptive changes that I'd rather anticipate than be caught off-guard with.\n\nIt also held back the ViGEm Bus Driver (that my Sunshine server relies on), which was an easy call with \"Driver\" right there in its name. The model itself doesn't seem to have context surrounding the apps and tends to follow basic prompt adherence principles, since I noticed it tried to install Corsair iCUE, which can install its own audio driver, as if it were any other app. That install, however, failed, and to Qwen's credit, it said so in the summary as asked. The remaining 34 stayed untouched because of the five-install cap I set for this test, and Qwen marked most of them safe for a full run.\n\nNow, I'm well aware of the fact that giving a local model admin rights, with Hermes Agent as the harness, might raise some eyebrows. That, however, only worries me if someone else can steer it, or if it can do something drastic by mistake. Nothing outside my PC can reach the agent, it reads nothing from the web or my inbox, and so nobody can steer it.\n\nAs for catastrophic mistakes, its prompt limits it to running winget upgrades through my hold-back rules, and Hermes' built-in safeguards refuse such commands outright. As such, in this instance, the worst realistic outcome here is an update I didn't want, which the notification would flag anyway.\n\nThat being said, this exclusively holds for my setup and my instance of Hermes Agent. I can imagine several actions, like connecting a chat app, feeding the job web content, or loosening Hermes' defaults that would change the risk profile. For my setup though, it's a trade I'd rather take than chase app updates again.",
+  "begyujtve": "2026-12-03T19:35:59.013722+00:00",
+  "prioritas": {
+    "pont": 39,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 20,
+      "egyediseg": 90,
+      "hitelesseg": 62,
+      "aktualitas": 46,
+      "kozossegi": 31
+    },
+    "elofeszures": 73,
+    "tanult": 33,
+    "indok": "Személyes véleménycikk és blogbejegyzés a helyi nyelvi modellek automatizálási lehetőségeiről.",
+    "tema": "local llm automation blog",
+    "cim_hu": "Személyes tapasztalatok a helyben futtatott nyelvi modellek automatizációjáról",
+    "lead_hu": "Egy technológiai újságíró arról számolt be, hogyan használja a helyi nyelvi modelleket a mindennapi munkafolyamatok automatizálására.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-03T19:36:29+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-03T19:36:30+00:00"
+}

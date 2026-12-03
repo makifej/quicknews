@@ -1,0 +1,49 @@
+{
+  "id": "918bcdf3ebad",
+  "slug": "boldcreate-from-backlog-to-pull-request-with-ai-agents",
+  "forras_id": "dailydev",
+  "forras_nev": "Syncfusion (daily.dev)",
+  "url": "https://www.syncfusion.com/blogs/post/introducing-boldcreate-ai-development-platform",
+  "publikalva": "2026-12-01T15:30:00+00:00",
+  "cim": "BoldCreate: From Backlog to Pull Request with AI Agents",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 38 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/f6a155a743d2215c17596c8df413aba1?_a=AQAEuop"
+  },
+  "cim_eredeti": "BoldCreate: From Backlog to Pull Request with AI Agents",
+  "szoveg_eredeti": "AI coding agents can generate code, fix bugs, and write tests. But completing a development task often involves more than generating code. Developers also need to understand existing projects, access local resources, run commands, verify changes, and review implementations before merging them.\n\nHandling these tasks across separate tools can interrupt development workflows. Delegating work also requires a way to monitor what the agent changes and retain control over the final decisions.\n\nBoldCreate is built for zero-backlog engineering. Import approved work items from Azure DevOps, or start tasks from Jira and Linear through webhooks, with native Jira and Linear support coming soon. Each task ends in a pull request that your team reviews and merges. You can run tasks in isolated cloud environments with the Cloud Agent, on your own computer with the Desktop App, or from your terminal and pipelines with the CLI.\n\nBoldCreate also integrates with Syncfusion Essential Studio through framework-specific plugins and Agent Skills. These provide AI agents with component-specific guidance to help build applications using Syncfusion components and documented implementation patterns.\n\nIn this blog, we’ll explore the different BoldCreate experiences, how to build applications with Syncfusion components, and how to automate development tasks while keeping code review and merge decisions with your team.\n\nAlready using Code Studio? Sign in to BoldCreate with your existing account: your subscription, purchased credits, organization setup, and project instructions carry over. The Code Studio IDE is retired; use the BoldCreate Desktop App for local work, or the CLI and Cloud Agent for terminal and cloud workflows. See the Code Studio to BoldCreate migration guide for details.\n\nDevelopment tasks don’t always happen in the same environment. Some require access to local files, databases, or applications running on localhost. Others are better suited to terminal commands, scripts, CI pipelines, or independent cloud execution.\n\nBoldCreate gives you different ways to run a task, based on where the work needs to happen. Every task ends the same way, in a pull request your team reviews.\n\nEach experience supports a different part of the development workflow. Let’s look at how they work.\n\nSome development tasks don’t need access to your local machine. You may want to delegate an issue, implement a feature, or investigate a problem while continuing to work on something else.\n\nThe BoldCreate Cloud Agent lets you hand off development tasks to isolated cloud environments. The agent writes a spec for your approval, then builds and tests the change in its own sandbox. It can continue working after you step away from your computer.\n\nIt supports repositories hosted on GitHub, GitLab, and Gitea.\n\nAfter the agent completes a task, you can inspect the modified files and verification results. When the changes are ready, use the Create pull request button or ask the agent to open a pull request.\n\nThe pull request description summarizes the changes and the tests or checks performed by the agent. If the implementation needs further work, you can provide additional instructions and ask the agent to continue.\n\nThis workflow lets developers delegate implementation tasks while retaining visibility into the resulting code changes.\n\nBoldCreate Projects give your cloud tasks one shared setup: environment, repositories and base branches, instructions, plugins, files, and project memory. For each task, the agent works with you to write a spec and a step-by-step checklist. It starts building only after someone on the project approves the spec, then ticks off steps and opens the pull request.\n\nSome development tasks depend on resources that aren’t available in a remote environment. For example, you might need to reproduce an issue using a local database, inspect uncommitted code changes, access an application running on localhost, or work with a service available only through a VPN.\n\nThe BoldCreate Desktop App lets developers work with this local project context while choosing how much control the AI agent has over its actions.\n\nWhen a task is better suited to a remote environment, you can continue the work using the Cloud Agent instead of keeping it tied to your local machine.\n\nThis makes the Desktop App useful for tasks that require access to local development resources while allowing developers to control how the agent interacts with their projects.\n\nProjects are also available in the Desktop App through the Cloud Agent. You can open the projects you have access to, create tasks, approve specs, and follow their sessions, with the same experience as on the web. Project tasks always run in a cloud sandbox.\n\nDevelopers regularly use the terminal to build applications, run tests, investigate errors, and maintain projects. Moving between a terminal and a separate AI tool can add unnecessary steps to these workflows.\n\nBoldCreate CLI brings AI agents directly into the terminal, allowing developers to explore codebases, implement changes, fix issues, and run tests through command-line interactions.\n\nFor example, you can use an interactive session to investigate a build failure, make the required changes, and run tests. For a repeatable task, print mode lets you send a request from a script without maintaining an interactive conversation.\n\nBy bringing these capabilities into the terminal, BoldCreate CLI helps developers incorporate AI assistance into their existing command-line workflows.\n\nAI coding agents can generate application code, but the generated implementation still needs to use the correct components, APIs, properties, and configuration for the development framework.\n\nBoldCreate supports AI-assisted development with Syncfusion Essential Studio components through framework-specific plugins and Agent Skills.\n\nInstall the Syncfusion plugin for your project’s framework to provide BoldCreate agents with component-specific guidance. These Agent Skills cover component setup, imports, APIs, properties, and recommended implementation patterns. This helps agents generate code that follows Syncfusion’s documented component usage.\n\nConsider a scenario where you need to build an orders dashboard in an existing React application.\n\nAfter installing the Syncfusion React UI Components plugin, you can give BoldCreate a prompt describing the required interface and functionality.\n\nThis prompt provides the agent with several implementation requirements:\n\nProviding these details gives the agent clearer implementation requirements. You can also review the generated code and test results before deciding whether to accept the changes.\n\nBoldCreate plugins package and distribute capabilities such as skills, agents, rules, and MCP tools.\n\nSyncfusion provides framework-specific plugin options for developers building applications with different technologies, including:\n\nThese plugins provide framework-specific guidance that helps AI agents work with Syncfusion components. Their Agent Skills cover component setup, API usage, properties, and implementation patterns.\n\nBy installing the plugin that matches your project, you can provide the agent with relevant Syncfusion development guidance instead of relying only on a general coding prompt.\n\nAgent Skills provide reusable guidance for working with Syncfusion components. However, some development tasks involve less common features or require specific API details from the latest documentation.\n\nFor these scenarios, you can connect the Syncfusion Model Context Protocol (MCP) server for your framework, where available.\n\nThe MCP server allows an AI agent to retrieve relevant Syncfusion documentation while working on a task. This provides additional documentation context when the agent needs information beyond the guidance available through Agent Skills.\n\nMCP is optional and isn’t required to use Agent Skills. It provides an additional way to retrieve documentation information.\n\nConnecting",
+  "begyujtve": "2026-12-03T19:35:59.013279+00:00",
+  "prioritas": {
+    "pont": 38,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 30,
+      "egyediseg": 90,
+      "hitelesseg": 68,
+      "aktualitas": 43,
+      "kozossegi": 42
+    },
+    "elofeszures": 63,
+    "tanult": 52,
+    "indok": "Egy konkrét szoftverfejlesztői eszköz termékbemutatója és marketing anyaga. Forrás-tapasztalat: -8.",
+    "tema": "boldcreate ai coding agents",
+    "cim_hu": "A BoldCreate az MI ágensekkel segíti a fejlesztési folyamatok automatizálását",
+    "lead_hu": "A Syncfusion bemutatta a BoldCreate eszközt, amely a teljes szoftverfejlesztési ciklust igyekszik lefedni mesterséges intelligenciával.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-03T19:36:29+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-03T19:36:40+00:00"
+}

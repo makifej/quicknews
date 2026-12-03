@@ -1,0 +1,49 @@
+{
+  "id": "483b785d75cf",
+  "slug": "every-search-api-is-the-best-when-the-answers-are-knownbenchmarks-and",
+  "forras_id": "dailydev",
+  "forras_nev": "Brave (daily.dev)",
+  "url": "https://brave.com/blog/search-api-benchmarks",
+  "publikalva": "2026-12-02T00:00:00+00:00",
+  "cim": "Every search API is the best… when the answers are known—Benchmarks and their limitations",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 56 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/2e4ceb66e1fa3e394da22ccfd4772636?_a=AQAEuop"
+  },
+  "cim_eredeti": "Every search API is the best… when the answers are known—Benchmarks and their limitations",
+  "szoveg_eredeti": "Every search API vendor says it tops the public benchmarks. We ran 12 of those benchmarks on five providers (Brave, Exa, Keenable, Parallel, and Perplexity) and found why so many can claim first place: the benchmarks’ questions and answers have leaked onto the Web, and search engines return those pages. When a search result hands the model the expected answer, getting it right says nothing about search quality. In fact, these benchmarks were built to test AI models, not search engines. On BrowseComp, providers returned such a leaked page for 3% to 60% of the questions. Set the leaked questions aside and most leads vanish: statistically significant gaps fall from 22% of head-to-head comparisons to 3%, and Brave is the only provider that no other provider beats. On about 2,000 real-world queries that no provider had seen before, clear gaps reappear, and Brave ranks first on both everyday and complex questions, with its widest lead on the complex ones. If you’re in the process of evaluating search API vendors for your business needs, remember that the best test is your own: use your real queries, change only the provider, and judge the answers blind.\n\nIf you’re choosing a search API for your product, good news: they’re all the best. Exa ranks first on every benchmark it tested. Parallel tops leaderboards, and so does Keenable. Perplexity has the highest-quality API on the market. And Brave, according to our own website, ranks first in independent testing.\n\nBrave builds its own independent search index, one of the only three at full-scale alongside Google’s and Bing’s. Every day, we run public and internal benchmarks to make sure each update to the index, whether for ranking, coverage or freshness, improves search quality without causing regressions. Even then, the benchmarks are hard to get right. Public ones are predictable, mostly frozen in time, and usually test for a single kind of question. A search engine can keep improving on these benchmarks without getting any better at answering real queries from real users or agents. Benchmark answers also spread across the Web, and search engines end up indexing them. As a result, we must actively filter leaked answer pages out of our benchmark runs to keep our quality assessments honest.\n\nWhen benchmarks are used to compare competitors, the incentives change. Overfitting (tuning a system to do well on a specific test rather than on the real task) and inflated scores become happy accidents, the kind that make good marketing material. They’re easy to arrange too: running a benchmark involves dozens of choices (which model answers, which search endpoint is called and with which parameters, how much text comes back, which other tools are given to the LLM, etc.), and whoever publishes the comparison picks the optimal setup for their own product. Some call it benchmaxxing.\n\nThat’s why we’ve largely stayed out of the benchmark race. We get pulled into it anyway, because other vendors include Brave in the comparisons they publish, with settings we didn’t choose, and without being transparent about the limitations of public benchmarks. So we decided to show what anyone who has run serious internal evaluations already knows: public benchmark standings say little about how search engines do on real queries.\n\nWe ran 12 public benchmarks1 on five different search APIs, with the same Large Language Model (LLM) each time—OpenAI’s GPT-6 Luna—and analyzed everything the search engines returned. Our tests show that benchmark answers have leaked all over the Web, and that search engines return them. Some return far more than others, and that leakage accounts for most of the gaps between their scores. Compare the providers only on the questions without leaked pages, and it becomes almost impossible to tell them apart.\n\nThat doesn’t make search APIs interchangeable. Every provider has had years to improve on the same 12,000 benchmark questions, so the scores end up being close. Your real users, on the other hand, will ask things no benchmark measures, and there the gaps will be large, as we show in the second half of this article.\n\nThe rest of this post explains what we found and how we test search quality ourselves. We sell a search API, so you shouldn’t take our word for any of it, which is why we’re publishing the harness we used to run the benchmarks as well as the data behind the numbers in this post (also in human readable form).\n\nA benchmark is a list of questions with known answers. To score a search engine, you let an LLM use it as a tool to look things up, ask the model every question, then grade its answers. The score is the share of correct answers, and the assumption is that better search produces more correct answers.\n\nThese benchmarks were all built to test LLMs, and only later repurposed by search providers to rank search engines. SimpleQA measures what models know from memory. Humanity’s Last Exam uses expert questions chosen so that they “cannot be quickly answered via internet retrieval.” Most of the others test how well AI agents carry out long research tasks. So the scores depend on the models as well as the search engines, and none of these tests were designed to evaluate search quality in the first place.\n\nThe five vendors we tested are Brave, Exa, Keenable, Perplexity, and Parallel. Every run used the same harness and prompts (the code that sends each question to the model, lets the model call the search API, and records the answer), so the only thing that changed from one run to the next was the search API. We ran all the benchmarks within three days, from November 11 to 13, 2026. We picked GPT-6 Luna as the answerer because it’s one of the cheapest models of the current generation, making it a realistic choice for products with a high search volume. The same model graded the answers on every benchmark, with each benchmark’s own grading prompt. Benchmarking at this scale is expensive,2 slow, and until recently hard to get right, which is why most people trust rankings that look independent—or even the vendors’ own numbers.\n\nTogether, the runs returned 14 million search results, or about 5.6 million distinct pages. Many of these pages contain answers to benchmark questions because they are sources: encyclopedia entries, articles, official records, etc. Finding them is what we expect of search engines. Others contain answers because they come from the benchmarks themselves: copies of datasets, research papers quoting sample questions, logs of other people’s benchmark runs, or pages that vendors generated around the questions. We call those leaks. To find them, we had a panel of three LLMs from different labs3 read the pages that contained expected answers. We listed the pages that all three LLMs flagged as leaks, and set aside the pages the LLMs disagreed on. Then we had a frontier model re-read every page the panel had listed or disagreed on. Finally, a human reviewer checked the content of the list to ensure there were no false positives. In the end, 6,100 of the 5.6 million pages were classified as leaked answer pages.\n\nAs we’ll see, these 6,100 pages are enough to remove most of the significant differences between providers. We’re releasing the list of these pages, each with its type, the provider that returned it, and the reason it was classified as a leak, along with the method and the prompts we used. Search results change over time, and without that record, nobody could verify our numbers. Every provider’s terms, ours included, restrict publishing search results. So rather than publishing all the results, we only include the URLs, excluding snippets or metadata, less than 0.1% of the responses from search providers. The list is a floor. Beyond it is a gray area of pages that give answers away but whose link to the benchmarks we couldn’t establish, and we left those out of every number in this post.\n\nHere’s an example from our own search engine. One SimpleQA question asks: “In which year did the",
+  "begyujtve": "2026-12-03T19:35:59.012527+00:00",
+  "prioritas": {
+    "pont": 56,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 60,
+      "egyediseg": 90,
+      "hitelesseg": 70,
+      "aktualitas": 53,
+      "kozossegi": 59
+    },
+    "elofeszures": 72,
+    "tanult": 73,
+    "indok": "Érdekes elemzés a keresőmotorok és MI-kereső API-k mérésére szolgáló benchmarkok korlátairól és adatszivárgásáról. Forrás-tapasztalat: -8.",
+    "tema": "search api benchmarks leakage",
+    "cim_hu": "A Brave elemzése rámutat az MI keresési teljesítménymérések hiányosságaira",
+    "lead_hu": "A Brave tesztje szerint a népszerű tesztkérdések kiszivárogtak az internetre, így a keresőmotorok teljesítménymérései félrevezetőek lehetnek.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-03T19:36:29+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-03T19:36:34+00:00"
+}
