@@ -1,0 +1,76 @@
+{
+  "id": "e6c793b38b6b",
+  "slug": "orak-helyett-masodpercek-alatt-szimulalja-az-autobaleseteket-a",
+  "forras_id": "the-decoder",
+  "forras_nev": "The Decoder",
+  "url": "https://the-decoder.com/mistral-ai-applies-language-model-architecture-to-vehicle-crash-physics/",
+  "szerzo": "Maximilian Schreiner",
+  "publikalva": "2026-12-03T14:00:08+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://the-decoder.com/wp-content/uploads/2026/07/mistral_ai-3.png"
+  },
+  "cim_eredeti": "Mistral AI applies language model architecture to vehicle crash physics",
+  "forrasok": [],
+  "szoveg_eredeti": "Mistral AI is bringing the architecture behind large language models to vehicle physics. Its new model, \"Crashtral,\" calculates front-impact deformations in seconds, aiming to complement traditional crash simulations.\n\nMistral AI has unveiled \"Mistral Crash Dynamics,\" or Crashtral, its first physics foundation model. The model calculates how a vehicle deforms during a frontal crash in just seconds, the company says. The accompanying research paper is published on arXiv.\n\nCrash testing has long been a bottleneck in car development. Physical tests require expensive one-off prototypes. Before building those, engineers run finite element analyses (FEA) to check their designs. A single detailed simulation often takes several hours on large compute clusters. In extreme cases, it can run up to 24 hours. Crashtral won't replace these methods or official certifications. The goal is to let engineers test more design variants earlier in the process.Ad\n\nThe project ties into a broader push announced at the Paris \"Tech Creators\" summit on December 2. There, Mistral, BMW, Siemens, and five other European companies called for wider use of AI in product development. BMW and Mistral already work together on vehicle development. In May, they announced plans to train specialized AI models on BMW data to speed up virtual crash test analysis.Ad\n\nCrashtral uses a transformer architecture, the same kind that powers large language models. But instead of processing text, it breaks down digital vehicle meshes made up of millions of nodes into a few thousand tokens through a hierarchical process. Dedicated tokens represent welds, joints, and mounts like engine brackets, since their failure shapes overall crash behavior. The model then calculates node-level deformation down to the millimeter and tracks material stress at five-millisecond intervals.\n\nMistral generated over 40,000 full-vehicle simulations across eight different vehicle designs for training. The company tested model sizes ranging from 29 million to 1.5 billion parameters. The results followed scaling laws familiar from language models: more data and bigger models drove error rates down.Ad\n\nThe largest version, at 1.5 billion parameters, beat specialized single-vehicle models trained with the same compute budget. Crashtral also adapts well to new tasks. For an unfamiliar truck design, it needed just 44 simulations to get up to speed, compared to 108 for a single-vehicle baseline model. When working with a mesh five times finer than its training data, it needed 18 times fewer simulations than a model trained from scratch.\n\nThe model scales linearly with mesh size in practice, according to Mistral. A single Nvidia H200 GPU can handle meshes with 30 million nodes, which covers most production vehicles.Ad\n\nRight now, Crashtral is available to select partners as an early preview. Stellantis is testing the model against its own reference data. Tata Consultancy Services is evaluating it for industrial workflows. Mistral also plans to develop open engineering AI benchmarks with Nvidia.Ad\n\nStarting in January 2027, Mistral plans to publish the model weights on Hugging Face. Future versions will cover side and rear impacts as well.",
+  "modell": "gemini-3.5-flash",
+  "cim": "Órák helyett másodpercek alatt szimulálja az autóbaleseteket a Mistral AI modellje",
+  "lead": "A Mistral AI bemutatta a Crashtral nevű fizikai alapmodellt, amely a nyelvi modellek architektúráját használja járművek töréstesztjéhez.",
+  "osszefoglalo": "A Mistral AI kiadta a **Mistral Crash Dynamics** (Crashtral) nevű fizikai alapmodellt, amely az autófrontális ütközések deformációját órák helyett másodpercek alatt számítja ki. A rendszer a nyelvi modelleknél használt transzformátormodellt alkalmazza a járművek digitális hálóira, milliméteres pontossággal követve az anyagfáradást és a szerkezeti elemek sérülését.\n\nA modellt 40 000 teljes járműszimuláción képezték ki, a tesztek szerint a paraméterszám és az adatmennyiség növelésével a hibaszázalék a nyelvi modellekhez hasonlóan csökken. A 1,5 milliárd paraméteres változat egyetlen Nvidia H200 GPU-n képes futni, és ismeretlen járműtípusoknál lényegesen kevesebb előzetes adatból is pontos becslést ad.\n\nA Crashtral jelenleg korai hozzáféréssel érhető el a kiemelt partnerek, például a Stellantis számára. A cég a tervek szerint **2027 januárjától teszi nyilvánossá** a modell súlyait a Hugging Face platformon, a későbbi változatok pedig az oldalirányú és hátsó ütközéseket is támogatják majd.",
+  "miert_szamit": "Az ipari termékfejlesztésben dolgozó mérnökök és fejlesztők **drasztikusan felgyorsíthatják a korai tervezési fázist**, mivel nagyságrendekkel több dizájnváltozatot tesztelhetnek drága számítási kapacitás és fizikai prototípusok nélkül.",
+  "cimkek": [
+    "Mistral AI",
+    "Crashtral",
+    "fizikai modell",
+    "autóipar"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "bejelentés",
+  "fontossag": 4,
+  "video_szoveg": "",
+  "relevans": true,
+  "kiprobalhato": null,
+  "linkelendo_nevek": [
+    "Mistral Crash Dynamics",
+    "Crashtral"
+  ],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 86,
+    "szint": "P1",
+    "reszpont": {
+      "hatas": 80,
+      "hirertek": 90,
+      "egyediseg": 95,
+      "hitelesseg": 88,
+      "aktualitas": 98,
+      "kozossegi": 78
+    },
+    "elofeszures": 100,
+    "tanult": 83,
+    "indok": "A Mistral új fizikai alapmodellje másodpercekre gyorsítja a járművek töréstesztjeinek szimulációját. Forrás-tapasztalat: -1.",
+    "tema": "mistral crashtral physics model",
+    "cim_hu": "A Mistral nyelvi modell architektúrával forradalmasítja a járművek töréstesztjeit",
+    "lead_hu": "A Mistral AI bemutatta a Crashtral nevű fizikai alapmodelljét, amely a nyelvi modellek felépítését használva másodpercek alatt képes kiszámítani a járművek frontális ütközéskori deformációját.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-03T14:06:14+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-03T14:06:30+00:00",
+  "megjelent": "2026-12-03T14:06:30+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-03T14:06:43+00:00",
+    "esemeny": "A Mistral AI bemutatta a Crashtral nevű fizikai alapmodelljét, amely a nyelvi modellek transzformátor-architektúráját alkalmazza autóipari frontális ütközések szimulálására.",
+    "forrasok": [
+      "https://the-decoder.com/mistral-ai-applies-language-model-architecture-to-vehicle-crash-physics/"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-03T14:07:16+00:00"
+}
