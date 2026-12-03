@@ -1,0 +1,49 @@
+{
+  "id": "265a605c6901",
+  "slug": "an-analysis-of-the-nsa-s-advisory-256-bit-elliptic-curves-are-likely",
+  "forras_id": "techmeme",
+  "forras_nev": "Filippo Valsorda",
+  "url": "https://words.filippo.io/nsa-advisory/",
+  "publikalva": "2026-12-03T08:55:03+00:00",
+  "cim": "An analysis of the NSA's advisory: 256-bit elliptic curves are likely broken, RSA and P-384 are a stopgap, and organizations must prioritize moving to PQC (Filippo Valsorda)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://assets.buttondown.email/images/9de91808-1162-407e-a3c4-4f5c21180e7d.jpeg?w=960&fit=max"
+  },
+  "cim_eredeti": "An analysis of the NSA's advisory: 256-bit elliptic curves are likely broken, RSA and P-384 are a stopgap, and organizations must prioritize moving to PQC (Filippo Valsorda)",
+  "szoveg_eredeti": "The NSA has just published an advisory recommending an “immediate transition to post-quantum cryptography.”\n\nFrustratingly, the implications are somewhat hard to interpret, especially without background on what the NSA’s standing recommendations are.\n\nIn this (hastily drafted, sorry) post I will try to help decipher them, because the message is pretty clear reading between the lines, and it is important and urgent. The audience is mostly other cryptography engineers or security practitioners. For everyone else: as usual, make sure you can update things.\n\nBelow, I will quote from the NSA press release, the ONCD, NSA, and CISA joint statement, and the NSA advisory.\n\nNSA advises National Security Systems (NSS) owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC).\n\nOrganizations must prioritize the transition to PQC before outdated systems can be exploited.\n\nThis is the top-level bit: move to PQC, now, much faster than you planned.\n\nWhen the NSA says PQC, they mean ML-DSA and ML-KEM. Their CNSA 2.0 guidelines allow only ML-KEM and ML-DSA as general-purpose algorithms.\n\nCNSA 2.0 specifically requires the largest parameters, ML-DSA-87 and ML-KEM-1024, but that’s because it uniformly targets the 256-bit security level. I notice that their top-level message is “PQC,” not “CNSA 2.0.” In fact, they relegate\n\nWhen noting PQC throughout, CNSA 2.0 is the guidance specific for NSS.\n\nto a footnote. I take this to suggest there is no new concern about either ML-DSA or ML-KEM.\n\n(It is unfortunate that just yesterday we got a result about lattices, but that result is completely theoretical and should not have gotten as much attention as it did. If anything, it should give us confidence that the labs are looking at ML-DSA and ML-KEM, and this is the best they found.)\n\nAdversaries are already collecting encrypted information to decrypt once the capabilities become available.\n\nThis is a good warning about harvest-now-decrypt-later. Your priority should be getting to PQ confidentiality, but PQ auth also went from a later thing to a now thing.\n\nAgain, you should already be on post-quantum key exchange (ML-KEM) everywhere, but if you aren’t, start there. Non-PQ connections (by and large secured by P-256 and X25519) might be retroactively compromised much sooner than anticipated.\n\nFrontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use. This threat, alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information.\n\nThe news is specifically something disclosed by AI companies. This, to me, says this is a classical attack, because no quantum algorithm would “present a significant threat to cryptographic systems” without also a big progress in CRQC development, which is not mentioned anywhere.\n\nRecord which algorithms each system uses for key establishment, signatures, and certificates, particularly checking for algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography).\n\nThis is the most telling bit. It’s a list of bad things you need to inventory across key exchange and authentication.\n\nThey are explicitly calling out the P-256 elliptic curve (by exclusion), and Ed25519 (which is the only EdDSA in the NIST specifications). This implicates X25519/Curve25519/Ed25519 along with P-256.\n\n“DSA” and “deprecated Diffie-Hellman groups” mean finite field DSA and DH, which you already should not be doing and that are essentially gone from the TLS, WebPKI, and SSH ecosystems.\n\n“Pairing-based cryptography” is preponderantly done over curves with ~256-bit prime subgroup order, so it’s another hint we lost 256-bit ECC specifically. (Don’t be confused by BLS12-381’s name, its group order is 255 bits.)\n\nIf needing a hybrid key exchange, configure according to IETF RFC 10024 specifications.\n\nThe NSA wants you to move to PQC in such a rush that it’s saying explicitly, against all its previous recommendations, that you can use the X25519MLKEM768 hybrid key exchange since it’s the most widely available solution.\n\n(I think this is commendable policy, it lends credence to their previous anti-hybrid position being a simplicity expedient, and should probably lead to some retrospective about a lot of FUD from certain parties, but we don’t have time for that today.)\n\nVerify the use of RSA 3K³ or P-384 as the base size for roots when updating infrastructure.\n\n³ 2K may be required for legacy support in certain instances.\n\nThe NSA knows updating PKIs to ML-DSA will not always be possible in a couple of weeks. (We’re working on it, but it’s nowhere near as available as X25519MLKEM768.) So it’s telling us what the stopgaps are: P-384 and RSA.\n\nYou should not delay the rollout of PQC, and if you can go to ML-DSA you should go to ML-DSA, but if that’s not an option, go to RSA 3072 or P-384, or if that’s not an option go to RSA 2048.\n\nAgain, this is a “get off 256-bit elliptic curves” advisory.\n\nOur current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography.\n\nThis is from a different press release, one that I think is not meant for “us” but for the general public. They are saying there is no need to panic buy ammo (correct), and one could interpret immediate and widespread as “the attack is barely practical, so it will take some time and few organizations have the money to run it.” That is, the threat might be immediate but not widespread (because it requires a lot of resources at the moment) but might become widespread in the future (if the attack improves).\n\nEverywhere I have the authority/responsibility, I am discussing how to\n\nI regret not having enough time to do a full “what should you do” post, maybe in the coming days. In short: get your TLS connections to X25519MLKEM768, get your private PKI to ML-DSA (or RSA 3072/P-384 if you really can’t do it), get ready to rotate your WebPKI certificates and update your TLS/ACME stack, update OpenSSH to 10.6 and rotate to ssh-mldsa44-ed25519 keys.",
+  "begyujtve": "2026-12-03T09:00:38.597558+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 65,
+      "hirertek": 70,
+      "egyediseg": 40,
+      "hitelesseg": 86,
+      "aktualitas": 98,
+      "kozossegi": 33
+    },
+    "elofeszures": 81,
+    "tanult": 14,
+    "indok": "Bár a posztkvantum kriptográfia és kiberbiztonság fontos téma, ez a tétel kifejezetten információbiztonsági elemzés, nem AI-hír.",
+    "tema": "nsa post quantum cryptography advisory",
+    "cim_hu": "Az NSA figyelmeztetése szerint a 256 bites eliptikus görbék feltörhetők, azonnali átállás kell posztkvantum titkosításra",
+    "lead_hu": "Az NSA új útmutatóban javasolja az azonnali átállást a posztkvantum kriptográfiára. Szakértők szerint a 256 bites eliptikus görbék már nem biztonságosak, így sürgős lépésekre van szükség.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-03T09:00:49+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-03T09:00:50+00:00"
+}
