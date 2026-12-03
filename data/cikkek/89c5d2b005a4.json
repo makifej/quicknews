@@ -1,0 +1,78 @@
+{
+  "id": "89c5d2b005a4",
+  "slug": "a-tether-kiadta-a-visionpsy2-latasalapu-ai-modelleket-mobilokhoz",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+  "szerzo": null,
+  "publikalva": "2026-12-03T05:01:31+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/651ed3351719ac0cec1e8991/SVoG1rAQtaQMihUK_P5RG.gif"
+  },
+  "cim_eredeti": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+  "forrasok": [],
+  "szoveg_eredeti": "Today, Tether AI Research is proud to announce VisionPsy2, the next generation of our lightweight, on-device multimodal model family.\n\nUntil now, running vision-language models on edge devices meant choosing between poor quality or poor performance. Small models struggle with basic tasks and even 2B–4B parameter models overheat mobile chips, drain battery life, and introduce unacceptable multi-second response delays. VisionPsy2 solves these problems.\n\nVisionPsy2 introduces two state-of-the-art models engineered specifically for edge execution: our flagship VisionPsy2-850M and our newly compressed, ultra-compact VisionPsy2-490M. Built upon an extensively enhanced post-training and failure-analysis pipeline, coupled with principled geometric depth and vocabulary pruning, these models set a new standard for intelligence per parameter.\n\nWe will take appropriate actions in response to notice of copyright infringement. If you believe your work has been used or copied in a manner that infringes upon your intellectual property rights, please email data-apps@tether.io identifying and describing both the copyrighted work and alleged infringing content to file a notice of infringement.\n\nBuilding on VisionPsy2, Tether Data, S.A. de C.V. (“Tether AI Research”, “we”, “our”) is working toward a basic principle: visual intelligence should live where the images are, right on the user’s own device.\n\nCamera feeds, screenshots, documents and IDs represent some of our most sensitive data. VisionPsy2 shows that a sub-1B model can process this information locally, without sending a single image to the cloud. We view VisionPsy as the perception layer of local AI:\n\nFigure 1: Model size vs. overall score across 26 vision-language benchmarks. VisionPsy2 establishes an aggressive new Pareto frontier, expanding the green shaded envelope over prior architectures up to 4B.\n\nFigure 2: Average score over 26 multimodal benchmarks. Every larger model shown scores below VisionPsy2-850M.\n\nTo provide a granular, rigorous evaluation of real-world multimodal capabilities, we structured our expanded evaluation suite into four core domains spanning 26 standardized benchmarks: (1) Document Understanding & OCR, (2) Visual Perception, (3) Reasoning & Knowledge, and (4) Instruction Following & Reliability. All benchmarks are evaluated identically using our unified VLMEvalKit pipeline with Qwen3.6-27B serving as the judge for open-ended questions.\n\nTable 1: Normalized capability scores (0–100 scale) across core domains. VisionPsy2-850M even outperforms Qwen3.5-2B, the larger 2B tier of the base model family we post-trained in Document Understanding & OCR, Visual Perception, and Instruction Following & Reliability. MME Perception and MME Cognition are averaged into a single MME score when computing the overall average\n\nFor the exhaustive, benchmark-by-benchmark breakdown across all 26 public benchmarks, see our model cards at qvac/VisionPsy2-850M and qvac/VisionPsy2-490M.\n\nFigure 3: Performance breakdown for the ultra-compact VisionPsy2-490M against the ~0.45B–0.5B edge cohort.\n\nA rigorous inspection of our 26-benchmark evaluation suite reveals several distinct technical advantages that explain why VisionPsy2 performs so effectively relative to its parameter scale:\n\nSmall models historically crumble when presented with dense document scans, complex receipts, technical charts, and arbitrary infographics. VisionPsy2-850M scores a remarkable 77.78 capability average in Document Understanding & OCR, outscoring every model below 4B parameters. Key results include:\n\n· DocVQA (95.55%): DocVQA reaches 95.55% accuracy, nearly matching Qwen3.5-2B (95.83%) and beating InternVL3.5-2B (91.94%).\n\n· ChartQA (81.20%): ChartQA scores 81.20%, surpassing Qwen3.5-2B (79.84%), MiniCPM-V-4.7 (75.88%), and InternVL3.5-1B (79.00%).\n\n· OmniDocBench (70.80%): On OmniDocBench, a grueling full-page layout and table extraction test, VisionPsy2-850M scores 70.80%, outstripping Qwen3.5-2B (66.20%), InternVL3.5-4B (67.50%), and AndesVL-4B (62.00%).\n\n· OCRBench (87.50%): OCRBench reaches 87.50% (and OCRBench_v2 scores 49.43%), establishing reliable reading of low-contrast, rotated, and skewed text.\n\nVisual reasoning requires integrating external world knowledge with tight spatial and diagrammatic grounding. VisionPsy2-850M registers an unprecedented 63.55 capability score in Reasoning & Knowledge, dramatically outpacing its 0.8B–1B peers:\n\n· ScienceQA (88.89%): Reaches 88.89% on ScienceQA, demolishing Qwen3.5-0.8B (73.38%), InternVL3.5-1B (83.74%), and FastVLM-0.5B (84.68%).\n\n· MathVista (68.70%): Scores 68.70% on MathVista, outpacing 2B+ models including LFM2.5-VL-3B (67.50%), InternVL3.5-2B (63.20%), and Ministral-3-3B (62.10%).\n\n· AI2D Diagram Reasoning (79.27%): Reaches 79.27% on AI2D science diagram reasoning, exceeding Qwen3.5-0.8B (66.71%) by +12.56 points.\n\nCompact VLMs frequently hallucinate object presence or misidentify subtle spatial relations. In Visual Perception (67.49 average), VisionPsy2-850M leads Qwen3.5-2B (66.33), MiniCPM-V-4.7-1B (65.03), and InternVL3.5-1B (55.8):\n\n· MME Benchmark: Achieves 79.69 on MME Perception and 89.20 on MME Cognition, outscoring Qwen3.5-2B (77.99 / 67.59), Qwen3.5-0.8B (66.91 / 60.09), and InternVL3.5-1B (68.61 / 64.87) across both dimensions.\n\n· RealWorldQA (70.98%): RealWorldQA reaches 70.98%, confirming robust scene understanding in dynamic real-world environments.\n\n· POPE (88.07 F1): High POPE score (88.07 F1) confirms extreme resistance to object hallucination under adversarial visual queries.\n\nOn MM-IFEval, which strictly grades adherence to multi-part, negative, and structured formatting constraints (e.g., 'reply in JSON only', 'limit response to exactly two sentences', 'start with word X'), VisionPsy2-850M scores 58.35%. This soundly beats larger models including Qwen3.5-2B (52.10%), InternVL3.5-2B (44.73%), and AndesVL-2B (34.29%). The model avoids common edge failure modes such as output rambling, JSON truncation, and repetitive doom-loops.\n\nBoth VisionPsy2-850M and VisionPsy2-490M are built on the Qwen3.5-0.8B foundation and run in non-thinking mode with identical image preprocessing, visual-token budgets, and chat templates. Achieving a +9.6-point jump on our 26-benchmark suite - lifting VisionPsy2-850M to 69.30 (outperforming Qwen3.5-2B at 69.25 with less than half the parameters) and bringing the ultra-compact VisionPsy2-490M to 60.98 (ahead of the unpruned Qwen3.5-0.8B baseline at 59.70) - required moving beyond standard supervised fine-tuning.\n\nAcross both models, our post-training recipe combines three core pillars:\n\nWhile the underlying principles are shared, each model uses a tailored pipeline suited to its parameter budget.\n\nVisionPsy2-850M retains the full Qwen3.5-0.8B architecture. Its post-training pipeline proceeds in three stages:\n\nVisionPsy2-490M post-training starts from the compressed, vocabulary-trimmed 490M architecture (16 decoder layers, slimmed MLP width, and Latin-focused vocabulary) produced by the structural compression pipeline below. Because sub-0.5B models are far more sensitive to distribution shift and off-policy supervision, each stage is adapted for compact capacity:\n\nBiLD KD-SFT Trunk, Targeted Anneals & TIES Merging: Starting from the compressed 490M model with frozen embeddings, we train a 2.52M-row BiLD logit-distilled trunk from Qwen3.5-2B - the single largest performance leap in the 490M pipeline - followed by sequential annealing stages targeting dense document parsing (OCR, tables, handwriting, and JSON KIE), receipts and forms, multi-image reasoning, and printed math and science. We then branch six single-fix anneals from the lead SFT checkpoint and combine five of them (covering instruction following, recognition, math, and scene text) using TIES merging on task vectors.\n\nLight On-Policy DPO & Five Rounds of Specialist GRPO: Next, we apply a single light pass of on-policy DPO on 38.7k rejection-sampled MM-IFInstruct pairs to shar",
+  "modell": "gemini-3.5-flash",
+  "cim": "A Tether kiadta a VisionPsy2 látásalapú AI-modelleket mobilokhoz",
+  "lead": "A 850 és 490 millió paraméteres VisionPsy2 modellek helyben, a felhasználó eszközén dolgozzák fel a képeket és dokumentumokat.",
+  "osszefoglalo": "A Tether AI Research bemutatta a **VisionPsy2** nevű, kifejezetten hordozható eszközökre tervezett multimodalitásos modellcsaládját. A kiadás két tagból áll: a zászlóshajó [VisionPsy2-850M](https://huggingface.co/tether-ai-research/VisionPsy2-850M)-ből, valamint a tovább tömörített, mindössze **490 millió paraméteres** [VisionPsy2-490M](https://huggingface.co/tether-ai-research/VisionPsy2-490M)-ből. A modellek célja, hogy felhős adatküldés nélkül, közvetlenül az eszközön dolgozzák fel a vizuális információkat.\n\nA fejlesztők 26 különböző teszten értékelték az eszközöket, ahol a 850M-es változat a 4 milliárdnál kisebb paraméterszámú kategóriában kiemelkedő teljesítményt ért el. Különösen jól szerepelt a **dokumentumok és számlák olvasásában**, a diagramok értelmezésében, valamint a szöveges utasítások pontos követésében.\n\nMindkét modell a Qwen3.5-0.8B alapjaira épül, és az adatok közvetlenül a készüléken maradnak. Ez a megoldás lehetővé teszi a személyes fotók, képernyőképek, dokumentumok és azonosítók **teljesen privát feldolgozását**.",
+  "miert_szamit": "A helyi adatfeldolgozás révén **bizalmas üzleti dokumentumokat és számlákat** elemezhetsz adatvédelmi kockázatok és felhős előfizetési díjak nélkül.",
+  "cimkek": [
+    "VisionPsy2",
+    "Tether AI",
+    "képfeldolgozás",
+    "OCR"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "bejelentés",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "kiprobalhato": null,
+  "linkelendo_nevek": [
+    "VisionPsy2",
+    "VisionPsy2-850M",
+    "VisionPsy2-490M"
+  ],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 77,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 78,
+      "hirertek": 85,
+      "egyediseg": 95,
+      "hitelesseg": 88,
+      "aktualitas": 95,
+      "kozossegi": 51
+    },
+    "elofeszures": 92,
+    "tanult": 15,
+    "indok": "Új, mobileszközökre optimalizált, 1 milliárd paraméter alatti látás-nyelvi modell bejelentése. Forrás-tapasztalat: -5.",
+    "tema": "visionpsy2 edge vlm launch",
+    "cim_hu": "Megérkezett a VisionPsy2, a mobilon futtatható új látás-nyelvi modell",
+    "lead_hu": "A Tether AI Research bemutatta az egymilliárd paraméter alatti modelljét, amely kompromisszummentesen fut a mobileszközökön. Az új architektúra megszünteti a késleltetést és a túlmelegedést.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-03T07:09:54+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-03T07:11:16+00:00",
+  "megjelent": "2026-12-03T07:11:16+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-03T07:12:26+00:00",
+    "esemeny": "A Tether AI Research bejelentette a VisionPsy2 nevű, kisméretű (850M és 490M paraméteres) multimodalitásos modellcsaládját, amelyek közvetlenül a felhasználói eszközökön, felhős feldolgozás nélkül futnak.",
+    "forrasok": [
+      "https://huggingface.co/blog/qvac/visionpsy2-blog"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-03T07:12:53+00:00",
+  "linkek_ellenorizve": true
+}

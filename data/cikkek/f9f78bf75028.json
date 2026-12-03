@@ -1,0 +1,49 @@
+{
+  "id": "f9f78bf75028",
+  "slug": "momentic-builds-software-tests-that-adapt-as-products-change",
+  "forras_id": "openai",
+  "forras_nev": "OpenAI",
+  "url": "https://openai.com/business/customer-stories/momentic",
+  "publikalva": "2026-12-02T00:00:00+00:00",
+  "cim": "Momentic builds software tests that adapt as products change",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 41 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://images.ctfassets.net/kftzwdyauwt9/3ksS0jxpSfU2GlhRNkymbX/7a6b25716dd2ad69bacd76ec317856ea/momentic-quiet-repeat-seo.png?w=1600&h=900&fit=fill"
+  },
+  "cim_eredeti": "Momentic builds software tests that adapt as products change",
+  "szoveg_eredeti": "Using GPT‑6.2 Sol and GPT‑6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.\n\nCommits tested by Momentic (Sept. - Nov. 2026)\n\nSessions using Mo, Momentic’s AI QA engineer, across 2,400+ orgs (Sept. - Nov. 2026)\n\nTests run for customers (Sept. - Nov. 2026)\n\nAs AI coding agents help teams generate features, refactor code, and open pull requests faster, every change still has to be verified before it reaches users, and most testing tools haven’t kept pace.\n\nTraditional tools rely on scripts tied to a product’s interface, making them fragile. When a login flow changes, a checkout page is redesigned, or a new product launches, the tests break. Engineers are left maintaining the tests that were supposed to protect their time.\n\nMomentic⁠(opens in a new window) started with a different premise. The company wanted engineers to be able to describe what should happen and let the system determine how to execute and verify it, moving from selector-based automation to intent-based verification.\n\nToday, Momentic uses GPT‑6.2 Sol⁠ and GPT‑6 Luna to power efficient browser automation for self-maintaining test suites where agents diagnose failures, repair workflows, and keep tests current as products change. The same models also power Mo, Momentic’s AI QA engineer that uses web, mobile, and desktop apps like real users to find bugs before they ship.\n\nMomentic’s product first focused on helping teams create and run individual tests from natural-language instructions. Engineers described steps and expected outcomes, and Momentic found the right elements on the page and checked the results. But when a login page changed or a new workflow launched, engineers still had to update or create the tests manually.\n\nNow, with Momentic’s self-maintaining test suites, engineers can push code as they normally would while Momentic works in the background. Its agents identify new workflows and update tests when existing workflows change, taking on both test maintenance and the discovery of new flows to verify.\n\nJeff An, co-founder of Momentic, sees this as Momentic disrupting its own category. His customers had been asking why they shouldn’t just use AI to write their tests, but he believed the difference was what happened after the tests were written. His ambition is to offer 10x the value of AI-generated tests, just as the first generation of Momentic’s product sought to improve on manual testing by 10x.\n\nKeeping thousands of tests aligned with a changing product requires understanding how it works, its terminology, and which workflows have changed. Momentic’s agents are designed to build that understanding over time, so engineers do not have to manage every change themselves. To achieve that, Momentic has built on OpenAI models since GPT‑4o, and each generation has let its agents take on longer, more autonomous work.\n\nSelf-maintaining suites solved upkeep, but a suite still only checks the flows someone thought to write. Everything else means a manual bug bash: hours of clicking through the app and writing repro steps before each release.\n\nThat’s why Momentic built Mo, an AI QA engineer that bug-bashes web, mobile, or desktop apps and hands back bugs it has already reproduced, each with repro steps, network and console logs, and a video recording.\n\nWith Mo, an engineer provides a URL or uploads a mobile build, then describes how it should work: flows, test accounts, data rules, etc. Mo plans the test cases on GPT‑6.2 Sol and runs them in parallel, with GPT‑6 Luna handling actions. Engineers can then hand the bugs to Codex for a fix and ask Mo to retest once it ships.\n\nTo see how many real bugs Mo catches compared with other agents, Momentic built QA Bench, a public benchmark. Agents were tasked with testing four popular open-source apps with the same brief and time limit and no access to the source code, and their reports are scored against bugs labeled by humans. In the benchmark, Mo ended up finding 4.6x as many labeled bugs as Claude Code’s best setup.\n\nMomentic started with agents built for single jobs, like Locator to find the right element on a page and Assertion to check whether an expected condition is true. Those early agents are now the foundation for everything Momentic builds, including Mo.\n\nToday, Momentic’s product consists of more than two dozen sub-agents, each specialized in a different part of testing: visual understanding, functional correctness evaluation, element grounding, video reasoning, and more.\n\nMo relies on many of them. In a single session, its agents plan test cases, drive the app, judge whether what happened matches what should have happened, and reproduce each bug before reporting it. OpenAI models run underneath, from the agents handling each click to the reasoning that decides what to test next.\n\nMomentic’s self-maintaining approach centers around three agents: AI action, failure categorization, and autohealing.\n\nWith the AI Action agent, an engineer simply states a goal. The agent then determines the steps and adapts to the current interface. A command like “log in with these credentials” can work whether the flow takes three clicks or five because the agent follows the goal as the interface changes. The current version of this agent, AI Action V3, plans flows, caches resolved steps, and self-heals on failure, all the while making sure user intent is preserved and no regressions get through.\n\nWhen a test fails, the cause could be a product bug, an expected UI change, a third-party outage, an unstable dependency, or a test that no longer matches the intended behavior. Momentic’s categorization agent examines screenshots and logs to give the team a clearer signal of the issue.\n\nWhen Momentic detects an expected product change, the autohealing agent updates the test to match the intended state. These agents run workflows that may take several minutes, use multiple tools, inspect changing product states, and bring in a person when needed.\n\nEven after Mo finds a bug and the fix ships, it can come back with the next refactor and nobody notices until a customer does. That’s why Mo doesn’t stop at finding bugs. When it finds one in a critical user flow, engineers can ask it to turn that bug into a regression test.\n\nMo can write, run, and maintain the classic regression tests that check a product’s core flows every time a team ships. Those tests cache their resolved steps after the first run, so repeated runs stay fast and cheap. When the product changes, Mo updates them instead of leaving engineers to fix them by hand, fully closing the loop so they can keep building.\n\nMomentic’s first generation of AI-native testing helped teams create tests faster and run shorter testing cycles compared with traditional tools. But as more teams adopt AI coding tools, Momentic saw a new reliability problem emerging: the verification layer has to become more autonomous too.\n\nIf teams can generate and ship code faster, they need systems that can keep up with the pace of product change without creating a maintenance burden somewhere else.\n\nMomentic addresses that maintenance burden by adapting tests as products change and distinguishing real bugs from failures caused by UI changes or third-party outages.\n\nFor Momentic, the goal is to give engineers confidence in what they ship without making them spend their days writing and maintaining tests. With OpenAI models powering its agents, Momentic has built the verification layer that’s critical for every software factory.\n\nProduct updates, practical guides, upcoming events, and more.\n\nBy subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy⁠.",
+  "begyujtve": "2026-12-03T07:06:27.396886+00:00",
+  "prioritas": {
+    "pont": 41,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 30,
+      "egyediseg": 85,
+      "hitelesseg": 90,
+      "aktualitas": 56,
+      "kozossegi": 27
+    },
+    "elofeszures": 82,
+    "tanult": 14,
+    "indok": "PR jellegű esettanulmány egy OpenAI-modelleket használó szoftvertesztelő fejlesztőeszközről. Forrás-tapasztalat: -6.",
+    "tema": "momentic openai case study",
+    "cim_hu": "Az OpenAI modelleket használó Momentic automatizálja a szoftverek tesztelését",
+    "lead_hu": "A Momentic az OpenAI GPT-6.2 Sol és GPT-6 Luna modelljeit használja fel arra, hogy a szoftverfrissítésekkel együtt automatikusan alkalmazkodó teszteket futtasson a fejlesztői csapatok számára.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-03T07:09:54+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-03T07:12:09+00:00"
+}
