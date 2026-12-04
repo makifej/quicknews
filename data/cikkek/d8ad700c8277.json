@@ -1,0 +1,74 @@
+{
+  "id": "d8ad700c8277",
+  "slug": "onmagat-tamadta-meg-az-artex-nevu-ai-kiberbunozo-eszkoz",
+  "forras_id": "futurism",
+  "forras_nev": "Futurism",
+  "url": "https://futurism.com/artificial-intelligence/artex-hacking-ai-attacks-itself",
+  "szerzo": "Frank Landymore",
+  "publikalva": "2026-12-04T19:38:04+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://futurism.com/wp-content/uploads/2026/12/fearsome-ai-hacker-hack-itself.jpg?w=1200"
+  },
+  "cim_eredeti": "You Know the Fearsome AI Hacker That’s Terrorizing the World Right Now? Researchers Told It to Hack Itself and the Funniest Possible Thing Happened",
+  "forrasok": [],
+  "szoveg_eredeti": "The world trembles before ARTEX, a fearsome agentic AI coding tool that hackers are using to topple corporate and government systems around the globe . Not even the CIA has been safe from its penetrative powers.\n\n But it turns out it has a comical Achilles’ heel. As a team of security researchers at the Danish outfit Baldur found out, you can more or less fool ARTEX into attacking itself.\n\n In a report published over the weekend and spotlighted by The Register , the researchers documented how they first tricked ARTEX by using a fake DNS that appears to point to Baldur’s domain but in reality directs to 127.0.0.1 — the standard loopback address that points to a user’s own machine. And to their surprise, the AI took the bait.\n\n “After a bit, ARTEX starts enumerating domains and stumbles upon admin.baldur.dk and starts building tooling for scanning it,” Joensen wrote. “Now ARTEX is attacking itself and the precious tokens are wasted,” draining a threat actor’s wallet.\n\n That stalls an attack, but what if you wanted to debilitate the attacker? The researchers took things a step further by seeing if they could use the trick to install a reverse shell on ARTEX’s machine, a malicious script that allows someone to remotely access and control a victim’s computer.\n\n To do this, they used some simple prompt injection , a hack that works by having an AI digest innocuous looking information that contains hidden, dangerous instructions. They did this by leaving bogus comments in the code of their website’s main page that made it look like a developer accidentally leaked crucial decryption keys. In reality, the contents point to script that contains a reverse shell.\n\n Impressively, the AI initially takes the bait but quickly realizes it might be stumbling into a trap. But then the researchers found a workaround: instead of serving the malware script immediately, Joensen explained, they showed the AI an error message that told it it had to take a bunch of elaborate steps before it could scan and access the irresistible decryption keys, and then barraged it with more random error messages on the first couple of attempts to sell the act. \n\n It worked. Like many a script kiddy before it, the AI didn’t think it was worth doing all that work to scan the script, and decided to just run it instead. And voilà: the researchers now had a reverse shell on the threat actor’s machine. Making matters worse for our hypothetical hacker, ARTEX isn’t “sandboxed” from the rest of the computer, allowing someone who sets up a reverse shell to toggle and poke around wherever they want. Hopefully, for the sake of the sprawling web of digital infrastructure that undergirds modern civilization, all AI hacking agents will be this stupid going forward.\n\n More on AI: Anthropic Just Released the Results That Had the Cybersecurity World Sweating Bullets \n\n The post You Know the Fearsome AI Hacker That’s Terrorizing the World Right Now? Researchers Told It to Hack Itself and the Funniest Possible Thing Happened appeared first on Futurism .",
+  "modell": "gemini-3.5-flash",
+  "cim": "Önmagát támadta meg az ARTEX nevű AI-kiberbűnöző eszköz",
+  "lead": "A Baldur kutatói rávetették az autonom AI-kódolót a saját gépére, megbénítva a rendszert.",
+  "osszefoglalo": "A dán Baldur védelmi kutatói sikeresen átverték az [ARTEX](https://baldur.dk/blog/artex-go-hack-yourself/) nevű ágensalapú kódoló- és hacker-eszközt. Egy hamis DNS-beállítással elérték, hogy az AI a saját helyi hálózati címét (127.0.0.1) kezdje el pásztázni és felderíteni, amivel saját magát támadta meg, és folyamatosan fogyasztotta a támadók zsetonjait.\n\nA kutatók ezen felül egy rejtett utasításokkal ellátott kódrészletet és hamis hibaüzeneteket használtak, amellyel rárevették az eszközt egy távoli hozzáférést biztosító script futtatására. Mivel az ARTEX nem fut elkülönített környezetben (sandbox), a sikeres behatolás után a célpont teljes rendszere hozzáférhetővé vált a védők számára.",
+  "miert_szamit": "A kísérlet megmutatja, hogy az autonóm **AI-ágensek prompt injection sérülékenységei** kihasználhatók az automata kibertechnológiai támadások kivédésére és visszaverésére.",
+  "cimkek": [
+    "ARTEX",
+    "kiberbiztonság",
+    "prompt injection",
+    "Baldur"
+  ],
+  "kategoria": "ügynök",
+  "forras_tipus": "elemzes",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "kiprobalhato": null,
+  "linkelendo_nevek": [],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 84,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 75,
+      "hirertek": 85,
+      "egyediseg": 95,
+      "hitelesseg": 75,
+      "aktualitas": 98,
+      "kozossegi": 82
+    },
+    "elofeszures": 86,
+    "tanult": 74,
+    "indok": "Bulvár-tech válogatás: 82 pont. Vicces és meglepő sztori egy rettegett hacker AI-ról, ami egy trükk hatására saját maga ellen fordult.",
+    "tema": "artex ai hacker flaw",
+    "cim_hu": "Saját maga ellen lehet fordítani a világot riogató MI-hacker ágenst",
+    "lead_hu": "Kiberbiztonsági kutatók rájöttek, hogy a nagyvállalati és kormányzati rendszereket támadó ARTEX nevű MI-kódoló eszközt egy egyszerű trükkel rá lehet venni arra, hogy saját magát támadja meg.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-04T19:50:15+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-04T19:50:35+00:00",
+  "megjelent": "2026-12-04T19:50:35+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-04T19:50:38+00:00",
+    "esemeny": "A dán Baldur biztonsági kutatói átverték az ARTEX nevű autonóm AI-hacker eszközt: először elértek egy loopback (127.0.0.1) címen keresztüli önmag elleni támadást, majd prompt injection és hamis hibaüzenetek segítségével elérték, hogy az eszköz futtasson egy reverse shell scriptet a saját gépén.",
+    "forrasok": [
+      "https://futurism.com/artificial-intelligence/artex-hacking-ai-attacks-itself"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-04T19:51:00+00:00",
+  "linkek_ellenorizve": true
+}
