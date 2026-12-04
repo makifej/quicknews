@@ -1,0 +1,49 @@
+{
+  "id": "2d7cd8e75da4",
+  "slug": "a-chrome-2027-marciusatol-megvonja-a-bizalmat-a-p-256",
+  "forras_id": "perplexity-tech",
+  "forras_nev": "Perplexity Discover",
+  "url": "https://www.perplexity.ai/discover/tech/chrome-to-distrust-p-256-certi-QhijGhTUTzuPr_5d9c_yEg",
+  "publikalva": "2026-12-04T16:49:50.621470+00:00",
+  "cim": "A Chrome 2027 márciusától megvonja a bizalmat a P-256 tanúsítványkulcsoktól",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 7 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://pplx-res.cloudinary.com/image/fetch/s--U8rBkuKK--/t_limit/https://img.helpnetsecurity.com/wp-content/uploads/2025/09/23114821/google_chrome-2-1500.webp"
+  },
+  "cim_eredeti": "A Chrome 2027 márciusától megvonja a bizalmat a P-256 tanúsítványkulcsoktól",
+  "szoveg_eredeti": "A Google december 3-án bejelentette, hogy a Chrome 2027. március 15-étől nem bízik többé azokban a tanúsítványkiadói kulcsokban, amelyek az ECDSA P-256 algoritmust (más néven secp256r1) használják. A határidő után a Chrome teljes oldalas biztonsági figyelmeztetést jelenít meg azoknak a felhasználóknak, akik olyan weboldalt látogatnak meg, amelynek TLS-tanúsítványlánca érintett tanúsítványkiadóra épül. A szabály a gyökér- és köztes tanúsítványkiadói kulcsokat érinti, nem pedig magának a weboldalnak a szerverkulcsát. Az üzemeltetőknek így alig három hónapjuk marad arra, hogy átvizsgálják a tanúsítványláncaikat, és telepítsék a cserekulcsokat.\n\nA Google közlése szerint értesítette az összes érintett hitelesítésszolgáltatót, a weboldalak üzemeltetőinek pedig azt javasolta, hogy olyan kibocsátótól szerezzenek be új tanúsítványt, amely nem használ ECDSA P-256-ot. Ideális esetben a tanúsítvány feleljen meg az amerikai Nemzetbiztonsági Ügynökség (NSA) CNSA 1.0 szabványának. A The Hacker News által idézett, novemberi tanúsítvány-átláthatósági naplókra (certificate transparency logs) épülő elemzés szerint az újonnan kiállított TLS-tanúsítványok 27,5%-át 64 olyan kibocsátó írta alá, amely P-256 kulcsot használ. Köztük van a Google Trust Services, a Sectigo, a ZeroSSL és az SSL.com is.\n\nA Google Trust Services december 3-án bejelentette, hogy átmenetileg leállítja az ECDSA-tanúsítványok kibocsátását. Ezt addig nem indítja újra, amíg nem telepít új, NIST P-384 vagy erősebb kulcsot használó köztes hitelesítésszolgáltatókat. Az RSA-tanúsítványok kibocsátása változatlan marad.\n\nA 2027. márciusi határidőtől függetlenül a Chrome biztonsági csapata arra szólította fel a weboldalak üzemeltetőit, hogy a saját szerverkulcsaikat az ECDSA P-256-ról váltsák másik megoldásra, és kapcsolják be a hibrid ML-KEM kulcsegyeztetést, az úgynevezett X25519MLKEM768-at. Ez védheti a webes forgalmat a megjelenő új típusú támadásoktól. A hosszú távú, kvantumbiztos hitelesítéshez a Google a Merkle Tree Certificates (Merkle-fa alapú tanúsítványok) támogatására készíti fel a Chrome-ot. Az együttműködési tesztek már zajlanak, a tanúsítványkiadók számára pedig 2027 elejére tervezik elérhetővé tenni a szolgáltatást. A Google Trust Services 2027 januárjában nyit egy Merkle Tree Certificate tesztvégpontot, még az éles bevezetés előtt.\n\nA Google a felgyorsított ütemterv indokaként „fokozott sürgősségre\" hivatkozott, egy nappal azután, hogy az NSA december 2-án sürgette a nemzetbiztonsági rendszerek üzemeltetőit: gyorsítsák fel az áttérést a kvantumbiztos titkosításra, miután mesterséges intelligenciával foglalkozó cégek nem nyilvános felfedezéseket tettek. Az NSA, a Kiberbiztonsági és Infrastruktúra-biztonsági Ügynökség (CISA) és a Fehér Ház Országos Kiberigazgatói Hivatala (ONCD) közös nyilatkozata szerint ezek az előrelépések „nem jelentenek azonnali és széles körű fenyegetést\". A Mozilla december 3-án bejelentette, hogy a Firefox továbbra is az X25519MLKEM768-at részesíti előnyben, ott pedig, ahol hibrid kulcscsere nem érhető el, a P-384-et a P-256 elé helyezi. Emellett a P-256-os tanúsítványkiadók esetében is vizsgál átmeneti lépéseket. Ollie Whitehouse, a brit Nemzeti Kiberbiztonsági Központ (NCSC) műszaki igazgatója újságíróknak azt mondta, hogy a fogyasztókat jelenleg nem fenyegeti közvetlen veszély, és azt tanácsolta a felhasználóknak, hogy tartsák naprakészen a szoftvereiket.",
+  "begyujtve": "2026-12-04T17:20:09.009282+00:00",
+  "prioritas": {
+    "pont": 7,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 0,
+      "hirertek": 0,
+      "egyediseg": 0,
+      "hitelesseg": 30,
+      "aktualitas": 50,
+      "kozossegi": 16
+    },
+    "elofeszures": 77,
+    "tanult": 39,
+    "indok": "Webes biztonsági és tanúsítványkezelési szabályozási hír, nem mesterséges intelligenciával kapcsolatos téma.",
+    "tema": "web security non-ai chrome certificates",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-04T17:22:07+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-04T17:22:09+00:00"
+}
