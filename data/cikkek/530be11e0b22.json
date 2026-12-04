@@ -1,0 +1,49 @@
+{
+  "id": "530be11e0b22",
+  "slug": "in-the-era-of-vibe-coding-what-s-the-point-of-software",
+  "forras_id": "dailydev",
+  "forras_nev": "ClickHouse (daily.dev)",
+  "url": "https://clickhouse.com/blog/vibe-coding-whats-the-point-of-software",
+  "publikalva": "2026-12-03T20:08:03.565000+00:00",
+  "cim": "In the era of vibe coding, what's the point of software?",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 41 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/0615c0361f06a49b936d80c4dd49939c?_a=AQAEuop"
+  },
+  "cim_eredeti": "In the era of vibe coding, what's the point of software?",
+  "szoveg_eredeti": "Building in a space that has become one of the hotbeds for vibe-coded software has been really interesting, especially working at a database company. We see a ton of folks vibe coding in the observability space, building alternatives to existing platforms, etc. ClickHouse has made this easier than ever. It's become the database of choice for a lot of traditional observability platforms, but increasingly for the vibe-coded ones too (which makes total sense!).\n\nIn some ways, I think we've been pretty lucky to have started building our product before vibe coding became a thing. We never had to contend, in our early days, with the skepticism that every piece of seemingly impressive software might just be smoke and mirrors on top of something vibe-coded. And I'm not anti-LLM by any means. We build a lot of our own applications using AI agents as well, and it's helped us accelerate how we build product a lot.\n\nBut watching all of this happen has made me think a lot about a pretty fundamental question: if it's getting so easy to build software, what's the point of buying or using even open source software anymore? Why would someone bother using ClickStack over something they could vibe code themselves?\n\nI think the answer is actually pretty interesting, and goes beyond attention to detail, taste, or even the quality of the code itself. A lot of what software vendors are selling is basically the accumulated knowledge of what actually works in the real world, encoded into the product over time.\n\nA lot of the code we write, the optimizations we ship, the UI we tweak, comes from having shipped something, learned from our customers what worked and what didn't, and adjusted based on that. And while LLMs can certainly pick up some of those lessons from our codebase, a lot of the learnings aren't actually encoded directly in the code. They might be somewhere in our Slack, in a Notion doc, in a benchmark result sitting on someone's laptop, or even just in the heads of engineers who spent weeks debugging some weird production issue.\n\nExploring logs is one of the most common workflows in observability, so it's where we invest significant time. The new Explore view in ClickStack comes from hard, sometimes painful lessons about how people actually want to slice and dice their data: we shipped something, learned from customers what worked and what didn't, and adjusted. Something that looks similar is quick to vibe code, but the accumulated knowledge of what works in the real world isn't.\n\nAnd I think that's actually one of the hardest parts to replicate. Production is weird. Customers have weird data, weird demands on that data, weird infrastructure, and basically a bunch of out-of-distribution problems that would be challenging to anticipate ahead of time. Our team spends a bunch of its time working with customers to systematically solve these sorts of problems, and those learnings eventually make their way back into the product. Over time, you're effectively building up a collection of solutions to problems that you probably wouldn't have even known existed when you first started building.\n\nI think LLMs will still struggle with this. Even if they can reproduce the code, it's hard to reproduce the weirdness and randomness that we encounter in the wild without real customer input. And it's hard to know how to shape a product around problems you haven't actually encountered yet. You could probably build something that looks and feels a lot like an existing observability platform relatively quickly, but getting it to behave well under all the strange conditions that real customers throw at it is a very different problem.\n\nA more LLM-native way to think about this is that the software you get from a vendor is basically the cached output of all the collective compute, testing, and human thought put into solving a specific problem.\n\nAnd I think this is where the economics get interesting. While it's easy to pump out the 80/20 of a piece of software, at some point it becomes economically infeasible to keep rebuilding the same complex piece of software from tokens when you can just get the cached version from a vendor. Especially when the cost of rebuilding includes all the testing, debugging, and iteration required to get the thing to actually work in production.\n\nSome vendors may fall below this line, where it's genuinely easier, faster, or more useful to just build your own version in-house. And I suspect that line will move dramatically as models improve. But many pieces of software solving genuinely hard technical problems will continue to sit above that line, where it's simply more economical to procure a copy of the cached output than to regenerate it yourself. The more strange production conditions a piece of software has been exercised against, the more expensive it becomes to reproduce all of that experience from scratch.\n\nOf course, none of this means the status quo will stay the same. Vibe coding has made custom software accessible to almost everyone, and the ability to customize and mold software to the exact shape you need with almost no effort is truly incredible. I suspect a lot of software that previously made sense to buy will become easier to build, and vendors will have to justify their existence against an increasingly capable alternative.\n\nBut I don't think that means the end of software is here. I suspect there will still be plenty of software worth buying, precisely because it has been exercised in the real world across so many different conditions, and because it's more economical to benefit from everyone else's accumulated experience than to reproduce it yourself.\n\nIn a world where generating code is becoming increasingly cheap, perhaps the most valuable part of software is all the work that went into figuring out what code actually needed to be written in the first place.\n\nAnd maybe there's an interesting consequence of all this: the vibe-coded version becomes the new trial. People build their own version first, figure out what they actually need, and discover firsthand which parts are trivial to build and maintain themselves, and which problems are genuinely hard enough that they'd rather pay someone else who's already spent years solving them.\n\nInterested in seeing how ClickHouse works on your data? Get started with ClickHouse Cloud in minutes and receive $300 in free credits.",
+  "begyujtve": "2026-12-04T19:35:26.296310+00:00",
+  "prioritas": {
+    "pont": 41,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 40,
+      "egyediseg": 75,
+      "hitelesseg": 65,
+      "aktualitas": 74,
+      "kozossegi": 47
+    },
+    "elofeszures": 72,
+    "tanult": 50,
+    "indok": "Általános véleménycikk a vibe coding hatásáról az adatbázisokra és a szoftverfejlesztésre. Forrás-tapasztalat: -8.",
+    "tema": "vibe coding software impact",
+    "cim_hu": "Mi a szoftverfejlesztés értelme a vibe coding korában?",
+    "lead_hu": "A ClickHouse blogposztja azt vizsgálja, miként alakítja át az AI alapon kódolt szoftverek terjedése az adatbázisok és a megfigyelhetőségi eszközök piacát.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-04T19:35:47+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-04T19:35:55+00:00"
+}

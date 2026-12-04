@@ -1,0 +1,49 @@
+{
+  "id": "8d4b2b40e6cc",
+  "slug": "thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic",
+  "forras_id": "dailydev",
+  "forras_nev": "The Register (daily.dev)",
+  "url": "https://www.theregister.com/security/2026/12/02/thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic-attack-on-payment-platforms/5314012",
+  "publikalva": "2026-12-02T00:00:00+00:00",
+  "cim": "Thieves steal thousands of payment cards and their CVVs in agentic attack on payment platforms",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 68 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/aa7034782dac803b0e8cc810bc5bfa6d?_a=AQAEuop"
+  },
+  "cim_eredeti": "Thieves steal thousands of payment cards and their CVVs in agentic attack on payment platforms",
+  "szoveg_eredeti": "Spanish and UK customers especially affected, although many individuals across Europe, Australia, and Canada also affected\n\nHundreds of thousands of Mastercard and Visa card details are in the hands of cybercriminals following a series of inexpensive AI-enabled cyberattacks on payment platforms.\n\nSecurity shop SOCRadar says it stumbled upon an exposed server belonging to a financially motivated cybercriminal in November, finding 737,793 unique payment card numbers, 400,250 of which were unexpired. Of those, 184,965 came with matching security codes, or CVVs.\n\nThe victims mostly live in various countries in Europe – with Spain and the UK most affected – although thousands of details belonging to Australian and Canadian cardholders were also included.\n\nAlso included in the total aggregated breach data were various personal information fields, which together with the payment information could be used to build comprehensive records to inform follow-on frauds and personal cyberattacks.\n\nCustomers of Barclays in the UK were the worst affected in terms of the total number of valid payment card numbers that came with corresponding CVVs: 4,217 out of the total 13,187 card details stolen.\n\nOther banks in the UK that collectively had thousands of affected customers include: Bank of Scotland, Capital One, HSBC, Lloyds, Nationwide, National Westminster, Santander, and TSB, plus fintech banks Bunq, Monzo, Revolut, and Starling.\n\nSpain's BBVA, CaixaBank, and Santander banks were among the worst affected in terms of total card details stolen, although comparatively very few came with corresponding CVVs.\n\nRevolut's Ireland and Lithuania branches also had tens of thousands of customers affected, as did Australia's CommBank, NAB, and ANZ.\n\nNo blame has been placed on the banks themselves. Rather, the attacks targeted payment processors, portals, gateways, and other platforms.\n\nThere are also a few more caveats to consider.\n\nFirst, the researchers did not check if the payment cards could actually be used to make payments. They only checked if the card had expired and if the number that appeared in the attacker's data passed format validation using a Luhn check.\n\nAdditionally, even if miscreants have enough payment card details to complete online transactions, modern banks often deploy robust fraud safeguards to prevent suspicious payments from completing. And in cases where charges do go through, customers often report suspicious transactions quickly before cancelling the affected cards and are usually reimbursed.\n\nExamining the exposed server, SOCRadar's Threat Research Unit (STRU) found evidence suggesting the attackers hosted a handful of AI tools used to carry out the attacks.\n\nBetween November 17 and 25, researchers said, the attacker instructed autonomous pentesting agent Strix to probe 26 affiliate and payment providers for security weaknesses.\n\nSTRU said it believes \"with medium confidence\" that the attacker then used the agentic offensive framework (AOF) Cairn, a similar product to ARTEX, to compromise them and steal data.\n\n\"Instead of manually searching for vulnerabilities, the operator simply instructed the agent with a single prompt,\" the researchers blogged. \"Operating about $3 per target on average, Strix autonomously handled reconnaissance, flaw discovery, and exploit verification.\n\n\"Throughout the process, the agent categorized its activities as an 'authorized security assessment,' briefly raised a single scope concern, and promptly reasoned past it.\"\n\nIn total, the attacker churned through 7.44 billion tokens using Strix, and their OpenRouter account spend stood at $230.03.\n\nStrix found 105 vulnerabilities across 28 assessments, including three critical flaws, 13 with high severity scores, 76 medium, 11 low, and two informational.\n\nFrom there, Strix was used again to map the broader payment supply chain, skipping over online stores, which do not receive payment details as part of transaction flows, and instead surveying possible targets such as payment processors that do receive the full payment information.\n\nThe attacker then used Cairn to carry out the attacks after the most promising organizations were identified.\n\nWhile ARTEX has lately attracted more headlines for its adoption by cybercriminals, especially those of the state-sponsored persuasion, Cairn is often mentioned as similarly capable by those who are well-versed in AOFs.\n\nThe card details themselves came from attacks carried out against three organizations: A UK-based payment gateway, a Spanish payment orchestration platform, and a Russia-facing payment aggregator, STRU said.\n\nEight organizations were compromised in total, five of which accounted for 4,053,935 records, which included both payment and personal information, while the card numbers specifically were derived from the three payment processors.\n\nThe impact of the attacks is extensive, but STRU pointed out that compared to the potential target pool of many more organizations Strix assessed, only a finite number were actually compromised.\n\n\"Most providers Strix assessed showed no confirmed data loss,\" STRU said. \"The operator generated 129,558,841 credential combinations, but that number is the size of the lists, not the number of login attempts. The retained logs show far fewer attempts and no successful logins.\n\n\"Where the operator did succeed, the causes were familiar and preventable with existing controls: Default signing keys, trivial database passwords, live credentials in public repositories and SDK samples, SQL injection, and unauthenticated payment callbacks. Targeting processors multiplied the impact of these basic failures.\" ®\n\nThree-month deadline set to raise resilience of web infrastructure\n\nDesktop clients and browsers hit intermittent join failures, fix expected by December 9\n\nPARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications\n\nPARTNER CONTENT: Code review and functional testing need to keep pace with AI coding agents if faster code generation is going to translate to faster releases\n\nWhat do we need? Fewer bad bug reports, lots more money, lots more fixes, and lots more help\n\nDelivery giant turns the same technology against intruders, but won't say how many people were affected",
+  "begyujtve": "2026-12-04T19:35:26.296941+00:00",
+  "prioritas": {
+    "pont": 68,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 80,
+      "hirertek": 80,
+      "egyediseg": 85,
+      "hitelesseg": 70,
+      "aktualitas": 37,
+      "kozossegi": 61
+    },
+    "elofeszures": 59,
+    "tanult": 39,
+    "indok": "Súlyos kiberbiztonsági incidens, ahol AI ágenseket használtak több százezer bankkártya ellopására. Forrás-tapasztalat: -8.",
+    "tema": "agentic ai credit card attack",
+    "cim_hu": "Több százezer bankkártyát loptak el AI ágensek segítségével",
+    "lead_hu": "A SOCRadar kiberbiztonsági cég felhívta a figyelmet egy nagyszabású támadásra, ahol olcsó AI ágensekkel szereztek meg több mint 700 ezer bankkártyaadatot.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-04T19:35:47+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-04T19:35:55+00:00"
+}

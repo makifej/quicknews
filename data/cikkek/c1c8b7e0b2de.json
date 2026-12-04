@@ -1,0 +1,49 @@
+{
+  "id": "c1c8b7e0b2de",
+  "slug": "fingerprinting-chess-players-by-their-move-timings",
+  "forras_id": "dailydev",
+  "forras_nev": "Andrew Healey's Blog (daily.dev)",
+  "url": "https://healeycodes.com/fingerprinting-chess-players-by-their-move-timings",
+  "publikalva": "2026-12-03T00:00:00+00:00",
+  "cim": "Fingerprinting Chess Players by Their Move Timings",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/22180900da0f3c7eaa6f442c75c36dbe?_a=AQAEuop"
+  },
+  "cim_eredeti": "Fingerprinting Chess Players by Their Move Timings",
+  "szoveg_eredeti": "There are many ways to fingerprint human behavior, and I was curious to what extent chess moves could betray a person's identity. While training a small model to learn more about this area of chess research, I was surprised at the amount of signal that comes from the chess clock. And so I took ahold of this \"move timings\" thread and gave it a good pull.\n\nDuring my adventures here, I discovered what appear to be three novel facts:\n\n(Note to chess players: skip the next few sections here to get to the results.)\n\nThe question that this project aimed to answer at the start was \"Given some chess games, which of N players played them?\" Where N = 1,490 titled players on Chess.com, and \"some games\" = 20 games of 3-minute blitz (3+0).\n\nTo answer this question, we need a system that can describe any player's games in a way that makes that same person look the same in their other games too. It's gotta recognize people who weren't in the training data (otherwise that's cheating).\n\nA good analogy for the type of solution we need is roughly how Apple's Face ID works at a high level. On your iPhone, there's a model that was trained on other people's faces. Apple had a dataset of >1 billion face images, and trained the model to be accurate at matching unlock attempts to the original scan inputs.\n\nA program doesn't look at a chess board the same way that we do. But that's fine because we can turn it into numbers that it can understand. We want our program to think and care about moves, so each move is turned into a row of numbers.\n\nFor the clock model, this is five numbers:\n\nRather than just providing the pure offsets like [ 1.3 s, 10.4 s, ... ] etc., we do something called feature engineering to create a richer/more context-aware representation that exposes behavioral signals. The alternative would rely on the model to infer this stuff from raw offsets but: it being possible to learn such a relationship is not the same thing as being able to learn it efficiently!\n\nThe moves model is split up into the move itself along with 20 facts, as you can see in the diagram below. A chess move is far more \"dimensional\" compared to move timings, so there's more we can do to inject our domain knowledge about which parts of chess behavior are more likely to be relevant.\n\nThe 20 facts here are straightforward to collect from the game state but the move itself (e.g. Black Nc6) is handled differently. Each of the 6,000 most common moves gets its own row of 128 numbers in a lookup table. These rows start out random and are learned during training (just like the rest of the model).\n\nBut we can't give the model a move's ID as a number because IDs are arbitrary: if Black Nc6 were 9 and Black d5 were 10, the model would treat them as very nearly the same move. A learned row lets a move pick up whatever matters for a fingerprint. Whether that's something simple like \"player X really likes his knight on Y\" or more subtle like \"player Y avoids putting his knights on the edge of the board\".\n\nSo far we have a row of 128 numbers for every move. But we want to identify players from their moves which means we need a process to go from many moves to a single game, and then from many games to a player.\n\nLet's start with \"moves to a game\". A transformer is a kind of model that reads a sequence (like words in a book, or moves in a chess game, or just the move timings) and lets each of the sequence items look at every other item before deciding what it means. Spending 3.5 s on a recapture means something different than spending that same 3.5 s on a promotion. The transformer's function then, is to let each move's row carry the context of where it occurs.\n\nAs far as transformers go, ours is small. 3 layers, where each layer is a round of \"every move looks at the others and updates itself\". After this runs, all the rows are squashed down into one point by taking the average, and how much it varies, for each of the 128 columns. So for the input of one game, we get one point (128 numbers) out.\n\nDuring training the model is scored on a test where we show the model games from 3,952 players and ask \"whose game is this?\" over and over. After every guess, each weight is nudged a little towards a better answer. When training starts, a player's games are scattered at random but as training proceeds, they are separated into their own little clusters (away from everyone else's!).\n\nI think it's worth saying that this project is doing standard/sophomore-ish machine learning things. If I've been successful, it's because I had the intuition and the desire to ask the right questions and then the interest to follow it through until the end.\n\nReal data of 8 training players, 60 games each, and the headline model at every epoch.\n\nThis example uses 8 real training players and it shows 16% of games being closer to their own player's cluster than to any other before training. After 20 epochs (passes over the data), it has increased up to 73%.\n\nAt this point, we throw everything the model knew about those 3,952 players away and we keep the part that turns a game into a point. Meaning we've arrived at our fingerprint generator.\n\nTo go from games to a player, we take 20 of the player's earlier games and turn them into an averaged point i.e. their fingerprint (Enrol). In a real life system, we'd do this for many players and build up a \"library of fingerprints\". Then, when we want to identify, say, who some anonymous player is given 20 of their later games, we average those games into a new point and measure the distance to the known fingerprints, and the nearest point wins (Identify).\n\nReal data of five titled players from Chess.com.\n\nI was very interested to learn about the contributions of each signal here. And I trained three separate models with the same recipe and size, changing only what they're allowed to read:\n\nThe combined model does better than joining the two separate models (73.1%), probably because it allows a single model to learn about complex relationships like \"how long a player thinks about specific types of moves\".\n\nAll of the headline numbers in this post come from the same kind of fair test which is repeated for each of the 1,490 titled test players (who weren't in the training data). And it works by taking one player's earlier games in order to make their fingerprint, followed by 20 of their later games to make a point. The check is whether their own fingerprint is the nearest one.\n\nA positive result is when their own fingerprint is in fact the nearest. And it happened 75.5% of the time for the 1,490 test players.\n\nWith these kinds of tests you have to take a lot of care to avoid fooling yourself. During my early iterations, I had some clock-only results of ~99% (!) which turned out to be from mistakes on how I'd set up the test. I ended up with three rules that I considered to meet the required fairness bar here:\n\nSo when I say 75.5%, it means: a player the model has never seen, from games played later than the ones it enrolled on, against different opponents, out of the 1,490 possible candidates. With our fair test designed, the question of \"does this work?\" is fairly answered.\n\nMy follow-up question was: what in the clock is providing such a signal?\n\nWhen I started this project, my intuition was that strong players would be easier to identify but it's actually the opposite: identifying strong players is hard. Researchers in 2021 (McIlroy-Young et al. 2021, moves only)2 found that amateurs with lots of games could be identified 98% of the time (out of 2,844 candidates) but top-ranked players could only be identified 55% of the time (out of 2,157 candidates). They found a similar effect to my work, in that the opening contributes a lot of signal i.e. top-ranked player identification dropped from 55% -> 31% when openings were hidden. And then I suppose that amateur players are doing all kinds of wacky stuff like unique and suboptimal strategies.\n\nAs far as I can tell, the chess clock's effect when it come",
+  "begyujtve": "2026-12-04T19:35:26.296519+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 20,
+      "hirertek": 45,
+      "egyediseg": 90,
+      "hitelesseg": 65,
+      "aktualitas": 56,
+      "kozossegi": 41
+    },
+    "elofeszures": 66,
+    "tanult": 50,
+    "indok": "Sakkjátékosok beazonosítása lépésidők alapján, statisztikai és gépi tanulási elemzés, nem kimondottan AI hír.",
+    "tema": "chess move timing fingerprinting",
+    "cim_hu": "A gondolkodási idő alapján is azonosítani lehet a sakkjátékosokat",
+    "lead_hu": "Egy fejlesztő kis méretű modellt tanított be arra, hogy megvizsgálja, mennyire árulja el a sakkjátékosok személyazonosságát a lépések megtételéhez használt idő.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-04T19:35:47+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-04T19:36:03+00:00"
+}
