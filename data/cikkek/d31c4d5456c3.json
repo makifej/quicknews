@@ -1,0 +1,51 @@
+{
+  "id": "d31c4d5456c3",
+  "slug": "coding-agents-hugging-face-jobs-the-new-hf-container-repos-launched",
+  "forras_id": "linkedin",
+  "forras_nev": "Hugging Face (LinkedIn)",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534617812024078339/",
+  "publikalva": "2026-12-04T14:01:12.816000+00:00",
+  "cim": "Coding agents + Hugging Face Jobs + the new HF Container Repos (launched today) is a genuinely great combo.",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 55 pont",
+  "media": {
+    "tipus": "mp4",
+    "url": "https://dms.licdn.com/playlist/vid/v2/D4E05AQFLMHVUZBUQTw/mp4-640p-30fp-crf28/B4EaJBReBxHUB8-/0/1796391430172?e=2147483647&v=beta&t=WVz1fUGs0L6FcZy5XIk1_LYXv6XVZ2RBnrF2IBG7_0Y",
+    "kep": "https://media.licdn.com/dms/image/v2/D4E05AQFLMHVUZBUQTw/videocover-high/B4EaJBReBxHUBQ-/0/1796391429911?e=2147483647&v=beta&t=Z7kGsQ8xOmUahIrW6dm5r__Ign_kUr899VZHAlUypDE",
+    "linkedin_embed": "https://www.linkedin.com/embed/feed/update/urn:li:activity:7534617812024078339"
+  },
+  "cim_eredeti": "Coding agents + Hugging Face Jobs + the new HF Container Repos (launched today) is a genuinely great combo.",
+  "szoveg_eredeti": "Coding agents + Hugging Face Jobs + the new HF Container Repos (launched today) is a genuinely great combo.\n\nhf jobs uv run already works really well when an agent just needs to run a Python script on a GPU. Where things slow down is heavy CUDA stacks: vLLM + PaddlePaddle + cu129 wheels + OpenCV shims. Even with uv being fast, pulling ~6 GB of CUDA wheels onto a fresh ephemeral GPU container burned 4.5 to 7 minutes on every retry, and an agent running on a Mac can't easily build and upload a 15 GB linux/amd64 CUDA image locally.\n\nWith HF Container Repos (backed by Xet and CDN), that whole loop stays on the Hub:\n\n1. The agent writes a Dockerfile and builds the image directly on an HF Job (no local Docker)\n2. Pushes it straight to a Container Repo next to your models, datasets, and Buckets\n3. Every follow-up GPU job pulls the pinned image via hf jobs uv run --image and gets straight to loading the model\n\nI used this yesterday for PaddleOCR-VL-1.8 (vLLM 0.30 + isolated cu129 Paddle venv, fixing a Blackwell sm_120 issue): even including a 1m 07s cold image pull (warm pulls take ~5s), the pre-baked image starts OCR over 3 minutes earlier on an RTX PRO 6000 and processes ~3x as many pages in the first 10 minutes. The full 2,165-page BHL OCR run finished in ~20 minutes on one RTX PRO 6000.\n\nContainer Repos docs: https://lnkd.in/eyBx-6Mx \nExample public image: https://lnkd.in/eqi5iM-z",
+  "begyujtve": "2026-12-04T14:19:27.493550+00:00",
+  "prioritas": {
+    "pont": 55,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 40,
+      "hirertek": 50,
+      "egyediseg": 90,
+      "hitelesseg": 88,
+      "aktualitas": 99,
+      "kozossegi": 53
+    },
+    "elofeszures": 99,
+    "tanult": 64,
+    "indok": "Fejlesztői eszközfrissítés a Hugging Face-től, ami főleg a kódoló ágensek GPU-s futtatását gyorsítja. Forrás-tapasztalat: -5.",
+    "tema": "hugging face container repos",
+    "cim_hu": "Új konténer-adattárakat indított a Hugging Face a kódoló ágenseknek",
+    "lead_hu": "A Hugging Face bemutatta a Container Repos funkciót, amely leegyszerűsíti a komplex CUDA-környezetek és kódoló ágensek futtatását GPU-s infrastruktúrán.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-04T14:19:39+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-04T14:19:44+00:00"
+}
