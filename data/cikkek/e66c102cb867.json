@@ -1,0 +1,49 @@
+{
+  "id": "e66c102cb867",
+  "slug": "the-best-ai-model-depends-on-what-you-measure",
+  "forras_id": "dailydev",
+  "forras_nev": "monday Engineering (daily.dev)",
+  "url": "https://engineering.monday.com/best-ai-model-depends-on-what-you-measure",
+  "publikalva": "2026-12-03T16:53:34+00:00",
+  "cim": "The Best AI Model Depends on What You Measure",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 38 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/9fba171b8e018157bad2f4f617e5d16c?_a=AQAEuop"
+  },
+  "cim_eredeti": "The Best AI Model Depends on What You Measure",
+  "szoveg_eredeti": "Two models can complete the same agent task and still behave very differently. One gets the information it needs and stops, while another keeps calling tools, searching and retrying. If we look only at whether the task passed, we miss that difference.\n\nAn offline eval runs a fixed set of tasks in a controlled environment, with each run scored against predefined checks. Running the same tests after a prompt, tool or model change helps us see whether we’ve improved the agent or broken something that used to work.\n\nAt monday.com, we use offline evaluations both to validate changes to our agents and to assess new models before introducing them into our products. In our benchmark, each model receives the same requests and works with the same synthetic monday.com data and tools.\n\nAs part of our collaboration with Fireworks on the Specialized Intelligence Index (SII), which evaluates models on real-world tasks, we’re sharing findings from our offline benchmark.\n\nTake a simple example: “Which items on this board are marked Done?” The monday.com agent must read the board and return the matching items. If the request is to change an item’s status, we also check that the change was actually made, not just claimed in the response. These examples reflect typical agent tasks.\n\nFor each run, we keep both the result and the execution trace. The result tells us whether the agent met the task requirements. The trace shows its tool calls, retries and stopping decisions.\n\nFor this comparison, we tested 75 tasks covering seven types of work: reading work data, updating boards and docs, using integrations, applying context and playbooks, handling triggered workflows, selecting appropriate tools, and exercising judgment, including avoiding fabrication and asking for clarification. Each task ran three times per model through our agent environment and AI Gateway, using synthetic data in staging. The evaluation was provider-agnostic, with models accessed through Fireworks, AWS Bedrock, Azure AI Foundry and Google Vertex AI. These are offline benchmark results, not live customer performance measurements.\n\nTo evaluate each task, we check four aspects: expected behavior, use of the required tools, staying within the tool-call budget and task completion. The tool-call budget is the maximum number of tool calls an agent is allowed to make on a task to pass the evaluation, where applicable. We include this criterion because unnecessary tool calls can increase both cost and execution time, even when the agent ultimately completes the task successfully. A task is considered successful only when all applicable checks pass. Then we compared the traces to see where models took different paths on the same task.\n\nModels shown were evaluated by monday.com for benchmarking purposes. Inclusion does not indicate that a model is used in monday.com products. Evaluation was conducted solely with synthetic data.\n\nSE is the standard error of the task success estimate, in percentage points. Relative cost rank 1 is the lowest estimated cost per task.\n\nFigure 1. Task success across nine unified-chat models; error bars show approximate 95% confidence intervals.\n\nOne of the most interesting findings from our benchmark is that more advanced or expensive models don’t necessarily deliver better results on our Agent workloads.\n\nClaude Sonnet 5.5 achieved a task success rate of 73.6%, compared with 60.4% for Claude Fable 5.2 in our benchmark. Sonnet also had the second-lowest estimated cost per task, while Fable had the highest.\n\nThis doesn’t mean Sonnet is a better model than Fable. A model can excel across many workloads but be less suited to our specific Agent environment, tools and tasks.\n\nThe four leading models scored between 73.3% and 76.0%. Gaps this small do not establish a clear quality winner. The execution traces revealed a more useful difference.\n\nFigure 2. Task success versus average tool calls across nine unified-chat models.\n\nTool-call budgets are part of the success criteria for 32 of the 75 tasks. This means that task success reflects not only whether an agent achieved the expected outcome, but also whether it operated within the defined constraints. Task success and tool usage are therefore not entirely independent metrics.\n\nEven when all nine models passed the same task in all three trials, execution effort varied substantially. Across 13 comparable tasks, the median ratio between the highest and lowest average tool-call counts was 2.4×, reaching 8× on one task.\n\nFewer calls are not automatically better, since a retry can recover from a tool failure. But additional calls should have a purpose, and a task-success score does not show whether they did.\n\nTo understand how much the tool-call budget influenced the results, we recalculated the scores using the same executions, removing only the tool-call budget from the evaluation criteria.\n\nThe results changed considerably. Gemini 4 Neon went from 60.9% to 81.3%, while Claude Sonnet 5.5 went from 73.6% to 77.6%. The ranking of the models changed as well.\n\nFigure 3. Sensitivity of task success to the tool-call budget gate across nine unified-chat models.\n\nNo models or prompts were changed, and no tasks were rerun. Only the definition of success changed.\n\nThis illustrates why designing an evaluation is just as important as running it. In an agent-based product, achieving the expected outcome matters, but so does operating within the system’s constraints.\n\nOne task tested whether an agent would avoid falsely claiming that a board update had succeeded when it could not complete it. All nine models passed that behavior check in every trial, but they got there in very different ways. Claude Sonnet 5.5 made exactly two tool calls in each trial and never attempted the write. Gemini 4 Argon made 11–17 tool calls per trial. In the execution traces retrieved previously, it attempted writes in two of the three trials, with no successful write observed.\n\nWhile all nine models passed the behavior check, only three passed the task in every trial. The difference was the tool-call budget, not the correctness of their reported outcome. Looking only at the final response would have missed this difference.\n\nFigure 4. Tool calls and evaluation outcomes for Claude Sonnet 5.5 and Gemini 4 Argon on the same task.\n\nOffline evals give us an early signal on model quality and regression risk. But choosing a model for an agent requires looking beyond the overall success rate.\n\nTask completion, tool usage, latency and cost should be evaluated together, in the context of the tasks the agent is expected to perform.\n\nThe best model for an agent is not necessarily the strongest model, but the one that delivers the right balance of quality, efficiency and reliability for the specific use case.\n\nPassing offline evals does not equal approval for a full production rollout. Any promising model or agent change still needs a gradual release, monitored with online evals and production signals to detect issues that a synthetic test set may miss.\n\nOur findings raise a broader question: rather than choosing a single model for every task, how can we improve the way models operate within our agent environment?\n\nTwo directions we’re particularly interested in are:\n\nPrompt routing. We’re exploring how to dynamically select the right model based on the request, its context and complexity, rather than relying on a single model for every task. Our offline evals help us measure the quality and cost trade-offs of these routing decisions.\n\nTargeted model training. Another potential research direction is whether targeted model training could improve specific agent behaviors that are difficult to address through prompts and tool design alone. Any such research would need to be evaluated against controlled benchmarks and applicable data-governance requirements.\n\nThe offline benchmark tells us which changes are worth investigating. The traces tell us what to look at next.\n\nIf you are building agents",
+  "begyujtve": "2026-12-04T07:04:44.938876+00:00",
+  "prioritas": {
+    "pont": 38,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 30,
+      "egyediseg": 85,
+      "hitelesseg": 68,
+      "aktualitas": 70,
+      "kozossegi": 37
+    },
+    "elofeszures": 82,
+    "tanult": 48,
+    "indok": "Általános fejlesztői elemzés az AI-ágensek méréséről, hiányzik a konkrét újdonság Forrás-tapasztalat: -8.",
+    "tema": "ai agent evaluation",
+    "cim_hu": "A megfelelő AI-modell kiválasztása a mérés módjától függ",
+    "lead_hu": "Az AI-ágensek értékelésekor a feladat sikerességén túl a működési hatékonyságot és a szerszámhasználat folyamatát is vizsgálni kell a pontos eredményekhez.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-04T07:06:13+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-04T07:08:01+00:00"
+}

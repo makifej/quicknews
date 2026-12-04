@@ -1,0 +1,49 @@
+{
+  "id": "62a33d6a8ff7",
+  "slug": "teamcity-2026-3-ai-in-builds-multinode-caches-pipelines-enhancements",
+  "forras_id": "dailydev",
+  "forras_nev": "JetBrains (daily.dev)",
+  "url": "https://blog.jetbrains.com/teamcity/2026/12/teamcity-2026-3",
+  "publikalva": "2026-12-02T00:00:00+00:00",
+  "cim": "TeamCity 2026.3: AI in Builds, Multinode Caches, Pipelines Enhancements, and More",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 32 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/1b032bfb07103ec7817367d4b939bd0b?_a=AQAEuop"
+  },
+  "cim_eredeti": "TeamCity 2026.3: AI in Builds, Multinode Caches, Pipelines Enhancements, and More",
+  "szoveg_eredeti": "TeamCity 2026.3 is out! This release brings AI agents right into your builds, introduces distributed caches for multinode setups, and makes it easier to keep your server secure by installing security patches automatically.\n\nPipelines get new build steps, execution timeouts, and additional job tabs, while build chains now pick up pull request branches automatically.\n\nWe’ve also reworked the build Overview tab and the diff viewer, and added support for Maven 4. For the full list of what’s new in 2026.3, make sure to check out our documentation.\n\nThe new AI Agents plugin, available on JetBrains Marketplace, lets your build steps run Codex and Claude Code prompts. Use it as part of your regular build to let an AI agent analyze a failure, summarize changes, draft release notes, or perform any other task you’d normally hand to an agent.\n\nTeamCity also reports how many tokens each build consumes, so you always know how much your AI-powered builds cost.\n\nLearn more about AI in builds in our documentation.\n\nIn previous releases, we introduced MCP tools that AI agents can use to interact with TeamCity. Since the teamcity_pipeline_post, teamcity_pipeline_delete, and teamcity_rest_post tools can edit and remove existing entities, they stayed disabled unless brave mode was explicitly enabled on your server.\n\nStarting with 2026.3, brave mode is the default, so your AI agents can use every available MCP tool out of the box.\n\nIf you’d like to limit what your agents can do, you can switch back to safe mode. Even better, issue fine-grained access tokens that control exactly which operations are available to your agents – this is the approach we recommend.\n\nFind more details in the Safety Concerns section of our documentation.\n\nPipelines introduce a powerful new way to configure builds in TeamCity. Built on YAML and designed with full branching support, they align seamlessly with modern software development lifecycle practices.\n\nYou can define Pipelines in YAML or Kotlin DSL, or configure them in the Visual Editor and seamlessly switch between visual and code-based configuration.\n\nWe’re continuing to improve Pipelines and expand what you can do with them. Here are some highlights of what we’ve added in 2026.3:\n\nEarlier releases brought .NET build steps and several build features to Pipelines. In 2026.3, the following build steps are available by default:\n\nWe make build steps and features public only after they pass manual testing and verification. However, the mechanism for bringing classic build configuration elements to Pipelines is already in place.\n\nIf you need a build step that Pipelines don’t officially support yet, such as Qodana or NAnt, contact us, and we’ll help you enable it on your TeamCity instance.\n\nYou can now cap how long a Pipeline run or an individual job may take. Use the new Execution timeout setting in the Optimizations group of Pipeline and job settings.\n\nIn addition, Pipelines now respect the default build execution timeout configured in the server’s global settings.\n\nThe Pipeline run results page now shows additional tabs for a selected job:\n\nAll tabs except Performance monitor are contextual: they only appear if the selected job performs the corresponding actions. For instance, the Container info tab is shown only for jobs whose steps run in Docker or Podman containers.\n\nYou can now configure custom user settings for Maven build steps in Pipelines. Just like in build configurations, you can choose a file uploaded to a parent project’s Maven settings or specify a custom path to the required file.\n\nYou can find the full list of Pipelines improvements in our documentation.\n\nYou can now configure Redis-compatible caches for multinode setups. Used alongside local node caches, they allow nodes to retrieve the values they need faster, without having to read them from the database.\n\nPlease note: Setting up a distributed cache will be a required step for all multinode setups starting with TeamCity 2027.2. We recommend planning for it in advance.\n\nTeamCity server administrators can now enable automatic security patch installation. This way, the most critical security vulnerabilities are addressed as soon as the corresponding patches become available – no need to wait for a maintenance window.\n\nKeep in mind that fixes for minor and moderate vulnerabilities aren’t shipped as standalone security patches. Instead, they’re bundled with regular bug-fix updates, so you’ll still need to install those manually for maximum security.\n\nPreviously, to run a build chain on a pull request branch, you had to add this branch to the branch specification of every configuration in the chain. Otherwise, when an upstream build ran on a pull/N branch, downstream builds that didn’t track this branch fell back to the <default> branch.\n\nStarting with 2026.3, TeamCity automatically propagates the pull request branch from upstream builds to downstream ones, so you no longer need to extend the branch specification of each configuration.\n\nThis improvement currently applies to GitHub VCS roots only. We’re planning to support other VCS hosting providers in future releases.\n\nTeamCity now supports Maven 4, which introduces features like subprojects, declaration of multiple source directories in POM files, and more.\n\nRecent releases gave you plenty of ways to work with TeamCity without opening it at all – the MCP server, the TeamCity CLI, and browser-based PKCE authentication. An agent working on your behalf can now drive most CI/CD tasks end to end.\n\nThat makes TeamCity AI-ready, not AI-first. A lot of work still starts with a person opening a build page to read a failure, compare a diff, or decide what to rerun. That’s why we keep refining the UI with every release. Here’s what’s changed this time.\n\nWe’ve reworked the Overview tab of finished Pipeline and build configuration runs to make it easier to navigate and read:\n\nWe’ve also updated the diff viewer on the Changes tab:\n\nBefore upgrading, we highly recommend reading about the important changes in the upgrade notes. For the easiest and most reliable upgrade, use the automatic update.\n\nAs always, we’d love to hear your feedback. Let us know what you think about the new features in the comments below!\n\nBy submitting this form, I agree that JetBrains s.r.o. (\"JetBrains\") may use my name, email address, and location data to send me newsletters, including commercial communications, and to process my personal data for this purpose. I agree that JetBrains may process said data using third-party services for this purpose in accordance with the JetBrains Privacy Policy. I understand that I can revoke this consent at any time in my profile. In addition, an unsubscribe link is included in each email.\n\nUpdate to the latest version to benefit from the latest improvements and security fixes.\n\nSummary A critical security vulnerability has been identified in TeamCity On-Premises and assigned the Common Vulnerabilities and Exposures (CVE) identifier CVE-2026-136858. If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server over HTTP(S) to …\n\nTeamCity 2026.3 is almost here! Join us on December 3 for a live walkthrough of the new release.\n\nLooking for GitHub Actions alternatives? Data from 838 organizations shows which tools teams actually use – from faster runners to a second CI or a full switch.",
+  "begyujtve": "2026-12-04T07:04:44.939098+00:00",
+  "prioritas": {
+    "pont": 32,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 25,
+      "egyediseg": 70,
+      "hitelesseg": 70,
+      "aktualitas": 42,
+      "kozossegi": 34
+    },
+    "elofeszures": 72,
+    "tanult": 39,
+    "indok": "Szoftverfrissítési hír kisebb AI-funkcióval egy fejlesztői eszközben. Forrás-tapasztalat: -8.",
+    "tema": "teamcity jetbrains ai release",
+    "cim_hu": "Beépített AI-ágensekkel jelent meg a TeamCity 2026.3-as verziója",
+    "lead_hu": "A JetBrains kiadta a TeamCity legújabb változatát, amely közvetlenül a szoftverépítési folyamatokba integrálja a mesterséges intelligenciát.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-04T07:06:13+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-04T07:07:15+00:00"
+}
