@@ -1,0 +1,49 @@
+{
+  "id": "0a6dfcf81d5d",
+  "slug": "az-alibaba-nyilt-forraskoduva-tette-a-qwen4-35b-a3b-modellt-amely-1",
+  "forras_id": "perplexity-tech",
+  "forras_nev": "Perplexity Discover",
+  "url": "https://www.perplexity.ai/discover/tech/alibaba-open-sources-qwen4-35b-kG5jxJgkS_.a7jQKmzy6qw",
+  "publikalva": "2026-12-04T11:22:12.921715+00:00",
+  "cim": "Az Alibaba nyílt forráskódúvá tette a Qwen4-35B-A3B modellt, amely 1 millió tokenes kontextust kezel",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 82 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://pplx-res.cloudinary.com/image/upload/t_limit/v1796406347/url_uploads/84a630f9-de24-4ec6-96e0-6025c5b846df_fcffa6e4_nefsae.jpg"
+  },
+  "cim_eredeti": "Az Alibaba nyílt forráskódúvá tette a Qwen4-35B-A3B modellt, amely 1 millió tokenes kontextust kezel",
+  "szoveg_eredeti": "Az Alibaba Qwen csapata 2026. december 4-én, pénteken kiadta a Qwen4-35B-A3B modellt. Ez a Qwen4-család első nyílt súlyozású modellje, és Apache 2.0 licenc alatt érhető el. A kiadással a fejlesztők helyi telepítésre, kódolásra és hosszabb, ágensalapú feladatokra is használhatják azt az architektúrát, amelyre az Alibaba november 16-án bemutatott zászlóshajója, a Qwen4-Max épül.\n\nA Qwen4-35B-A3B natívan multimodális, szakértői keverékes (mixture-of-experts) modell. Szöveget, képet és videót fogad bemenetként, kimenetként pedig szöveget állít elő, natív kontextusablaka pedig 1 048 576 token. A 40 rétegű dekóder három Gated DeltaNet lineáris figyelmi réteget és egy Qwen Sparse Attention réteget váltogat. Ez hosszú szekvenciáknál fékezi a memóriacache növekedését, a távoli tokenek előhívását pedig megtartja.\n\nA fő nyelvi hálózat 35 milliárd paraméteres, és 256 szakértő közül tokenenként nagyjából 3–3,8 milliárdot aktivál. A letölthető teljes checkpoint viszont körülbelül 56–57 milliárd paraméteres. A különbség onnan ered, hogy a rétegenkénti n-gram beágyazási táblához további 20 milliárd, a többtokenes előrejelzéshez (multi-token prediction) pedig 2 milliárd paraméter tartozik. A fejlesztők ezenkívül egyetlen checkpointon belül négy erőfeszítési szint között állíthatják a gondolkodás mélységét.\n\nA Hugging Face összehangolta a megjelenés napjától elérhető támogatást a Transformers, a llama.cpp, az MLX, a vLLM és az SGLang esetében, emellett elérhető az Ollama-kompatibilitás és a kvantált GGUF-buildek is. Mivel az olyan eszközök, mint az oMLX és az Unsloth, az n-gram táblát SSD-re tudják kiszervezni, a kvantált változatok kisebb memóriájú, átlagos fogyasztói hardveren is futtathatók. A Hugging Face beszámolója szerint a többtokenes előrejelzés (multi-token prediction) három vázlattokennel történő bekapcsolása 22%-kal gyorsította a generálást egy Apple Silicon M5 chipen futó, 4 bites GGUF-modell esetében.\n\nAz Alibaba Cloud Model Studio emellett elindított egy felhőalapú API-t is, amelynek ára millió bemeneti tokenenként 0,057 dollár, millió kimeneti tokenenként pedig 0,339 dollár a globális régiókban, például Virginiában, Frankfurtban, Tokióban és Hongkongban. Szingapúrban ez 0,06, illetve 0,36 dollár.\n\nAz X-en közzétett bejelentésében a Qwen csapata azt írta, hogy a Qwen4-35B-A3B felülmúlja a sűrű felépítésű Qwen3.8-27B-t, és nagyjából egyharmad akkora méret mellett hozza a nagyobb Qwen3.8-Flash-Next teljesítményét. Az Artificial Analysis független értékelése szerint, amely a modellkártyán is szerepel, a modell 21,2 pontot ért el a Terminal-Bench 4.1-en. Ezzel a 128 milliárd paraméternél kisebb modellek között az első helyen áll. Emellett 61,8 pontot kapott a DeepSWE v1.1-en, és 86,9-et a GPQA Diamondon. A ritka aktiválás ellenére a helyi felhasználóknak továbbra is mérlegelniük kell, hogy a teljes, egymillió tokenes kontextust használják-e. Ennek ára a kvantálás miatti pontosságvesztés, és az n-gram táblák is több tárhelyet igényelnek.",
+  "begyujtve": "2026-12-04T19:18:58.624959+00:00",
+  "prioritas": {
+    "pont": 82,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 85,
+      "hirertek": 85,
+      "egyediseg": 90,
+      "hitelesseg": 78,
+      "aktualitas": 94,
+      "kozossegi": 68
+    },
+    "elofeszures": 81,
+    "tanult": 49,
+    "indok": "Fontos nyílt forráskódú modellkiadás az Alibabától hatalmas kontextusablakkal. Forrás-tapasztalat: -2.",
+    "tema": "alibaba qwen4 open source",
+    "cim_hu": "Nyílt forráskódúvá tette a Qwen4-35B-A3B modellt az Alibaba",
+    "lead_hu": "Az Alibaba kiadta a Qwen4 modellcsalád első nyílt súlyozású tagját, amely 1 millió tokenes kontextusablakkal és natív multimodális képességekkel érkezik.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-04T19:20:54+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-04T19:20:56+00:00"
+}
