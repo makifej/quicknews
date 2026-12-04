@@ -1,0 +1,49 @@
+{
+  "id": "9cef87e0fc90",
+  "slug": "google-plans-to-stop-trusting-ca-keys-using-ecdsa-p-256-in-chrome-on",
+  "forras_id": "techmeme",
+  "forras_nev": "Google",
+  "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+  "publikalva": "2026-12-04T14:20:05+00:00",
+  "cim": "Google plans to stop trusting CA keys using ECDSA P-256 in Chrome on March 15, 2027, citing post-quantum urgency; affected sites will need new certificates (Google)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://blog.google/static/blogv2/images/google-1000x1000.png?version=pr20261202-2024"
+  },
+  "cim_eredeti": "Google plans to stop trusting CA keys using ECDSA P-256 in Chrome on March 15, 2027, citing post-quantum urgency; affected sites will need new certificates (Google)",
+  "szoveg_eredeti": "Chrome has been making substantial progress towards advancing PQC across the web for over a decade, and is working to shift the ecosystem at a further accelerated pace to reflect increased urgency.\n\nAs of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1). Websites whose certificates chain to a P-256 CA will need a new certificate to stay trusted by default in Chrome. The new certificate must be issued by a CA that does not use an ECDSA P-256 key, ideally one that is CNSA 1.0 compliant. After that date, Chrome will display a full-page interstitial to users visiting sites using TLS certificates that chain to an ECDSA P-256 CA.\n\nWe’ve communicated with all CAs using impacted keys. Website operators can check if any certificate in their chain has an ECDSA P-256 CA key. If so, they should work with their CA or hosting provider to acquire and install a replacement certificate before March 15, 2027. We strongly encourage website operators to migrate their own server's keys away from ECDSA P-256, and to adopt hybrid ML-KEM key agreement (X25519MLKEM768) to ensure your website's traffic is secure from emerging attacks.\n\nFull migration to PQC for the web will require support for post-quantum authentication via Merkle Tree Certificates (MTCs). As previously announced, Chrome will support MTCs and is working with CAs to ensure availability very early next year, and interop testing is already underway. Most other major browsers have also announced support for MTCs.\n\nThis plan reflects Chrome's commitment to keep users safe by default.",
+  "begyujtve": "2026-12-04T14:36:07.108978+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 65,
+      "hirertek": 80,
+      "egyediseg": 100,
+      "hitelesseg": 88,
+      "aktualitas": 98,
+      "kozossegi": 49
+    },
+    "elofeszures": 88,
+    "tanult": 62,
+    "indok": "Bár fontos kiberbiztonsági hír a Google Chrome-ról, nem kapcsolódik a mesterséges intelligenciához.",
+    "tema": "chrome post quantum security",
+    "cim_hu": "A Google Chrome 2027-től kivezeti a P-256 alapú tanúsítványok támogatását",
+    "lead_hu": "A Google tervei szerint 2027 márciusától a Chrome már nem bízik meg a P-256 ECDSA kulcsokat használó tanúsítványkezelőkben a kvantumszámítógépek jelentette biztonsági kockázatok miatt.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-04T14:36:18+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-04T14:36:20+00:00"
+}
