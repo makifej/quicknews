@@ -15,7 +15,7 @@
   "fontossag": 1,
   "video_szoveg": "",
   "relevans": false,
-  "kihagyva": "P3: 46 pont, tendencia 17%, jóváhagyás után fordul",
+  "kihagyva": "prioritás: 32 pont",
   "media": {
     "tipus": "kep",
     "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/a9c40bff21f8b503766251c98b1c064e?_a=AQAEuop"
@@ -24,26 +24,26 @@
   "szoveg_eredeti": "Last week we wrote about the seven-agent marketing team Nikola runs in Kilo Desktop. Since then, he has given that setup a harder job than writing blog posts: finding customers for a service his agency had just launched. What follows is his account, built from his notes, with the numbers next to each step.\n\nI work at a consulting agency that helps companies innovate and bring products to market. We recently launched a business process automation service. It helps companies handle more work with the teams they already have by automating the recurring processes that slow them down. We combine business rules, system integrations, optimization and AI where it adds value, turning requests, data and orders into usable reports, recommendations and plans. People keep control of the key decisions.\n\nThanks for reading Kilo Blog! Subscribe for free to receive new posts and support my work.\n\nAfter a few successful projects with local companies, we wanted to take the service further and find new leads. I gave the job to Kilo Desktop in three tasks:\n\nFind 10 companies and the right contact at each.\n\nDraft personalized outreach for every contact.\n\nI ran all three on Auto Frontier, which routed every session to GPT-6.1 Terra. I didn’t pick a model per stage this time. I wanted to see what the routed default would do with a full prospecting job. For company and contact data, I used a sales platform with a searchable database of companies and business contacts.\n\nWhat Kilo delivered: The market research agent wrote a research plan first, then a detailed report. It ranked four subsectors: corporate training and professional education, mortgage brokers, contact-center outsourcing and multi-branch wholesale distribution. Each row came ready for the sales platform, with target countries, headcount ranges, keywords, exclusions, a first workflow to pitch, a likely budget owner and five job titles to search for.\n\nIt also described our experience accurately. A working flow, a tested pilot, a controlled test and a design were labeled as exactly that, and it said plainly that industry surveys show pressure in a market, not that any particular company wants to buy. It recommended training providers and mortgage intermediaries first.\n\nWhat I looked for: whether the sectors made sense for us, whether the countries matched our plans, and whether the buyer personas were the people who own the work.\n\nMy verdict: a fair starting point. It suggested the sectors where we already had success, which I’d expect, since my prompt included examples of what we’d done in each one. I steered it there, so I don’t give it credit for discovering those sectors. The countries matched the markets we had already been planning to target in our launch conversations. The personas made sense: it pointed at operations directors and similar roles, which is right for a service sold to the people who own the workflow.\n\nCost: $0.35. That’s 233.6K input tokens, 7.4K output and 364.5K read from cache.\n\nThe sales platform provides the data. Kilo reached it through a broker, a service that charges per call, paid from a balance on my existing account.\n\nWhat Kilo delivered: It hit a limitation early and worked around it. Searching for people through the broker was free, but it hid surnames and couldn’t filter by company headcount. So Kilo searched by role and seniority, then checked each employer’s industry, headquarters and headcount separately before pulling full profiles. Before spending anything, it stopped and asked me to approve a maximum verification budget.\n\nIt came back with a ranked table of 10 companies: seven training providers and three mortgage intermediaries, one decision-maker each, with headquarters and contact location as separate fields. It also flagged its own weak spots: one company’s headcount estimate conflicted with another source, and every headcount was marked as an estimate rather than a confirmed figure.\n\nWhat I looked for: whether each company was a real fit beyond the keywords.\n\nMy verdict: done very well. I asked for 10 companies and got 10. I went through their websites and what each one does, and they were a good fit for the service. The flagged headcount conflict is the kind of thing I’d rather see in a table than discover on a sales call.\n\nCost: $2.17 in model usage (1.5M input tokens, 21.0K output, 3.5M cache reads), plus $0.54275 in broker charges. The people searches were free; 11 profile lookups at $0.026 and 13 employer lookups at $0.01975 make up the rest. One employer lookup returned nothing and cost nothing.\n\nThis was the most expensive task, and the token counts show why. Every search result and every employer record came back into the session as tool output, and the agent kept reading that context across dozens of calls.\n\nThe last line attaches my outreach agent’s instructions, so the session follows them and reads our CEO’s style guide before writing anything.\n\nWhat Kilo delivered: 30 messages, three for each company: a connection note short enough for LinkedIn’s limit, a first-touch email with a subject line and a short follow-up. Each set opened with one company detail the agent had checked, mostly on the company’s own website, and linked the source so I could verify it. Training providers got a pitch about researching and qualifying employer leads. Mortgage brokers got a pitch about comparison reports reviewed by an adviser. Where the agent was guessing at a pain point, it asked a question instead of stating it. Nothing was sent.\n\nWhat I looked for: personalization I could trust, and drafts that work as a sequence across LinkedIn and email.\n\nMy verdict: close to campaign-ready. I’m planning a multi-step sequence across LinkedIn and email, and the drafts fit that shape. The personalization matched the companies. With a few tweaks of my own, I’d use them in the campaign.\n\nCost: $1.77, from 1.2M input tokens, 16.9K output and 2.8M cache reads. The agent visited each company’s site before writing, so this task was a research loop too.\n\nThat total is model usage from Kilo Desktop’s cost panel plus the broker’s charge. It doesn’t include my review time, which was the website checks and the edits I still have to make. I also left out a separate attempt at enriching contacts with emails, which never ran.\n\nI’d split the models. One routed model ran everything here, and that worked. But the research and lead-list tasks are mostly tool calls and reading, while the outreach task is where writing quality matters. In my marketing setup, I switch to Opus 5.5 for the writing stages. I’d test a cheaper model on lead verification first. It was the most expensive stage, and I can judge the result against the same company and contact criteria.\n\nI’d keep the stopping points. Each prompt ended with a clear handoff: a report, a table, a set of drafts. The lead-list prompt ended with “Stop after the lead list”, and the outreach prompt with “Draft only. Do not send.” Before the paid lookups, the agent quoted the unit prices and asked me to approve a maximum budget. In the final list, it flagged one conflicting headcount. I checked the company websites to judge fit.\n\nI’d keep the review. The agent did what I asked, and the companies fit. That fit is my judgment from checking their websites. Budget, timing and whether anyone replies won’t be known until the campaign runs.\n\nWhen Nikola taught me about his marketing team, the lesson was structure: one job per agent, files as handoffs, a person approving everything. This run puts a price and a grade on that structure. A research report, 10 companies he’d pitch and 30 drafts he’d send after a few tweaks cost $4.83 in tools and models.\n\nThe useful number is the cost per stage. Researching a market cost 35 cents. The work that loops through tools, verifying companies and checking websites before writing, is where the money went. That’s the stage to give the closest look at model choice.\n\nTo try it on your own pipeline, pick one prospecting task you a",
   "begyujtve": "2026-12-05T07:04:53.631376+00:00",
   "prioritas": {
-    "pont": 46,
-    "szint": "P3",
+    "pont": 32,
+    "szint": "X",
     "reszpont": {
-      "hatas": 50,
-      "hirertek": 50,
-      "hitelesseg": 55,
-      "egyediseg": 60,
-      "aktualitas": 29,
-      "kozossegi": 81
+      "hatas": 25,
+      "hirertek": 30,
+      "egyediseg": 70,
+      "hitelesseg": 58,
+      "aktualitas": 24,
+      "kozossegi": 56
     },
     "elofeszures": 71,
     "tanult": 81,
-    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 17%-ot fogadtál el.",
-    "tema": "",
-    "cim_hu": "",
-    "lead_hu": "",
+    "indok": "Egy konkrét szoftveres eszköz PR-ízű esettanulmánya, régi tartalom. Forrás-tapasztalat: -8.",
+    "tema": "kilo desktop ai lead-generation",
+    "cim_hu": "AI-ágensekkel automatizálják az ügyfélszerzést egy új szolgáltatásnál",
+    "lead_hu": "Egy tanácsadó ügynökség több AI-ágenst használó rendszert állított csatasorba, hogy potenciális ügyfeleket találjon az új automatizálási szolgáltatásához.",
     "klaszter": null,
-    "ai": false,
-    "ido": "2026-12-05T07:05:25+00:00"
+    "ai": true,
+    "ido": "2026-12-05T09:06:30+00:00"
   },
   "jovahagyas_kell": true,
-  "megjelent": "2026-12-05T07:05:27+00:00"
+  "megjelent": "2026-12-05T09:07:17+00:00"
 }
