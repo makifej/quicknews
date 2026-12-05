@@ -1,0 +1,19 @@
+{
+  "verzio": "2026-12-05",
+  "megjegyzes": "USD / 1M token, Gemini Developer API (AI Studio, prepay). Az ervenyes 'tol' datumtol (Budapest) ervenyes. Ismeretlen modellre az 'ismeretlen' sor szamol, soha nem 0.",
+  "modellek": {
+    "gemini-3.5-flash": [
+      {"tol": "2026-10-10", "be": 0.75, "ki": 3.75,
+       "forras": "Google-szamla 2026-10-17: a gemini-3.5-flash kerese 'Gemini 3.6 Flash' tetelkent szamlazodik, valos egysegar; AI Studio Usage 2026-12-05 modellje: Gemini 3.6 Flash",
+       "ellenorizve": true},
+      {"tol": "2027-01-01", "be": 1.50, "ki": 7.50,
+       "forras": "cloud.google.com Gemini-arlista: a 3.6/3.7 Flash bevezeto ara 2026-12-31-ig, utana 1,5/7,5. A Developer API-ra kulon nem ellenorizve.",
+       "ellenorizve": false}
+    ],
+    "gemini-embedding-2": [
+      {"tol": "2026-10-09", "be": 0.20, "ki": 0.0, "forras": "ai.google.dev pricing 2026-10-09", "ellenorizve": true}
+    ]
+  },
+  "ismeretlen": {"be": 3.0, "ki": 15.0, "forras": "ovatos becsles: a Pro-szintu modellek aranak felso kozelitese, hogy ismeretlen modell ne szamoljon 0-val"},
+  "kereses_usd_lekerdezesenkent": 0.014
+}
