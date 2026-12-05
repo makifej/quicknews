@@ -1,0 +1,49 @@
+{
+  "id": "df2854059fc7",
+  "slug": "a-deep-dive-into-amazon-s-re-invent-2026-hardware-announcements",
+  "forras_id": "techmeme",
+  "forras_nev": "SemiAnalysis",
+  "url": "https://newsletter.semianalysis.com/p/the-everything-store-now-sells-annapurna",
+  "publikalva": "2026-12-05T07:35:00+00:00",
+  "cim": "A deep dive into Amazon's Re:Invent 2026 hardware announcements, including Trainium4, Trn3SR, and Graviton5, as Amazon gets ready to sell its chips externally (SemiAnalysis)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 54 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://substackcdn.com/image/fetch/$s_!kJID!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffb47e4c8-6b5b-4b84-bf61-4c4c8f7c375c_1672x941.png"
+  },
+  "cim_eredeti": "A deep dive into Amazon's Re:Invent 2026 hardware announcements, including Trainium4, Trn3SR, and Graviton5, as Amazon gets ready to sell its chips externally (SemiAnalysis)",
+  "szoveg_eredeti": "Amazon continues to build impressive momentum in its internal hardware and silicon portfolio. We first noted this in our Trainium2 deep dive, where we said that Amazon is “on a path to eventually providing a competitive custom silicon in training and inference on the chip, system, and the software compiler/frameworks level”.\n\nA year later, Amazon was well on its way along this trajectory, with us calling Trainium3 the Amazon Basics TPU.\n\nNow on the heels of this year’s Re:Invent, Amazon has finally proven itself. Trainium3 is now on InferenceX and is demonstrating superior performance per dollar versus GB300. Meanwhile, the results of our micro-benchmarking validate Annapurna’s design philosophy behind the Trainium microarchitecture: a chip built from the ground up for ML workloads.\n\nThis comes at an important time for Amazon and the Annapurna group that is behind all the silicon. Amazon is pushing to sell its silicon externally on a merchant basis, not limiting it to renting the chips out via AWS. This was first confirmed in Amazon’s Q3 2026 earnings call where CEO Andy Jassy said sales of Trainium3 externally will happen next year. This all stems from Amazon’s reorg in December 2025 where Annapurna, Amazon’s internal silicon group, was placed under a separate organization led by Peter DeSantis. This organization reports directly to Amazon CEO Andy Jassy, rather than AWS CEO Matt Garman. This means Annapurna is treated as a separate organization with a distinct P&L outside of AWS. We think Amazon can make a strong case for selling these chips on a merchant basis, not only Trainium but also Graviton CPUs. Amazon’s merchant silicon competitors are charging huge markups, providing Amazon a huge opportunity. As Jeff Bezos famously said, “your margin is my opportunity.”\n\nIn this article we will go through the key hardware announcements at Re:Invent 2026 and more importantly share details that Amazon has not yet disclosed. This includes the newest entrant into the SRAM chip arena: Trn3SR, more on Trainium4 and the system and network architecture. Finally we share the latest on Graviton5, and behind the paywall we share our analysis on why Graviton5 has a big external customer opportunity.\n\nFirst, let’s start with Amazon throwing its hat in the ring for the open frontier model race. At Re:Invent, Amazon Frontier Model Research (FMR) released their open-weights model, Amazon Ergo. Amazon Ergo is a 1.1-trillion parameter Mixture-of-Experts (MoE) model. Quick facts below:\n\nMoE configuration: top-8 activated out of 256 routed experts + 1 shared expert\n\nAttention configuration: GQA; sliding-window attention to global attention = 3:1\n\nAmazon Ergo’s model architecture is very conservative. It employs no architecture innovations since DeepSeek R1 (January 2025), such as massive activations research (attention sink, gated attention), residual connections research (hyper-connections, attention residuals), and many more. That said, we applaud Amazon FMR’s restraint from trying fancy architectures and its focus on getting data pipelines correct.\n\nTwo designs stood out from the architecture: the FFN experts and the gated residual stream. SwiGLU is the de-facto FFN design for open models since LLaMA and remains until today. However, Ergo employs ReLU^2, a design popularized by Keller Jordan’s NanoGPT speedruns and Nemotron models. ReLU^2 mostly offers system performance benefits. Computationally, ReLU^2 is max(0, x)**2, and its simplicity allows kernel fusion and activation sparsity optimizations. Compared to SwiGLU, ReLU^2 also saves an additional gated projection computation and weights. Despite the benefits, no open frontier model uses ReLU^2 as of writing.\n\nLike most conservative model architecture designs, Ergo applies normalization liberally to stabilize training and make quantization easier. In addition to per-head QK normalization in attention, Ergo uses a variance-preserving residual gate on top of Sandwich Norm. The gate aims to preserve the statistical properties of the output residual stream new_h through applying Bienaymé’s identity, and since both input x and input residual stream h satisfy the requirements of the identity, new_h’s variance is preserved.\n\nA new addition to the Trainium family has arrived and was one of the biggest surprises of this year’s Re:Invent. However, this wasn’t a surprise to us or our Accelerator Model subscribers as we previewed this new system to subscribers in early October.\n\nTrainium3SR is an SRAM-based low latency decode chip. Amazon now joins Cerebras and Nvidia Groq in the fast inference arena.\n\nEach Trn3SR package packs a whopping 4GB of SRAM, which sets the record for most SRAM except for wafer scale Cerebras. This is almost an order of magnitude more than the Nvidia Groq LP30 which only has 500MB per chip. Increasing capacity per chip reduces the number of pipeline stages required to fit and run inference on a given model, thereby lowering latency. Annapurna achieves this by packing in 4 reticle-sized TSMC N5 dies in an MCM package, whereas the LP30 is only a single monolithic reticle-sized die. In addition, much more die area is dedicated to SRAM cells versus compute, with each chip only having around 1PF of FP4 compute. This is a good tradeoff as low latency decode is very rarely compute limited. Using N5 with no CoWoS and HBM allows Annapurna to sidestep some of the key supply chain bottlenecks and be able to ramp volume quickly for the chip. However, it is still bottlenecked at the system level by conventional DDR5 server DRAM, which is an important component.\n\nWith around 400TB/s of SRAM bandwidth per chip, unsurprisingly Amazon can show results that are very fast! Amazon showed that Trn3SR can serve 1.1T Ergo 1.0 at 2,200 tokens/s/user, 5x the speedup if just served on Trn3 alone. Of course these numbers don’t mean much without knowing the context length and things like if it’s single turn or multi-turn. The speed Trn3SR could achieve for a workload that is representative of a modern agentic task would probably be a fair bit lower.\n\nThis compares to what has been measured for Cerebras for a 1T class model: hitting 981 tokens/s/user for Kimi K2.6. This was a single turn request with a very small sequence length of only 10,000:500 input:output tokens, which is also very far from an agentic workload.\n\nIn Cerebras’s favor, this was with CS-3. The new CS-4 offers double the bandwidth per wafer, which should result in a dramatic speedup. However, Cerebras also required around 20 wafers to serve Kimi K2.6, which goes back to the point that these tokens are very expensive!\n\nBefore we go over the entire Trainium3SR system, it is important to contextualize how Trn3SR is used for inference. The Trainium3SR is a dedicated decode chip, with prefill completed on an HBM-based Trainium server. The Trainium3SR is intended to be paired with Trainium3, but is compatible with Trainium2 and future generations of Trainium.\n\nEach prefill server shards the KVCache it generates by layer and pushes it over EFA into a DDR5 DRAM pool in the Trn3SR compute sleds.\n\nThe Trn3SR chips pull it into SRAM when they are free. The model itself is pipelined across Trn3SR chips, with each group of chips holding a contiguous set of layers, so tokens flow stage to stage across sleds and, for large models, across racks.\n\nTrn3SR runs in two modes. In UltraSpeed mode it runs the entire decode. In UltraEfficient mode it runs attention-FFN disaggregation (AFD), similar to how Nvidia pairs Groq LPX with Rubin. See our deep-dive on the Groq LPX for more. The MoE layers run on Trn3SR and the global-attention layers, with their long-context KVCache, run on HBM-based Trainium3. Unlike LPX, Trn3SR also keeps the windowed-attention layers, which need only a small, bounded KVCache, so only about one in four layers goes back to Trainium3.\n\nTrainium3SR reuses many of the elements of the existing Trainium3 PDS air-cooled rack. What’s new is the Trn3SR compute sled while",
+  "begyujtve": "2026-12-05T07:50:11.230732+00:00",
+  "prioritas": {
+    "pont": 54,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 82,
+      "egyediseg": 60,
+      "aktualitas": 100,
+      "kozossegi": 47
+    },
+    "elofeszures": 86,
+    "tanult": 47,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -3.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-05T07:50:22+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-05T07:50:43+00:00"
+}
