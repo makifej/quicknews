@@ -1,0 +1,49 @@
+{
+  "id": "5ae12328653b",
+  "slug": "i-gave-my-local-llm-control-of-its-own-agent-harness-and-it-built-a",
+  "forras_id": "dailydev",
+  "forras_nev": "XDA Developers (daily.dev)",
+  "url": "https://www.xda-developers.com/local-llm-control-own-agent-harness-built-features",
+  "publikalva": "2026-12-02T21:00:22+00:00",
+  "cim": "I gave my local LLM control of its own agent harness, and it built a dozen features I actually use",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 44 pont, tendencia 25%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/37ad2489adf4ab91724114e3e5a4e0dc?_a=AQAEuop"
+  },
+  "cim_eredeti": "I gave my local LLM control of its own agent harness, and it built a dozen features I actually use",
+  "szoveg_eredeti": "DeepSeek has its own agent harness, but it doesn't actually need a DeepSeek model or DeepSeek's servers. Launched in August alongside DeepSeek-V4-Pro, it's an MIT-licensed, open-source alternative to Claude Code and Codex, competing with the likes of Pi, T3 Code, and OpenCode. Like Pi, DeepSeek Harness is built around one concept: everything is a plugin, from the model providers and the agent loop to the telemetry and individual panels in the interface. If you don't like how something works, you can replace it, disable it entirely, or ask the agent to build you an alternative.\n\nI've been using it for quite a while, both on my Mac using my self-hosted GLM-5.3 Flash and on the HP OmniBook Ultra 16 running a locally hosted instance of Qwen 3.8 Flash Next alongside it. There's no cloud or external server involved if you don't want it, and in the case of my OmniBook Ultra, it's a 125-billion parameter model alongside an agent harness all running on a single machine. I use both setups regularly, and I absolutely love it.\n\nOver the last month, I've had my self-hosted LLM build around a dozen plugins for DeepSeek Harness, ranging from a live vLLM performance monitor to a custom implementation of ChatGPT-style generative UI. Some of those plugins are filling in gaps in functionality, while others exist because, well, I could. DeepSeek Harness is a developer preview, meaning that not everything works the first time around, but it can hold its own against Claude Code, Codex, and Pi for a lot of day-to-day work already. After all, none of those make it this easy to rebuild the application itself from a chat window.\n\nDeepSeek Harness is built on a fork of Cordis, a plugin framework originating from the Koishi chatbot project. Cordis describes its architecture as \"Everything is a Plugin,\" which is a philosophy that permeates every layer of DeepSeek Harness. Things like the agent loop, approval system, tools, adapters, and even the sidebar are separate plugins that the application loads at startup, rather than things instrincally linked with the harness itself.\n\nPlugins are managed through profiles, where each is basically just a directory containing a package.json that defines which bundles to load and a cordis.patch.yml file that overrides their configuration. Each plugin entry has a unique ID, and patch files are able to modify its configuration, introduce new entries, or disable existing ones entirely. The plugins themselves are standard npm packages with a host component that runs in Node.js and a client component integrating with designated parts of the interface, like the conversation view or the sidebar. My plugins are just directories that are linked to a profile using pnpm.\n\nDeepSeek Harness ships with three telemetry plugins covering session telemetry, product analytics, and desktop telemetry, and a \"telemetry-off\" plugin that I use is just 20 lines of YAML that set disabled: true on each. i don't have to rely on an opt-out setting within the telemetry plugin, as I can just disable it at the framework level like any other plugin.\n\nModel providers are just as interchangeable too, and DeepSeek Harness uses pi-ai, the same provider library used by Pi. Its custom model API supports OpenAI's Chat Completions and Responses APIs, Anthropic's Messages API, and Google's Gemini API, making it compatible with practically every local inference server you can think of.\n\nDeepSeek Harness is a work in progress, and every build so far has been considered a pre-release build. DeepSeek also warns that there will be breaking changes, so if youre building plugins or customizing your profile, expect to make changes in the future to keep things up to date. I haven't had anything surprise me yet, but I'm sure I will.\n\nThe HP OmniBook Ultra 16 that I'm using is the 128GB configuration paired with Nvidia's RTX Spark, a very similar chip to the DGX Spark. Qwen 3.8 Flash Next, which I'm running here, is a mixture-of-experts model with 125 billion total parameters but only six billion active per token. The model still has very high memory requirements, but it's a lot easier to run than a similarly sized dense model. I've run it on this laptop before using llama.cpp, but I switched to vLLM when I started using DeepSeek Harness.\n\nUpstream vLLM doesn't seem to support Windows on Arm, so I'm using a community build of vLLM 0.32 patched specifically for RTX Spark devices instead. I've got an NVFP4-quantized version of Qwen 3.8 Flash Next with multi-token prediction (MTP) enabled, and it uses 96 GB of the unified memory pool, leaving 32 GB available to the rest of the system. Once set up, I was able to use DeepSeek Harness to connect to it just like any other compatible inference server.\n\nUsing this setup, I'm getting generation speeds of between 50 to 70 tokens per second, along with prompt processing speeds of roughly 1,600 tokens per second. That's especially a big deal for agentic workloads, as long conversations, tool definitions, and occasional cache misses could otherwise lead to long waits before the model even responds. At 1,600 tokens per second, a 30,000-token message is processed in less than 20 seconds, and vLLM's prefix caching means that follow-up requests can reuse previously computed portions of that context.\n\nThere is one slight compatibility issue I came across, though, relating to reasoning controls. When setting reasoning effort to \"Off\" in DeepSeek Harness, it didn't actually disable thinking, so I had to modify the provider configuration to map that setting to Qwen's chat template using enable_thinking: false. I also configured a thinking budget of 16,384 tokens to prevent the model from exhausting its entire output allocation on reasoning and leaving no room for a final answer or tool call.\n\nIn day-to-day use, I've found the harness itself to be just as capable as Claude Code, Codex, or Pi. The underlying model typically matters a lot more than the harness anyway, and Qwen 3.8 Flash Next is a pretty great model in general. It's not going to be a replacement for the best cloud-hosted models for all workloads, but these models can be surprisingly competitive given their size.\n\nOn my Mac, I use DeepSeek Harness with GLM-5.3-Flash running across two DGX Sparks in a cluster, with it served through the vLLM-compatible TensorFold inference server. It's the most capable model I've ever hosted locally, and it has a one million-token context window.\n\nConfiguring these models in DeepSeek Harness is no different from configuring a model in any other open harness, really. You define a server as a provider, adding a base URL, model ID, context window, and mappings for reasoning effort levels. The agent's default model is defined separately, and I can switch between providers easily.\n\nMost of the custom plugins were built using GLM-5.3-Flash, including the generative UI implementation, though many had to be adapted by Qwen 3.8 Flash Next when I copied my setup over. Some were minor, but others, like UI elements and Spotify, needed changes to continue working on Windows.\n\nCreator Mode is a built-in preset for plugin management, and exists alongside other presets like Standard, PTC, and Minimal. It adjusts the system prompt to tell the agent that it's helping the user customize the harness, and it can access the plugin market, too. Asking it to build a plugin will typically see the agent load a plugin development skill, inspect the live interface to identify where to put whatever you asked for, and then it will write and install the plugin.\n\nDeepSeek has also published sample Creator Mode prompts to demonstrate its capabilities, including a prompt to make a 3D gallery of landmarks, a video editing workbench, and interactive paper reader, and a token usage dashboard, which include a 3D gallery of landmarks, a video editing workbench, an interactive paper reader, and a token usage dashboard. While many smaller plugins will probably just work immediately, in my experience, some may",
+  "begyujtve": "2026-12-05T07:04:53.631255+00:00",
+  "prioritas": {
+    "pont": 44,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 55,
+      "egyediseg": 60,
+      "aktualitas": 40,
+      "kozossegi": 56
+    },
+    "elofeszures": 77,
+    "tanult": 56,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 25%-ot fogadtál el.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-05T07:05:25+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-05T07:05:27+00:00"
+}
