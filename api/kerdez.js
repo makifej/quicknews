@@ -4,12 +4,14 @@
 const crypto = require("crypto");
 const szuro = require("./_szuro.js");
 const INDEX = require("./_hirek.json");
+const ai = require("./_ai_vedelem.js");
 
 const P = "qn:chat:";
 const NAPI_OSSZES = 50;
 const NAPI_LATOGATO = 10;
 const MODELL = "gemini-3.5-flash";
 const BEAGYAZO = "gemini-embedding-2";
+const VALASZ_TAR_MP = 900; // azonos kérdésre 15 percig a tárolt válasz megy ki, új Gemini-hívás nélkül (2026-12-05)
 
 async function kv(...parancs) {
   const r = await fetch(process.env.KV_REST_API_URL, {
@@ -56,12 +58,11 @@ async function hibaNaplo(hol, err) {
 }
 
 async function beagyaz(szoveg) {
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${BEAGYAZO}:embedContent`, {
+  const { j } = await ai.hiv(kv, "kerdez", BEAGYAZO, `https://generativelanguage.googleapis.com/v1beta/models/${BEAGYAZO}:embedContent`, {
     method: "POST", signal: AbortSignal.timeout(8000),
     headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
     body: JSON.stringify({ content: { parts: [{ text: szoveg }] }, taskType: "RETRIEVAL_QUERY", outputDimensionality: 768 }),
-  });
-  const j = await r.json();
+  }, Math.ceil(szoveg.length / 3));
   if (!j.embedding) throw new Error("beágyazás: " + JSON.stringify(j).slice(0, 120));
   return j.embedding.values;
 }
@@ -185,6 +186,10 @@ module.exports = async (req, res) => {
     await kv("ZREMRANGEBYSCORE", P + "naplo", 0, most - 30 * 864e5);
 
     if (INJEKCIO.test(q) || szuro.tiltottSzoveg(q)) return json(res, 200, { valasz: ELUTASITAS, forrasok: [], kivul: true });
+    // azonos kérdés (ugyanaznap, 15 percen belül): a tárolt válasz, Gemini-hívás nélkül
+    const tarKulcs = P + "valasz:" + nap + ":" + kerdesKulcs(q);
+    const tarolt = await kv("GET", tarKulcs);
+    if (tarolt) { try { return json(res, 200, { ...JSON.parse(tarolt), maradt: Math.max(0, NAPI_LATOGATO - sajat), tarolt: true }); } catch {} }
     // ha a beágyazás nem megy, kulcsszavas rangsorral megyünk tovább (a hasonlósági kapu ilyenkor nem szűr)
     let v = null;
     try { v = await beagyaz(q); } catch (e) { await hibaNaplo("beagyazas", e); }
@@ -237,16 +242,18 @@ module.exports = async (req, res) => {
       });
     // egy újrapróbálás: hálózati hiba, időtúllépés, nem 200-as válasz vagy nem értelmezhető (pl. levágott) JSON esetén
     let ki = null;
+    // 402/401/403/429 és a zárt védelem után nincs újrapróba (2026-12-05: a kimerült egyenlegre ne menjen dupla hívás)
     for (let kor = 1; kor <= 2 && !ki; kor++) {
+      let allj = false;
       try {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODELL}:generateContent`, {
+        const { r, j } = await ai.hiv(kv, "kerdez", MODELL, `https://generativelanguage.googleapis.com/v1beta/models/${MODELL}:generateContent`, {
           method: "POST", signal: AbortSignal.timeout(kor === 1 ? 20000 : 15000),
           headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY }, body: keres });
-        const j = await r.json();
-        if (!r.ok) throw new Error(`HTTP ${r.status}: ${JSON.stringify(j).slice(0, 200)}`);
+        if (!r.ok) { allj = [401, 402, 403, 429].includes(r.status); throw new Error(`HTTP ${r.status}: ${JSON.stringify(j).slice(0, 200)}`); }
         const nyers = (((j.candidates || [])[0] || {}).content || {}).parts?.map((p) => p.text || "").join("").trim();
         ki = JSON.parse(nyers || "");
-      } catch (e) { await hibaNaplo(`modell ${kor}. kör`, e); }
+      } catch (e) { allj = allj || !!e.tiltva; await hibaNaplo(`modell ${kor}. kör`, e); }
+      if (allj) break;
     }
     if (!ki) return json(res, 200, tartalek(pont, q));
     if (ki.temaban === false) return json(res, 200, { valasz: ELUTASITAS, forrasok: [], kivul: true });
@@ -296,7 +303,9 @@ module.exports = async (req, res) => {
         await kv("HSETNX", P + "nepszeru_szoveg", kk, q.replace(/\s+/g, " ").trim());
       }
     }
-    return json(res, 200, { valasz, bevezeto, pontok, forrasok: hivatkozott.map(adat), maradt: Math.max(0, NAPI_LATOGATO - sajat) });
+    const kesz = { valasz, bevezeto, pontok, forrasok: hivatkozott.map(adat) };
+    try { await kv("SET", tarKulcs, JSON.stringify(kesz), "EX", VALASZ_TAR_MP); } catch {}
+    return json(res, 200, { ...kesz, maradt: Math.max(0, NAPI_LATOGATO - sajat) });
   } catch (err) {
     await hibaNaplo("altalanos", err);
     return json(res, 500, { hiba: "Most nem sikerült választ adni. Próbáld újra kicsit később!", ujra: true });

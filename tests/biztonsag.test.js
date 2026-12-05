@@ -34,6 +34,7 @@ function kvParancs(c) {
     case "HEXISTS": return (tar.get(k) || new Map()).has(a[0]) ? 1 : 0;
     case "HLEN": return (tar.get(k) || new Map()).size;
     case "HGETALL": { const m = tar.get(k) || new Map(); return [...m.entries()].flat(); }
+    case "HINCRBYFLOAT": { const m = h(); const v = Number(m.get(a[0]) || 0) + Number(a[1]); m.set(a[0], String(v)); return String(v); }
     case "HINCRBY": { const m = h(); const v = Number(m.get(a[0]) || 0) + Number(a[1]); m.set(a[0], String(v)); return v; }
     case "SADD": { if (!tar.has(k)) tar.set(k, new Set()); const s = tar.get(k); const u = !s.has(a[0]); s.add(a[0]); return u ? 1 : 0; }
     case "SREM": { const s = tar.get(k); return s && s.delete(a[0]) ? 1 : 0; }
@@ -288,4 +289,74 @@ test("CHAT: ha a beágyazás nem elérhető, a kérdés kulcsszavas rangsorral a
   vartGemini.fv = null;
   assert.strictEqual(r.kod, 200);
   assert.strictEqual(r.adat.bevezeto, "Van ilyen hír.");
+});
+
+// ---- 2026-12-05 költségaudit: a nyilvános végpontok Gemini-hívásai a közös védelmen (api/_ai_vedelem.js) mennek ----
+const joValasz = (szoveg) => ({ ok: true, status: 200, json: async () => ({
+  candidates: [{ content: { parts: [{ text: JSON.stringify({ temaban: true, bevezeto: szoveg, pontok: [{ szoveg: "Új modell jelent meg.", forras: [1], reszek: [] }] }) }] } }],
+  usageMetadata: { promptTokenCount: 10000, candidatesTokenCount: 400 } }) });
+const generalas = () => kulso.filter((k) => k.url.includes("generateContent")).length;
+
+test("AI-VÉDELEM: 402-re nincs újrapróba, a zár nyit, és a következő kérdés már nem hívja a Geminit", async () => {
+  ujKv();
+  vartGemini.fv = chatGemini({ modell: () => ({ ok: false, status: 402, json: async () => ({ error: { message: "prepay depleted" } }) }) });
+  const r1 = await keres("kerdez.js", { body: { kerdes: "Mi történt az OpenAI-jal a héten?" } });
+  assert.strictEqual(r1.adat.tartalek, true, "a látogató tartalék hírlistát kap");
+  assert.strictEqual(generalas(), 1, "402 után nincs második kör");
+  assert.strictEqual(tar.get("qn:ai:zar"), "fizetes");
+  assert.ok((tar.get("qn:ai:riasztas") || []).some((x) => JSON.parse(x).tipus === "zar"));
+  const r2 = await keres("kerdez.js", { body: { kerdes: "Milyen új videógeneráló modell jelent meg a héten?" }, headers: { "x-forwarded-for": "203.0.113.20" } });
+  assert.strictEqual(r2.kod, 200);
+  assert.strictEqual(generalas(), 1, "zárt áramkörnél nem megy ki hívás");
+  assert.strictEqual(kulso.filter((k) => k.url.includes("embedContent")).length, 1, "a beágyazás sem");
+  vartGemini.fv = null;
+});
+
+test("AI-VÉDELEM: zárt áramkörnél a beküldés kézi átnézésre kerül, Gemini-hívás nélkül", async () => {
+  ujKv(); tar.set("qn:ai:zar", "fizetes");
+  const szuro = require(path.join(API, "_szuro.js"));
+  const eredeti = szuro.biztonsagosLekeres;
+  szuro.biztonsagosLekeres = async (u) => ({ vegso: u, valasz: { ok: true, headers: { get: () => "text/html" },
+    text: async () => `<html><head><title>AI hír</title></head><body><p>${"mesterséges intelligencia hír ".repeat(5)}</p></body></html>` } });
+  const r = await keres("bekuld.js", { body: { url: "https://pelda-ai-hir.hu/vedelem" } });
+  szuro.biztonsagosLekeres = eredeti;
+  assert.strictEqual(r.adat.allapot, "dontesre_var");
+  assert.strictEqual(kulso.filter((k) => k.url.includes("generativelanguage")).length, 0);
+});
+
+test("AI-VÉDELEM: a sikeres hívás költsége naplózódik, az azonos kérdés 15 percig tárolt választ kap", async () => {
+  ujKv();
+  vartGemini.fv = chatGemini({ modell: () => joValasz("A héten 1 hír jelent meg.") });
+  const r1 = await keres("kerdez.js", { body: { kerdes: "Mi történt az OpenAI-jal a héten?" } });
+  assert.strictEqual(r1.adat.bevezeto, "A héten 1 hír jelent meg.");
+  const nap = require(path.join(API, "_ai_vedelem.js")).budapestNap();
+  const k = tar.get("qn:ai:usd:" + nap);
+  assert.ok(Number(k.get("kerdez")) >= (10000 * 0.75 + 400 * 3.75) / 1e6, "a generálás költsége a napi összegben");
+  assert.strictEqual(tar.get("qn:ai:db:" + nap).get("kerdez"), "2", "beágyazás + generálás");
+  const r2 = await keres("kerdez.js", { body: { kerdes: "mi történt az openai-jal a héten" }, headers: { "x-forwarded-for": "203.0.113.21" } });
+  assert.strictEqual(r2.adat.tarolt, true);
+  assert.strictEqual(r2.adat.bevezeto, "A héten 1 hír jelent meg.");
+  assert.strictEqual(generalas(), 1, "az ismételt kérdés nem hívja újra a modellt");
+  vartGemini.fv = null;
+});
+
+test("AI-VÉDELEM: a napi figyelőküszöb átlépése egyszer riaszt, de nem tilt", async () => {
+  ujKv();
+  const v = require(path.join(API, "_ai_vedelem.js"));
+  const nap = v.budapestNap();
+  tar.set("qn:ai:usd:" + nap, new Map([["ossz", String(v.NAPI_FIGYELO_USD)]]));
+  vartGemini.fv = chatGemini({ modell: () => joValasz("Van ilyen hír.") });
+  await keres("kerdez.js", { body: { kerdes: "Mi történt az OpenAI-jal a héten?" } });
+  await keres("kerdez.js", { body: { kerdes: "Milyen új képgeneráló eszköz jelent meg a héten?" } });
+  vartGemini.fv = null;
+  assert.strictEqual(generalas(), 2, "figyelő mód: a küszöb felett is mennek a hívások");
+  assert.strictEqual((tar.get("qn:ai:riasztas") || []).filter((x) => JSON.parse(x).tipus === "napi_kuszob").length, 1);
+});
+
+test("AI-VÉDELEM: ha a védelem állapota nem olvasható, nem megy ki hívás (fail-closed)", async () => {
+  ujKv();
+  const v = require(path.join(API, "_ai_vedelem.js"));
+  const hibasKv = async (...c) => { if (c[0] === "GET") throw new Error("KV nem elérhető"); return kvParancs(c); };
+  await assert.rejects(v.hiv(hibasKv, "teszt", "gemini-3.5-flash", "https://generativelanguage.googleapis.com/x", {}), (e) => e.tiltva);
+  assert.strictEqual(kulso.length, 0);
 });
