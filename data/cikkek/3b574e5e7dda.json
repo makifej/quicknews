@@ -1,0 +1,49 @@
+{
+  "id": "3b574e5e7dda",
+  "slug": "why-your-dgx-spark-cluster-runs-at-half-speed-and-the-5-minute-fix",
+  "forras_id": "dailydev",
+  "forras_nev": "XDA Developers (daily.dev)",
+  "url": "https://www.xda-developers.com/why-your-dgx-spark-cluster-runs-at-half-speed-and-the-5-minute-fix",
+  "publikalva": "2026-12-06T01:00:21+00:00",
+  "cim": "Why your DGX Spark cluster runs at half speed, and the 5-minute fix",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 56 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/282a3c889de101d23311f323a63f4969?_a=AQAEuop"
+  },
+  "cim_eredeti": "Why your DGX Spark cluster runs at half speed, and the 5-minute fix",
+  "szoveg_eredeti": "I have three Nvidia DGX Sparks on my desk, and two of them spent six days wired together while I tried three ways to train my own ChatGPT from scratch. That run went fine. The profiling pass afterward caught something ugly: one Spark was running its GPU at roughly a quarter of its usual clock speed, and nothing on any dashboard said so.\n\nThere were no thermal warnings and no throttle flags, and utilization sat near 100%. I've benchmarked these boxes enough, including against AMD's tiny Ryzen AI box, to trust them, which is exactly why I didn't look sooner. If you've turned two of these mini PCs into a local AI cluster, you could lose half your speed and never notice.\n\nA reboot didn't fix it. Pulling the power brick out of the wall did\n\nBack in October, all of my Sparks dropped off the network at once, and I restarted them by hand to get back in. The next day, a profile of the two-Spark pair showed the one I call One running its GPU at 591 MHz under load. Its twin, Two, was at about 2,190 MHz on the same job.\n\nHere's the sneaky part. One still reported its GPU as 98.5% busy, and neither machine logged any thermal slowdown. It was busy, just busy at a crawl, and every tool I'd normally glance at told me everything was fine.\n\nIn a cluster, that's worse than it sounds. Each training update has to wait for the slower machine, so Two spent about 3.4 seconds of every 7.2-second update doing nothing but waiting for One to catch up. I had two Sparks drawing power and roughly one Spark's worth of work coming out.\n\nTo check your own, start a real workload and run this in a second terminal:\n\nnvidia-smi --query-gpu=clocks.sm,power.draw,temperature.gpu,utilization.gpu --format=csv -l 1\n\nYou're looking for a clock stuck near 600 MHz with low power draw while utilization stays high. A community guide calls a Spark healthy if it averages at least 1,400 MHz and 40 W under load.\n\nI'd lean on the clock more than the wattage, though. My healthy Sparks averaged 40 to 42 W while training, which is right on that line, and a plain matrix-multiply test pushed the same hardware past 80 W.\n\nI'm not the first to hit this. A thread on Nvidia's developer forums has collected reports since February, starting with an owner whose Spark drew about 14 W at 96% utilization and generated tokens at half its usual rate. A separate write-up describes a unit pinned at 611 MHz that shrugged off reboots, driver reloads, and manual clock commands.\n\nThe community's diagnosis is that the USB-C power delivery controller in the power brick gets stuck in a low-power state. To be clear, Nvidia hasn't confirmed that, and staff in the thread were still asking owners for firmware readouts as of April.\n\nIt does fit what I saw. I'd already rebooted both machines after the network dropout, and the slow clock was still there afterward. The forum's original poster found that unplugging only the USB-C end at the Spark didn't help either, and that it had to be the wall.\n\nI did both Sparks in one evening, then reran the exact same 64-update training test.\n\nTokens per second, Transformer Engine FP8\n\nThat's 1.8x to 2x the throughput from pulling a plug. A matrix-multiply test on One afterward hit 98.63 TFLOPS at 2,184 to 2,190 MHz, which is within error margin with the 97.9 TFLOPS that the other user tests I found measured on a recovered unit. Not bad for a few minutes of unplugging things.\n\nSure, I can't prove the power brick was the culprit. A cold drain resets more than one thing, and I never captured a firmware inventory from before the restart, so there's no before-and-after on that side. What I can say is that a reboot didn't bring the clocks back, and unplugging it did.\n\nOne forum user also credits a firmware update with addressing the power delivery problem, and I deliberately skipped it. Another owner in the same thread worried about a ConnectX-7 slowdown after updating, and that link is what my two Sparks sync over. Reports are mixed, so I wasn't going to risk trading one bottleneck for another mid-project.\n\nI only noticed this bug because I happened to be benchmarking the cluster afterward for something else. The training run before it finished clean, with six days of work behind it at full clocks. If it had glitched earlier? That would have been more than six days of training, and I would have blamed my code and scripts, not the hardware. So now the clock check is built into my projects, as one of the indicators before I start any substantial work.",
+  "begyujtve": "2026-12-06T19:20:55.714547+00:00",
+  "prioritas": {
+    "pont": 56,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 65,
+      "egyediseg": 80,
+      "hitelesseg": 70,
+      "aktualitas": 78,
+      "kozossegi": 66
+    },
+    "elofeszures": 77,
+    "tanult": 74,
+    "indok": "Hasznos hardveres és kódolási tapasztalat Nvidia DGX Spark klaszterek teljesítményproblémáinak javítására. Forrás-tapasztalat: -8.",
+    "tema": "nvidia dgx spark performance fix",
+    "cim_hu": "Ezért működhet félgőzzel az Nvidia DGX Spark klaszter és így javítható öt perc alatt",
+    "lead_hu": "A fejlesztő észrevette, hogy a DGX Spark klaszter egyik GPU-ja a szokásos órajel töredékével futott, miközben semmilyen rendszerjelzés nem figyelmeztetett a hibára.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-06T19:21:14+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-06T19:21:25+00:00"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "d004d5b27e17",
+  "slug": "the-spectrum-between-coding-and-vibe-coding",
+  "forras_id": "dailydev",
+  "forras_nev": "Hacker News (daily.dev)",
+  "url": "https://dmitryfrank.com/articles/ai_for_coding_in_2026",
+  "publikalva": "2026-12-04T21:08:49.729000+00:00",
+  "cim": "The spectrum between coding and vibe coding",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 54 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/s--VDukGCjf--/f_auto/v1722860399/public/Placeholder%2002"
+  },
+  "cim_eredeti": "The spectrum between coding and vibe coding",
+  "szoveg_eredeti": "(In this text I'll be using terms “AI” and “LLM” pretty much interchangeably)\n\nIt's interesting how much the engineering community is split right now.\n\nOn one hand, we have very respectable people like Andrej Karpathy, who even in 2025 said that he doesn't read diffs anymore (and he also coined the term “vibe coding”), or Peter Steinberger who ships the code he doesn't read. Or Coinbase CEO even saying that non-technical teams are now shipping production code.\n\nOn the other hand, there are a lot of anti-AI folks, with the open-source subreddit issuing an extremely broad anti-AI policy (effectively banning even the Linux kernel, apparently), or this group of people who proudly say that they write code by hand. Technical communities like Hacker News, Reddit or Lobsters regularly have heated debates in the comments, where anti-AI folks call their opponents “ignorant” or worse.\n\nSo of course I don't expect everyone to agree with me here.\n\nMy personal take on that is, shortly: use AI for what it's good at as much as you can, but not more.\n\nWe need to introduce some vocabulary as a basis for discussion. To use an LLM or not to use an LLM is not black-and-white, and I find it most useful to categorize it roughly like this:\n\n(The levels are not discrete points, but rather useful anchors on a continuous spectrum)\n\nWe shouldn't try to choose one single level for the whole project - depending on which part of the project you're implementing, we should select the most suitable level. For example I tend to go with slightly more vibe on tests for the production code, rather than production code itself.\n\nBut with LLMs as of late 2026, for regular churning out of backend or frontend code, I almost never see the point in using anything less than vibetyping, i.e. typing the actual code manually. There are exceptions to that rule: some small surgical changes and highly specialized code can deserve to be typed manually. Educational purposes are also a valid case. Surely there are more exceptions too, but they remain exceptions. A year ago I was still typing some code; now I almost don't. An LLM is so much faster, and the practical outcomes of vibezero or vibereview are no better than those of vibetyping, so what's the point. Churning out code is what LLMs are really good at, and not using them is just counterproductive.\n\nBut LLMs often don't have good taste, and that's the part which we should be very aware of. That's why we often have to stay in vibetyping, and only go to vibejunior or vibefull when we have good reasons to do so.\n\nLLMs have little strategic thinking on their own (without you helping them), and even if you give them enough context, they don't necessarily take advantage of it. They sometimes come up with the wrong abstractions and tradeoffs. And the wrong abstractions are probably the most dangerous kind of slop, since they undermine all the effort built on top of them. That's the main issue with vibefull. I only go with vibefull if the cost of tech debt is nearly zero - for some throwaway or otherwise low-priority code.\n\nAnd even pure vibejunior is often too much: in my experience as of 2026, LLMs love to be very diligent about working around some corner cases, and they often fail to step back and see which of these corner cases are totally false, which are not worth the complexity, and which should be fixed by addressing some separate root cause. So if you don't read the code at all, it'll likely overengineer parts which don't need it, and not give enough attention to the actually important parts.\n\nSo in the end, proper architecture on many levels is still on us humans, and if you let an LLM design your code without oversight (for the actual production systems which are intended to keep evolving and survive for many years), it will likely accumulate too much tech debt for you too fast.\n\nFirst, I decide the vibe level. With everything that I said above, my approach is like this:\n\nThen, for vibetyping or vibejunior or anything in between (which is the most frequent case):\n\nFrom my experience, with this process, vibetyping gives better results in much less time, comparing to vibezero. So yes: quality goes up, cost goes down. A complete win-win, in my opinion.\n\nAnd, it's just as good as vibereview but, again, in much less time. That's why I almost never go with less vibe than vibetyping. Just doesn't make sense.\n\nSo as you figured, I really don't mind LLMs writing the code for me, but, perhaps ironically, I do not like most of the prose they generate: code comments, commit messages, ticket descriptions, etc. Even this article was written 100% manually; I only used an LLM for some limited proofreading (so you can say this article was written using vibereview).\n\nThe reason I don't like it is that, for example for code comments and commit messages it tends to write long and useless laundry lists of some implementation details, and completely skip the important parts like the reason for the change, rationale of some design decisions, alternatives considered, etc - everything that the code doesn't show and that the reviewer wants to know. So long story short, I tend to write at least the commit messages myself. I do accept many of its code comments, though still often have to edit or rewrite them manually.\n\nIt's a small part of the overall work so I don't think it affects the productivity much, but I do hope and believe that LLMs will soon get better on prose as well.\n\nI've heard people saying that AI takes the fun away from hobby projects or work - tbh I don't feel this way at all. Even before LLMs appeared, the most interesting and intriguing part for me was figuring out the proper design. And once the design is clear and I just need to type it out - I already feel satisfied, and I'm bored by actually typing it, especially if it involves a lot of boilerplate code with unfamiliar libraries and tools. So AI takes away exactly the boring part, leaving me to do the fun and important part.\n\nFrom my experience, in the corporate context, the savings are very noticeable, but they are somewhat limited by the non-coding part of the work, which engineers need to do a lot of: communication, tickets, PRDs, deploying, responding to incidents etc etc - these parts are less supercharged by LLMs, and every context switch also has a cost. It's hard to put a hard number on it, but it's definitely smaller than for hobby projects:\n\nFor hobby projects, where you only implement things without the corporate overhead, the productivity boost is, in my opinion, immense.\n\nFor example, I originally implemented the bare version of Montray back in 2021, so 5 years ago: it didn't have much of a UI; only the minimal background service and tray icon were implemented, which is barely what I needed to solve the problem I had. From the beginning I had an idea to polish it and to make it public, but I knew that it would take me like 15-20 full working days, so 7.5 - 10 weekends assuming I don't do anything else on these weekends, which is just too much of a cost for a personal project. I knew that because e.g. Geekmarks took me half a year of working most of my weekends. I got it done eventually but it was too much.\n\nSo I just sat on the unfinished Montray for years and kept using it just for myself. But then the LLM reduced the implementation cost from 15-20 days to just 2-4 days (using a combination of vibetyping and vibejunior), so about 6 times faster in this particular case. That's what finally allowed me to finish and publish it. So it's the difference between not being able to do the thing at all, and actually being able to. That's immense and very powerful.\n\nOne interesting aspect of LLMs is that, coupled with open source, they have actually allowed non-developers to get features that they had wanted for years. An LLM can show them how to download the source and dev tools, then implement the feature, provided that the scope is not too big, and that's it.\n\nOf course it's the vibefull lev",
+  "begyujtve": "2026-12-06T19:20:55.715077+00:00",
+  "prioritas": {
+    "pont": 54,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 60,
+      "egyediseg": 80,
+      "hitelesseg": 65,
+      "aktualitas": 52,
+      "kozossegi": 64
+    },
+    "elofeszures": 65,
+    "tanult": 47,
+    "indok": "Elemzés a hagyományos kódolási gyakorlatok és a vibe coding közötti megosztottságról a fejlesztői közösségben. Forrás-tapasztalat: -8.",
+    "tema": "vibe coding versus traditional coding",
+    "cim_hu": "A kódolás és a vibe coding közötti skála megosztja a fejlesztőket",
+    "lead_hu": "Egyre nagyobb a szakadék a kódot sorról sorra átnéző mérnökök és az MI-re hagyatkozó, úgynevezett vibe coding irányzatot követők között.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-06T19:21:14+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-06T19:21:31+00:00"
+}
