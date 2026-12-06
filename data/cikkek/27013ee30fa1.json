@@ -1,0 +1,79 @@
+{
+  "id": "27013ee30fa1",
+  "slug": "teljesen-nyilt-europai-nyelvi-modellt-adott-ki-az-openeurollm",
+  "forras_id": "dailydev",
+  "forras_nev": "Hacker News (daily.dev)",
+  "url": "https://openeurollm.eu/blog/prelude-announcement",
+  "szerzo": null,
+  "publikalva": "2026-12-03T18:22:30.041000+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/544d10b1f40387732498fd00bd630a22?_a=AQAEuop"
+  },
+  "cim_eredeti": "Prelude 9B open European model",
+  "forrasok": [],
+  "szoveg_eredeti": "We're proud to announce Prelude 9B, the first official model from the OpenEuroLLM consortium: a dense, text-only base model and the opening note of a new model family.\n\nThis release includes the base model, pre-anneal and post-anneal checkpoints (instruct pending), intermediate checkpoints, the training data, the training configuration and code, W&B training logs, and evaluation results — all under Apache 2.0.\n\nPrelude closely follows the Qwen 3 architecture (36 layers, dense decoder-only, untied embeddings, RoPE, WSD). It was trained on the European supercomputer Leonardo (CINECA) with 1,024 GPUs on approximately 10 trillion tokens, with a 256k SentencePiece BPE tokenizer we trained ourselves for European languages (a 128k variant is also available). It was trained with a context length of 4K which was extended to support 256k tokens.\n\nThe training data spans 35 languages with a strong European flavour, drawn from DCLM, Nemotron-CC, FinePDFs, HPLT 3.0, MultiSynt/MT, Starcoder, Olmo-mix, MegaMath and FineMath. The top-level mix is 80% English, math and code, with the remaining 20% spread across the other languages.\n\nOn multilingual benchmarks, including Belebele, Global MMLU, INCLUDE, MultiBLiMP, xHellaSwag and more, Prelude ranks consistently among the strongest of the open models evaluated. On decontaminated English benchmarks, Prelude is broadly competitive with other fully open models at similar scale. We also report in-depth evaluations for German, Norwegian and Finnish.\n\nPrelude has not been instruction-tuned, aligned, or safety-filtered. It performs next-token prediction, has no refusal behaviour or conversational ability, and should not be deployed as a chatbot without further fine-tuning and safety mitigations. Performance is strongest in high-resource languages; fluency should not be mistaken for accuracy. It has a knowledge cutoff of end-2025 and no real-time access or tool use. It is intended as a research foundation for downstream fine-tuning, not for high-stakes decisions. We will be releasing a post-trained version in the next few weeks.\n\nPrelude works out of the box with transformers, vLLM and SGLang. The model card, checkpoints, data, code, logs and scores are linked below.\n\n🔗 Models: prelude-base · prelude-pre-anneal · prelude-post-anneal · prelude-instruct (WIP, coming soon) 🔗 Code & logs: oellm-autoexp · W&B project (9B run)🔗 Data: training-data-catalogue · training-data-collection* · training-data-packer · data visualizations🔗 Evaluation: dashboards · scores · oellm-eval framework · JudgeArena · evals visualization\n\n*Data available for pre-annealing phase, still being packed for the annealing phase (coming soon).\n\nThe OpenEuroLLM consortium is proudly co-funded by the European Union (Digital Europe Programme, grant agreement No 101195233).",
+  "modell": "gemini-3.5-flash",
+  "cim": "Teljesen nyílt, európai nyelvi modellt adott ki az OpenEuroLLM",
+  "lead": "Megjelent a Prelude 9B, egy európai konzorcium által fejlesztett, nyílt forráskódú nyelvi alapmodell.",
+  "osszefoglalo": "Az OpenEuroLLM konzorcium kiadta a [Prelude 9B](https://huggingface.co/openeurollm/prelude-base) nevű nyílt alapmodellt, amely a Qwen 3 architektúrájára épül. A modellt az olaszországi Leonardo szuperszámítógépen képezték ki 1024 GPU segítségével, mintegy 10 billió tokennyi adaton. A tanítóanyag 35 nyelvet fed le, amelynek 80 százaléka angol nyelvű tartalom, matematikai adat és kód, míg a fennmaradó 20 százalékot európai nyelvek alkotják.\n\nA nyílt modell különlegessége, hogy a súlyok mellett a tanítási adatokat, a kódot és a naplókat is közzétették Apache 2.0 licenc alatt. A rendszer kontextusablakát **256 ezer tokenre** bővítették ki, és natívan támogatja a transformers, vLLM, valamint SGLang keretrendszereket.\n\nA Prelude 9B egyelőre egy nyers alapmodell, amely nem esett át finomhangoláson vagy biztonsági szűrésen. Mivel nincs felkészítve párbeszédes használatra, közvetlen chatként egyelőre nem alkalmazható, a finomhangolt kiadás érkezése a következő hetekben várható.",
+  "miert_szamit": "A nyílt és átlátható európai nyelvi modell **teljes betekintést nyújt a tanítási adatokba**, így ideális alapot biztosít a saját, egyedi finomhangolású AI-alkalmazások fejlesztéséhez.",
+  "cimkek": [
+    "Prelude 9B",
+    "OpenEuroLLM",
+    "LLM",
+    "nyílt forráskód"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "bejelentés",
+  "fontossag": 4,
+  "video_szoveg": "",
+  "relevans": true,
+  "kiprobalhato": null,
+  "linkelendo_nevek": [
+    "Prelude 9B"
+  ],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 68,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 75,
+      "hirertek": 80,
+      "egyediseg": 95,
+      "hitelesseg": 72,
+      "aktualitas": 36,
+      "kozossegi": 60
+    },
+    "elofeszures": 69,
+    "tanult": 45,
+    "indok": "Európai nyílt forráskódú nyelvi modell jelent meg teljes edzési kóddal és adatbázissal. Forrás-tapasztalat: -8.",
+    "tema": "openeurollm prelude 9b launch",
+    "cim_hu": "Megjelent a Prelude 9B, az első hivatalos nyílt európai nyelvi modell",
+    "lead_hu": "Az OpenEuroLLM konzorcium kiadta a Prelude 9B nyílt forráskódú modellt, amelynek edzési adatai, kódja és súlyai is teljes egészében elérhetők az Apache 2.0 licenc alatt.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-06T11:06:00+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-06T11:06:16+00:00",
+  "megjelent": "2026-12-06T11:06:16+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-06T11:06:24+00:00",
+    "esemeny": "Az európai OpenEuroLLM konzorcium bejelentette a Prelude 9B nyílt forráskódú alapmodellt, amelyet az olaszországi Leonardo szuperszámítógépen képeztek ki Apache 2.0 licenc alatt.",
+    "forrasok": [
+      "https://openeurollm.eu/blog/prelude-announcement"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false,
+    "korok": 1,
+    "allapot": "rendben",
+    "szoveg_hash": "3bdda126730ff33e"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-06T11:06:46+00:00",
+  "linkek_ellenorizve": true
+}

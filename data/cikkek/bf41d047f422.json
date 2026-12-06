@@ -1,0 +1,49 @@
+{
+  "id": "bf41d047f422",
+  "slug": "give-your-team-a-paved-path-with-aspire-configuration-sources",
+  "forras_id": "dailydev",
+  "forras_nev": "DevBlogs (daily.dev)",
+  "url": "https://devblogs.microsoft.com/aspire/aspire-configuration-sources",
+  "publikalva": "2026-12-03T18:00:00+00:00",
+  "cim": "Give your team a paved path with Aspire configuration sources",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/552805866464dc69aa75cbb253d68e2b?_a=AQAEuop"
+  },
+  "cim_eredeti": "Give your team a paved path with Aspire configuration sources",
+  "szoveg_eredeti": "You’re ready to create a new app. But where’s the team’s starter template? Does it already include CI and deployment? And where are the skills that teach your coding agent how your team builds apps? You ask in chat. Someone sends a link. The link is from 2023.\n\nYour team might have worked hard to solve all these onboarding problems, but the details are buried in wiki pages that you don’t know about. As the team grows, it gets harder to make sure every developer knows where to start.\n\nWith configuration sources in Aspire 17, your platform team can use one file in Git to tell Aspire where to find templates, integration feeds, and agent skills. The Aspire CLI offers the team’s defaults when you create or initialize an app, so you don’t have to track them down every time.\n\nA configuration source is an aspire.config.json file in a Git repository. Once you accept a config source, Aspire fetches the file and applies its defaults automatically. It makes custom templates available when you create the app and saves skill and integration settings in the app’s local aspire.config.json.\n\nNo digging through wikis and old emails for the team’s sacred texts. Aspire puts developers on the paved path from their first command.\n\nOnce your team has configured a source in your environment, run aspire new and Aspire asks whether to use it. aspire init offers the same choice when you add Aspire to an existing app.\n\nOnce you accept, here’s where you’ll find your team’s defaults:\n\nIf you decline, you can continue with the standard Aspire defaults. Aspire records the choice in the app’s aspire.config.json so it won’t prompt you again for that app.\n\nIf the app already opted out, follow the steps to opt back in before running the command. The command also performs the usual project updates.\n\nWant every new app on your team to start from the same templates, integrations, and agent skills? Create a config source for your team. Setting one up takes a Git repository your developers can access and an aspire.config.json file. By default, Aspire looks for the file at the repository root; you can also configure a path to a subdirectory.\n\nA config source supports three sections:\n\nYou don’t need all three sections. If you only want to share team skills, include skillSources and leave the other sections out. As the source changes, developers can refresh their app’s saved settings when they’re ready.\n\nSet ASPIRE_INIT_SOURCE_URL to your Git repository’s URL before running aspire new. To try it in PowerShell, replace the example URL:\n\nThat setting only lasts for the current terminal session. For a team-wide rollout, set the environment variable through your onboarding scripts or device-management tools so new terminal and IDE sessions inherit it.\n\nStart with something your team already shares: a starter template, a feed for an internal hosting integration, or the skills that explain your development preferences and infrastructure.\n\nPublish a configuration source and ask a teammate to try aspire new. Can they tell what they’re accepting? Can they find the template, integration, or skill without asking for another link in chat?\n\nThe next new app starts on the paved path, not in the wiki.",
+  "begyujtve": "2026-12-06T11:05:37.341124+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 20,
+      "hirertek": 25,
+      "egyediseg": 80,
+      "hitelesseg": 68,
+      "aktualitas": 36,
+      "kozossegi": 37
+    },
+    "elofeszures": 63,
+    "tanult": 62,
+    "indok": "Szoftverfejlesztői útmutató az .NET Aspire konfigurációjáról, elenyésző AI utalással.",
+    "tema": "aspire configuration developer workflow",
+    "cim_hu": "Egyszerűbb kezdősablonok a fejlesztőcsapatok számára az Aspire segítségével",
+    "lead_hu": "Az Aspire konfigurációs forrásai segítik a fejlesztőcsapatokat abban, hogy a kódolási ágensek és az új fejlesztők gyorsabban kövessék a belső szabványokat.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-06T11:06:00+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-06T11:06:24+00:00"
+}
