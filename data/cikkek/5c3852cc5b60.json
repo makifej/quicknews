@@ -1,0 +1,83 @@
+{
+  "id": "5c3852cc5b60",
+  "slug": "szoveges-utasitasokkal-is-iranyithato-az-amazon-chronos-3-nyilt-ai",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/",
+  "szerzo": "Asif Razzaq",
+  "publikalva": "2026-12-06T04:15:25+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8922-8-scaled.png"
+  },
+  "cim_eredeti": "Amazon Releases Chronos-3, a 1.5B Time Series Model Steered by Text",
+  "forrasok": [],
+  "szoveg_eredeti": "Amazon has released Chronos-3 , the third generation of its open time series foundation model family. Chronos-3 is a zero-shot forecasting model from Amazon that reads plain-text notes about future events. A written note about an Easter holiday can now shift an electricity demand forecast. Developers no longer need to hand-build a covariate for every event their history never saw. The weights ship under Apache 2.0 in 5 sizes, from 25M to 1.5B parameters.\n\n TL;DR \n\n Size: 5 models: Tiny 25M, Mini 46M, Small 156M, Base 473M, Large 1.5B. Up to 32,768 steps of context.\n\n Runs on: Tiny and Mini target CPUs and edge devices. Small fits many-core CPUs or GPUs. Base and Large require a GPU. Text steering adds a 0.6B embedding model plus Claude on Amazon Bedrock.\n\n Performance: Large ranks first on fev-bench, GIFT-Eval and TIME in Amazon’s evaluation. Even Tiny beats Chronos-2.\n\n Best: Large scores 56.9 probabilistic skill on GIFT-Eval (WQL vs Seasonal Naive).\n\n Worst: TIME is the weakest benchmark at 48.5 for Large. With text, the Chronos-3 pipeline scores 59.1 skill vs 62.1 for Opus 5.5 revising forecasts.\n\n What is Chronos-3? \n\n Chronos-3 is an encoder-only transformer . It splits a series into patches. It then predicts quantiles for many future steps at once, with no autoregressive sampling. Each layer combines attention over time with group attention across related series and covariates.\n\n The model handles univariate, multivariate and covariate-informed forecasting zero-shot. It outputs 103 quantile levels from 0.001 to 0.999, up from 21 in Chronos-2. Quantiles cannot cross by construction.\n\n The Chronos family has passed 1.3 billion downloads on Hugging Face.\n\n How does text steering work in Chronos-3? \n\n Real time series rarely come with matching text. So Amazon trained on synthetic series with injected spikes, level shifts and trends. Each change is paired with a templated sentence that describes it.\n\n At inference, 3 parts work together: \n\n Translator: an LLM converts messy domain context into a restricted vocabulary of templated statements.\n\n Encoder: a frozen Qwen3-Embedding-0.6B model turns those statements into prefix tokens.\n\n Event markers: binary markers flag the time steps each statement refers to.\n\n The forecaster then reads text tokens and series tokens together.\n\n On fev-text , Amazon’s new benchmark, text context cut forecast error by about 30% on average. The benchmark covers 515 forecasts from 44 tasks in 7 scenario families.\n\n Amazon team reports 3 case studies. Error fell 53% on Austrian electricity load and 79% on a new supermarket. A cloud model migration saw a 92% drop.\n\n Why not let an LLM revise the forecast directly? \n\n Speed and cost. With Opus 5.5 as translator, Chronos-3 runs about 12 times faster than Opus 5.5 revising forecasts. That is under 10 seconds per forecast instead of about 100. With Haiku 5.5, the gap grows to 32 to 33 times.\n\n 1,000 forecasts cost about $27 with Opus 5.5 as translator. Letting Opus 5.5 revise them costs about $1,120. That is roughly 98% cheaper, at Amazon Bedrock on-demand prices.\n\n The trade-off is a small accuracy gap. The Chronos-3 pipeline scored 59.1 skill. Opus 5.5 revision scored 62.1, and Opus 5.5 direct forecasting scored 61.7.\n\n How does Chronos-3 score on fev-bench, GIFT-Eval and TIME? \n\n Scores below are probabilistic skill vs Seasonal Naive, higher is better. All figures are self-reported .\n\n Model Params fev-bench (SQL) GIFT-Eval (WQL) TIME (WQL) Chronos-3 Large 1.5B 53.5 56.9 48.5 Chronos-3 Base 473M 53.1 56.4 48.4 Chronos-3 Small 156M 52.6 55.9 48.1 Chronos-3 Mini 46M 51.2 54.9 47.2 Chronos-3 Tiny 25M 49.9 53.8 46.3 Chronos-2 120M 47.3 51.5 44.4 \n\n Base beats Chronos-2 on 90% of benchmark tasks . Base lands within 0.5 points of Large on every benchmark. Amazon says Base costs about half as much to run as Large.\n\n A new aggregation layer forecasts totals, maxima or minima over any number of steps. It cuts fev-bench error by up to 30% vs naively combining per-step forecasts.\n\n How does Chronos-3 compare with TimesFM 2.5 and TiRex? \n\n Feature Chronos-3 Large Chronos-2 TimesFM 2.5 TiRex Org Amazon Amazon Google NX-AI Parameters 1.5B (family from 25M) 120M 200M (+30M optional quantile head) 35M Architecture Encoder-only transformer Encoder-only transformer Decoder-only transformer xLSTM Max context 32,768 8,192 16k Not disclosed Covariates Yes Yes Yes (XReg) No (TiRex-2 adds them) Text steering Yes No No No License Apache 2.0 Apache 2.0 Apache 2.0 NXAI community license Hardware GPU required (Tiny/Mini on CPU) 300+ forecasts/s on 1 A10G GPU Not disclosed CUDA kernels need compute capability 8.0+ GIFT-Eval skill (WQL) 56.9 51.5 Not disclosed Not disclosed \n\n Chronos-2 scores come from Amazon’s Chronos-3 card. TimesFM 2.5 and TiRex do not publish comparable skill scores on their own model pages.\n\n How do you run Chronos-3? \n\n Install with pip install \"chronos-forecasting>=3.0\" . Load Chronos3Pipeline.from_pretrained(\"amazon/chronos-3-base\", device_map=\"cuda\") . Then call predict_df with a prediction length, quantiles and an optional aggregation such as \"max\" .\n\n Text steering needs the [text] extra and a BedrockTranslator . That path calls Claude on Amazon Bedrock and requires AWS credentials. The 1.2GB Qwen3 encoder downloads on first use.\n\n Key Takeaways \n\n Chronos-3 ships 5 Apache 2.0 sizes, 25M to 1.5B parameters.\n\n Text notes cut forecast error about 30% on fev-text.\n\n Steering is about 12x faster and 98% cheaper than LLM revision.\n\n Base is within 0.5 points of Large and beats Chronos-2 on 90% of tasks.\n\n Context jumps to 32,768 steps; fine-tuning is not out yet.\n\n Check out the model card , GitHub repo , fev-text benchmark and Amazon Science blog post . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on  Twitter  and don’t forget to join our  150k+ML SubReddit  and Subscribe to  our Newsletter . Wait! are you on telegram?  now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.?  Connect with us \n\n The post Amazon Releases Chronos-3, a 1.5B Time Series Model Steered by Text appeared first on MarkTechPost .",
+  "modell": "gemini-3.5-flash",
+  "cim": "Szöveges utasításokkal is irányítható az Amazon Chronos-3 nyílt AI-modellje",
+  "lead": "Az Amazon kiadta a Chronos-3 nyílt forráskódú idősor-előrejelző modellt, amely írott jegyzetek alapján finomítja az üzleti becsléseket.",
+  "osszefoglalo": "Az Amazon kiadta a [Chronos-3](https://huggingface.co/amazon/chronos-3-base) idősor-előrejelző alapmodell-családot, amely nyílt, Apache 2.0 licenc alatt vált elérhetővé. Az új verzió legnagyobb újítása, hogy a korábbi számadatokon kívül egyszerű **sima szöveges megjegyzéseket** is képes feldolgozni. Így egy ünnepnapra vagy termékbevezetésre vonatkozó leírás alapján is pontosítani tudja a jövőbeli keresleti vagy terhelési előrejelzéseket.\n\nA modellcsalád 5 méretben érhető el 25 milliótól 1,5 milliárd paraméterig, a maximális kontextusablak pedig 32 768 lépésre nőtt. A szöveges irányításhoz a rendszer egy külső nyelvi modellt (például a Claude-ot) és egy beágyazó modellt használ a szöveges kontextus kódolására. A tesztek szerint a szöveges megjegyzések hozzáadása átlagosan **30 százalékkal csökkentette az előrejelzési hibát**.\n\nEz a hibrid megközelítés lényegesen hatékonyabb a tiszta nyelvi modelleknél: a mérések alapján **12-szer gyorsabb és 98 százalékkal olcsóbb**, mint ha egy nagy nyelvi modellt kérnénk fel az előrejelzések közvetlen átdolgozására. A kisméretű változatok akár egyetlen CPU-n is elfutnak, míg a nagyobb kiadásokhoz GPU szükséges.",
+  "miert_szamit": "A logisztikával, értékesítési előrejelzéssel vagy kapacitástervezéssel foglalkozó szakemberek **manuális adat-előkészítés nélkül** építhetnek be külső eseményeket az előrejelzésekbe, ami jelentős időmegtakarítást és pontosabb üzleti döntéseket eredményez.",
+  "cimkek": [
+    "Amazon",
+    "Chronos-3",
+    "nyílt forráskód",
+    "idősor-előrejelzés"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "elemzes",
+  "fontossag": 4,
+  "video_szoveg": "",
+  "relevans": true,
+  "kiprobalhato": {
+    "nev": "Chronos-3",
+    "url": "https://huggingface.co/amazon/chronos-3-base"
+  },
+  "linkelendo_nevek": [
+    "Chronos-3"
+  ],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 78,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 85,
+      "hirertek": 85,
+      "egyediseg": 95,
+      "hitelesseg": 76,
+      "aktualitas": 95,
+      "kozossegi": 66
+    },
+    "elofeszures": 86,
+    "tanult": 53,
+    "indok": "Új nyílt forráskódú modellkiadás az Amazontól, jelentős szövegestett idősoros modell Forrás-tapasztalat: -6.",
+    "tema": "amazon chronos-3 model release",
+    "cim_hu": "Az Amazon kiadta a nyílt forráskódú Chronos-3 modellt",
+    "lead_hu": "Megjelent az Amazon Chronos-3 nevű idősoros alaptmodellje, amely képes nyílt szöveges információk alapján pontosítani az előrejelzéseket.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-06T07:05:34+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-06T07:05:46+00:00",
+  "megjelent": "2026-12-06T07:05:46+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-06T07:06:12+00:00",
+    "esemeny": "Az Amazon kiadta a Chronos-3 nyílt forráskódú idősor-előrejelző alapmodell-családot, amely immár természetes nyelvű (szöveges) kontextus alapján is képes finomítani a jövőbeli előrejelzéseket.",
+    "forrasok": [
+      "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+      "https://github.com/amazon-science/chronos-forecasting"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false,
+    "korok": 1,
+    "allapot": "rendben",
+    "szoveg_hash": "c880373fdaae9c29"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-06T07:06:32+00:00",
+  "linkek_ellenorizve": true
+}
