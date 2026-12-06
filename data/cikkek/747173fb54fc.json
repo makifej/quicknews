@@ -1,0 +1,89 @@
+{
+  "id": "747173fb54fc",
+  "slug": "mesterseges-interneten-kepeztek-ki-kiemelkedo-ai-kutatougynokot-18",
+  "forras_id": "the-decoder",
+  "forras_nev": "The Decoder",
+  "url": "https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/",
+  "szerzo": "Jonathan Kemper",
+  "publikalva": "2026-12-06T09:47:05+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://the-decoder.com/wp-content/uploads/2026/12/Ai2-Logo-Wall-GPT-Image-2.jpg"
+  },
+  "cim_eredeti": "A fake mini-internet built for under $20 can train AI research tools that outperform systems trained on the live web",
+  "forrasok": [],
+  "szoveg_eredeti": "Ai2 had AI agents write practice tasks and built a search environment for training. A 4-billion-parameter agent trained this way outperformed much larger open research agents.\n\nA single training run for a research agent generates about 10 million searches. For the original DR Tulu, commercial search API fees alone came to about $5,000 per run.\n\nThe Allen Institute for Artificial Intelligence (Ai2) trained the successor, DR Tulu 2, in a simulated search environment on its own computers. The environment cost $17.52 to build, while running the same training queries, just over 9 million in all, through a search API would've cost about $4,548.\n\nAt 4 billion parameters, DR Tulu 2 is unusually small for a research agent. Yet on nine of 10 research tests, it beat every other open research agent Ai2 compared it with, including Alibaba's 30-billion-parameter Tongyi DeepResearch. Qwen3.5-397B has nearly 100 times as many parameters as DR Tulu 2 but scored just 0.9 points higher on average.\n\nResearch agents search dozens of web pages on their own and use what they find to write answers or entire reports. Most learn through reinforcement learning, trying tasks repeatedly and earning rewards for good results. That takes plenty of practice questions, rules for scoring the answers, and a search engine to practice with.\n\nAi2's new tool, DR-Anything, generates all three from a collection of documents and a handful of seed terms. An already-trained research agent searches the documents for facts it can support, then uses those facts to write a difficult question along with either a model answer or criteria for scoring one.\n\nOne task began with a search for physiological measurements in capybaras. The agent ran 35 searches across a collection of scientific papers, read 17 pages, and collected 75 facts from 50 documents. It wrote a question asking whether the higher body weight of capybaras in human-altered landscapes in Brazil could count as a nutritional advantage, along with 20 criteria for scoring the answer.\n\nDR-Anything also adds pages that would turn up in a real search, since a collection containing only relevant documents would make the task too easy. The tool generates likely queries, runs each on the web, and downloads the top 10 results for each query just once. For the capybara task, 11 queries yielded 73 additional pages. After that, training runs entirely on local machines.\n\nAi2 tested the prevailing assumption that agents trained in simulation performed worse on the real web than agents trained there. The team gave both groups the same training questions, then tested both on the real web. Across three benchmarks, the agents trained in simulation averaged 38.2 points, compared with 35.4 for the live-trained agents.\n\nAgents spent an average of 0.8 seconds per practice run waiting for search results in the simulation, compared with 186 seconds on the live web. The shorter wait let Ai2 allow up to 150 search and reading actions per task, compared with as few as 10 for some earlier open agents.\n\nAi2 chose BM25, a simple keyword search algorithm, and compared it with a newer search model that could also match results by meaning. On the real web, the agent trained with the better search engine searched only half as often as the BM25 agent and gave up on 17.4 percent of questions, compared with 5.4 percent for the BM25 agent. The researchers concluded that a harder practice environment taught agents to search more persistently.\n\nAi2 built two specialized environments alongside its general web tasks based on Wikipedia. The finance environment used mandatory filings from US companies, while the science environment used research papers. Each needed just 100 practice questions, and each improved the model's performance outside its specialty.\n\nAfter finance training, for example, the model's score on the FrontierScience-Research science benchmark rose from 28.8 to 39. Ai2 wants developers and researchers to be able to train specialized research agents this way using their own documents.\n\nDR Tulu 2 ran 24 searches and read 26 pages to answer a research question about the ALS protein TDP-43. Its answer came in at just under 3,200 words and received a perfect score.\n\nSearch accounted for almost all of DR Tulu 2's performance. Across nine of the 10 tests, the agent averaged 48.8 points with search and just 7.9 without it, barely ahead of its base model's 6.9 points without search. A small model can pack reasoning or retrieval skills into relatively few parameters, but the broad knowledge larger models bring is much harder to compress. OpenAI's GPT-6.1 Sol averaged 37.3 points even without search and 65.7 with it.\n\nAi2 released DR Tulu 2 on Hugging Face under the Apache 2.0 license as part of its “Beyond the Model” week of open research projects. The model card recommends a GPU with 24 GB of video memory for research tasks. Ai2 also published the code, training environments, and technical report.\n\nGoogle recently built Mirror Dimension, a simulated web for agents in Chrome, where AI agents create the pages themselves. In 2025, Alibaba's Tongyi Lab trained search assistants with ZeroSearch without using live web search at all. One study found that leading AI search agents often search the web only to confirm what they learned during training. Ai2's other projects include SERA, which trains coding agents inexpensively on custom codebases, and MolmoBot, which trains robots entirely in simulation.",
+  "modell": "gemini-3.5-flash",
+  "cim": "Mesterséges interneten képeztek ki kiemelkedő AI-kutatóügynököt",
+  "lead": "Az Allen Institute for Artificial Intelligence egy mindössze 17,52 dolláros szimulált keresési környezetben tanította be a DR Tulu 2 modellt.",
+  "osszefoglalo": "Az Allen Institute for Artificial Intelligence (Ai2) bemutatta a [DR Tulu 2](https://huggingface.co/blog/allenai/dr-tulu2) nevű nyílt forráskódú kutatóügynököt, amelyet egy saját számítógépeken futó, szimulált keresési környezetben képeztek ki. A szimuláció felépítése mindössze **17,52 dollárba került**, szemben a kereskedelmi keresési API-k megszokott, több ezer dolláros költségével. A 4 milliárd paraméteres modell a teszteken felülmúlta a nála lényegesen nagyobb nyílt kutatóágenseket is.\n\nA kiképzéshez az Ai2 megalkotta a **DR-Anything rendszert**, amely meglévő dokumentumokból automatikusan generál gyakorló feladatokat, válaszelvárásokat és a keresési találatokat kiegészítő weboldalakat. A szimulált környezetben való tanulás ráadásul lényegesen gyorsabb volt: az ügynökök átlagosan 0,8 másodpercet vártak a keresési eredményekre a valódi web 186 másodperces várakozási idejével szemben.\n\nA DR Tulu 2 modell, a hozzá tartozó kódok, a képzési környezetek és a technikai dokumentáció teljesen ingyenesen elérhetők a Hugging Face platformon, Apache 2.0 licenc alatt. A fejlesztők szerint a modell futtatásához egy **24 GB videómemóriával rendelkező GPU** ajánlott.",
+  "miert_szamit": "A módszer lehetővé teszi a vállalkozásoknak, hogy **saját dokumentumokból olcsón képezzenek ki céges kutatóügynököket**, méregdrága API-költségek nélkül.",
+  "cimkek": [
+    "Ai2",
+    "DR Tulu 2",
+    "DR-Anything",
+    "kutatóügynök"
+  ],
+  "kategoria": "ügynök",
+  "forras_tipus": "elemzes",
+  "fontossag": 4,
+  "video_szoveg": "",
+  "relevans": true,
+  "kiprobalhato": null,
+  "linkelendo_nevek": [
+    "DR Tulu 2",
+    "DR-Anything"
+  ],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 83,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 78,
+      "hirertek": 85,
+      "egyediseg": 95,
+      "hitelesseg": 85,
+      "aktualitas": 99,
+      "kozossegi": 70
+    },
+    "elofeszures": 90,
+    "tanult": 66,
+    "indok": "Kiemelkedő kutatási eredmény a költséghatékonyabb MI-tanítás terén szimulált hálózati környezettel Forrás-tapasztalat: -1.",
+    "tema": "ai2 dr tulu research agents",
+    "cim_hu": "Egy 20 dolláros kamu interneten tanítottak kereső MI-t, ami lepipálta a valódi weben képzett rendszereket",
+    "lead_hu": "Az Allen Institute szimulált keresési környezetben képezte ki új keresőágensét, amely így töredékáron múlta felül a jóval nagyobb nyílt kutatómódosításokat.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-06T09:50:48+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-06T09:51:01+00:00",
+  "megjelent": "2026-12-06T09:51:01+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-06T09:51:07+00:00",
+    "esemeny": "Az Allen Institute for Artificial Intelligence (Ai2) bemutatta a DR Tulu 2 nevű nyílt forráskódú kutatóágens-modellt, amelyet a drágább élő internetes API-k helyett egy mindössze 17,52 dollárból felépített szimulált keresési környezetben képeztek ki.",
+    "forrasok": [
+      "https://allenai.org/blog/dr-tulu2",
+      "https://huggingface.co/allenai/DR-Tulu2-4B"
+    ],
+    "hibak": [
+      "A címben és a leadben szereplő összeghivatkozás pontatlan: az eredeti forrás szerint a szimulált keresési környezet felépítése 17,52 dollárba került (kerekítve 18 dollár), nem pedig 18 dollárból képezték ki a modellt magát (az összeg a szimulációs környezet létrehozási költsége)."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Mesterséges interneten képeztek ki kiemelkedő AI-kutatóügynököt 18 dollárból",
+      "lead": "Az Allen Institute for Artificial Intelligence egy szimulált keresési környezetben tanította be a 4 milliárd paraméteres DR Tulu 2 modellt.",
+      "osszefoglalo": "Az Allen Institute for Artificial Intelligence (Ai2) bemutatta a DR Tulu 2 nevű nyílt forráskódú kutatóügynököt, amelyet egy saját számítógépeken futó, szimulált keresési környezetben képeztek ki. A szimuláció felépítése mindössze **17,52 dollárba került**, szemben a kereskedelmi keresési API-k megszokott, több ezer dolláros költségével. A 4 milliárd paraméteres modell a teszteken felülmúlta a nála lényegesen nagyobb nyílt kutatóágenseket is.\n\nA kiképzéshez az Ai2 megalkotta a **DR-Anything rendszert**, amely meglévő dokumentumokból automatikusan generál gyakorló feladatokat, válaszelvárásokat és a keresési találatokat kiegészítő weboldalakat. A szimulált környezetben való tanulás ráadásul lényegesen gyorsabb volt: az ügynökök átlagosan 0,8 másodpercet vártak a keresési eredményekre a valódi web 186 másodperces várakozási idejével szemben.\n\nA DR Tulu 2 modell, a hozzá tartozó kódok, a képzési környezetek és a technikai dokumentáció teljesen ingyenesen elérhetők a Hugging Face platformon, Apache 2.0 licenc alatt. A fejlesztők szerint a modell futtatásához egy 24 GB videómemóriával rendelkező GPU ajánlott.",
+      "miert_szamit": "A módszer lehetővé teszi a vállalkozásoknak, hogy **saját dokumentumokból olcsón képezzenek ki céges kutatóügynököket**, méregdrága API-költségek nélkül."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "d12c300e1a41d4aa"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-06T09:51:38+00:00",
+  "linkek_ellenorizve": true
+}
