@@ -1,0 +1,49 @@
+{
+  "id": "3d2a64adbcb0",
+  "slug": "unify-multi-service-authentication-for-ai-agents-with-agentcore",
+  "forras_id": "google-news-ai",
+  "forras_nev": "Amazon Web Services (AWS)",
+  "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+  "publikalva": "2026-12-07T16:54:18+00:00",
+  "cim": "Unify multi-service authentication for AI agents with AgentCore Gateway",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 51 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/20/ML-21080-featured-image.png"
+  },
+  "cim_eredeti": "Unify multi-service authentication for AI agents with AgentCore Gateway",
+  "szoveg_eredeti": "If you build AI agents that reach multiple backend services, you are managing a different credential for each one. Your AI coding agent opens pull requests on GitHub (using a GitHub App, a first-party integration that acts on behalf of users through OAuth 2.0 with scoped permissions), triggers builds on a custom continuous integration and continuous delivery (CI/CD) system, and calls internal services. Each backend requires its own credential. Each new backend adds another credential with its own expiry to track. When a token expires mid-task, you stop what you’re doing and debug authentication.\n\nAmazon Bedrock AgentCore Gateway handles authentication, stores credentials and refreshes tokens automatically, signing outbound requests on the agent’s behalf for each registered backend, so the agent does not touch a credential. Instead of managing a different auth flow for every service, you work against one Model Context Protocol (MCP) endpoint, the open standard agents use to discover and call tools. The gateway supports three authentication models: user OAuth (authorization code), machine-to-machine OAuth (client credentials), and AWS Identity and Access Management (IAM) role-based signing. Connecting a backend is quick. The decision that takes work is which of those strategies each one needs, and the Three authentication strategies, one gateway section works through that choice.\n\nFor the full setup, see the accompanying GitHub repository and the walkthrough for the GitHub authorization code flow.\n\nTo apply this pattern you need the following. The accompanying GitHub repository includes configuration for the GitHub App, Amazon Cognito, and IAM. The three strategies (three-legged OAuth or 3LO, two-legged OAuth or 2LO, and IAM) are defined in the Solution overview section that follows.\n\nBefore you register any targets, confirm that your gateway supports MCP protocol version 2025-11-25. This version adds URL-mode elicitation, which surfaces the 3LO authorization URL to the client. Without it, the consent flow does not complete, and the user does not receive the authorization link. These AWS CLI commands use Unix shell quoting. On Windows, run them in AWS CloudShell, which provides a Unix shell.\n\nYour gateway ID appears on your gateway’s page in the Amazon Bedrock AgentCore console (under Resources), or in the output of the gateway creation call in the accompanying GitHub repository. Run the following command to check your gateway’s configuration:\n\nIn the response, confirm that the supportedVersions field includes 2025-11-25.\n\nNote: Changing the version after targets are registered requires recreating the gateway and re-registering the existing targets.\n\nIf the version is missing, run the following command to add it:\n\nNote: update-gateway replaces the gateway configuration, so first retrieve the current settings with get-gateway and re-supply the existing values (gateway name, role ARN, and authorizer type) along with the protocol version. The accompanying GitHub repository has the complete call.\n\nTake a single prompt: greet me from the internal service, trigger a build, and return my GitHub username. Before the gateway, you rotated tokens by hand and restarted sessions when credentials expired mid-task, interruptions the gateway removes.\n\nThe authorization code flow has the user grant consent in a browser, so the agent pauses until approval. The client credentials grant involves no user, authenticating directly with a client ID and secret. A fourth option, on-behalf-of token exchange, is covered in the Other outbound authorization options section.\n\nFigure 1: One gateway fronting three backends, each with a different authentication strategy\n\nEvery request starts with the caller signing in to the gateway. The gateway uses a JSON Web Token (JWT) authorizer tied to an Amazon Cognito user pool. On the agent side, a sign-in to the Cognito user pool returns an access token, which is saved in the agent’s MCP configuration (mcp.json). The agent sends it as a Bearer token on each MCP call. The gateway checks the token first and rejects the call if it is missing or invalid. Only then does it resolve the outbound credential for the target. This walkthrough uses a username and password sign-in for simplicity. In production, use your company identity provider.\n\nThe following diagram shows the full request flow for the targets in this walkthrough, from sign-in to each backend call.\n\nFigure 2: The full request flow, from gateway sign-in to each backend call\n\nWhen the agent calls a tool, the gateway determines which backend it targets, retrieves the appropriate credential from AgentCore Identity, and forwards the authenticated request, without the agent ever touching a token. AgentCore Identity is the credential store within AgentCore, a token vault that holds each backend’s credentials and refreshes them before expiry. For 3LO, this refresh uses the refresh token from the authorization code exchange. For 2LO, the gateway re-runs the client credentials grant before expiry. If a 3LO refresh token is unavailable, the next call surfaces a new authorization URL.\n\nThe individual authentication mechanisms are each documented in the AgentCore Gateway outbound authentication documentation. The GitHub 3LO setup in particular, creating the credential provider and registering the target with the authorization code grant, is covered end to end in Connecting MCP servers to Amazon Bedrock AgentCore Gateway using the authorization code flow.\n\nA single gateway supports a default quota of 100 targets (adjustable), so the same pattern extends across a much larger set of services without touching the agent. For current quotas, see Quotas for Amazon Bedrock AgentCore. To request an increase, use the Service Quotas console. Because the gateway is a managed endpoint, you scale your targets and the authorization and token servers behind them, not the gateway itself.\n\nThe GitHub target uses 3LO because the agent acts on behalf of the developer, creating pull requests, commenting on issues, and pushing commits under that person’s identity. This requires per-user delegated identity. You authorize once, AgentCore Identity stores and refreshes the token, and the gateway attaches it to each call so each action runs under their GitHub identity. The credential providers for both the 3LO and 2LO flows are shown in the Why AgentCore Identity manages OAuth credentials section.\n\nThe CI/CD target uses 2LO because the service does not need to know which developer made the request, only that the caller is an approved client. The gateway runs an OAuth 2.0 client credentials grant through a credential provider in AgentCore Identity, so there is no user consent and no per-user token. The build runs under the agent’s service identity rather than an end user’s. The CI/CD service’s resource server defines a single build scope, cicd-api/build. Scope enforcement is the resource server’s responsibility, not the gateway’s. See The risk of each authentication model.\n\nThe internal MCP server (target name: internal-iam-target) uses IAM because it is a service running in your own AWS account that the gateway reaches directly. The gateway signs each request with SigV4 using its own service role, which attaches its AWS identity and proves the request was not altered in transit, so no external authorization server or token exchange is involved. You scope the role’s policy to the specific server the agent needs to reach. The receiving service must also accept requests from the gateway’s service role, through a resource-based policy or IAM authorization on the target. The accompanying repository has the full IAM configuration. If that authorization is missing, the signed request is rejected with an HTTP 403.\n\nEach model has a different scope of impact, and that scope determines what a misused credential can reach. IAM reach is bounded by the gateway’s service role policy, so scope that role to the specific target. OAuth scope",
+  "begyujtve": "2026-12-07T17:36:43.206625+00:00",
+  "prioritas": {
+    "pont": 51,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 50,
+      "egyediseg": 85,
+      "hitelesseg": 75,
+      "aktualitas": 98,
+      "kozossegi": 46
+    },
+    "elofeszures": 81,
+    "tanult": 54,
+    "indok": "AWS technikai fejlesztés az AI ágensek hitelesítésére, ami a fejlesztőknek hasznos, de szélesebb hatása korlátozott Forrás-tapasztalat: -7.",
+    "tema": "aws agentcore gateway launch",
+    "cim_hu": "Új hitelesítési rendszert mutatott be az AWS az AI-ágensekhez",
+    "lead_hu": "Az AWS elindította az AgentCore Gateway szolgáltatást, amely egységesíti és egyszerűsíti a több háttérrendszert elérő mesterségesintelligencia-ágensek hitelesítését.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-07T17:36:55+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-07T17:37:03+00:00"
+}
