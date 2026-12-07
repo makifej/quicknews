@@ -1,0 +1,49 @@
+{
+  "id": "a76e02337685",
+  "slug": "product-option-standardization-making-product-choices-clear-to-ai-2026",
+  "forras_id": "dailydev",
+  "forras_nev": "RUBYLAND (daily.dev)",
+  "url": "https://shopify.engineering/option-standardization",
+  "publikalva": "2026-12-04T13:51:58+00:00",
+  "cim": "Product option standardization: Making product choices clear to AI (2026)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 49 pont, tendencia 29%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/15fe828f424f87c6fe2d9d70cb63a4a8?_a=AQAEuop"
+  },
+  "cim_eredeti": "Product option standardization: Making product choices clear to AI (2026)",
+  "szoveg_eredeti": "“Color,” “Colour,” or “Style”: How Shopify uses LLMs to reconcile product options and recover missing choices for AI shopping.\n\nShopify Catalog brings product data from across Shopify into a shared structure. Developers and AI shopping agents can access that data through the Catalog API.\n\nIn our product clustering series (part 1 and part 2), we described how clustering gives related listings a shared product identity. That gives us a group of products to compare. But once products sit together, differences in how stores describe them become harder to ignore.\n\nImagine four listings for the same shirt next to each other. One states Color: Black. Another uses Colour: Black. A third says Style: Black/M, combining color and size. A fourth uses Couleur: Noir (French for Color: Black). All four describe the same color in different ways, it’s clear when you look closely. But when these options appear together on a product listing, they can look like different choices. This can be especially hard for an AI agent that helps you find products.\n\nAn option describes a choice between product variants, the versions a buyer can purchase. It has a name and a value: Color and Black, for example. Across stores, the same property can have different names. The same name can also describe different properties. Size might mean a clothing size, storage capacity, or package weight. Even within clothing, shirt size and collar size mean different things.\n\nThese differences create two ways to get standardization wrong:\n\nShopify’s Standard Product Taxonomy, which we open source, gives us a shared vocabulary of product categories, attributes, and values. An attribute is a property, like Color. One possible value is Black. Existing taxonomy is a good starting point, but it can’t anticipate every useful property or value in an ever-changing catalog.\n\nWe needed to solve this problem at scale. Millions of merchants publish billions of product listings on Shopify. In Shopify Catalog, more than 100 million product groups bring together listings from different stores. Across the catalog, merchants use more than 200 million distinct combinations of option names and values.\n\nWe built a system that extends this vocabulary, using product option evidence to standardize options across stores. A mapping connects a merchant's option name or value to a shared concept. The central design divides this into two jobs: building and reviewing shared meanings, then applying those mappings to product variants. The construction process has to make equivalent terms meet without forcing distinct properties together. That requires more than asking an LLM to produce a clean list of names.\n\nWe’ll discuss each of these jobs in more detail.\n\nThe obvious starting point is an option name, but it’s also an unreliable one. Style tells us little until we know which products use it and what answers it contains. Blue and Red suggest a different property from Striped and Checked. The first job is to assemble that context before deciding what an option means.\n\nWe aggregate merchant-provided option names and their observed values by product category. Repeated terms become one body of evidence, while their original forms remain available as aliases. Normalizing spelling and formatting reduces repeated work. Keeping the aliases preserves the connection between the shared concept and the language that stores actually use.\n\nGrouping by category also narrows the question. A size field on clothing and a size field on a storage device should not compete for the same interpretation simply because their names match. Category context lets the LLM consider plausible meanings without treating every occurrence as an unrelated problem.\n\nThe existing taxonomy enters here. We are extending a vocabulary, rather than generating one from scratch. Reusing a suitable concept keeps established meanings available and avoids creating another label for something the taxonomy already describes.\n\nBuild pipeline. The pipeline resolves attributes first, then their values, merging equivalent new proposals at each stage. Reconciliation compares attributes within and across compatible categories, then checks values under the merged attributes.\n\nFor each option name, the LLM considers the category, observed values, and existing attributes. It can reuse an attribute, propose a missing one, or reject unsuitable input. This makes extension an explicit decision. An unfamiliar term does not automatically become a new taxonomy entry.\n\nResolving the attribute first gives the values a meaning and a type.\n\nEach type tells the system how to interpret that value. Treating them all as labels would hide information needed later.\n\nOne pass still leaves duplicates. We process evidence in batches, and two batches can propose different names for the same missing property. We therefore compare the new attribute proposals within each category before resolving their values. For a bag, Interior Color and Lining Color may describe the same property. But Strap Color describes another part and must retain that distinction.\n\nThis comparison also creates a scaling problem. Comparing every proposal with every other proposal becomes expensive as the vocabulary grows. We use text embeddings to retrieve plausible matches. The LLM then judges whether the candidate attributes mean the same thing. Retrieval limits the comparisons but doesn’t establish equivalence.\n\nOnce the attribute is established, we resolve its observed values. As we mentioned, the LLM can reuse an existing value, propose a missing value, or reject input that doesn’t fit. The selected attribute and its type constrain this decision. A string that is useful for one property may be meaningless for another.\n\nNew value proposals can duplicate each other just as attribute proposals do. We compare them within the resolved attribute and merge equivalent proposals. Later reconciliation can compare them with the additions.\n\nThe comparison must stay within the selected attribute. A value can name a color, describe a pattern, or identify a flavor. Comparing values without their property would repeat the ambiguity we resolved in the previous stage.\n\nNot every attribute needs a finite list of values. Some attribute values can be represented through units of measurement (e.g. ml or fl oz) and numeric value (e.g. 500). Some values might be numeric or boolean. Construction must preserve that structure instead of turning every observed number into a new named value. The vocabulary describes which property an option represents, and also how to interpret its values.\n\nResolving values gives the next attribute comparison better evidence. The first comparison sees proposed attributes and raw examples. The later comparison can inspect standardized values and existing taxonomy concepts alongside the new ones. It can recognize relationships that were less clear during the first pass.\n\nWe first revisit attributes within each category. We then compare attributes across compatible categories. These passes can reconcile a new attribute with an existing one as well as bringing equivalent additions together. Keeping the steps separate lets the system establish a local meaning before considering whether that meaning also applies elsewhere.\n\nThe wider comparison must still preserve the property. Two categories may use the same color attribute, but Lining Color and Strap Color remain different even when both contain Blue. The question is whether the attributes describe the same choice, not whether their value lists look alike.\n\nAttribute merges also change the work left for values. Two formerly separate attributes may each contain a name for the same value. After redirecting those attributes to their final concept, we reconcile their values in the combined scope. Merging values before establishing that scope could compare answers to different questions.\n\nThe early and late passes therefore serve different purposes. Early merging prevents independen",
+  "begyujtve": "2026-12-07T11:06:04.557010+00:00",
+  "prioritas": {
+    "pont": 49,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 55,
+      "egyediseg": 80,
+      "hitelesseg": 70,
+      "aktualitas": 34,
+      "kozossegi": 52
+    },
+    "elofeszures": 65,
+    "tanult": 63,
+    "indok": "Technikai jellegű blogposzt a Shopify LLM-használatáról a termékválaszték egységesítésére. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 29%-ot fogadtál el.",
+    "tema": "shopify llm product standardization",
+    "cim_hu": "Így használja a Shopify az LLM-eket a termékbeállítások egységesítésére",
+    "lead_hu": "A Shopify nyelvi modellek segítségével rendezi közös struktúrába a webáruházak eltérő termékbeállításait az MI-alapú vásárlási ágensek számára.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-07T11:06:25+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-07T11:06:29+00:00"
+}
