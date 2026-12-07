@@ -1,0 +1,49 @@
+{
+  "id": "9ec3e277e139",
+  "slug": "to-a-friend-who-loves-coding-too-much-to-use-ai-agents",
+  "forras_id": "dailydev",
+  "forras_nev": "NDepend Blog (daily.dev)",
+  "url": "https://blog.ndepend.com/to-a-friend-who-loves-coding-too-much-to-use-ai-agents",
+  "publikalva": "2026-12-07T10:01:43+00:00",
+  "cim": "To a Friend Who Loves Coding Too Much to Use AI Agents",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/7b5eac453036c0747dd0711c781adba6?_a=AQAEuop"
+  },
+  "cim_eredeti": "To a Friend Who Loves Coding Too Much to Use AI Agents",
+  "szoveg_eredeti": "A friend wrote to me recently. He has 30 years of experience, and he is one of the most skilled developers I know. Here are his words, translated from French:\n\nFor my part, I’m not much of an AI person: I love coding too much to delegate that part, and I hate re-reading code enough not to let agents write too much of it. But I do appreciate LLM critiques of my own code, and having a “tutor” available 24/7 for the languages I know less well.\n\nI respect every word, because I share that love. My name is Patrick Smacchia. I started coding games in 1985, at the age of 10, on an Exeltel, a French home computer. Then I became a professional developer in 1998, and I have led the development of NDepend since 2007.\n\nStill, his message worries me. Our job is changing fast, and I am afraid that even very good developers will have a hard time if they stay away from coding agents. So here is what I want to tell him, and any developer who feels the same.\n\nThe blue line is the size of the NDepend code base since 2008. It counts logical lines of code, that is, the number of debuggable statements. For 18 years, it grew at the pace of a small team typing every line. Then look at the right edge. This year we fully embraced agent-based development, and we added six years’ worth of manual development in nine months.\n\nI know that lines of code are not value. We have been building a code quality tool for twenty years. But this is not bloat. These lines are features, shipped with their tests. The green area is the code covered by tests, and it grew at the same pace.\n\nMore importantly, all this new code runs in production. We observe very few bugs and no negative user feedback. So yes, it is possible to release much more while keeping the same quality and the same user satisfaction.\n\nThis map shows the whole NDepend code base. Each box is a method, and its size is its number of lines of code. The bright boxes are the code written or changed in 2026. Green means covered by tests, while red means not covered.\n\n75% of the new code went into NDepend.AI, a complex AI harness that fixes issues reported by NDepend, Roslyn analyzers and ReSharper. Of course, this means that we now sell an AI product, so you can read this post with that in mind. Steering an agent from code is not so predictable, yet predictable results are exactly what we want from NDepend.AI. So a large share of the effort went into its development cycle and its tests.\n\nWe did not neglect the existing product either, as the bright spots in the other components show.\n\nI don’t think the market for skilled developers will die anytime soon. We all hear about non-coders who vibe code simple web shops. However, our skills remain central to keep developing large applications with years or decades of legacy.\n\nWhat I observe is that everyone increases their productivity, for two reasons: to be faster than the competition, and to add some really useful AI features to their product. So AI is used both for development and in the product itself.\n\nIt reminds me of the Red Queen hypothesis in biology. A species must keep evolving just to survive, because all the others evolve too. As the Red Queen tells Alice: “It takes all the running you can do, to keep in the same place.” I think software teams are now in the same race.\n\nI am much more concerned about beginners, since agents now do the tasks that used to train them. And if no juniors get hired today, there will be no seniors tomorrow. Part of the answer is entrepreneurship. With AI and social networks, it has never been so easy to educate yourself and to start a business.\n\nA coding agent works by analogy: it imitates what it reads. If your code is beautiful, well layered, loosely coupled and easily readable, the agent’s task gets easier. It will also write new code that looks like the existing code. The opposite is true as well, and on messy code an agent produces more mess.\n\nI cannot prove it. Yet I am deeply certain that our years of dedication to the quality of the NDepend code base now pay off in agent productivity.\n\nSolid testing and high code coverage have never been so important either. Tests give the agent a second source of truth about the code behavior. They also catch problems early, in handcrafted and AI-generated code alike. And imitation plays its role again, since well-tested code encourages the agent to write well-tested new code. By the way, NDepend.AI spots real bugs when it writes tests. In a few weeks, it found more than 70 of them in six well-known open source .NET projects. We verified each one by hand, and the maintainers have already fixed two dozen. See NDepend at work on open source code.\n\nThis is why my friend’s 30 years of passion for beautiful code are not obsolete. With an agent, they matter more than before.\n\nThe map above shows two kinds of code. In a legacy component, the agent must read before it writes, follow the existing style, and think about regressions first. In a new component such as NDepend.AI, the agent has no existing code to follow. So the design and the first files deserve your full attention, because they set the pattern for everything that comes next.\n\nSo do I, and agents now write code faster than anyone can read it. This is why making the effort to trust AI-generated code is the key. You have to engineer trust, with several layers:\n\nOn this point, we are lucky. For two decades, we have built a tool 100% dedicated to code quality. It lets users ramp up on a code base, visualize complexity, spot code smells and query every facet of the code with C# LINQ. Obviously, plugging it into its own development helps tremendously, even more on code we did not type.\n\nAlso, automate as much of the burden as you can. We are developers, and automating is our job.\n\nCoding agents are so smart that they can educate you, and educate themselves on your code. My friend already uses an LLM as a tutor for languages. It can teach him this as well.\n\nSo don’t be afraid to implement as much code as you can with your agent, on your real code base. This is how you develop a symbiosis with it over time. You get to know its limits and you anticipate its work. You also learn what needs to be verified and what you can trust.\n\nIn our team, everyone needs to develop the same trust and the same skills with a coding agent. Otherwise, one developer ships at agent speed while the others review by hand, and the bottleneck just moves. It helps that tests, rules and skills live in the repository, so what one of us learns benefits everyone.\n\nSkill atrophy is real. Staying close to the code by reviewing it and editing it is not enough. We must also develop new skills, and the first one is multitasking. It means running several sessions on disjoint parts of the code, to make the most of the time while an agent works. Like every developer, I used to avoid context switching. It is tiring, I admit: this is what people now call AI fatigue. Still, it has become an essential skill.\n\nYes, we love coding. We love being in the zone, and the pride of delivering fully tested code. We also love hunting difficult bugs, and the dopamine peak when we fix them. Is that time gone? Partly, yes.\n\nBut we have to find pleasure in delivering more value, quicker, with full confidence. This requires dedication, and time to develop a symbiosis with your coding agent.\n\nFor example, this morning I developed a feature that some users requested. It lets them set the severity, the technical debt and the annual interest of the issues imported from Roslyn and ReSharper analyzers. Until now, it had never cleared the usefulness/cost bar. Delivering many days of polished work in a few hours is a real satisfaction.\n\nAll this is brand new. It really started in November 2025, when Opus 4.5 arrived in Claude Code. Yet we lost four months before we got our hands on it. Then came the nine months of the chart above.\n\nI am convinced that 2026 and 2027 will be remembered as years of huge opportunities for anyone wi",
+  "begyujtve": "2026-12-07T19:06:29.541701+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 20,
+      "hirertek": 25,
+      "egyediseg": 70,
+      "hitelesseg": 62,
+      "aktualitas": 83,
+      "kozossegi": 36
+    },
+    "elofeszures": 77,
+    "tanult": 46,
+    "indok": "Személyes vélemény és blogbejegyzés a kódolás szeretetéről és az MI-gensek használatáról, nem érdemi hír.",
+    "tema": "developer opinion ai agents",
+    "cim_hu": "Egy veterán programozó személyes meglátásai az MI-ágensek használatáról",
+    "lead_hu": "Egy harminc éves tapasztalattal rendelkező fejlesztő megosztotta gondolatait arról, miért részesíti előnyben a manuális kódolást az MI-ágensekkel szemben.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-07T19:06:46+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-07T19:06:48+00:00"
+}

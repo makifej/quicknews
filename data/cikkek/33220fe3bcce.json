@@ -1,0 +1,49 @@
+{
+  "id": "33220fe3bcce",
+  "slug": "openai-builds-llm-based-ad-stack-for-chatgpt-reaching-1b-revenue-run",
+  "forras_id": "dailydev",
+  "forras_nev": "InfoQ (daily.dev)",
+  "url": "https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack",
+  "publikalva": "2026-12-07T14:31:00+00:00",
+  "cim": "OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 80 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/9716a761baf8d1a2909b6d9e5f5b2c11?_a=AQAEuop"
+  },
+  "cim_eredeti": "OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate",
+  "szoveg_eredeti": "InfoQ Homepage News OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate\n\nOpenAI has built a conversational advertising system for ChatGPT that uses a custom post-trained large language model (LLM) to interpret user intent, retrieve relevant advertisements, and coordinate ad selection. The architecture maintains conversational context while isolating advertising from answer generation, allowing ChatGPT to respond without waiting for advertisements to be selected.\n\nChatGPT Ads reached a $1 billion annualized revenue run rate in less than 200 days after launch, with more than 100,000 advertisers having run ads on the platform. The advertising stack combines an LLM orchestrator, semantic retrieval, and a separate auction service to select advertisements based on conversational context. The system maintains stateful advertising sessions, retaining and updating information as conversational intent evolves across turns and conversations.\n\nThe orchestrator summarizes conversation context into retrieval queries, converts them into semantic embeddings, and uses approximate nearest neighbor (ANN) search across multiple indices to find candidate advertisements. It coordinates eligibility filters covering targeting, policy restrictions, budgets, pacing, and campaign availability. Scoring systems assess semantic relevance and predicted engagement, while a separate auction service handles admission thresholds, bidding, quality-adjusted ranking, pricing, and final ad selection.\n\nOpenAI ads orchestrator workflow (Source: OpenAI Blog Post)\n\nA separate service boundary isolates ad selection from ChatGPT's response generation. The two paths use different services, models, and code, with no dependency from the core response path on advertising infrastructure. If ad serving is unavailable or slow, response generation continues independently. Advertisements that miss the response delivery window are discarded rather than delaying the answer. OpenAI considers returning no advertisement a successful outcome.\n\nAdvertising runs alongside the ChatGPT answer path (Source: OpenAI Blog Post)\n\nOpenAI's technical overview does not specify whether the system separately evaluates decisions to serve no advertisement. Beeky Das, associated with KeyIO AI, highlighted the importance of evaluating these outcomes independently:\n\nAbstention quality should be measured separately from ranking quality, so pressure to fill slots cannot quietly erode that behaviour.\n\nThe use of conversational context for advertising also raises questions about targeting and user privacy. In a LinkedIn post, Michelle Epstein considered the potential for AI to help nonprofits reach people interested in causes they might not otherwise discover:\n\nCould AI recognize someone's interest in a cause before they've even thought about making a donation? And could that create new opportunities to introduce people to organizations and missions they might not otherwise discover?\n\nMichelle Epstein, VP of Philanthropy at Individual Giving, raised a related concern about the use of sensitive conversational data for advertising:\n\nJust because a conversation reveals an opportunity to advertise doesn't mean it's appropriate to do so.\n\nOpenAI uses model-based evaluations and human feedback to improve the system. Higher-capability models evaluate advertising outcomes and help improve smaller models used for orchestration and retrieval. Feedback includes user clicks, ad hides, surveys, and advertiser input. Datta and Gopalratnam write that while models can understand user intent, \"people shape taste.\"\n\nThe team also used OpenAI Codex during development, with code-generation guardrails and data infrastructure plugins to accelerate investigation, implementation, and system improvements.\n\nMicrosoft Ignite 2026; Explore What's Next in AI and Software Engineering - Learn how to architect agentic systems, modernize cloud infrastructure, and tackle emerging engineering challenges. Get practical insights from Microsoft experts and industry leaders. Watch on demand.\n\nA round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers. View an example",
+  "begyujtve": "2026-12-07T19:06:29.541403+00:00",
+  "prioritas": {
+    "pont": 80,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 92,
+      "hirertek": 90,
+      "egyediseg": 95,
+      "hitelesseg": 70,
+      "aktualitas": 98,
+      "kozossegi": 74
+    },
+    "elofeszures": 82,
+    "tanult": 53,
+    "indok": "Az OpenAI saját LLM alapon hirdetési rendszert épít a ChatGPT-be ami jelentős üzleti és felhasználói fordulópont. Forrás-tapasztalat: -8.",
+    "tema": "openai chatgpt ad stack",
+    "cim_hu": "Saját hirdetési rendszert épít a ChatGPT-hez az OpenAI, 1 milliárd dolláros bevételt megcélozva",
+    "lead_hu": "Az OpenAI egy egyedi, finomhangolt nyelvi modellen alapuló hirdetési architektúrát fejlesztett ki a ChatGPT-hez, amely a válaszadástól függetlenül illeszt be releváns hirdetéseket.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-07T19:06:46+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-07T19:06:47+00:00"
+}
