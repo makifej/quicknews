@@ -1,0 +1,49 @@
+{
+  "id": "0065d752cf56",
+  "slug": "the-case-for-ai-systems-engineering",
+  "forras_id": "dailydev",
+  "forras_nev": "Latent Space (daily.dev)",
+  "url": "https://latent.space/p/aisys",
+  "publikalva": "2026-12-06T21:52:58+00:00",
+  "cim": "The Case for AI Systems Engineering",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 54 pont, tendencia 20%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/2c12f1eba40e140ac29f3d16798840c2?_a=AQAEuop"
+  },
+  "cim_eredeti": "The Case for AI Systems Engineering",
+  "szoveg_eredeti": "Essay form of my keynote for AI Engineer Sydney at NeurIPS 2026.\n\nIt’s been 3.5 years since the Rise of the AI Engineer, and, one million AI Engineers later, I confess that I’ve become a bit disillusioned with typical AI Engineering discourse:\n\nSoftware engineering is solved! Or it’s not!\n\nHere’s our new personal agent! It’s done with taste!\n\nIntroducing our {NEW_MODEL}! The numbers went up!\n\nA lot of social-media-driven hyperbole seeking adoption and validation, that nevertheless tracks real progress. At the same time, as Satya noted in our pod, where is the impact?\n\nIf AI makes us so productive, why aren’t we all rich yet?\n\nWhile there’s a lot of ”Canadian Girlfriend” AI Productivity theater out there, I will defend that it -IS- showing up - in model labs that have tripled revenue per employee, in agent labs that are growing faster than any startup in history, in tiny teams like Jeff Dean’s new Discovery Loop that are nimble enough to replace git in a day.\n\nGreat for them, but for the broader world, CFOs can’t show ROI on exploding AI spend, and Goldman Sachs and the Federal Reserve estimate AI lifting GDP by just 0.1% in 2026.\n\nThe common answer is some kind of hot poteto blame game — “everyone is a product engineer now”, or taste is the bottleneck, understanding is the bottleneck, or ambition is the bottleneck, or, if you’re feeling particularly spicy, “LLMs and RLHF were a mistake”. It’s vibes based, which is authentic and truthful, but anecdotal, unscientific, and unserious. I would consider our field a failure if the only thing we do at AIEs is point fingers at {strawman of the day}.\n\nReal “engineers” and “architects” think that what we do is sloppy by comparison. You need only look at some awesome engineering stories to remind yourself what the best engineering does: identify and break through constraints.\n\nPer Amdahl’s Law, whatever you are currently bottlenecked by is the thing that actually limits how well you can scale and grow. In classic software engineering, you typically pendulum between two “bounds” - at any given point in time you are either CPU bound (processing within your system) or I/O bound (waiting for data transfer in/out of your system). I find a system of “bounds” a useful simple mental model for quickly identifying what is holding you back.\n\nFor AI Engineering, I focused on the question “when I feel that I can’t use AI to do something today, what is the reason?” I sketched out four bounds:\n\nIntelligence-bound: Models not smart enough to do a task, regardless of budget. “Even if I gave it everything it needed, could it figure it out?”\n\nWith models now proving Riemann, increasingly untrue\n\nA subset of this is open-model-intelligence, which is important for the many customers for whom this is non-negotiable or very very strategic, like agent labs\n\nEfficiency-bound: It is too expensive to do a task within a realistic budget\n\nCost can be time OR money (single agent: task cost, multi agent: tokens)\n\nModel routing and posttraining open models are a very\n\nI considered introducing a “reliability-bound” - aka “I don’t use AI because it is not reliable enough” - but this also reduces to an efficiency problem - often you can throw more agents at a problem to increase reliability, which increases cost, and then you can eval/posttrain to make more efficient.\n\nContext-bound: agent isn’t given what it needs to do a task under any budget\n\nOrg-wide: RAG, knowledge graph, context layer\n\nThroughput-bound: agent isn’t given enough compute/infra to do ALL tasks within a realistic budget\n\nIf running owned models, this is often a GPU-bound, if using closed models, then you are rate-limit-bound\n\nBut also memory and CPU sandboxing are infra bounds\n\nUsually a multitenant issue, but also burstiness is useful\n\nCerebras, Groq, Etched, Taalas, Jalapeno and other custom asics are solving tok/s throughput bounds\n\nIn theory if your agent isn’t doing what you want, AI Engineers should be able to track it down to one of these, and use the standard toolkit of solutions to problem solve; or make new solutions.\n\nThese are four constraints, so I originally called this my “AI Theory of Constraints”… until I researched the real Theory of Constraints.\n\nEliyahu M. Goldratt in his 1984 book titled The Goal introduced an overall process for finding constraints, rather than a strict number of constraints:\n\nDecide how to exploit the system's constraint(s).\n\nSubordinate everything else to the above decision.\n\nRepeat & prevent inertia (once elevated, the constraint is broken).\n\nLatent Space is read by the people shipping agents, models and infrastructure. Enquire about sponsoring this slot.\n\nHe illustrates his concepts through a fictional factory robot automation story, but his Drum-Buffer-Rope story echoes a lot of things that we have heard from larger software factories like Uber’s merge queue problem and our popular Code Review piece:\n\nHow to Kill the Code Review — Latent Space\n\nHuman-written code died in 2025. Code reviews will die in 2026.\n\nThe other useful thing that Goldratt points out is that most constraints in real life aren't physical “speed of light” type constraints — they're policy (org charts, batching rules, rituals, role handoffs) constraints, which is often why our engineering advice often veers nontechnical/sociotechnical.\n\nMost people think about underutilization problems when it comes to Theory of Constraints, and bottleneck theory does apply there, but there are subtle OVER-utilization problems that create underutilization problems:\n\nLittle’s Law: If throughput is capped at the bottleneck and AI floods WIP (PRs, prototypes, branches), cycle time doesn’t shrink — it explodes.\n\nKingman’s Formula shows that cycle time grows non-linearly as utilization approaches 100%, multiplied by variance… the exact thing that LLMs give us, particularly on longer and longer horizon tasks.\n\nRussell Ackoff distinguished solving a problem inside the existing system from dissolving it by redesigning the system so the constraint ceases to exist. (\"The righter we do the wrong thing, the wronger we become.\")\n\nElon applies ToC’s out of order, but roughly in the 5 steps:\n\nand a humans-management version of this is Andy Grove’s High Output Management:\n\nWhile Theory of Constraints introduced basic examples of Buffers and Feedback, the more modern, “world model” version of Theory of Constraints is called Systems Thinking, a field often credited to Donella Meadows, who first wrote Thinking in Systems, the most famous of which are her Twelve Leverage Points:\n\n12. Constants, parameters, numbers (such as subsidies, taxes, standards).11. The sizes of buffers and other stabilizing stocks, relative to their flows.10. The structure of material stocks and flows (such as transport networks, population age structures).9. The lengths of delays, relative to the rate of system change.8. The strength of negative feedback loops, relative to the impacts they are trying to correct against.7. The gain around driving positive feedback loops.6. The structure of information flows (who does and does not have access to information).5. The rules of the system (such as incentives, punishments, constraints).4. The power to add, change, evolve, or self-organize system structure.3. The goals of the system.2. The mindset or paradigm out of which the system — its goals, structure, rules, delays, parameters — arises.1. The power to transcend paradigms.\n\nWith basic concepts of parameters, stocks, delays, flows, feedback, and so forth laid out:\n\nWhich have been later grouped by four main groups:\n\nThese points bear a closer reading than we can afford in this post, but the basic idea is that spending your time at a lower point of leverage (eg, tweaking reasoning efforts, or skills, or harnesses) can be far lower ROI than tweaking higher steps like:\n\nMissing Information Flows and Feedback Loops (items 6-8): Meadows’ most famous anecdote: identical Dutch homes used 30% less electricity simply because the electric m",
+  "begyujtve": "2026-12-07T07:05:11.856238+00:00",
+  "prioritas": {
+    "pont": 54,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 60,
+      "egyediseg": 90,
+      "hitelesseg": 70,
+      "aktualitas": 86,
+      "kozossegi": 53
+    },
+    "elofeszures": 85,
+    "tanult": 35,
+    "indok": "Érdekes iparági esszé az AI-mérnökség jelenlegi helyzetéről és a túlzó várakozásokról. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 20%-ot fogadtál el.",
+    "tema": "ai engineering essay analysis",
+    "cim_hu": "Esszé a túlhype-olt AI-mérnökségről: hová tűnt a szakmaiság a közösségi médiából?",
+    "lead_hu": "A népszerű AI-elemző szerint az AI-mérnöki szakma három éve alatt túlságosan eluralkodott a közösségi médiás hírverés. A szakember a mélyebb rendszermérnöki megközelítés fontosságára hívja fel a figyelmet.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-07T07:06:45+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-07T07:06:51+00:00"
+}
