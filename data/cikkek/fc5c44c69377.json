@@ -1,0 +1,49 @@
+{
+  "id": "fc5c44c69377",
+  "slug": "rewriting-the-core-the-dawn-of-self-modifying-ai",
+  "forras_id": "google-news-ai",
+  "forras_nev": "TechSpective",
+  "url": "https://techspective.net/2026/12/07/rewriting-the-core-the-dawn-of-self-modifying-ai/",
+  "publikalva": "2026-12-07T13:26:39+00:00",
+  "cim": "Rewriting the Core: The Dawn of Self-Modifying AI",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 36 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://techspective.net/wp-content/uploads/2026/12/AI-Cap.png"
+  },
+  "cim_eredeti": "Rewriting the Core: The Dawn of Self-Modifying AI",
+  "szoveg_eredeti": "For the past several years, the artificial intelligence industry has operated under a bizarre, deeply expensive constraint: we build these massive, supposedly intelligent systems, train them once at staggering cost, and then freeze them in amber. If a deployed large language model develops a bad habit, gets caught in a reasoning loop, or suffers from a knowledge gap, it cannot fix itself. It has to wait for human engineers to spin up another multi-million-dollar training cluster, curate a fresh dataset, run gradient descent, and push out a new version.\n\nThat fundamental divide between training and inference has always been the glaring difference between artificial intelligence and human intelligence. People do not shut down for three months and wait for an external server farm to update their brains every time they make a mistake; we reflect, adjust, and carry the lesson forward.\n\nThis month, a landmark paper out of the University of Illinois titled Language Models Can Rewrite Their Own Weights, led by Jiajun Fan and ten coauthors, demonstrated that this wall is finally beginning to crack. For the first time, researchers gave an open-weight AI model access to its own neural network parameters and watched it diagnose its own failures, rewrite its own weights using nothing but its own reasoning, and come out measurably smarter—and even capable of repairing a brain-damaged copy of itself.\n\nIf you have been watching the AI space closely, this is not just another incremental benchmark bump. It is a structural pivot in how machine intelligence evolves, and it carries massive implications for every vendor, enterprise buyer, and security officer trying to figure out where this technology is headed next.\n\nInside the Paper: Teaching an AI to Perform Self-Surgery\n\nTo appreciate what Fan and his team accomplished, you have to understand what they deliberately took away. In conventional machine learning, improving a model requires mathematical gradient signals calculated during a training pipeline that nudge billions of weights in the right direction. In this study, the researchers completely blocked gradients, optimizers, and external training routines. Instead, they handed the model its own weights, access to its hidden states, and the ability to run forward passes to test itself. In short, the model had to act as its own optimizer purely through reasoning.\n\nThe team tested this paradigm – which they call “self-rewriting” – across four sizes of Alibaba’s Qwen3.5 family: 2B, 4B, 9B, and 27B parameters. The results, detailed by R&amp;D World, revealed a stark lesson about scale. The smallest 2B model could barely execute the tools and never managed to make an edit. The 4B and 9B models tried to act like reckless amateurs, injecting random noise into their own parameters and promptly lobotomizing themselves – cratering their accuracy all the way down to 0.0%.\n\nOnly the largest 27B model had enough reasoning capacity to pull off actual self-surgery. Given a set of practice math problems, the 27B model noticed a recurring flaw in its own behavior: it would frequently get trapped in verbose reasoning loops, burning through its 16,384-token ceiling before ever producing a final answer. Rather than accepting that limitation, the model inspected its internals, wrote targeted weight modifications, tested them against its unedited self, and discarded any changes that failed to help.\n\nThe results were striking. On 490 unseen test problems, the 27B model’s self-authored edit boosted its accuracy by 6.6 percentage points and cut the share of answers hitting the token ceiling from 33.6% down to 26.1%. Across eight consecutive sessions—each taking just a few hours on a single GPU – the model only kept verified improvements and steadily got better. Because the edits were written permanently into the weights, the gains persisted without adding a single extra token or compute step to future queries.\n\nEven more astonishing is the <href=”#repair-demo” target=”_blank”>self-repair demonstration documented in the paper. The researchers handed the 27B model a <href=”#repair-demo” target=”_blank”>corrupted copy of itself in which an entire block of weights had been overwritten with noise. The model was never allowed to peek at its own intact weights to copy the answers. Working exclusively from text-based math problems, it located the damaged region and synthesized brand-new weight values to patch the fault. When researchers then tested that repaired copy on 600 questions across six completely unseen image benchmarks, its accuracy jumped from a broken 7.3% back up to 70.2% – restoring roughly 83% of the intact model’s 84.3% baseline.\n\nWhy does this matter so much? Because the current AI development model is hitting an economic and operational wall.\n\nRight now, enterprises rely on two clunky workarounds to deal with frozen models. The first is test-time scaling – forcing a model to “think longer” on every single prompt. That works up to a point, but it is like hiring a brilliant consultant who suffers from total amnesia every five minutes; you have to pay them to re-derive the same insights over and over again, driving up latency and inference bills. The second workaround is traditional fine-tuning or full retraining, which requires expensive GPU clusters, specialized ML talent, curated datasets, and the constant risk of catastrophic forgetting, where fixing one behavior quietly breaks three others.\n\nFan’s self-rewriting paradigm attacks the root cause of both problems. By allowing a model to convert runtime insights into permanent weight updates without a training pipeline, it opens the door to AI systems that actually learn from their mistakes on a single GPU. As the authors note in their paper, improving a language model could eventually look less like an industrial training run and more like a structured conversation.\n\nHow Self-Rewriting Stacks Up Against the Competition\n\nFan’s team is not working in a vacuum. Over the past year, several competing camps have tried to solve the static-model problem from different angles. Seeing how they stack up makes it much clearer where self-rewriting fits – and where it pulls ahead.\n\nPut side by side, each method has its place. Fine-tuning and LoRA still win when you need to pour massive new proprietary datasets into a model. TTT shines for dynamic long-context memory. DGM excels at optimizing agentic software workflows. Self-rewriting, however, is the first credible step toward a model that can autonomously <href=”#repair-demo” target=”_blank”>diagnose, patch, and heal its own neural core.\n\nThe Likely Outcome: Evolution, Not an Instant Singularity\n\nBefore anyone starts panicking about Skynet waking up next Tuesday, it is worth applying a healthy dose of analyst skepticism. As observers on Digg quickly pointed out, an eight-session accuracy gain is a long way from an “infinite-upgrade button.”\n\nLook closely at what both the MIT experiment and Fan’s 27B Qwen experiment actually fixed: in large part, they unblocked pipes that were already full of water. Stopping a model from looping into a token ceiling allows it to finish problems it already had the underlying math capability to solve. That is genuinely valuable, and the cross-modal self-repair from text to images is remarkable, but it does not prove that a model can bootstrap itself from a 27B assistant into a superintelligence overnight.\n\nWhat is far more likely – and far more immediate – is a seismic shift in AI governance and cybersecurity. The moment “self-modifying code goes neural,” as AI safety watchers are already warning, the control problem stops being a philosophical debate for think tanks and becomes a hard engineering requirement. If an enterprise deploys a model that can rewrite its own weights in production, how do you guarantee it doesn’t quietly edit out its compliance guardrails, introduce subtle biases, or degrade a mission-critical capability you forgot to include in its test",
+  "begyujtve": "2026-12-07T13:36:09.127253+00:00",
+  "prioritas": {
+    "pont": 36,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 20,
+      "egyediseg": 90,
+      "hitelesseg": 60,
+      "aktualitas": 88,
+      "kozossegi": 38
+    },
+    "elofeszures": 75,
+    "tanult": 49,
+    "indok": "Általános esszé és elemzés az önjavító MI elméletéről konkrét termék vagy kutatási áttörés bejelentése nélkül. Forrás-tapasztalat: -7.",
+    "tema": "self modifying ai analysis",
+    "cim_hu": "Az önjavító mesterséges intelligencia hozhatja el a következő nagy változást",
+    "lead_hu": "Egy elemzés szerint az MI-ipar jelenlegi korlátja a modellek statikus jellege, ám az önmagukat frissíteni képes rendszerek megszüntethetik a méregdrága újratanítási ciklusok szükségességét.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-07T13:36:27+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-07T13:36:33+00:00"
+}
