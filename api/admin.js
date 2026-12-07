@@ -683,6 +683,21 @@ module.exports = async (req, res) => {
       if (mi === "elofizetok_gep") return json(res, 200, await elofizetokAdat());
       if (mi === "latogatok_gep") return json(res, 200, await latogatokAdat(String(url.searchParams.get("i") || "7d"), String(url.searchParams.get("p") || ""), String(url.searchParams.get("e") || "")));
       if (mi === "vasarlasok_gep") return json(res, 200, await vasarlasokAdat());
+      // Heni 2026-12-07: a Scoop Chat „Sikeres vásárlás” számláló lekérése és javítása a Stripe valódi fizetései szerint
+      if (mi === "scoop_vasarlas_gep") {
+        const h = "scoop-chat-vasarlas";
+        if (req.method === "POST") {
+          const b = await torzs(req);
+          const helyek = Object.entries(b.helyek || {}).filter(([k, v]) => ["landing-hu", "landing-en"].includes(k) && Number.isInteger(v) && v >= 0);
+          const napok = Object.entries(b.napok || {}).filter(([k, v]) => /^\d{4}-\d{2}-\d{2}$/.test(k) && Number.isInteger(v) && v >= 0);
+          await kv("DEL", `qn:hird:${h}:hely`); await kv("DEL", `qn:hird:${h}:nap`);
+          for (const [k, v] of helyek) await kv("HSET", `qn:hird:${h}:hely`, k, v);
+          for (const [k, v] of napok) await kv("HSET", `qn:hird:${h}:nap`, k, v);
+          await kv("SET", `qn:hird:${h}`, helyek.reduce((a, [, v]) => a + v, 0));
+          for (const s of (b.stripe || []).filter((x) => /^(cs|pi)_[A-Za-z0-9_]{8,}$/.test(x))) await kv("SET", `qn:hird:${h}:stripe:${s}`, "1");
+        }
+        return json(res, 200, await hirdetesAdatEgy(h));
+      }
       if (mi === "elofizeto_gep") {
         const email = String(url.searchParams.get("email") || "").trim().toLowerCase();
         if (!email) return json(res, 400, { hiba: "email kell" });

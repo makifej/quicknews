@@ -67,6 +67,32 @@ module.exports = async (req, res) => {
   if (h === "scoop-chat-megveszem" && /^landing-en-/.test(u.searchParams.get("hely") || "")) cel = "https://buy.stripe.com/bJe28s1Du8jO6G0gE55c407";
   if (!cel) { res.statusCode = 404; res.end("nincs ilyen hirdetés"); return; }
   const hely = HELYEK.includes(u.searchParams.get("hely")) ? u.searchParams.get("hely") : "ismeretlen";
+  // Heni 2026-12-07: a sikeres Scoop Chat-vásárlást csak a Stripe fizetési értesítése számolja (scoop-chat-license
+  // webhookja, titokkal, Stripe-azonosítónként egyszer, tesztcímek nélkül). A köszönőoldal megnyitása már nem számít.
+  if (h === "scoop-chat-vasarlas") {
+    const titok = process.env.SCOOP_SZAMLALO_TITOK || "";
+    const sid = u.searchParams.get("s") || "";
+    if (req.method !== "POST" || !titok || req.headers["x-szamlalo-titok"] !== titok || !/^cs_[A-Za-z0-9_]{8,}$/.test(sid)
+      || !["landing-hu", "landing-en"].includes(hely)) { res.statusCode = 302; res.setHeader("Location", cel); res.end(); return; }
+    let uj = false;
+    try {
+      uj = (await kv("SET", `qn:hird:${h}:stripe:${sid}`, "1", "NX")) === "OK";
+      if (uj) {
+        await kv("INCR", `qn:hird:${h}`);
+        await kv("HINCRBY", `qn:hird:${h}:hely`, hely, 1);
+        await kv("HINCRBY", `qn:hird:${h}:nap`, budapestNap(), 1);
+      }
+    } catch (e) { res.statusCode = 500; res.end(JSON.stringify({ ok: false })); return; }
+    if (uj && process.env.GA4_API_SECRET) {
+      const en = hely === "landing-en";
+      await fetch(`https://www.google-analytics.com/mp/collect?measurement_id=${GA_ID}&api_secret=${process.env.GA4_API_SECRET}`, {
+        method: "POST", body: JSON.stringify({ client_id: `web.${Date.now()}.${Math.floor(Math.random() * 1e9)}`,
+          events: [{ name: "scoop_chat_purchase", params: { lang: en ? "en" : "hu", value: en ? 2.99 : 990, currency: en ? "USD" : "HUF", engagement_time_msec: 1 } }] }) }).catch(() => {});
+    }
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify({ ok: true, uj }));
+    return;
+  }
   if (req.method === "GET") {
     try {
       await kv("INCR", `qn:hird:${h}`);
@@ -84,10 +110,6 @@ module.exports = async (req, res) => {
       const en = /^landing-en-/.test(hely);
       await ga4("scoop_chat_buy_click", { lang: en ? "en" : "hu", position: /lent$/.test(hely) ? "lent" : "fent",
         price: en ? "2.99 USD" : "990 HUF", value: en ? 2.99 : 990, currency: en ? "USD" : "HUF" });
-    }
-    if (!botE && h === "scoop-chat-vasarlas") {
-      const en = hely === "landing-en";
-      await ga4("scoop_chat_purchase", { lang: en ? "en" : "hu", value: en ? 2.99 : 990, currency: en ? "USD" : "HUF" });
     }
     if (hely === "app" && process.env.GA4_API_SECRET) {
       try {
