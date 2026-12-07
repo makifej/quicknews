@@ -1,0 +1,49 @@
+{
+  "id": "8dd96ffde1f2",
+  "slug": "migrate-your-microsoft-copilot-agents-to-aws-quick",
+  "forras_id": "google-news-ai",
+  "forras_nev": "Amazon Web Services (AWS)",
+  "url": "https://aws.amazon.com/blogs/machine-learning/migrate-your-microsoft-copilot-agents-to-aws-quick/",
+  "publikalva": "2026-12-07T16:24:27+00:00",
+  "cim": "Migrate your Microsoft Copilot agents to AWS Quick",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 42 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/27/ML-21932-featured-image.png"
+  },
+  "cim_eredeti": "Migrate your Microsoft Copilot agents to AWS Quick",
+  "szoveg_eredeti": "If your organization has built agents in Microsoft Copilot, you have already invested real effort in them. A Copilot agent is a low-code assistant that you configure with a name, a description, a block of instructions, grounding knowledge, and a set of actions. When you move to a new platform, that investment can feel stranded, because the instruction text that took weeks to tune lives in the tool you are leaving. Rebuilding each agent by hand is slow, and it risks losing the exact wording you spent the most time refining.\n\nAWS Quick skills and agents address much of this problem, because a Copilot agent and an AWS Quick skill or agent are built from similar parts: a name, a description, instructions, grounding, and tools. You can carry the instructions over directly. You set up knowledge sources, connectors, and tool access separately in AWS Quick, because those connections and their permissions do not transfer from the source platform.\n\nIn this post, we show you how to use the Agent To Quick Skill workflow to adapt a Microsoft Copilot agent for AWS Quick. We explain how to choose a skill or an agent, capture the source configuration, configure the required knowledge sources and tools, and evaluate the result against representative tasks from the source agent. This is a guided migration, not a one-click transfer of connections, permissions, or every source-platform capability.\n\nTo get started quickly, install Agent To Quick Skill from the AWS Quick skills catalog. In the web or desktop app, choose Customize → Skills → Browse all, search for Agent To Quick Skill, and add it to your skills. For details, see Skills in the AWS Quick User Guide. Steps that use local files or local connectors require the desktop app to be running and connected.\n\nFigure 1: Finding Agent To Quick Skill in the AWS Quick skills catalog\n\nThe Agent To Quick Skill workflow supports two ways of working. If you have a file that describes the agent, such as a configuration export or a Markdown definition, you can share it with the skill and use the guided chat to adapt it. If you don’t have a file, the skill guides you through capturing the configuration one field at a time while you keep the source agent open alongside AWS Quick. In both cases, the workflow guides you through the decisions it can’t infer from the source alone: whether the result should be a skill or an agent, how to provide its knowledge sources, which connectors it needs, and which settings you configure manually.\n\nBefore you start, here are the high-level steps to move an agent from another platform to AWS Quick:\n\nThe Agent To Quick Skill workflow separates two independent questions:\n\nTreating these as a single decision can produce the wrong result, so the workflow resolves the destination first, on its own. The following diagram illustrates the conversion flow from source agent to installed skill.\n\nFigure 2: The conversion flow from a source agent to an installed AWS Quick skill\n\nBefore you start, you need the following:\n\nAWS Quick offers two destinations for converted instructions, and each fits a different need.\n\nA skill packages reusable instructions for a task or workflow. AWS Quick can load a skill automatically when a request matches its description, or when you name the skill in a request. You can publish a skill and share it with people or groups. People who add a shared skill use a reference to your published version, so they receive updates automatically when you publish a new version. Agents can use skills too.\n\nAn agent has its own name, instructions, and configured capabilities, such as skills, connectors, web search, and spaces. A space is a separate collection of documents and AWS Quick resources, such as knowledge bases, that an agent can use as a source of information. You publish and share an agent, and you share the connected sources that recipients need. For setup instructions, see Agents and Spaces in the AWS Quick User Guide.\n\nTo help you choose, the workflow asks a short series of questions: who uses the result, how it should be invoked, whether it needs its own persistent configuration or a routine, and what grounds it. A repeatable procedure usually fits a skill. A dedicated role with its own configuration and shared grounding usually fits an agent with a space attached. When a source is both a persona and a repeatable procedure, consider splitting it: an agent for the role and its grounding, and a skill for the procedure.\n\nThe Agent To Quick Skill workflow supports three ways to provide the source configuration. Choose the one that matches what you have, rather than the platform the agent came from:\n\nTwo practices apply to every path. First, capture the instructions verbatim rather than summarizing them, because that text is the asset you spent the most time tuning. Second, before you begin the migration, run 3–5 representative test prompts on the source agent and save the responses. These baselines are how you evaluate the converted result later, and access to the source agent can be lost partway through a migration.\n\nPlan this step carefully. If a knowledge source isn’t configured, or a user can’t access it, the converted skill or agent can still run but return incomplete answers.\n\nBefore you map a source, confirm who owns it, who is permitted to access it, and how users authenticate to it. AWS Quick connects to many document libraries, storage services, and applications, so the goal is to reference each source where it already lives rather than download a copy. The Agent To Quick Skill workflow works through the following options in order and uses the first one that fits:\n\nDownloading a copy of a knowledge source is a last resort, for three reasons. First, the copy is frozen at a point in time, so you must update it by hand. Second, it bypasses the source system’s per-user permissions. Third, it can move controlled data somewhere it should not be. If you can’t open a source link directly, review the source’s access requirements and set up an authorized connection instead of downloading the file. For every source you connect, follow your organization’s data-handling requirements.\n\nThe following example shows a source entry after it has been remapped to a knowledge base:\n\nSource: Brand Guidelines (shared library link) Destination: Knowledge base attached to a space Access requirement: Authorized SharePoint integration. Each user needs access to the source library Freshness: Synced from the source (not a snapshot) Status: Remapped\n\nA few fields have no counterpart in the source configuration, so you choose them one at a time. The workflow first asks what to call the new skill and offers the source agent’s name as the default. It then derives the related identity fields, such as a display name, from that name.\n\nThe description deserves care, because AWS Quick uses a skill’s description to recognize when the skill applies to a request. Write it from the job that the agent does, not from a single starter prompt. Check it against the full range of the agent’s tasks, and make sure that it doesn’t overlap with skills you already use.\n\nWhen the conversion is complete, review the generated instructions and the mapping report. Then save and test the result by using the supported creation options in AWS Quick, such as creating a skill from a file or folder under Customize → Skills. For details, see Skills.\n\nTo make the flow concrete, consider a sample Microsoft Copilot agent, a Meeting Notes Summarizer. It has a description, instructions with an ordered six-step procedure, one knowledge source (a SharePoint link), a code-execution capability, and two starter prompts.\n\nRunning the Agent To Quick Skill workflow on it produces these decisions in order:\n\nEvery field in the source ends as ported, remapped, or dropped, and dropped items are listed in a final report, so nothing is lost silently. Review that report, then save and test the skill as described in the previous section.\n\nAfter you add the",
+  "begyujtve": "2026-12-07T16:52:30.142325+00:00",
+  "prioritas": {
+    "pont": 42,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 40,
+      "egyediseg": 70,
+      "hitelesseg": 75,
+      "aktualitas": 95,
+      "kozossegi": 40
+    },
+    "elofeszures": 76,
+    "tanult": 40,
+    "indok": "Gyakorlati útmutató a Microsoft Copilotban megírt ágensek AWS-re történő átköltöztetésére. Forrás-tapasztalat: -7.",
+    "tema": "aws quick microsoft copilot migration",
+    "cim_hu": "Így költöztethetők át a Microsoft Copilot MI-ágensek AWS Quickre",
+    "lead_hu": "Az AWS bemutatta, hogyan menthetők át a Microsoft Copilotban kiképzett ágensek utasításai és tudásbázisa az ő platformjukra manuális újraépítés nélkül.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-07T16:52:46+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-07T16:53:00+00:00"
+}

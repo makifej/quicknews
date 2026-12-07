@@ -1,0 +1,49 @@
+{
+  "id": "542e24af1547",
+  "slug": "bring-dashboards-datasets-and-agents-into-one-aws-quick-conversation",
+  "forras_id": "google-news-ai",
+  "forras_nev": "Amazon Web Services (AWS)",
+  "url": "https://aws.amazon.com/blogs/machine-learning/bring-dashboards-datasets-and-agents-into-one-aws-quick-conversation/",
+  "publikalva": "2026-12-07T16:24:34+00:00",
+  "cim": "Bring dashboards, datasets, and agents into one AWS Quick conversation",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 39 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/23/ML-22240-featured-image.png"
+  },
+  "cim_eredeti": "Bring dashboards, datasets, and agents into one AWS Quick conversation",
+  "szoveg_eredeti": "Most organizations hold the numbers they need in vetted dashboards and governed datasets. To get an answer, a user still has to know which dashboard holds it and how to read it. This post describes an architecture that closes that gap across dashboards, datasets, and agents.\n\nConversational AI assistants add capabilities that dashboards lack, but each one launches as a separate destination. Nothing is retired, so the number of places to look grows, and the user has to decide where to ask.\n\nWe observed this in AWS Sales, Marketing and Global Services. Over the past year our team built three conversational analytics agents: performance insights, customer insights, and text-to-SQL. Each one worked. Alongside them sat hundreds of dashboards and governed datasets. Capability was sufficient. Discovery was the constraint.\n\nThis post describes how we brought dashboards, datasets, and agents into one conversation in AWS Quick. A user asks a question, and the right source answers it without the user having to name that source.\n\nMost teams build a new AI agent as a greenfield project. It is a brownfield project. Your organization already runs on dashboards and workflows that subject-matter experts have vetted and hardened over years. A new agent has to complement them. Treating integration as a final step produces agent sprawl and inconsistent answers.\n\nEarlier in our AI and agent transformation journey, we took the greenfield approach too. Each team built an agent for a specific business need, and each one performed well within its scope. We deployed every agent as its own connector, right next to the dashboards users had already bookmarked, and sent instructions explaining what it could and could not do.\n\nWithin months we were running 14 tools and connectors. As each one evolved, its context and capabilities overlapped with the others. From the user’s side, four things went wrong.\n\nUsers had to pick the tool before asking the question. Is this a dashboard question, a governed-narrative question, or a one-off query? That distinction reflects how our data system is built. Every new agent made users learn it again. Each new connector also restarted adoption with a new announcement and new instructions, and some users never saw them. The result was added cognitive load.\n\nThe same question produced different answers. A dashboard, a governed narrative, and a fresh query could return three different numbers, because each source defined the same term differently. Users could not tell which was right, so they stopped trusting all of them. Engineering teams also had to own accuracy across three overlapping systems. In business intelligence (BI), an undetected error can cost more than latency.\n\nGovernance and security cost grew with every agent. Each agent enforced data access in its own code base, so every new agent required a new access-control review, and every expansion in scope widened the review surface.\n\nMCP does not address this, because it does not define authorization. The fix is a shared identity layer that carries the caller’s verified identity to every backend so each one enforces access the same way. We cover this in the identity section.\n\nUsers went back to the dashboards. The dashboards had owners and years of validation, so a design that asked users to abandon them would meet resistance. Our design had to reach into the dashboards and datasets and let users choose.\n\nNone of these problems came from any single agent. They came from the absence of shared primitives for discovery, identity, governance, user experience, and observability. Without them, every team solved the same problems again, and users paid for the duplication. Shared primitives let each team focus on the problem its agent solves. An organization can build them itself. We used AWS Quick and Amazon Bedrock AgentCore, which provide most of them as managed services.\n\nWe evaluated a single agent that did everything and chose separate sources instead. Separate sources serve different personas and support detailed examination, for the following reasons.\n\nDifferent jobs need different systems. One source validates generated SQL against a parsed syntax tree. Another reasons over relationships in a knowledge graph. A third is a curated dashboard with a semantic model behind it. Each source should use the datastore and reasoning method that suit how its data is accessed.\n\nDifferent teams have different roadmaps. Our three primary agents, performance insights, customer insights, and text-to-SQL, each have their own engineering, science, and product teams. The dashboards belong to BI owners who are on none of those teams. A monolith couples the release schedules of teams that do not share an owner.\n\nThe missing piece was a stable contract. Users needed a stable, findable way to reach whichever source fit their need, without knowing that source existed and without searching for new tools.\n\nMCP provides that contract. It is an open standard for how a client discovers tools and calls them. It defines the interface and nothing behind it, so it does not route, authenticate, or own the backend. That is useful here, because the same interface can front a reasoning agent or a dashboard lookup without caring how either works. Something still has to hold routing, identity, and the list of backends, and in our design that is the AgentCore Gateway. AWS Quick speaks MCP natively, so a tool behind the gateway appears inside the Quick experience users already have open, next to their dashboards and datasets.\n\nIn enablement sessions we use an analogy. MCP is the standard door on every room in the building, and the gateway is the badge reader. It verifies the caller and opens only the rooms they are entitled to. When a new room opens, the gateway adds it through its tool catalog, with no installation or new interface for users.\n\nOne interface still means different experiences for different people. We serve five main personas:\n\nBusiness leaders want the story, the drivers, and the risks before walking into a review. They need narrative rather than tables, and consistency week over week so a change stands out.\n\nField sellers and account teams want depth on one customer, fast, with external signals alongside internal history. They usually need a shareable artifact for a call.\n\nSales operations and finance want an exact number that survives scrutiny, the query that produced it, and the source table. This persona does not want a narrative.\n\nTechnical field teams want service-level adoption detail and engagement signals for an account, with much less revenue framing.\n\nPartner and specialist teams want partner-attributed performance and specialist pipeline, a data domain the other sources do not cover.\n\nA business leader asking “how did the region do last month?” wants a short summary with the drivers and a recommendation. A finance analyst asking the same words wants a number, a variance breakdown, and the source table. The question is identical and the deliverable differs, so routing belongs in the architecture.\n\nThe dashboard layer also handles one case better than an agent. Sometimes the best answer is a chart the user already has. Recomputing that number from raw tables risks a conflict with a trusted report, so the system returns the existing chart.\n\nThe system has four parts. AWS Quick provides two of them, the client and the skills framework. The engineering work is on the gateway layer, which sits between Quick and backends that already existed.\n\nClient, AWS Quick: Users work in Quick in the browser, desktop app, or mobile. Quick is the MCP client that reaches every source on the user’s behalf. We did not build or maintain a frontend, by choice. Quick keeps improving without work from us, and another MCP-capable client can connect on the same terms.\n\nSkills layer, in Quick: A set of skill files handles interpretation. They route intent to the right tool, enforce response rules, and supply the domain knowledge tha",
+  "begyujtve": "2026-12-07T16:52:30.354361+00:00",
+  "prioritas": {
+    "pont": 39,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 35,
+      "egyediseg": 65,
+      "hitelesseg": 75,
+      "aktualitas": 95,
+      "kozossegi": 30
+    },
+    "elofeszures": 81,
+    "tanult": 31,
+    "indok": "Vállalati AWS architektúra útmutató adatok és conversatiós MI egy felületre hozásáról. Forrás-tapasztalat: -7.",
+    "tema": "aws quick conversational ai dashboards",
+    "cim_hu": "Egyetlen felületre integrálja a műszerfalakat és az MI-ágenseket az AWS Quick",
+    "lead_hu": "Új architektúrát vázolt fel az AWS, amely közös beszélgetési felületre hozza a vállalati adatfájlokat, kimutatásokat és az MI-asszisztenseket.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-07T16:52:46+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-07T16:52:54+00:00"
+}
