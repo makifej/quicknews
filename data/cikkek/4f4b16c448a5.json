@@ -1,0 +1,49 @@
+{
+  "id": "4f4b16c448a5",
+  "slug": "a-microsoft-szerint-hackerek-egy-meg-javitatlan-exchange",
+  "forras_id": "perplexity-tech",
+  "forras_nev": "Perplexity Discover",
+  "url": "https://www.perplexity.ai/discover/tech/microsoft-says-hackers-exploit-liairrXmTYW5wCGuSeP1dw",
+  "publikalva": "2026-12-07T11:13:07.366877+00:00",
+  "cim": "A Microsoft szerint hackerek egy még javítatlan Exchange-sérülékenységet használnak ki",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://pplx-res.cloudinary.com/image/fetch/s--vve31VZI--/t_limit/https://www.bleepstatic.com/content/hl-images/2026/06/10/Microsoft-Exchange.jpg"
+  },
+  "cim_eredeti": "A Microsoft szerint hackerek egy még javítatlan Exchange-sérülékenységet használnak ki",
+  "szoveg_eredeti": "A Microsoft december 6-án, vasárnap közölte, hogy támadók aktívan kihasználnak egy kritikus zero-day sérülékenységet a helyi telepítésű Exchange Serverben, amelyhez még nem érhető el végleges biztonsági frissítés.\n\nA CVE-2026-145693 azonosítóval nyilvántartott, 9,3-as CVSS-súlyossági pontszámú cross-site scripting hiba az Exchange Server Subscription Edition összes frissítési szintjén érinti az Outlook Web Accesst, az Exchange Online viszont nem érintett. A hitelesítés nélküli támadó egy speciálisan kialakított e-mail elküldésével kihasználhatja a hibát: ha a címzett bizonyos interakciós feltételek mellett megnyitja a levelet, tetszőleges JavaScript-kód fut le a böngészőmunkamenetében. Így a támadó el tudja olvasni a felhasználó leveleit, vagy levelet tud küldeni a nevében.\n\nA végleges javítás megjelenéséig a Microsoft újra bekapcsolta ugyanazt a vészhelyzeti átmeneti megoldást, amelyet 2026 májusában egy korábbi Outlook Web Access zero-day sérülékenységhez (CVE-2026-42897) adott ki. A 2026 júniusi vagy újabb frissítéssel rendelkező Exchange Server Subscription Edition környezetekben az Exchange Emergency Mitigation Service automatikusan alkalmazza a Content Security Policy (tartalombiztonsági irányelv) szerinti védelmet. Az adminisztrátorok az Exchange Health Checker szkripttel ellenőrizhetik az állapotát. A hálózattól elszigetelt környezetekben működő szervezetek az Exchange on-premises Mitigation Tool segítségével kézzel is alkalmazhatják az enyhítést.\n\nAz átmeneti megoldás nem védi azokat a webmail-munkameneteket, amelyeket Internet Explorerben vagy a Microsoft Edge Internet Explorer módjában nyitottak meg, mert ezek a böngészők nem támogatják a Content Security Policyt. Az enyhítés működési mellékhatásokkal is jár: az Outlook Web Accessben nem működik a naptárak nyomtatása, a beágyazott képek nem jelennek meg megfelelően, a közzétett naptárak HTTP 500-as hibát adnak, az OWACalendar.Proxy állapotkészlet pedig nem megfelelő állapotról küld riasztást. Azoknak az adminisztrátoroknak, akik a Microsoft júliusi útmutatását követve eltávolították és letiltották a májusi enyhítést, ellenőrizniük kell, hogy az már nincs letiltva, hogy a védelem érvénybe léphessen.\n\nA régebbi kiadások, köztük az Exchange Server 2016 és 2019, elérték a támogatás végét, nem kapnak biztonsági frissítést, ezért a Microsoft figyelmeztetése szerint tartósan sebezhetőnek kell tekinteni őket.\n\nA Microsoft a CVE-2026-145693 jelentéséért a Proofpoint kutatóját, Gregory Lesnewichet nevezte meg. Bár a vállalat megerősítette, hogy észlelték a sebezhetőség kihasználását, nem azonosította a támadások mögött álló fenyegetési szereplőket, nem nevezte meg a megcélzott ágazatokat, és a végleges javítás megjelenési időpontját sem közölte.",
+  "begyujtve": "2026-12-07T12:04:54.787754+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 60,
+      "hirertek": 75,
+      "egyediseg": 95,
+      "hitelesseg": 78,
+      "aktualitas": 95,
+      "kozossegi": 61
+    },
+    "elofeszures": 85,
+    "tanult": 92,
+    "indok": "Ez egy klasszikus kiberbiztonsági hír az Microsoft Exchange sérülékenységéről, nem mesterséges intelligencia téma.",
+    "tema": "microsoft exchange zero day",
+    "cim_hu": "Kritikus sérülékenységet használnak ki a hackerek a Microsoft Exchange-ben",
+    "lead_hu": "A Microsoft szerint támadók aktívan kihasználnak egy még javítatlan zero-day biztonsági rést a helyi telepítésű Exchange Server rendszerekben.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-07T12:06:46+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-07T12:06:53+00:00"
+}
