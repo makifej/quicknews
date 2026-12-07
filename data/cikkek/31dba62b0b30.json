@@ -1,0 +1,49 @@
+{
+  "id": "31dba62b0b30",
+  "slug": "devtools-trace-papercuts-you-and-your-agent-should-know-about",
+  "forras_id": "dailydev",
+  "forras_nev": "Web Performance Calendar (daily.dev)",
+  "url": "https://calendar.perfplanet.com/2026/devtools-papercuts",
+  "publikalva": "2026-12-04T16:29:53+00:00",
+  "cim": "DevTools trace papercuts you and your agent should know about",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 35 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/dc73c3a6c97bed47f34da95fe946fbca?_a=AQAEuop"
+  },
+  "cim_eredeti": "DevTools trace papercuts you and your agent should know about",
+  "szoveg_eredeti": "Jacob Groß (@kurtextrem) loves everything related to tooling, accessibility, Web Vitals, CSS & JavaScript performance. Currently Staff Performance Engineer at Framer.\n\nAs a performance engineer, I’ve seen tens of thousands of traces over the years. And yet I’ve been bitten by some, let’s call them quirks, that misguide you into fixing issues that aren’t performance issues. Not just me. Agents also run into this and claim performance improvements when, in reality, it’s just overhead from profiling. Even the Google Chat team has run into this, where they noticed this only because of a production A/B test.I and potentially you have wasted countless human hours (and tokens) chasing ghosts, so I set out to write this, to stop the waste for good.\n\n🤖 This blog post is written with humans and agents in mind, so in case you have an agent (or if you’re an agent), check out the fitting skill: kurtextrem/devtools-papercuts.\n\nsetTimeout has always been a special kind of function. In the past, setTimeout(..., 0) did not mean literally 0 ms. Different browsers implemented different kinds of clamping (so “0” turned into “1” and similar). This has improved, but there are tons of other quirks, related to nested calls, throttling when a tab or iframe is in the background and other things (see MDN). Agents usually know these things, though, so what truly bites here is that, in traces captured from Chrome DevTools, setTimeout and similar calls can look more expensive than they really are.\n\nMy colleague Ivan Akulov has asked about it before. The TL;DR is that DevTools collects stack traces and doing so can add up (see also and here), but it’s surprising that a tool that is supposed to show you what’s slow makes these calls slower.\n\nSome Chrome DevTools features have a “warning”, e.g. “Enable CSS selector stats (slow)”. This makes it very obvious that enabling those useful features can change traces. The selector stats can sometimes be helpful, so at times this is a worthy trade-off.\n\nIn the Chrome DevTools settings, you can turn on “Invalidation tracking”. It tracks what DOM change makes style or layout stale, what work has to be redone, affected nodes and reasons and the related JavaScript call site (source). Again, very useful information, but it does not have a “(slow)” warning and I think it should:\n\nThese quirks will not bite you as a human directly, but they’ll bite you if you rely on agents to measure for you. Most agents invoke the CDP, and if they do some of the following, numbers may look worse than they really are.\n\nQuoting my agent, where I found a performance fix “too good to be true”:\n\nRuntime.enable makes V8 collect extra error stack information, which, as we’ve learned in the first point of this blog post, can be pretty expensive. So AbortErrors look more expensive than they really are.\n\nWhen Runtime.enable is used, V8 wraps the arguments to a console call and sends a Runtime.consoleAPICalled event even if nothing consumes it. This can produce overhead inside hot loops, making them appear slower than they are.\n\nWhen an agent grabs the entire DOM with DOM.getDocument({depth: -1}), it triggers a ‘side effect’: Blink now tracks updates to these DOM nodes, which means that if a child is inserted under one of those parents, Blink builds a protocol object for the new node, which causes overhead.\n\nIn a trace taken with Chrome DevTools, it starts an async expression after trace start to trigger V8’s profiler initialization. If you take a raw CDP trace, nothing does it for you, which means that if a script clicks right after Tracing.start, that click can end up starting V8’s CPU profiler:\n\nWhen using Network.emulateNetworkConditions, Chrome’s request-level throttler splits the download budget roughly evenly among requests waiting on it. It can do that even when Chrome sends a higher urgency for one of them.\n\nHow much this helps in production depends on how your server or CDN schedules competing responses, see also Robin Marx’s 2022 PerfCalendar post: HTTP/3 Prioritization Demystified.\n\nChrome’s request-level throttler uses latency as a minimum time from sending a request to receiving response headers. A response that takes longer than the configured latency can arrive at almost the same time with throttling on or off:\n\nRemoving 55 ms of server work saved 56 ms with CDP latency off and just 0.2 ms with it on.\n\nCDP’s Fetch.enable pauses matching requests until your client tells Chrome to continue. This adds overhead even if your client makes no changes to the request:\n\nI of course also spent the time to investigate what papercuts models are already aware of, so my skill doesn’t waste tokens. These seem to be the ones (across various labs, so including Anthropic, Google, OpenAI) that are known. These may be still useful to know for you as a human.\n\nThere are a few more minor papercuts, including the CPU cost of capturing screenshots, documented in the skill. All numbers in this blog post come from the same M4 Pro Macbook, with Chrome 158 – the repo itself contains the scripts so you can reproduce.\n\nAlso, I’m happy for any contributions that extend the list / skill, see you on GitHub! 🙂\n\nYou can use these tags: <a href=\"\" title=\"\"> <abbr title=\"\"> <acronym title=\"\"> <b> <blockquote cite=\"\"> <cite> <code> <del datetime=\"\"> <em> <i> <q cite=\"\"> <s> <strike> <strong> And here's a tool to convert HTML entities\n\nΔ document.getElementById( \"ak_js_1\" ).setAttribute( \"value\", ( new Date() ).getTime() );",
+  "begyujtve": "2026-12-07T15:06:27.203607+00:00",
+  "prioritas": {
+    "pont": 35,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 35,
+      "egyediseg": 85,
+      "hitelesseg": 68,
+      "aktualitas": 18,
+      "kozossegi": 41
+    },
+    "elofeszures": 60,
+    "tanult": 49,
+    "indok": "Fejlesztői szakmai blogbejegyzés a DevTools és MI-ágensek használatáról, nem friss és nem jelentős hír. Forrás-tapasztalat: -8.",
+    "tema": "devtools ai agents performance",
+    "cim_hu": "A DevTools hibái a teljesítményt elemző MI-ágenseket is megtéveszthetik",
+    "lead_hu": "Egy teljesítménymérnök rávilágított arra, hogy a profilozási túlterhelés és a fejlesztői eszközök fura működése a kódoló MI-ágenseket is téves következtetésekre vezetheti.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-07T15:06:41+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-07T15:06:45+00:00"
+}
