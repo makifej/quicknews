@@ -1,0 +1,49 @@
+{
+  "id": "47f9729dc349",
+  "slug": "a-minimax-nyilt-forrasuva-tette-az-olcso-ssd-kre-koltoztetett-mi",
+  "forras_id": "perplexity-tech",
+  "forras_nev": "Perplexity Discover",
+  "url": "https://www.perplexity.ai/discover/tech/minimax-open-sources-engine-mo-XNSoN1zrSECcJd86UrdEgA",
+  "publikalva": "2026-12-07T17:34:24.936282+00:00",
+  "cim": "A MiniMax nyílt forrásúvá tette az olcsó SSD-kre költöztetett MI-memóriát kezelő motort",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 78 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://pplx-res.cloudinary.com/image/fetch/s--Mtcyu5bR--/t_limit/https://thebenchmarque.com/images/2026-12-07/minimax-mflashkv-nvme-ssd-kv-cache-vs-hbm-dram-audit_cover.jpg"
+  },
+  "cim_eredeti": "A MiniMax nyílt forrásúvá tette az olcsó SSD-kre költöztetett MI-memóriát kezelő motort",
+  "szoveg_eredeti": "A MiniMax nyílt forrásúvá tette az MFlashKV-t, az NVMe-alapú bemeneti-kimeneti motort, amely a mesterségesintelligencia-modellek kulcs-érték gyorsítótárait a szűkös, nagy sávszélességű memória helyett SSD-meghajtókon tárolja. A motort MIT licenc alatt tették közzé a GitHubon vasárnap, december 6-án, a sanghaji fejlesztő pedig hétfőn emelte ki. A motor az M4 modell belső lejátszásos tesztjében a csak HBM-et használó megoldással megegyező késleltetést ért el.\n\nA MiniMax fejlesztői kapcsolatokért felelős vezetője, Ryan Lee az X-en bejelentve a kiadást az SSD-k tárolási költségét gigabájtonként 1,25 dollárra becsülte, szemben a DRAM 10–34 dolláros és a HBM 220 dolláros költségével. A cég 2,74 billió paraméteres M4 modelljének 768 munkamenetes visszajátszásos tesztjében az SSD-alapú gyorsítótár 14,2 ezredmásodperces mediánértéken, kimeneti tokenenként teljesített: ugyanúgy, mint a kizárólag HBM-et használó felállás. Nagyobb párhuzamosság mellett a MiniMax közlése szerint a megosztott SSD-s megoldás 39%-kal nagyobb kimeneti átviteli teljesítményt nyújtott, mint amikor a gyorsítótár teljes egészében HBM-ben van. Ennek köszönhetően ugyanazok a gyorsítók több hosszan futó ügynökmunkamenetet tudnak kiszolgálni.\n\nAz MFlashKV lehetővé teszi, hogy a gyorsítók kernelei közvetlenül olvassanak és írjanak 4 kilobájtos blokkokat az NVMe-meghajtókon. Ezt egy egyedi Linux-kernelmodul teszi lehetővé, amely megkerüli a szokásos fájlrendszer okozta többletterhelést. A nyílt forráskódú kiadás támogatja az Nvidia Hopper vagy újabb GPU-it a DOCA GPUNetIO és a RoCEv2 használatával, valamint a Huawei Ascend 950 gyorsítóit UDMA-n keresztül. A tárolási késleltetés elfedésére az M4 két réteggel előre megjósolja, hogy az egyes figyelmi rétegeknek mely gyorsítótárblokkokra lesz szükségük, és ezeket a flashből tölti be, miközben a processzor tovább számol. A SemiAnalysis kutatócég megjegyezte, hogy 1152 egyidejű ügynökmunkamenet mellett az M4 a dekódolási idő 0,8%-át töltötte olvasásra várva, és teljesítményben felülmúlta a csomóponton belüli DRAM-ot, mert bármelyik dekódolási rang le tudta kérni az előzményeket a megosztott SSD-készletből.\n\nA teljesítménynövekedés ellenére az MFlashKV nem cserélhető be egyszerűen a meglévő modellek helyére. A SemiAnalysis és a hardverszakmai kiadvány, a The Benchmarque megjegyezte, hogy ha a blokkválasztást újratanítás nélkül két réteggel korábbra helyezik, az rontja a visszakeresés pontosságát. Ezért a modell és a tároló közös tervezésére, valamint folytatólagos tanításra van szükség. A kernelmodul emellett kizárólagos vezérlést vesz át a dedikált offline meghajtók felett. Szoftveresen csak három vezérlőgyártót támogat: a Samsungot, a Huaweit és a DapuStort. Az SSD-k hosszú távú írási élettartamát pedig nem mérték fel nagy terhelésű inferenciafeladatok mellett.",
+  "begyujtve": "2026-12-07T18:34:27.750027+00:00",
+  "prioritas": {
+    "pont": 78,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 75,
+      "hirertek": 85,
+      "egyediseg": 90,
+      "hitelesseg": 75,
+      "aktualitas": 95,
+      "kozossegi": 64
+    },
+    "elofeszures": 80,
+    "tanult": 62,
+    "indok": "Jelentős technológiai áttörés az olcsóbb és hatékonyabb AI-infrastruktúra és memóriakezelés terén. Forrás-tapasztalat: -2.",
+    "tema": "minimax mflashkv open source kv cache",
+    "cim_hu": "Nyílt forrásúvá tette az olcsó SSD-ket használó AI-memóriamotort a MiniMax",
+    "lead_hu": "A kínai MiniMax kibocsátotta az MFlashKV motort, amely a drága HBM memória helyett NVMe SSD-ken tárolja az AI-modellek memóriagyorsítótárát azonos sebesség mellett.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-07T18:36:18+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-07T18:36:26+00:00"
+}
