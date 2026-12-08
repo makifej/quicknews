@@ -1,0 +1,49 @@
+{
+  "id": "696e75fa0186",
+  "slug": "bitbuckets-next-chapter-the-delivery-platform-for-agentic-development",
+  "forras_id": "dailydev",
+  "forras_nev": "Atlassian (daily.dev)",
+  "url": "https://www.atlassian.com/blog/bitbucket/delivery-platform-for-agentic-development",
+  "publikalva": "2026-12-08T12:38:09+00:00",
+  "cim": "Bitbucket’s next chapter: The delivery platform for agentic development",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 46 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/7929adb4c927ac774a546eb712da652e?_a=AQAEuop"
+  },
+  "cim_eredeti": "Bitbucket’s next chapter: The delivery platform for agentic development",
+  "szoveg_eredeti": "Developers are shipping more code than ever. But for most organizations, that code isn’t reaching customers any faster. Atlassian’s 2026 State of Developer Experience report shows both sides of this shift. While 87% of developers said AI helps them ship faster, 72% said they experience the same or more friction than they did before AI.\n\nAs AI drives code volume up, teams run into four common friction points:\n\nFor engineering leaders, the next challenge is increasing delivery capacity to keep up with code velocity. That means helping reviewers keep pace, applying oversight where it matters, and reducing the maintenance work that consumes developer time.\n\nWe’re evolving Bitbucket to be the delivery platform where developers and agents can move work forward together, supported by clear controls and organizational context from Atlassian’s Teamwork Graph.\n\nWith code volume on the rise, reviewers face not only more pull requests, but also larger, more complex changes. According to our State of AI Impact in Engineering Report, median pull request size more than doubled in the past year, from 46 to 102 lines of code. As a result, reviewers are fatigued, and developers wait for approvals, often losing context on their changes when it’s time to address feedback.\n\nWe’re addressing this bottleneck at each stage of the workflow. When a PR is opened, Code Reviewer takes a first pass to surface issues early so developers can address them before human reviewers jump in. At Atlassian, median pull request cycle time has dropped by 31% since we rolled out Code Reviewer internally.\n\nWhen review feedback arrives or a test fails, developers will soon be able to hand off the fix to an agent. And with the upcoming stacked pull requests capability, we’ll automatically break large PRs into smaller, logically chained PRs, so reviewers spend less time figuring out where to start and can get through the review faster.\n\nFaster code generation should translate into faster delivery. But when every change faces the same rigid scrutiny, developers and operations teams get trapped in approval loops that delay delivery.\n\nWe’ve already enabled platform teams to define custom merge checks and set CI/CD policies to manage code quality at scale. We’re expanding on those guardrails by surfacing risk levels in the pull request experience. We’re building on the Teamwork Graph to classify pull requests based on code-change complexity and context combined with operational signals from Jira Service Management.\n\nSimilarly, operations teams can see change risk assessments in Jira Service Management before code is shipped to production.\n\nTogether, we’re building the platform to enable dev and ops teams to address risk at different stages of the SDLC, from the code change to the target deployment environments. This ensures low-risk changes move faster, while higher-risk changes get the focused review and resources they need.\n\nWe’re also building native security scanning tools so teams can find and address vulnerabilities in the same workflow. Alongside existing security integrations through Pipes, developers and reviewers will be able to see a consolidated view of vulnerabilities from both native and third-party scanners at the repository level, and assign agents to fix them.\n\nWith risk-based guardrails, built-in security controls, and agents fixing issues, teams can get to production faster without compromising on security or governance.\n\nMore code means more maintenance: tests to update, dependencies to upgrade, and documentation to keep current. And when a build breaks, developers have to scan through logs to investigate and fix issues, often piecing together context from code, tickets, and specs along the way. These tasks can easily derail a developer’s day.\n\nWe’re doing several things to help developers reduce the time spent on these routine tasks. First, we’ve made it easier for developers to find the context they need. Through the Teamwork Graph, Bitbucket connects code and pipelines to Jira work items, Confluence pages, pull requests, and operational signals. Rovo Chat brings that context together, helping developers find the right information faster.\n\nThrough Atlassian MCP, developers can also access this context in tools like Claude, Codex, and Cursor.\n\nNext, that same context powers agentic workflows in your pipeline as well. With Agentic Pipelines, agents can be assigned routine maintainence tasks like fixing builds, resolving vulnerabilities, updating documentation, and more. For example, when a build fails, agents can be triggered to diagnose the issue and make a fix as part of the pipeline itself, reducing developer time spent in pipeline maintainence.\n\nAnd when code is ready to merge, merge queues test and merge changes in order, so developers spend less time manually rebasing and re-running pipelines just to land their work.\n\nWe’ve made substantial architectural improvements in Bitbucket to support the growth in code volume. Multi-region sharding partitions code and data across isolated infrastructure, improving resilience and limiting the impact of incidents. We’ve also consolidated Bitbucket’s core storage, routing, and compute services onto Atlassian’s unified cloud platform to improve latency and API responsiveness. The same applies to CI/CD: Bitbucket Pipelines runs more than 1 billion build minutes a month on a multi-cluster, multi-region architecture.\n\nThese changes also lay the groundwork for regional data residency, helping enterprise teams meet regulatory and compliance requirements as they move to the cloud. Early access for data residency is planned for Europe early next year, followed by India.\n\nWe recognize that many organizations need to keep code and CI/CD on self-managed infrastructure for a range of reasons, including security policies, operational needs, and regulatory requirements. This is why Bitbucket Data Center and Bamboo remain core to Atlassian’s long-term strategy, and will not reach end of life with other Atlassian Data Center products. To provide maximum flexibility, we’re launching the Bitbucket Hybrid License, which provides access to Bitbucket Data Center, Bamboo Data Center, and Bitbucket Cloud under a single unified subscription.\n\nTo empower self-managed teams with AI, we’ve introduced MCP support in Bitbucket Data Center. You can now connect AI coding tools like Claude, Codex, and Cursor directly to your self-hosted repositories. Agents can securely browse repos, search code, read diffs, and pull full context for reviews, all while your source code and IP stay strictly within your infrastructure.\n\nWe’re also strengthening the platform to handle these automated workflows. We recently added X.509 signed commits for compliance and enhanced rate limiting to protect instances from heavy bot and agent traffic. In upcoming Bitbucket Data Center releases, we’re upgrading our platform and expanding Bitbucket Mesh tooling to ensure that your self-managed infrastructure remains fast, secure, and built to scale with growing code volumes.\n\nOur goal for Bitbucket is to build a delivery platform where developers and agents ship together, with the guardrails to do it safely.\n\nMany of the capabilities mentioned here, including Agentic Pipelines, Code Reviewer, merge queues, and MCP integrations, are available today. Native code scanning, stacked pull requests, and the risk engine are expected to roll out in the coming months. The Bitbucket Hybrid License will launch in the first half of 2027. For more on what’s coming to Bitbucket and when, see our public roadmap.\n\nStart by turning on Code Reviewer with your team and share your feedback on the Atlassian Community to help shape what we build next.\n\nHead of Product, Bitbucket & Data Center.\n\nResearch and insights on how teams can deliver results with AI.\n\nYour time is valuable. We promise to send only what’s actually worth reading.\n\nAtlassian’s 2026 State of Developer Experience report reveals a disconnect between",
+  "begyujtve": "2026-12-08T19:27:51.203135+00:00",
+  "prioritas": {
+    "pont": 46,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 55,
+      "egyediseg": 60,
+      "aktualitas": 99,
+      "kozossegi": 45
+    },
+    "elofeszures": 84,
+    "tanult": 45,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-08T19:28:08+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-08T19:28:28+00:00"
+}

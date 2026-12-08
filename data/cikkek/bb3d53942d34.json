@@ -1,11 +1,11 @@
 {
   "id": "bb3d53942d34",
-  "slug": "state-of-ai-in-2026-token-use-grew-25x-to-3-1-quadrillion-agents",
-  "forras_id": "techmeme",
-  "forras_nev": "OpenRouter",
+  "slug": "state-of-ai-2026-by-openrouter",
+  "forras_id": "dailydev",
+  "forras_nev": "Hacker News (daily.dev)",
   "url": "https://openrouter.ai/state-of-ai/2026",
-  "publikalva": "2026-12-08T19:10:01+00:00",
-  "cim": "State of AI in 2026: token use grew 25x to 3.1 quadrillion; agents accounted for 79% of tokens in Nov., vs. 19% in Dec. 2025, as average token prices fell 84% (OpenRouter)",
+  "publikalva": "2026-12-08T18:37:31.939000+00:00",
+  "cim": "State of AI 2026 by OpenRouter",
   "lead": "",
   "osszefoglalo": "",
   "miert_szamit": "",
@@ -15,35 +15,35 @@
   "fontossag": 1,
   "video_szoveg": "",
   "relevans": false,
-  "kihagyva": "P3: 53 pont",
+  "kihagyva": "P3: 43 pont",
   "media": {
     "tipus": "kep",
-    "kep": "https://openrouter.ai/images/data/state-of-ai-2026/card-launch.png"
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/677d8c4e66f9b56d6b342b9244a173f9?_a=AQAEuop"
   },
-  "cim_eredeti": "State of AI in 2026: token use grew 25x to 3.1 quadrillion; agents accounted for 79% of tokens in Nov., vs. 19% in Dec. 2025, as average token prices fell 84% (OpenRouter)",
+  "cim_eredeti": "State of AI 2026 by OpenRouter",
   "szoveg_eredeti": "What 3.1 quadrillion tokens say about how the world used AI this year.\n\nEach dot ≈ 1.4T tokens, gathered by model author’s October share\n\nIt's trite to say there are decades where nothing happens and weeks where decades happen.\n\nIn the week of December 1, 2025, OpenRouter processed 5.4 trillion tokens, with Grok 4.1 Fast leading all models at 652 billion.\n\nIn the last full week of November 2026, 250 trillion tokens flowed through the platform. In fact, in every full week since September 28, OpenRouter has processed more tokens than in the entire year from December 2024 through November 2025.\n\nThis massive expansion in token usage came from a number of underlying factors, but the advent of truly autonomous agents is first among them. There were glimmers of this future at the end of last year as model deployment stretched beyond single-turn text completion into planning, tool calling, and interacting across extended contexts. But takeoff arrived in early 2026 as the total tokens used by humans on the platform were overtaken by agents. By November, agentic API keys were sending 79% of tokens, up from 19% in December 2025.\n\nAgents use language models in starkly different fashion from someone typing into a chat window. They will often call a model many times to finish one task, employing a number of different tools along the way. In doing so, they end up re-reading their own work dozens or even hundreds of times. In October, the average agentic request carried 86,200 tokens, compared with about 3,500 for API keys we classify as human, a gap of about 24×.\n\nAt that scale, tiny differences in token prices add up fast. AI as an industry began to optimize around squeezing every drop of cost efficiency out of the gap between input, output, and cached tokens. Model makers and inference providers worked tirelessly to hold as much of that re-read context in the cache as possible. Compared with a cached input token, the average uncached input token costs the end user nearly 8× as much, and the average output token costs a staggering 28× as much.\n\nThrough January and February 2026, only a few model labs had models capable of performing well in this increasingly advanced autonomy. But as the year progressed, the second expansive factor took hold: open-weight models became performant.\n\nAgentic use of open-weight models rewrote our token leaderboard. Open-weight models handled 73% of tokens in the week of November 9 (78% by the week of November 23), up from 31% in the week of December 1, 2025. But due to the cost difference between most open-weight and closed-weight models of note, the open-weight surge in tokens did not result in a similar flip in spend. Closed-weight models still take nearly three-quarters of every dollar spent on OpenRouter.\n\nAs agentic usage skyrocketed and open-weight labs became viable options, a question remained: would aggregate spending rise at the same furious pace as token usage? From early January to late November, paid tokens grew 52×, paid spend grew 8.4×, and the average price per token fell 84%. More impressive and cheaper intelligence has unlocked new use cases well beyond what was possible a year ago. But since early October, weekly spend has not kept pace with increased token usage. It's possible that developers and businesses began managing AI costs with more urgency as the appeal of tokenmaxxing faded.\n\nWe feel a responsibility to share what we see on OpenRouter as the still-nascent world of AI evolves. Through our single API, developers and companies can use models from dozens of labs, often with several providers competing to serve the same model. This report covers 3.13 quadrillion tokens and 209 billion requests from December 2025 through November 2026. While OpenRouter isn't the whole market, we see a broad, cross-model swath of AI usage.\n\nIn the report ahead, we'll cover the year in numbers, the rise of agents, which models customers choose and how quickly they're replaced, pricing within and among model families, the inference marketplace, and how customers decide and limit AI use.\n\nToken usage exploded through two key mechanisms: customers sent more requests and those requests were much longer, on average. Total tokens rose 25×, from 127 trillion to 3.13 quadrillion.\n\nThese yearly totals understate how fast usage is growing. In the week of November 9, OpenRouter processed 182 trillion tokens, about 39 times as many as in the same week a year earlier. Nearly half of this year’s tokens arrived in the last eight full weeks.\n\nAbout 1.8 new models went live on OpenRouter per day in 2026. Total inference providers expanded from 78 to 131 and many of these providers began serving new models which accounts for the rapid rise in endpoints (here defined as 1 combination of model and provider).\n\nFebruary 6 may hold a special place in the history of AI: the first day agents used more tokens than humans.\n\nThat agent-to-human token gap grew steadily in the spring and then surged forward in the fall, reaching 8.3× in the week of November 23. But what counts as an agent in our data?\n\nAPI keys by monthly agentic score, October.\n\nWe give every API key with classified traffic a score from 0 to 1 across a weighted 7-signal classifier. These signals include tool-call rate, time gap between requests, turns per request, and average input tools. Keys that score 0.5 or higher are agentic, keys below 0.25 are human, and the rest are mixed. It's worth noting these labels describe how a key behaves, not specifically who or what is behind it. A person could be closely supervising an agentic key, for example.\n\nOnce classified, these keys act in very different ways. In October, agentic keys averaged 112 turns per conversation, compared with 6 for human keys. They used a tool in 80% of requests, compared with 1% for human keys. And the median gap between their requests was just 8.5 seconds, compared with 47 seconds for human keys.\n\nAgentic share of traffic by tokens, spend, API keys, and generations.\n\nIn December 2025, agentic keys accounted for about a fifth of both tokens and spend. By November, they accounted for 79% of tokens and 54% of spend, all while making just 21% of request generations.\n\nPricing per token for human vs. agentic users went in the opposite direction. At blended effective rates, agentic keys paid more per million tokens than human keys in the week of January 5, at $1.00 to $0.82. By the week of November 9, agentic keys paid $0.12 to human keys' $0.41.\n\nAgentic requests started large and kept growing. In December, the average agentic request carried 11× as many tokens as the average human one. By October, it carried 24× as many.\n\nAgents typically send earlier instructions, files, and tool results back to the model at each step, and as such input tokens made up 99% of agentic usage in October. But they're writing more, too. Output (or completion) tokens per agentic request doubled between December and October, with reasoning accounting for 59% of that output.\n\nHuman usage follows different patterns. In October, 25% of their requests asked for structured output (a set format that software can read), compared with 5% of agentic requests. It's possible that some of what we're labeling human is really software handling simpler tasks. If so, the agentic share of usage is even larger than the data above would suggest.\n\nCached share of prompt tokens by key type.\n\nAgentic cache rates improved more than almost any other measure in this report.\n\nThat massive gap in cost has spurred the entire industry (both model makers and model providers) to optimize this across many different models. In the week of December 1, 2025, 55% of agentic input tokens were read from cache. By the week of November 9, 91% were. Over the same period, human keys went from just 20% to 27%.\n\nPut another way, the uncached share of agentic input plunged from 45% to 9%. That represents millions of dollars not wasted on re-reading old text at new text prices.\n\nWeekly share",
-  "begyujtve": "2026-12-08T19:16:30.241104+00:00",
+  "begyujtve": "2026-12-08T19:27:51.202627+00:00",
   "prioritas": {
-    "pont": 53,
+    "pont": 43,
     "szint": "P3",
     "reszpont": {
       "hatas": 50,
       "hirertek": 50,
-      "hitelesseg": 82,
+      "hitelesseg": 55,
       "egyediseg": 60,
       "aktualitas": 100,
-      "kozossegi": 43
+      "kozossegi": 18
     },
-    "elofeszures": 91,
-    "tanult": 43,
-    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -3.",
+    "elofeszures": 77,
+    "tanult": 18,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8.",
     "tema": "",
     "cim_hu": "",
     "lead_hu": "",
     "klaszter": null,
     "ai": false,
-    "ido": "2026-12-08T19:16:39+00:00"
+    "ido": "2026-12-08T19:28:08+00:00"
   },
   "jovahagyas_kell": false,
-  "megjelent": "2026-12-08T19:17:00+00:00"
+  "megjelent": "2026-12-08T19:28:29+00:00"
 }

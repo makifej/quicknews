@@ -1,0 +1,49 @@
+{
+  "id": "9b6c5242b29d",
+  "slug": "pgedge-coldfront-unites-ai-analytical-and-transactional-workloads",
+  "forras_id": "dailydev",
+  "forras_nev": "Planet PostgreSQL (daily.dev)",
+  "url": "https://postgr.es/p/9Gm",
+  "publikalva": "2026-12-08T09:14:31+00:00",
+  "cim": "pgEdge ColdFront Unites AI, Analytical and Transactional Workloads With One Single Postgres Interface",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 46 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/3f73bf232ead087b51ac798eaf1366ba?_a=AQAEuop"
+  },
+  "cim_eredeti": "pgEdge ColdFront Unites AI, Analytical and Transactional Workloads With One Single Postgres Interface",
+  "szoveg_eredeti": "pgEdge ColdFront 1.0, now in GA, makes historical data easily accessible by agents and analytics software by unifying hot and cold storage tiers in a single logical Postgres database, all while reducing storage costs.\n\nFrom the earliest days of database management organizations have faced painful tradeoffs in handling their historical data. Keeping it all in the original operational databases becomes costly, and creates performance and management overhead as the databases balloon in size over the years. Enterprises have addressed this by simply deleting older data, or more productively, archiving it to a data warehouse. However this creates its own set of problems: firstly, getting the data there requires setting up complex and brittle ETL (extract, transform and load) pipelines that usually operate on a batch basis, thus omitting the most current data. Second, the data warehouse typically runs on an entirely different and incompatible database technology. This is because of differing performance requirements: queries to support analytical workloads and reporting typically require columnar store architectures, whereas transactional workloads need row oriented databases. The end result is an operational database with limited history and an archival data warehouse lacking the most current data, with both running on different incompatible database platforms.\n\nAs a result enterprises settled for running their analytical workloads and reporting against the outdated data residing in the data warehouse. When this needed to be augmented with live current data perhaps a manual query was run against the operational database. This was not ideal, but it was mostly acceptable.\n\nThe arrival of AI agents changes the picture considerably. A person needing a full order history for a customer understands the need to report across both the warehouse and the operational database. An agent, not so much. Unless it is able to access and aggregate data across both the warehouse and the operational databases — which is unusual and requires it to be cognizant of two very different data architectures — it will operate off an incomplete history, missing either current or archived data. Agents need to be able to easily access both current and historical data in a seamless fashion. Furthermore, in the same way that Postgres became the preferred database for developers and enterprises, it is the preferred database for agents – given it is open source and well documented, they know it well.\n\npgEdge ColdFront, now available in GA, solves the historical data problem by bringing together live operational data and archived historical data in a simple and seamless way. Historical data is automatically archived to cold storage in Iceberg tables residing in cheaper S3 or S3-compatible object storage. ColdFront logically unites the cold storage data with the hot data still residing in the Postgres database, so that it all appears as the same single set of Postgres tables. This means there are absolutely no code or SQL changes required to begin utilizing ColdFront. Furthermore ColdFront supports write operations against both the hot and cold storage tiers. These features make ColdFront unique when compared to other solutions trying to bring AI, analytical and transactional workloads together on a Postgres platform.\n\npgEdge ColdFront can also reduce storage costs for databases where agentic access is not required. In fact, ColdFront is a great fit for any Postgres database where because of performance or storage cost reasons it is desirable to archive data while keeping it readily accessible. ColdFront’s ability to support direct writes via Postgres to the cold tier means that operations like honoring a GDPR delete request become very straightforward, compared with the difficulty of deleting from archived data without ColdFront.\n\nAs with all of the Postgres related technology we develop, pgEdge ColdFront is fully open source under the Postgres license. You can learn more about it here, and access pre-built and validated binaries as part of our pgEdge Enterprise Postgres distribution.\n\nExperience the magic of pgEdge for non-distributed and distributed Postgres deployments.",
+  "begyujtve": "2026-12-08T19:27:51.202950+00:00",
+  "prioritas": {
+    "pont": 46,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 55,
+      "egyediseg": 60,
+      "aktualitas": 95,
+      "kozossegi": 47
+    },
+    "elofeszures": 80,
+    "tanult": 47,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-08T19:28:08+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-08T19:28:29+00:00"
+}
