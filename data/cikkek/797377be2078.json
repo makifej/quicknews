@@ -1,0 +1,49 @@
+{
+  "id": "797377be2078",
+  "slug": "podman-in-a-docker-sandbox",
+  "forras_id": "dailydev",
+  "forras_nev": "ITNEXT (daily.dev)",
+  "url": "https://itnext.io/podman-in-a-docker-sandbox-b9e5908c4dc2",
+  "publikalva": "2026-12-08T09:26:04.027000+00:00",
+  "cim": "Podman in a Docker Sandbox",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 46 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/fdcf396360d84f4068e6cb045a5b936d?_a=AQAEuop"
+  },
+  "cim_eredeti": "Podman in a Docker Sandbox",
+  "szoveg_eredeti": "TL;DR: Docker Sandboxes give an AI coding agent its own microVM with its own Docker daemon. You don’t need Docker on your host to use them, and, it turns out, you don’t need Docker in the sandbox either. I built a small sandbox kit that swaps the engine for rootless Podman, and you can layer Claude Code, GitHub Copilot, or any agents on top of it:\n\nAI coding agents are most useful when you let them run commands, install packages and build things. They are also most dangerous in exactly that mode. A Docker Sandbox is the answer to that tension: the agent runs in its own microVM, with its own filesystem, its own network, and its own Docker daemon. Your project directory is mounted in, and everything else on your machine stays out of reach.\n\nYou drive it with the sbx CLI. Running an agent is one command:\n\nLet’s look inside, from within a sandbox:\n\ndocker version — format 'client {{.Client.Version}} / server {{.Server.Version}} ({{.Server.Os}}/{{.Server.Arch}})':\n\nps -eo comm | grep -E ‘^(dockerd|containerd)$’ | sort -u:\n\nThere is a real Docker daemon in there. That’s the point: the agent can docker build and docker run all day, and the blast radius is the sandbox. Each sandbox keeps its own daemon state and image cache, and everything inside is deleted when you sbx rm it.\n\nHere is the part I find easy to miss: you don’t need Docker on your host. Neither Docker Desktop nor Docker Engine is required to use sbx. The Docker engine lives in the sandbox, not on your laptop.\n\nAnd if the container engine lives in the sandbox… does it have to be Docker’s?\n\nDocker Sandboxes can be extended with kits: declarative artifacts that package tools and configuration into reusable sandbox environments. The spec repo has a shell example, a plain shell sandbox that builds on dhi.io/sbx-templates:shell-docker, a hardened image with bash, git, gh, jq, make, gcc, Python, Node... and Docker Engine.\n\nThat -docker suffix matters. The image carries a label, com.docker.sandboxes.start-docker, that tells the runtime to start dockerd at boot. And there's a sibling tag, dhi.io/sbx-templates:shell, with the same tooling and no Docker. So the recipe writes itself:\n\nThe kit I have built is mathieu-benoit/sbx-podman. It’s published for amd64 and arm64:\n\nJoin Medium for free to get updates from this writer.\n\nLet’s look inside, from the new Podman sandbox.\n\npgrep -a dockerd || echo “no dockerd running” :\n\nThe whole point is to let an agent use it. Prebuilt agent mixins layer on top of our sbx-podman workload kit with --kit:\n\nHere is the example of the GitHub Copilot agent able to leverage Podman, not Docker:\n\nEverything above runs on your laptop. But you can use another option: add --cloud to the same sbx commands, and the sandbox runs on Docker's infrastructure instead. It's still a microVM, with the same isolation, the same kits and the same agent, but there's no path back to your machine. Your agent keeps working when you close your laptop.\n\nA sandbox is a great start, and it’s the part you can run on your laptop in an evening. But it’s one box in a much bigger picture. In a highly regulated enterprise (finance, healthcare, government, and the like), nobody can let each developer configure their own network rules, pick their own agent images and hope for the best. The real question is how an organization lets people use AI agents and stays in control, with a story it can show to its security team and its auditors, and with several people playing different roles.\n\nWhat I like about this picture is the split of responsibilities, which is what a regulated environment needs. The admin writes the policies, the platform team turns them into ready-to-use kits, users just run their agent, and security can see what happened, with each decision tied to a person. Some pieces are Docker products, some are Docker-managed services, others can be non-Docker products (like Podman) and the rest plugs into the systems you already have: your IdP, your CI and registry, your gateways, your SIEM.\n\nThe nice surprise for me was how little it took to build my Podman Sandbox Kit. Docker Sandboxes treat the engine as just another layer of the environment, so replacing it with a different one is a kit, not a fork.\n\nTry it, break it, and tell me what you find: github.com/mathieu-benoit/sbx-podman!\n\nAlso, feel free to give this hands-on lab I wrote: Hands-on lab — Docker Sandboxes with GitHub Copilot, not with Podman though, but still the same concepts and features apply!",
+  "begyujtve": "2026-12-08T11:21:34.687342+00:00",
+  "prioritas": {
+    "pont": 46,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 55,
+      "egyediseg": 60,
+      "aktualitas": 100,
+      "kozossegi": 50
+    },
+    "elofeszures": 82,
+    "tanult": 50,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-08T11:21:56+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-08T11:21:57+00:00"
+}
