@@ -1,0 +1,49 @@
+{
+  "id": "7f54199f24ce",
+  "slug": "specter3-embeddings-for-scientific-search-and-patent-retrieval",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/allenai/specter3",
+  "publikalva": "2026-12-08T20:06:21+00:00",
+  "cim": "SPECTER3: Embeddings for scientific search and patent retrieval",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 56 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png"
+  },
+  "cim_eredeti": "SPECTER3: Embeddings for scientific search and patent retrieval",
+  "szoveg_eredeti": "📄 Tech Report | 🤗 Models | 🤗 Data | 💻 Code | 📊 Experimental Results\n\nToday, we’re introducing SPECTER3, a family of embedding models for scientific papers and patents, alongside SPECTER-Bench, a collection of datasets and tasks for training and evaluating scientific search and patent retrieval systems.\n\nEmbedding models turn text into numerical vectors that search systems can compare across a large corpus of papers, patents, and other documents. The systems judge relevance based on proximity between the vectors, so better embeddings lead the systems to return more relevant documents. SPECTER3 adapts modern large language model–based embedders and their training approaches to the kinds of searches scientists – and the AI research agents they use – regularly perform.\n\nBefore a research agent can answer a question, it needs to find the right evidence. That might mean retrieving a related paper from a large corpus or a specific passage within one. Patent search poses a similar challenge, where prior work relevant to a claim might appear in another patent or a scientific paper.\n\nSPECTER3 builds on SPECTER2, our popular scientific embedding model. SPECTER2 has been downloaded more than 12 million times from Hugging Face. OpenReview, a platform that helps scientific conferences handle submissions, assign reviewers, and coordinate peer review, offers SPECTER2 as an option for matching submissions with reviewers based on their publication records. Since its release in 2023, SPECTER2 has remained one of the most widely used embedding models for scientific papers, supporting literature search, paper recommendation, and reviewer matching.\n\nWith SPECTER3, we’re releasing four embedding models of varying sizes – from 270 million parameters up to 4 billion – alongside training datasets and evaluation code. We hope these resources will help researchers and developers build more effective scientific search tools and evaluate their ability to retrieve relevant evidence across different tasks and domains.\n\nThe original SPECTER, released in 2020, was built on SciBERT, a language model trained on scientific text. We further trained it on the Semantic Scholar citation graph with paper titles and abstracts, teaching the model to produce similar representations for papers linked by citations. SPECTER has supported our Semantic Scholar search engine, powering features including research feeds, author name disambiguation, and paper clustering.\n\nSPECTER2 expanded this approach with task-specific adapters, allowing the model to generate different representations depending on the task type. SPECTER2 later replaced SPECTER in our internal applications. Semantic Scholar shares SPECTER2 paper embeddings through its APIs and datasets.\n\nSince SPECTER2’s release in 2023, advances in language models and representation learning have changed how we train embedding models and also the research tools that use them. Our Asta research assistants, including Paper Finder, which finds papers relevant to complex research questions, and Theorizer, which draws on scientific literature to propose explanations researchers can examine and test, depend on retrieving the right papers and passages.\n\nOff-the-shelf embedding models built on large language models now outperform SPECTER2 on scientific retrieval, but they’re trained on general-purpose queries rather than the actual tasks scientific search depends on. Building a new model also let us rethink several aspects of SPECTER2’s design. SPECTER2 reads up to 512 tokens of a document, while SPECTER3 can read whole papers of up to 32,000 tokens. SPECTER2 uses adapters to switch between tasks, while SPECTER3 follows task instructions. In literature search, the query is a question or another request for information. SPECTER3 embeds each query with a task-specific instruction and compares it with papers that were embedded once without prompts. By contrast, in paper recommendation, the query is itself a paper, so SPECTER3 can use a single stored embedding for both the query paper and search candidates. SPECTER3 is also trained with a compression-aware objective, which matters for a search index the size of Semantic Scholar’s.\n\nOn the data side, SPECTER3 draws on real natural-language research queries and relevance signals from opt-in Asta logs alongside the citation relationships used to train the earlier SPECTER models. This time we also trained on patents, recently added to the Semantic Scholar corpus. These relevance signals include citations, clicks, and quoted sections.\n\nWe fine-tuned four models for scientific and patent retrieval:\n\nAmong the small, base, and large models, the smaller models offer lower computational and memory requirements, while the larger models provide more capacity for complex retrieval tasks but at a higher cost.\n\nFor this new iteration of the SPECTER models, we adopted the latest practices in training embedding models: contrastive learning via the InfoNCE objective (which pulls matching query–document pairs closer together in vector space while pushing non-matching ones from queries in the same training batch apart), custom prompts for each search task, long-context processing for full-text papers up to 32,000 tokens, and distillation (training the embedder to mimic relevance scores from a stronger reranking model). We also experimented with compression techniques like Matryoshka learning, which produces useful embeddings at multiple dimensions, and evaluated binary quantization that uses 32x fewer bits per dimension. Both approaches give developers options for reducing the storage requirements of large search indexes while balancing retrieval quality.\n\nAlong with SPECTER2, we had released SciRepEval, the collection of tasks it was trained and evaluated on. Continuing the tradition, we release SPECTER-Bench, with 2x as many retrieval tasks including patents and the latest papers from the Semantic Scholar corpus, queries from the Asta logs that retrieval-augmented generation (RAG) agents care about, and the ability to benchmark long-context retrieval. SPECTER-Bench also filters false negatives, as explained below, resulting in a higher-quality benchmark.\n\nThe major challenge in training scientific embedding models is determining which documents are actually relevant to the query. These relevance signals are incomplete; a paper that wasn’t cited, clicked, or quoted may still contain useful evidence. Treating it as irrelevant during training can teach a model to rank useful results lower. For each query, we used BM25, a keyword-based search method, to add candidate documents from other queries in the same task to the pool of potential negatives. These are challenging examples because they look relevant but aren’t labeled as matches. We then used a cross-encoder (a model that reads a query and candidate document together to score relevance) trained on LLM labels to filter out candidates that may actually be relevant before training on the rest. (We’re also releasing the ModernBERT filter we used to remove likely false negatives.)\n\nTo achieve the same high quality in our evaluation sets, we also filtered false negatives from these with an LLM. Existing labels can miss relevant results, potentially penalizing models for finding useful documents. To address this, we used GPT-6.1 to compare known relevant examples against candidate negatives, retaining a negative only when the known positive was judged clearly more relevant, producing more carefully filtered evaluation sets.\n\nSPECTER-Bench training rows and development and test sets by source.\n\nOur final training recipe uses our filtered data with in-batch negatives (treating positive documents from other queries in the same training batch as negatives), along with distillation from zerank-2 (a reranker trained on Qwen3-4B), which showed strong results on SPECTER-Bench in our early experiments. Rerankers are more powerful but also slower and more expensive than embedding models, beca",
+  "begyujtve": "2026-12-08T20:20:51.712095+00:00",
+  "prioritas": {
+    "pont": 56,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 90,
+      "egyediseg": 60,
+      "aktualitas": 100,
+      "kozossegi": 70
+    },
+    "elofeszures": 98,
+    "tanult": 70,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -4.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-08T20:23:16+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-08T20:23:36+00:00"
+}
