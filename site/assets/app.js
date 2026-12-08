@@ -593,7 +593,18 @@ function qnKep(k){ return (typeof k === 'string' && (/^\/assets\/[\w.\/-]+$/.tes
           d.appendChild(p); d.appendChild(a); box.appendChild(d);
           try { if (window.gtag) gtag('event', 'video_hiba', {link_url: a.href}); } catch(x){}
         };
-        v.addEventListener('error', hiba); setTimeout(hiba, 8000);
+        // 1. lépés: a Brave a LinkedIn/X videószerverét követőként tiltja; ilyenkor ugyanaz a videó a quicknews.hu-n
+        // átmenő úton (vercel.json /vp/ rewrite, nálunk nincs tárolva) indul. 2. lépés, ha ez sem megy: link a forrásra.
+        var atjaro = {'dms.licdn.com': '/vp/li', 'video.twimg.com': '/vp/x'}, valtott = false, idozito;
+        var atvalt = function(){
+          if (v.readyState > 0) return;
+          var u; try { u = new URL(box.dataset.video); } catch(x){ return hiba(); }
+          if (valtott || !atjaro[u.hostname]) return hiba();
+          valtott = true; clearTimeout(idozito);
+          v.src = atjaro[u.hostname] + u.pathname + u.search; v.load(); var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+          idozito = setTimeout(hiba, 10000);
+        };
+        v.addEventListener('error', atvalt); idozito = setTimeout(atvalt, 5000);
       }
     });
   });
