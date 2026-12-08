@@ -2104,16 +2104,16 @@ html.os-android .app-banner .ab-asztal { display: none; }
 .nyertes-banner--mobil { display: none; }
 @media (max-width: 640px) { .nyertes-banner--fej { display: none; } .nyertes-banner--mobil { display: block; margin-top: 4px; margin-bottom: 8px; } }
 /* lenyíló szakasz a jogi/info oldalakon (Heni 2026-11-17) */
-.jogi details.lenyilo { margin: 4px 0 18px; border: 1px solid var(--keret); border-radius: 12px; background: var(--bg-2); }
-.jogi details.lenyilo summary { cursor: pointer; padding: 12px 16px; font-weight: 700; color: var(--szoveg); list-style: none; display: flex; align-items: center; gap: 10px; }
-.jogi details.lenyilo summary::-webkit-details-marker { display: none; }
-.jogi details.lenyilo summary::before { content: "✓"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--kiemelo); color: var(--kiemelo-szoveg); font-size: 13px; font-weight: 900; }
-.jogi details.lenyilo summary::after { content: "+"; margin-left: auto; font-size: 20px; color: var(--szoveg-2); }
-.jogi details.lenyilo[open] summary::after { content: "−"; }
-.jogi details.lenyilo p { margin: 0; padding: 0 16px 14px; }
+:is(.jogi, .scoop) details.lenyilo { margin: 4px 0 18px; border: 1px solid var(--keret); border-radius: 12px; background: var(--bg-2); }
+:is(.jogi, .scoop) details.lenyilo summary { cursor: pointer; padding: 12px 16px; font-weight: 700; color: var(--szoveg); list-style: none; display: flex; align-items: center; gap: 10px; }
+:is(.jogi, .scoop) details.lenyilo summary::-webkit-details-marker { display: none; }
+:is(.jogi, .scoop) details.lenyilo summary::before { content: "✓"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--kiemelo); color: var(--kiemelo-szoveg); font-size: 13px; font-weight: 900; }
+:is(.jogi, .scoop) details.lenyilo summary::after { content: "+"; margin-left: auto; font-size: 20px; color: var(--szoveg-2); }
+:is(.jogi, .scoop) details.lenyilo[open] summary::after { content: "−"; }
+:is(.jogi, .scoop) details.lenyilo p { margin: 0; padding: 0 16px 14px; }
 /* Újdonságok: 3 látszik, a többi a dobozon belül görgethető, keret nélkül (Heni 2026-11-17) */
-.jogi .lenyilo-lista { max-height: 216px; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; margin-bottom: 24px; scrollbar-width: thin; scrollbar-color: var(--keret) transparent; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
-.jogi .lenyilo-lista details.lenyilo { margin: 0 0 10px; }
+:is(.jogi, .scoop) .lenyilo-lista { max-height: 216px; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; margin-bottom: 24px; scrollbar-width: thin; scrollbar-color: var(--keret) transparent; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+:is(.jogi, .scoop) .lenyilo-lista details.lenyilo { margin: 0 0 10px; }
 /* „Mi van az appban?” lista: kiemelt címkék (Heni 2026-11-17) */
 .jogi ul li > strong:first-child { display: inline-block; margin: 0 8px 2px 0; padding: 2px 10px; border-radius: 6px; background: var(--kiemelo); color: var(--kiemelo-szoveg); font-size: 15px; font-weight: 800; }
 .jogi ul li { margin-bottom: 10px; }
@@ -2236,3 +2236,11 @@ html.os-android .app-banner .ab-asztal { display: none; }
 /* Heni 2026-11-30: „990 Ft / egyszeri ár”, sárga doboz nélkül, jól láthatóan; a hero alatti kép a költözős kreatív */
 .scoop-ar-sima { font-size: 20px; line-height: 28px; font-weight: 700; color: var(--szoveg); }
 .scoop-fokep img[src*="hero-koltozes"] { max-width: 600px; margin: 0 auto; border-radius: 16px; }
+
+/* Scoop Chat: kiemelt adatvédelmi sáv a hero alcíme alatt (Heni 2026-12-08) */
+.scoop-adatsav { display: flex; align-items: center; gap: 12px; max-width: 620px; margin: 14px auto 18px; padding: 12px 18px; border: 1px solid color-mix(in srgb, var(--kiemelo) 55%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--kiemelo) 10%, transparent); text-align: left; }
+.scoop-adatsav svg { flex: 0 0 auto; color: var(--kiemelo); }
+.scoop-adatsav p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--szoveg-2); }
+.scoop-adatsav b { color: var(--szoveg); font-weight: 800; }
+@media (max-width: 640px) { .scoop-adatsav { margin: 12px 0 16px; padding: 10px 14px; } .scoop-adatsav p { font-size: 14px; } .scoop-adatsav b { display: block; } }
+.scoop .lenyilo-lista { text-align: left; }
