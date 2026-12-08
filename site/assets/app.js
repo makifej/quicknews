@@ -580,6 +580,20 @@ function qnKep(k){ return (typeof k === 'string' && (/^\/assets\/[\w.\/-]+$/.tes
       } else if (box.dataset.video) {
         var v = document.createElement('video'); v.referrerPolicy='no-referrer'; v.src = box.dataset.video; v.controls=true; v.autoplay=true; v.playsInline=true; if (box.dataset.poszter) v.poster = box.dataset.poszter;
         box.innerHTML=''; box.appendChild(v);
+        // Brave és a reklámszűrők letilthatják a külső (pl. LinkedIn) videót: ilyenkor link a forrásra
+        var hiba = function(){
+          if (box.querySelector('.video-hiba') || v.readyState > 0) return;
+          var d = document.createElement('div'); d.className = 'video-hiba';
+          // stílus itt, nem a style.css-ben (annak módosítása minden lap ?v= jelét átírná)
+          d.style.cssText = 'position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:rgba(0,0,0,.75);color:#fff;font-size:16px;line-height:24px';
+          var p = document.createElement('p'); p.textContent = 'A böngésződ nem engedte betölteni a videót (például a Brave védelme vagy egy reklámszűrő).';
+          var a = document.createElement('a'); a.href = box.dataset.forras || box.dataset.video; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Megnézem a forrásnál';
+          a.style.cssText = 'display:inline-flex;padding:10px 18px;border-radius:999px;background:var(--kiemelo);color:var(--kiemelo-szoveg);font-weight:700;font-size:14px;line-height:20px;text-decoration:none';
+          p.style.cssText = 'margin:0;max-width:520px';
+          d.appendChild(p); d.appendChild(a); box.appendChild(d);
+          try { if (window.gtag) gtag('event', 'video_hiba', {link_url: a.href}); } catch(x){}
+        };
+        v.addEventListener('error', hiba); setTimeout(hiba, 8000);
       }
     });
   });
