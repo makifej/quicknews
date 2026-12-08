@@ -1,0 +1,50 @@
+{
+  "id": "31d1d86dc2ae",
+  "slug": "today-we-are-releasing-the-ultraterminal-hard-rl-dataset-split-it",
+  "forras_id": "linkedin",
+  "forras_nev": "Hugging Face (LinkedIn)",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536090483735887873/",
+  "publikalva": "2026-12-08T15:33:05.113000+00:00",
+  "cim": "Today we are releasing the UltraTerminal Hard RL dataset split. It contains 2.4k hard terminal tasks, built for Terminal",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 57 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.licdn.com/dms/image/v2/D4E22AQEdNaslga0w7Q/feedshare-shrink_800/B4EaJWMFj8IkAg-/0/1796742339857?e=2147483647&v=beta&t=kENQuoXr8VFx5nh44g8ioplwTjX3gnammqXyGuovv40",
+    "linkedin_embed": "https://www.linkedin.com/embed/feed/update/urn:li:activity:7536090483735887873"
+  },
+  "cim_eredeti": "Today we are releasing the UltraTerminal Hard RL dataset split. It contains 2.4k hard terminal tasks, built for Terminal",
+  "szoveg_eredeti": "Today we are releasing the UltraTerminal Hard RL dataset split. It contains 2.4k hard terminal tasks, built for Terminal-Bench 4.1 level capabilities in domains like SWE, science, ML, engineering, and cyber.\n\nThe tasks are intended for models like Qwen4-35B-A3B from Alibaba Qwen. We are using that model now to run RL on the latest harness adapters.\n\nWe built the split from scattered open source sources. We validated them, generated improvements, generated more tasks, and unified their format. We then scored open weight models to confirm the tasks are learnable.\n\nHere is how we did it.\n\n 1. Sources We pulled from eight public sources and validated them with OpenEnv. Before collecting anything, we froze 66 Terminal-Bench 4.1 tasks, 89 Terminal-Bench 2.1 tasks, and 12 benchmark datasets as holdouts. Overlap with the split: 0.\n\n 2. Containers Every task names a public image, referenced by its sha256 digest. 2,222 of the 2,226 training tasks run with no network or loopback only. The offline base images were built with Kaniko on Hugging Face Jobs, using OpenEnv.\n\n 3. Jobs Every control and every scoring attempt ran in its own sandbox on Hugging Face Jobs, for a total of 24k jobs. Median cold start was 15 seconds. Each sandbox is removed when its run ends.\n\n 4. Validation We check each candidate with six passes: leak audit, pinned image, no-op scores 0, reference solution scores 1, two identical replays, and network blocked. 2,226 of 2,903 candidates made it. Some tasks could be passed by doing nothing, and others did not deliver reward.\n\nThe dataset is ready to use here: https://lnkd.in/eEBtd2GN",
+  "begyujtve": "2026-12-08T16:05:59.693427+00:00",
+  "prioritas": {
+    "pont": 57,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 90,
+      "egyediseg": 60,
+      "aktualitas": 100,
+      "kozossegi": 80
+    },
+    "elofeszures": 100,
+    "tanult": 80,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -4.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-08T16:06:08+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-08T16:06:09+00:00"
+}
