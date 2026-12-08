@@ -1,0 +1,49 @@
+{
+  "id": "58b934a41ffd",
+  "slug": "post-quantum-ssh-on-the-hub",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/ssh-post-quantum",
+  "publikalva": "2026-12-08T00:00:00+00:00",
+  "cim": "Post-quantum SSH on the Hub",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 54 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://huggingface.co/blog/assets/ssh-post-quantum/thumbnail.png"
+  },
+  "cim_eredeti": "Post-quantum SSH on the Hub",
+  "szoveg_eredeti": "On Wednesday, December 9, 2026 at 09:00 UTC, we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each new set includes a post-quantum host key. You can optionally use post-quantum SSH keys on your account.\n\nYou are affected if you connect to the Hub over SSH, on your machine or in CI:\n\nTokens and HTTPS access are not affected.\n\nRSA keys of any size keep working: every OpenSSH client since 7.2 (2016) signs them with SHA-2 (rsa-sha2-256 or rsa-sha2-512). Only older clients, or libraries that always sign with SHA-1, are affected.\n\nYour Ed25519, ECDSA and RSA keys keep working.\n\nAfter the rotation, your next git pull or git push over SSH, or your next SSH connection to a Space or a Job, will stop with:\n\nInstall the official keys first, then connect with strict checking:\n\nIf you use another known_hosts file, add -f <file> to ssh-keygen -R. If you connect through an alias in ~/.ssh/config, or on a custom port, use the name that is in your known_hosts file.\n\nIf you prefer to accept the key when SSH asks, compare the key type and the full SHA256 fingerprint with the list below. If anything does not match, stop, and contact us at security@huggingface.co.\n\nIf you pin our host keys in CI, in a Docker image or in a deploy script:\n\nDuring the cutover, which takes a few minutes, a connection can still reach a server with the old keys. With both sets in your file, it works either way.\n\nKeep StrictHostKeyChecking=yes in CI, and make sure the pins are in the known_hosts file that your Git process reads. Do not use ssh-keyscan to fill it: its output is not authenticated.\n\nOur servers do not support OpenSSH's UpdateHostKeys extension, so clients do not pick up the new keys on their own.\n\nReplace it with an Ed25519 key (ssh-keygen -t ed25519) and add it to your account.\n\nFrom December 9, 2026 at 09:00 UTC, our servers will present these keys.\n\nUntil then, they present the current keys:\n\nTo check the fingerprints of the entries in your known_hosts file:\n\nThe ssh-rsa in the hf.co lines is the type of the public key, not the SHA-1 signature algorithm. Clients older than OpenSSH 10.6 ignore the ssh-mldsa44-ed25519 lines.\n\nUntil recently, the case for post-quantum cryptography (also called post-AI cryptography by some) was about the future: a large enough quantum computer could one day break the elliptic curves SSH relies on, and traffic recorded today could be decrypted then (\"store now, decrypt later\"). Most estimates put such a computer in the 2030s.\n\nThat timeline is no longer the only reason to move. On December 5, Anthropic and OpenAI announced that their researchers had found weaknesses in some of the cryptography the internet uses today, and that NIST's post-quantum standards \"rely on different math principles that do not share the same weaknesses.\" Both companies are bringing their own migrations forward to the first half of 2027.\n\nWe are rotating all the host keys of hf.co, ssh.hf.space and ssh.hf.jobs at once, post-quantum keys included, so that you update your known_hosts only once.\n\nYou should see kex: algorithm: mlkem768x25519-sha256. The -S none option forces a new connection, in case you reuse one with ControlMaster.\n\nYou need OpenSSH 10.6 or later (check with ssh -V). Generate a key:\n\nAdd the content of ~/.ssh/id_mldsa44_ed25519.pub in your SSH key settings. Then test it, with only this key:\n\nCheck that the output contains a Server accepts key: line with the path of this key, and that the greeting shows your username. The same key also works for ssh.hf.space and ssh.hf.jobs.\n\nDo I need to generate a new SSH key? No. The rotation only concerns the keys of our server. You need a new key only if you still use DSA.\n\nDo I have to use a post-quantum key? No, it is optional. Your traffic is protected against recorded-traffic attacks as soon as your client negotiates the post-quantum key exchange, whatever key type you use.\n\nI see \"REMOTE HOST IDENTIFICATION HAS CHANGED\". Is it an attack? Before December 9 at 09:00 UTC, treat it as one: do not connect. After that, install the new keys as shown above. If a fingerprint does not match, contact security@huggingface.co.\n\nDoes this affect HTTPS or tokens? No. Only SSH is affected.\n\nIf you see a fingerprint that does not match this post, contact us at security@huggingface.co. For setup questions, open a thread on the forum. Thanks for helping us keep the Hub secure!",
+  "begyujtve": "2026-12-08T07:34:01.380777+00:00",
+  "prioritas": {
+    "pont": 54,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 90,
+      "egyediseg": 60,
+      "aktualitas": 98,
+      "kozossegi": 50
+    },
+    "elofeszures": 92,
+    "tanult": 50,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -4.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-08T07:36:06+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-08T07:36:07+00:00"
+}
