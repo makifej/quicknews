@@ -1,0 +1,49 @@
+{
+  "id": "9f4a43a0ea06",
+  "slug": "a2a-agent-for-net-reaches-release-candidate",
+  "forras_id": "dailydev",
+  "forras_nev": "DevBlogs (daily.dev)",
+  "url": "https://devblogs.microsoft.com/agent-framework/a2a-agent-for-net-reaches-release-candidate",
+  "publikalva": "2026-12-08T11:21:00+00:00",
+  "cim": "A2A Agent for .NET Reaches Release Candidate",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 47 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/2fb7c181146d14ba354bd4b5b1bbead0?_a=AQAEuop"
+  },
+  "cim_eredeti": "A2A Agent for .NET Reaches Release Candidate",
+  "szoveg_eredeti": "You can now connect your .NET applications to remote agents built by other teams, partners, or vendors – on any framework, in any language – through an API that is ready to build on. The A2A Agent (Microsoft.Agents.AI.A2A) in Microsoft Agent Framework has reached Release Candidate. The API is feature-complete and we don’t expect significant changes before general availability (GA). Changes before GA will be limited to targeted fixes, such as security fixes, which in rare cases may affect behavior or the public API.\n\nThis follows our earlier post, A2A v1 is here: cross-platform agent communication in Microsoft Agent Framework for .NET, which covered the move to version 1.0 of the A2A protocol.\n\nA release candidate is the last stage before general availability. For teams evaluating whether to build on the A2A Agent, it means:\n\nThe release candidate covers the client-side A2A Agent package (Microsoft.Agents.AI.A2A). The A2A hosting packages (Microsoft.Agents.AI.Hosting.A2A and Microsoft.Agents.AI.Hosting.A2A.AspNetCore) remain in preview.\n\nMulti-agent systems rarely live inside one team or one technology stack. Your procurement assistant might need the legal team’s contract-review agent. Your support agent might need a billing agent owned by finance. Your research agent might need a document-analysis service built by another division in Python or Java.\n\nThe Agent2Agent (A2A) protocol is an open standard for this kind of cross-agent communication. The A2A Agent lets you use any A2A-compliant remote agent as a regular AIAgent in your code. You call it with the same RunAsync and RunStreamingAsync methods you use for a local agent, and you can use it in the same workflows, tools, and sessions. You don’t write custom integration code for each partner, and you don’t rewrite anything if the remote agent later moves to another platform – as long as it stays A2A-compliant.\n\nGetting started takes one package and a few lines of code:\n\nA2A agents publish an agent card – a JSON description of the agent’s name, capabilities, skills, and endpoints – at a standard well-known address (/.well-known/agent-card.json). Point A2ACardResolver at the agent’s host, and it fetches the card and creates an agent for you:\n\nIn this example, the legal department runs a contract-review agent, and your procurement application connects to it. The code follows the A2A Agent Basic Usage sample. The remote agent could be built with Agent Framework, another SDK, or a different language entirely – your code doesn’t change.\n\nThe A2A Agent is secure by default. It only connects over https, and only to the hosts you list in allowedHosts, so a misconfigured or tampered agent card can’t send your requests – or the credentials they carry – to another server.\n\nIf you get agent cards from a central registry instead of the well-known address, convert the card directly:\n\nAnd if you already know the endpoint, create a client and convert it:\n\nConnecting is the first step. The A2A Agent also supports the patterns you need to use remote agents in production applications.\n\nA common pattern is a main agent that answers the user and calls on specialist agents when it needs them. With AsAIFunction(), a remote A2A agent becomes a tool your main agent can call:\n\nHere, the procurement assistant handles the request and calls the legal team’s contract-review agent when it needs a legal opinion. The same pattern lets an employee help desk route payroll questions to HR’s agent and hardware requests to IT’s agent, while each team keeps ownership of its own agent. See the A2A Agent as a Function Tool sample.\n\nAgent cards can also advertise skills – named capabilities with descriptions, tags, and examples. The A2A Agent Skills sample shows how to expose each advertised skill as its own tool, which gives the model clearer choices when one remote agent offers several capabilities.\n\nConversations often take more than one message. Create a session and reuse it, and the A2A Agent keeps track of the remote conversation and task for you:\n\nIf the remote agent asks for more information (for example, “Which version of the agreement?”), your next RunAsync call on the same session continues that task. You can serialize the session and restore it later, so a conversation can survive an app restart or move between services.\n\nSome tasks – a detailed report, a batch analysis, a multi-step approval – take minutes, not seconds. Instead of holding a connection open, ask the remote agent to return right away and check back later:\n\nThe continuation token is a small value that identifies the remote task, so you can poll for it later. See the Polling for Task Completion sample.\n\nIf you’ve used the preview, here’s what changed ahead of the release candidate:\n\nThe A2A Agent gives your .NET applications a standard way to work with agents you don’t own – from another team, a partner, or a vendor – using the same AIAgent model you already use for local agents. With the release candidate, the API is feature-complete, so you can start building multi-agent solutions now and expect them to carry over to GA with minimal changes. Try it, and tell us what you need before GA.\n\n✅ Get started – A2A Agent documentation on Microsoft Learn\n\n💻 Samples – A2A Agent samples on GitHub · A2A client and server end-to-end sample\n\n📦 Package – Microsoft.Agents.AI.A2A on NuGet\n\n🌐 Host your own agent – Host agents with A2A\n\n📖 Background – A2A v1 is here: cross-platform agent communication in Microsoft Agent Framework for .NET · A2A protocol specification\n\n💬 Engage – GitHub Discussions – share feedback, ask questions, and connect with the community\n\n⭐ Signal value – If Agent Framework is useful to you, give us a ⭐ on GitHub",
+  "begyujtve": "2026-12-08T15:21:27.381031+00:00",
+  "prioritas": {
+    "pont": 47,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 55,
+      "egyediseg": 60,
+      "aktualitas": 100,
+      "kozossegi": 56
+    },
+    "elofeszures": 85,
+    "tanult": 56,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-08T15:21:41+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-08T15:21:44+00:00"
+}
