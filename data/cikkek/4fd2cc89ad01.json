@@ -1,0 +1,49 @@
+{
+  "id": "4fd2cc89ad01",
+  "slug": "what-you-can-build-in-24-hours-with-small-language-models-on-a-lenovo",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+  "publikalva": "2026-12-09T19:14:53+00:00",
+  "cim": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 51 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/xwsPBv6EmWbRSZIAiZMyB.png"
+  },
+  "cim_eredeti": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+  "szoveg_eredeti": "Dharma was one of the startups Lenovo and NVIDIA selected for their hackathon. There, we trained two models, quantized two, served four at once and let two of them keep learning overnight, all on one ThinkStation PGX. This is the architecture, the training runs, the continuous learning loop, the numbers we measured, and where it still falls short.\n\nOn November 28 and 29, five of us from Dharma spent the weekend at Lenovo's factory for a hackathon run by Lenovo and NVIDIA. The brief was to build something on the ThinkStation PGX, Lenovo's desktop machine built on the NVIDIA GB10 Grace Blackwell chip with 128 GB of unified memory, and push the hardware as far as it would go.\n\nWe spent the two days on a problem that companies in regulated sectors keep bringing to us: letting people use the AI assistants they already rely on without letting sensitive company information leave with every prompt. For a large company, that information is its competitive edge: proprietary research, technical know-how, product designs, pricing models and client contracts. It took years to build and it is what sets the company apart in its market. Once it reaches a third-party API, the company no longer controls where it is stored, who can read it or whether it ends up in someone else's training data.\n\nIn those two days, on that single GB10, we trained two models, quantized two, served four models for inference at the same time, and set up two continuous learning loops that updated the trained models four times overnight. What follows is the design, the numbers we measured on the machine, and the places where those numbers are not yet where we want them.\n\nGenerative AI is already part of daily work, including in companies that forbid it. In a Gartner survey of 302 cybersecurity leaders, run from March to May 2025, 69% of organizations suspected or had evidence that employees use public GenAI tools the company prohibits. Gartner also predicts that by 2030 more than 40% of enterprises will face security or compliance incidents caused by that unauthorized use.\n\nBanning the tools has not stopped the use. Without a perimeter, sensitive information is already leaving, with no control and no record. What most companies still have to settle is what crosses the boundary when people use external AI, and who decides.\n\nThe usual answer is a filter that strips personal data before a prompt leaves. We tested that idea against the demo documents we prepared, and it breaks in three places.\n\n(The CPF is the Brazilian individual taxpayer number, the most common personal identifier in the documents our clients handle.)\n\nThe decision about what leaves cannot rest on personal data alone. It has to consider what the content is and what the task needs.\n\nEvery request, from anyone in the company, is classified on the PGX into one of three levels of confidentiality, page by page. The level depends on what makes the content sensitive.\n\nThe line between the first two levels is what makes the content sensitive. A PIX (Brazil's instant payment system) receipt is sensitive because of the names, CPFs and account numbers it carries, and without them the task still makes sense. A tender bid is sensitive because of its numbers, and those numbers are the task.\n\nThe system fails closed. If the anonymizer or the placeholder vault is down, nothing leaves. If the local model is down, the user gets an error, never a silent fallback to the cloud.\n\nEverything runs on a single ThinkStation PGX inside the company. The external models sit outside it and only ever see placeholders.\n\nEvery decision goes to a log, for audit and for the next round of training. The four cases we used in the demo show the route the policy assigns to each kind of request.\n\nThe second decision is also a cost decision. Easy work never pays for an API call, medium work pays for Sonnet, and only complex work pays for Opus.\n\nThe gateway is a FastAPI service on the PGX that speaks the Anthropic Messages format. The assistant's client points at it as if it were the model endpoint, so nothing changes for the employee. The routing rule fits in a few lines, shown here simplified:\n\nThe perimeter rests on three specialized models, each built for one step, next to a larger local model that writes answers. Two of the three were trained on the PGX during the hackathon. The third, our OCR, came from our research, with its next version.\n\nOn our published benchmark of Brazilian documents, DharmaOCR scores 0.925 against 0.833 for Claude Opus 4.6, the best general model we tested (paper). For the hackathon we brought the version that comes after it.\n\nGeneral models split their vocabulary across dozens of languages. With VocabX we rebuilt the tokenizer for the Portuguese of Brazilian documents, in two steps:\n\nThe final vocabulary has 83,831 tokens, a third of the original. Training DharmaOCR V2 on it took three stages: a warm-up that updates only the new embedding vectors, then SFT, then a masked DPO stage, the same preference training we use against text degeneration.\n\nA smaller output vocabulary shrinks the embedding and output layers, and macros shorten the sequence the decoder has to generate, so the model does less work per step and takes fewer steps per page. On the PGX the model runs in NVFP4, a choice that follows from the hardware.\n\nThe PGX is built on the NVIDIA GB10 Grace Blackwell Superchip. Its Blackwell GPU has fifth-generation Tensor Cores that run NVFP4 in hardware, from the block scaling to the 4-bit matrix operations (NVIDIA). Against FP8 it cuts model memory by about 1.8x, and NVIDIA reports 1% or less accuracy loss on DeepSeek-R1. The GB10 also reaches its peak compute in this format, up to 1 petaFLOP of sparse FP4 (NVIDIA). On a machine where every process shares the same 128 GB of memory, that saving decides how many models fit at once. Following this, we quantized DharmaOCR V2 to NVFP4 during the hackathon.\n\nThe anonymizer is Qwen3.5-2B with a rank-16 LoRA, trained to return only each sensitive value and its label. Code, not the model, builds the placeholders, so the model never has to keep count or stay consistent across a long document. Its 19 labels follow the LGPD, Brazil's data protection law, and guidance from the ANPD, the national data protection authority: person, CPF, bank account, PIX key, address, health data, secrets and others.\n\nWe trained it on the PGX during the event: 7,695 documents, two epochs, 68 minutes, with a memory peak of 10.95 GB on the GB10. The training data combines open datasets with documents from our own generator. With synthetic data, a request goes through it like this:\n\nWe evaluated the full pipeline as it is served, model plus output validation plus regular expressions, on November 28, on the PGX's own vLLM, with fixed samples from five sets.\n\nThe last column is the one a perimeter should be judged by. Entity-level recall of 96.2% sounds close to done, but the secrets set has long documents with 10 to 20 entities each, and missing one is enough to leak the document. On that set 15% of documents had a leak. Credentials are the hardest case for this model and a problem we left for the work after the hackathon. They are the first item on the anonymizer's list.\n\nThe model returned valid JSON on 100% of the 1,313 documents. We also quantized it to NVFP4: it shrinks to 2.8 GB and loses about one point of recall. With 128 GB available, we serve it unquantized, because a missed entity matters more here than the memory saved.\n\nThe decision model is a fine-tune of d1-600M. It generates no text. It reads the instruction and the content and returns a probability for each option, with zero output tokens, which is why a decision costs about 60 ms. Each request makes two kinds of local call:\n\nAt the event we generated a synthetic dataset of 3,000 documents with instructions, in two blocks, one for each call. Training used 2,403 documents and ran for 3 epochs and 726 steps, with a learning rate of 2e-5 on the trunk and 1",
+  "begyujtve": "2026-12-09T20:03:46.147881+00:00",
+  "prioritas": {
+    "pont": 51,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 40,
+      "egyediseg": 90,
+      "hitelesseg": 88,
+      "aktualitas": 98,
+      "kozossegi": 50
+    },
+    "elofeszures": 82,
+    "tanult": 57,
+    "indok": "Egy hackathon esettanulmánya lokális modellfuttatásról specifikus hardveren Forrás-tapasztalat: -4.",
+    "tema": "lenovo nvidia hackathon slm benchmark",
+    "cim_hu": "Kis nyelvi modelleket teszteltek egyetlen munkaállomáson a Lenovo hackathonján",
+    "lead_hu": "A Dharma fejlesztőcsapata két nap alatt több kisméretű nyelvi modellt finomhangolt és futtatott párhuzamosan egy Nvidia-alapú Lenovo munkaállomáson.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-09T20:07:01+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-09T20:07:12+00:00"
+}

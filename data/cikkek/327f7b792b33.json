@@ -1,0 +1,49 @@
+{
+  "id": "327f7b792b33",
+  "slug": "directx-compute-graph-compiler-dxcgc-26",
+  "forras_id": "dailydev",
+  "forras_nev": "DevBlogs (daily.dev)",
+  "url": "https://devblogs.microsoft.com/directx/directx-compute-graph-compiler26-and-plans-ahead",
+  "publikalva": "2026-12-09T00:27:25+00:00",
+  "cim": "DirectX Compute Graph Compiler (DXCGC) ’26",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 48 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/807469790b4cecf5452ffd0026d2774c?_a=AQAEuop"
+  },
+  "cim_eredeti": "DirectX Compute Graph Compiler (DXCGC) ’26",
+  "szoveg_eredeti": "Additional Contributors: Sheil Kumar, Jeff Bloomfield, Murali Ambati\n\nThe DirectX Compute Graph Compiler (DXCGC) is an MLIR-based compiler and runtime architecture, tightly integrated with the DirectX platform, designed to optimize and execute complex machine learning workloads as graph-based computations. DXCGC optimizes a unified, hardware-independent intermediate representation (IR) of an ML workload and progressively lowers it for the target hardware, in partnership with hardware vendors, enabling execution through D3D12.\n\nCombining hardware-specific optimizations with a foundation of DirectX fallback paths provides developers with a more consistent way to bring ML workloads across Windows silicon, starting with GPUs. The goal is to establish a unified, DirectX-native foundation for machine learning and reduce the need for developers to maintain separate implementations across hardware vendors.\n\nIn private preview for gaming partners: Sept’26:\n\nEarlier this year at GDC’26, we announced CGC as part of DirectX’s evolving design in the era of machine learning. We have been making progress on refining the design, interfaces, core compiler, runtime and overall implementation. CGC is currently in private preview with participation limited to managed gaming partners and developers. This phase provides an opportunity to work closely with gaming partners as they explore how CGC can fit into their DirectX workflows and to refine the experience ahead of a broader preview. Feel free to reach out to us at askdxcgc@microsoft.com for more information and opportunity to explore CGC further.\n\nAgility SDK with MLIR Interfaces in Retail: Oct’26\n\nIn October’26, we extended the Agility SDK to enable hardware drivers to work natively with MLIR-based compute graphs. The D3D12 runtime interfaces support specializing and optimizing compute graphs for the hardware, and the final code generation is encapsulated as an MLIR Program within an executable state object. This just-in-time process facilitates extensive fusion, avoids intermediate memory traffic, and engine developers can seamlessly mix compiled compute graphs with their existing D3D12 code.\n\nAn experimental Windows ML integration at Ignite: Nov’26\n\nAt Ignite 2026, Windows ML introduced an experimental release with CGC as a backend for Runtime APIs, the new Windows-native inferencing stack. This provides an early look at how a unified intermediate representation, combined with CGC’s compiler and runtime capabilities, can establish a scalable foundation for accelerating diverse machine learning workloads across the Windows ecosystem, extending beyond gaming into broader AI scenarios.\n\nFor a closer look at Windows ML native experimental APIs, with CGC backend, including its experimental previews and supported scenarios, read latest blog for Windows ML.\n\nLooking ahead to CGC in Open Source & Public Preview\n\nWe are targeting early 2027 for the public preview of DXCGC, and we also plan to make DXCGC fully open source in the same timeframe. We’ll share more about availability and how to get started as we approach that milestone with detailed documentations and samples.",
+  "begyujtve": "2026-12-09T20:06:04.035326+00:00",
+  "prioritas": {
+    "pont": 48,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 50,
+      "egyediseg": 90,
+      "hitelesseg": 72,
+      "aktualitas": 67,
+      "kozossegi": 38
+    },
+    "elofeszures": 81,
+    "tanult": 42,
+    "indok": "Specifikus fejlesztői fordítóprogram-bejelentés a Microsoft DirectX platformjához Forrás-tapasztalat: -8.",
+    "tema": "microsoft directx compute graph compiler",
+    "cim_hu": "Megérkezett a DirectX gépi tanulási munkaterheléseket optimáló új fordítója",
+    "lead_hu": "A Microsoft bemutatta a DirectX Compute Graph Compiler architektúrát, amely hardverfüggetlen szinten optimalizálja a komplex gépi tanulási számításokat.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-09T20:07:01+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-09T20:07:07+00:00"
+}

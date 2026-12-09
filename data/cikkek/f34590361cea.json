@@ -1,0 +1,49 @@
+{
+  "id": "f34590361cea",
+  "slug": "how-to-extract-a-design-language-into-a-live-code-canvas-with-extract",
+  "forras_id": "dailydev",
+  "forras_nev": "Flavio Copes (daily.dev)",
+  "url": "https://flaviocopes.com/extract-taste",
+  "publikalva": "2026-12-09T11:00:00+00:00",
+  "cim": "How to extract a design language into a live code canvas with extract-taste",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 49 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/cdfca094f601956588c78c8e97b478ec?_a=AQAEuop"
+  },
+  "cim_eredeti": "How to extract a design language into a live code canvas with extract-taste",
+  "szoveg_eredeti": "Asking a coding agent to build an interface “in the style of Linear” or “with a clean editorial look” usually gives you the same generic Tailwind card with rounded corners, soft grey shadows, and Inter at weight 600.\n\nWords are a terrible way to pass visual taste to a model.\n\nJulien Thibeaut (@Ibelick) released an open-source Agent Skill called extract-taste that solves this from the opposite direction. Instead of describing a style in Markdown prose, it measures a real visual reference with headless Chrome and rebuilds its design language as live HTML and CSS on a pan-and-zoom canvas.\n\nI installed it, ran its measurement script against four real websites and a static image, and built two complete canvases from my own sites (flaviocopes.com and bootcamp.dev) to see how the whole pipeline works from start to finish.\n\nLook at what comes out at the end. You get two plain files inside taste/<slug>/: an index.html containing :root tokens, numeric rules, and 6 to 14 isolated component templates, plus an untouched canvas.js viewer.\n\nEvery piece renders live in your browser at its real pixel size, and future coding-agent sessions can read that single HTML file to build brand-new screens in the same visual language.\n\nThe skill splits the work into five concrete stages, backed by a zero-dependency Node script (measure.mjs) that talks directly to Chrome over the DevTools Protocol.\n\nClick through the five stages above. The part that separates extract-taste from a normal prompt is that the model is not allowed to guess hex colors, font weights, or border radii by eyeballing a screenshot.\n\nIt runs measure.mjs first to collect real computed styles or pixel measurements, builds the canvas from those numbers, and then runs measure.mjs check as an automated gate before showing you the result.\n\nBecause extract-taste follows the open Agent Skills format, one command installs it for Claude Code, Codex, and other compatible coding agents:\n\nThat drops four files into your skills directory:\n\nIf you have never worked with Agent Skills before, I have a full walkthrough in How to write an Agent Skill and a downloadable Agent Skills Handbook.\n\nextract-taste accepts five kinds of visual input, and routes each one through a different measurement path into the same canvas output.\n\nLet’s run measure.mjs on real targets and look at what it actually returns.\n\nTo measure a website, you pass the URL and a temporary output folder:\n\nWhen it runs, the script launches headless Chrome, clicks obvious cookie banners, scrolls down the page to trigger lazy images and reveals, captures 1440px desktop slices and 390px phone screens, hovers over the first screen’s interactive controls to shoot rest-vs-hover pairs, and tallies every rendered font, color, border, radius, shadow, gradient, and transition into digest.json and digest.md.\n\nI ran measure.mjs on four different sites plus one static image (public/images/cron/og.jpg) to compare what the numbers look like:\n\nLook at the middle two rows. Without running measure.mjs, almost any model trying to copy ui-skills.com or linear.app would default to standard font weights like 500 or 600 and solid grey hex borders like #333333.\n\nThe digest catches the real details immediately: ui-skills.com uses Inter Variable at weight 450, and linear.app uses Inter Variable at weight 510 with 280 translucent borders at 1px #ffffff @8%.\n\nIt also flags two subtle things automatically:\n\nOne detail I caught during my run on flaviocopes.com: because my Mac runs in dark mode, headless Chrome inherited the dark color scheme and measured the dark theme (#1e1e1e ground, #6495ed links, #ff6900 CTA). Keep that in mind if you want to extract a site’s light theme instead.\n\nextract-taste does not stop at websites. You can feed it a poster, an album cover, a screenshot of a native Mac app, or even a photo of a physical object.\n\nWhen you run measure.mjs image, it groups similar pixels into a clean palette with exact shares of the image, and renders grid.png with a 50-pixel coordinate grid drawn directly on top.\n\nHere is the real output on one of my blog OG cards (1200×630):\n\nAnd here is the grid.png file it writes so the agent can read cap heights, margins, and proportions off the grid (and zoom in further with measure.mjs crop or sample exact pixels with measure.mjs pick):\n\nNotice how you can read the CRON headline height straight off the grid: roughly 160px tall from y=150 to y=310, which gives the agent a concrete starting point instead of a rough guess.\n\nOnce the measurements are in, the agent builds taste/<slug>/index.html and copies canvas.js next to it.\n\nHere are the four parts inside taste/<slug>/index.html.\n\nLet’s look at the actual :root values and rules header from the canvas I built for flaviocopes.com.\n\nFirst come the role-named CSS variables in <head> (if you want a refresher on custom properties and scoping, check out the free CSS Handbook):\n\nRight below <body>, an HTML comment holds the short, numbered ruleset that summarizes what makes this design distinct:\n\nNotice the constraints the skill enforces on those rules:\n\nEvery visual piece on the canvas is a <template> tag with a data-name and data-w width. When you open index.html, canvas.js clones each template into a Shadow DOM root so CSS from one card never leaks into another or into the canvas chrome.\n\nThe skill requires five anchor pieces on every canvas, plus 1 to 9 individual UI controls or graphic marks depending on the medium:\n\nOn flaviocopes.com, the unmistakable signature element is the 3-column offer frame with a 2px #dcdcdc outline and a hard 4px 4px 0 offset shadow on #1e1e1e. Here is the 1:1 shot of that piece, rebuilt with invented copy (“Guides, booklets & notes”, “Systems Workshop”, “Small Web Studio”):\n\nNotice that nothing from the original site’s text, logos, or images is reused outside the Source card. That keeps the canvas clean as a design-system artifact rather than a clone.\n\nBefore the skill lets an agent declare victory, it runs measure.mjs check against taste/<slug>/index.html:\n\nThis is my favorite piece of engineering in the whole repository. Inside measure.mjs, the CHECK script loads the canvas in headless Chrome, waits for document.fonts.ready, and fails the build on any of these mistakes:\n\nHere is the real terminal output from running measure.mjs image and measure.mjs check on my flaviocopes canvas:\n\nAfter the checks pass, measure.mjs check opens every single piece via ?solo=<id> and shoots it alone at 2× pixel density so the agent (or you) can compare each card 1:1 against the source slices.\n\nA design system only works if it handles screens the reference site never had.\n\nThat is why extract-taste requires an Application · … piece: a brand-new element in the same medium, built strictly from the :root tokens and rules. For a website, that might be a settings dialog or an empty state. For an album cover, a concert ticket or tote bag.\n\nMy flaviocopes.com site does not have a deploy settings panel anywhere on it. So for the Application piece, I had the canvas build an interactive Deploy Hooks card using only the extracted #1e1e1e ground, #323232 rows, 2px #dcdcdc frame with 4px 4px 0 shadow, cornflower #6495ed active state borders, safety-orange #ff6900 counter and save button, and Geist Mono:\n\nIt even includes a tiny taste.setup('application', ...) hook so clicking ON or OFF updates the 02 ACTIVE badge live right on the canvas.\n\nOnce the canvas looks right, using it in any future coding session is a single line in your prompt:\n\nIf you want every UI task in a repo to follow it automatically, you can add one line to your AGENTS.md or CLAUDE.md:\n\nTo see if extract-taste picks up subtle differences instead of flattening similar sites together, I ran the same pipeline on bootcamp.dev (specifically https://bootcamp.dev/bootcamp-vs-workshop/, which uses my industrial spec-sheet layout).\n\nIf you described both flaviocopes.com and bootcamp.dev in plain English, you might call both of them “a dark",
+  "begyujtve": "2026-12-09T20:06:04.035122+00:00",
+  "prioritas": {
+    "pont": 49,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 40,
+      "hirertek": 50,
+      "egyediseg": 90,
+      "hitelesseg": 68,
+      "aktualitas": 78,
+      "kozossegi": 58
+    },
+    "elofeszures": 88,
+    "tanult": 78,
+    "indok": "Nyílt forráskódú fejlesztői eszköz bemutatása dizájnelemek MI-beolvasásához Forrás-tapasztalat: -8.",
+    "tema": "extract-taste ui design agent tool",
+    "cim_hu": "Új nyílt forráskódú eszközzel kinyerhető a weboldalak vizuális stílusa az MI számára",
+    "lead_hu": "Az extract-taste nevű ágensképesség segítségével a kódoló MI-modellek pontosabb vizuális stílust tudnak átvenni a meglévő weboldalakról.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-09T20:07:01+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-09T20:07:17+00:00"
+}
