@@ -1,0 +1,49 @@
+{
+  "id": "8c00fef4d119",
+  "slug": "mongodb-backend-for-mlflow-store-prompts-experiments-runs-traces-and",
+  "forras_id": "dailydev",
+  "forras_nev": "MongoDB (daily.dev)",
+  "url": "https://www.mongodb.com/company/blog/product-release-announcements/backend-for-mlflow-store-prompts-experiments-runs-traces-and-more",
+  "publikalva": "2026-12-08T00:00:00+00:00",
+  "cim": "MongoDB Backend for MLflow: Store Prompts, Experiments, Runs, Traces, and More in MongoDB",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 39 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/99aba58c1fb3dbf1474016968e020bda?_a=AQAEuop"
+  },
+  "cim_eredeti": "MongoDB Backend for MLflow: Store Prompts, Experiments, Runs, Traces, and More in MongoDB",
+  "szoveg_eredeti": "As.css-1x185kz{font-family:Sohne,Noto Sans KR,Noto Sans SC,Noto Sans JP;font-weight:500;cursor:pointer;-webkit-text-decoration:none;text-decoration:none;display:inline;font-size:inherit;line-height:32px;color:#006cfa;}.css-1x185kz:hover{-webkit-text-decoration:none;text-decoration:none;}.css-1x185kz span{display:inline;}.css-hu0a3c{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;text-align:left;}.css-hu0a3c .textlink-default-text-class{color:#006cfa;border-bottom:2px solid transparent;font-size:inherit;}.css-hu0a3c .textlink-default-text-class:hover{border-bottom:2px solid #21313c;}.css-hu0a3c .textlink-arrow-class{color:#001e2b;line-height:32px;}.css-hu0a3c .textlink-link-icon-class{color:#001e2b;line-height:32px;}.css-zqal5z{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;font-size:16px;line-height:32px;color:#006cfa;}.css-zqal5z:hover{-webkit-text-decoration:none;text-decoration:none;} generative AI (gen AI) applications move into production, more teams are using MLflow to track experiments and prompt versions, and to trace the actions their agents take. Many of those same teams already run their applications on MongoDB.\n\nToday, we're introducing MongoDB as a storage option for MLflow. The MongoDB Backend for MLflow is an open-source, drop-in Python plugin that stores MLflow experiments, runs, traces, models, and prompts in MongoDB, so teams can keep their MLflow metadata on the same platform as their application data. Install the package, point MLflow at MongoDB, and keep using the same MLflow APIs, UI, and tooling.\n\nStoring MLflow data in MongoDB lets teams run MLflow on the database they already operate and keeps agent traces next to the application data those agents act on. Running MLflow on a separate SQL database means operating two database systems for one application, with two sets of backups, upgrades, access rules, and monitoring to manage. It also splits your context. When an agent behaves unexpectedly, the trace explaining the action resides in one system, while the application data the agent acted on resides in another.\n\nHere's what changes when MLflow stores its tracking data in MongoDB:\n\nOne less database to run: Skip provisioning, securing, backing up, and scaling a separate relational database just for MLflow. Your MLflow data runs on infrastructure your team already knows and supports.\n\nUse existing security settings and operations: Store MLflow tracking data on your existing MongoDB deployment and maintain the same encryption, backups, and access controls your team already manages.\n\nEach record stays in one place: A run's parameters, tags, latest metrics, and input datasets live together in a single document, and a registered model keeps its tags and aliases with it. Open a run or a model in MongoDB Compass and see its full configuration and results side by side.\n\nEvaluation data remains structured and easily queryable: When you record an expected response with fields like an answer, a language, and citations, this plugin stores that data as a structured document rather than a serialized JSON text, so you can expand those fields in MongoDB Compass or query them directly in MongoDB.\n\nWorks with any MongoDB deployment: MongoDB Atlas, MongoDB Enterprise Advanced, or MongoDB Community Edition running MongoDB 7.0 or later, in the cloud or on your own infrastructure.\n\nHere's a simplified run as the MongoDB Backend for MLflow stores it:\n\nThe MongoDB Backend for MLflow plugs into MLflow's storage layer: MongoDB stores metadata, and your object store stores artifacts. The plugin replaces MLflow's backend store for both tracking and the model registry. Experiments, run parameters, metrics, tags, registered model versions, prompt templates, and nested gen AI traces live in MongoDB collections, giving you a durable, queryable record of every change. Model weights, checkpoints, datasets, and other large files stay in your cloud object storage bucket.\n\nFigure 1. The MongoDB Backend for MLflow plugs into MLflow's storage layer. Tracking and model registry data are stored in MongoDB, while model files and other artifacts stay in your existing object storage.\n\nA major U.S. bank has built its prompt registry platform on MLflow with MongoDB as the storage layer. The plugin enabled the bank to standardize the prompt registry platform on MongoDB, rather than running a separate SQL database solely for MLflow. Teams across the bank use it to add, run, evaluate, debug, and manage prompts in one place. Having a single platform makes logging and monitoring centralized across the organization, giving the bank a single, consistent record of how prompts are used.\n\nEvery time a prompt runs, the metadata it generates is stored in MongoDB, and that data powers the dashboards and tooling teams rely on in MLflow. The backend stores both tracking and model registry data. The registry also links each prompt version to the runs, models, and traces in which it was used. Teams can trace any result back to the exact prompt version that produced it.\n\nA MongoDB deployment running MongoDB 7.0 or later.\n\nThe MongoDB Backend for MLflow ships as a Python package that installs both MLflow and the plugin in one step:\n\nNext, set your MongoDB connection string as an environment variable so credentials stay out of your shell history:\n\nThen start your MLflow tracking server, pointing --backend-store-uri and --registry-store-uri at MongoDB and --artifact-destination at your object store:\n\nRunning Enterprise Advanced or Community Edition? Use a standard mongodb:// connection string instead. You can also set the tracking URI directly in Python if you prefer not to run a server.\n\nFrom there, log runs, register models, and trace gen AI workflows just as you always have, now backed by MongoDB.\n\nNew to the integration? Follow the Get Started with the MLflow Integration guide in the MongoDB documentation for step-by-step setup. Explore the source code, examples, and migration notes for teams moving off an existing SQL backend in the mlflow-mongodb GitHub repository, and connect your MLflow workflows to MongoDB today.\n\nBuilding with other AI frameworks? Explore all MongoDB AI integrations.",
+  "begyujtve": "2026-12-09T11:06:36.633053+00:00",
+  "prioritas": {
+    "pont": 39,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 35,
+      "egyediseg": 85,
+      "hitelesseg": 68,
+      "aktualitas": 60,
+      "kozossegi": 48
+    },
+    "elofeszures": 82,
+    "tanult": 82,
+    "indok": "Fejlesztői eszköz bejelentése szétesett szöveges tartalommal és alacsony általános érdekességgel. Forrás-tapasztalat: -8.",
+    "tema": "mongodb mlflow integration",
+    "cim_hu": "MongoDB-integrációt kapott az MLflow kísérletkövető platform",
+    "lead_hu": "A fejlesztők már közvetlenül MongoDB adatbázisban is tárolhatják az MLflow promptjait, kísérleteit és nyomkövetési adatait.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-09T11:07:16+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-09T11:07:21+00:00"
+}
