@@ -1,0 +1,49 @@
+{
+  "id": "b5c44bff1a21",
+  "slug": "designing-deep-learning-models-that-require-less-memory-and-power",
+  "forras_id": "google-news-ai",
+  "forras_nev": "MIT News",
+  "url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209",
+  "publikalva": "2026-12-09T05:00:00+00:00",
+  "cim": "Designing deep-learning models that require less memory and power when deployed",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 64 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://news.mit.edu/sites/default/files/images/202612/MIT-TheseusNetwork-01-press.jpg"
+  },
+  "cim_eredeti": "Designing deep-learning models that require less memory and power when deployed",
+  "szoveg_eredeti": "Images for download on the MIT News office website are made available to non-commercial entities, press and the general public under a Creative Commons Attribution Non-Commercial No Derivatives license. You may not alter the images provided, other than to crop them to size. A credit line must be used when reproducing images; if one is not provided below, credit the images to \"MIT.\"\n\nWhen creating deep-learning models, engineers are often forced to use certain model designs because they are easier to train — even if the model, once deployed, is less efficient or less interpretable (meaning its reasoning is difficult for a human to discern).\n\nA new AI training method can eliminate this constraint. Developed by researchers at MIT and other organizations, it enables engineers to transfer one deep-learning model architecture over to another that’s better-suited or more efficient for deployment, while preserving the performance of the original model.\n\nFor instance, ingestible health monitors don’t typically have enough computational power or battery capacity to deploy deep-learning models locally for analyzing incoming patient data. This forces devices to transmit sensitive health information to a cloud server, raising privacy concerns and causing latency that slows the flow of data that may indicate early symptoms.\n\nThe new training method could allow engineers to match the analytical performance of a massive deep-learning model with a smaller, faster, more efficient model that can be directly deployed on the medical device.\n\nThe technique uses the original deep-learning architecture as a guide. For instance, it might replace the complex inner workings of a transformer model, like those that power Claude and Gemini, with a simpler neural network architecture. This method can also convert the guide architecture into a model that is optimized for a certain piece of hardware, like an industrial sensor or wearable device, or one that is more interpretable for a high-stakes application where it is important for users to understand how the model made its decisions.\n\nInterestingly, the researchers found this guide architecture doesn’t even need to be trained for the new model’s task to impart performance benefits.\n\nUsing this technique, engineers could reduce the amount of time, money, and electricity required for AI training while developing models that are more suitable for their intended tasks.\n\n“We wanted to reduce the tradeoffs that people must make between their desires for efficiency and transparency, and the ultimate goal of performance. There are AI network designs we abandoned in the past that have some features we want with regards to efficiency and transparency,” says Vighnesh Subramaniam, an electrical engineering and computer science (EECS) graduate student at MIT and lead author of a paper describing this technique. “Rather than trying to keep building new hardware, why not dust off these network designs from the past?”\n\nSubramaniam is joined on the paper by Colin Conwell, a former postdoc at Johns Hopkins University who is now a research scientist at the AI research lab After Thought; Boris Katz, a principal research scientist in the Computer Science and Artificial Intelligence Laboratory (CSAIL) at MIT; Andrei Barbu, a former CSAIL research scientist who is now a principal research scientist at Amazon; and senior author Brian Cheung, an assistant professor at the University of California at San Francisco. The research will be presented at the Conference on Neural Information Processing Systems.\n\nNeural networks are AI models built from interconnected layers of nodes, or neurons, that process input data. A transformer is a neural network architecture that forms the backbone of popular deep-learning systems, from personal AI assistants to language translation tools.\n\nWhile transformers excel at performing complex tasks, this network architecture requires massive amounts of memory and power to train and deploy.\n\nPrior AI architectures used less-complex computations, making them more efficient to deploy. But they were more difficult to train than transformers and couldn’t match their performance, Subramaniam explains.\n\nBut recent research (led, in part, by MIT Associate Professor Phillip Isola and his collaborators) shows that radically different AI architectures seem to learn similar internal representations, which is how they convert and process input data.\n\nInspired by this idea, the researchers sought to develop a method that would incrementally transfer a guide network’s internal components to a smaller target network that could be deployed more efficiently.\n\nThe researchers named their method Network of Theseus (NoT) after the “Ship of Theseus,” a philosophical thought experiment that asks: If the rotting planks in the Greek hero Theseus’ old ship are incrementally replaced one at a time, is it still the same ship?\n\n“Neural networks are very similar to boats in the sense that you have components, or parts, and you can replace them one at a time. But to do that replacement, we had to figure out the best way to make sure the target network doesn’t deviate from the transformer’s internal computations,” Subramaniam says.\n\nUsing NoT, an engineer starts with a guide network, which may be a powerful transformer architecture that is easy to train. Then they transfer the guide’s inner workings to a target network by replacing its layers one at a time.\n\nTo ensure the transfer maintains performance, the researchers use metrics that determine the similarity between representations in each pair of layers. They train the target to learn these representations by maximizing the similarity metric.\n\nIn the end, NoT yields a new AI network that has inherited the guide network’s internal workings for processing data. The engineer can then fine tune the target network with data for their use case.\n\n“With Theseus, the target network is much more flexible than it was before. We can improve things dramatically, both in terms of fine tuning downstream on your data, and also with your ability to deploy efficiently on those data,” Subramaniam says.\n\nInterestingly, the researchers found the guide network doesn’t need to be trained for the task the target network is intended to perform. Engineers can randomly generate a guide network, convert it to a new architecture, and see nearly the same performance.\n\n“We are still trying to get to the bottom of why this is true. But what is exciting about that finding is that you don’t need to know anything about the task your target model is going to do to reap the benefits,” Subramaniam says.\n\nThis eliminates the need for engineers to spend a great deal of time and money training a transformer so they can apply the NoT method to a target architecture.\n\nWhen tested, NoT boosted performance of target networks by about 22 percent compared to randomly replacing the layers. With NoT, smaller networks matched the performance of transformers and complex image processing architectures called convolutional neural networks.\n\n“Computational efficiency is one benefit of our method, but we are also demonstrating that we can fundamentally change the types of computations a neural network performs. This is particularly exciting because it allows us to revisit architectures that the research community may have abandoned because they were difficult to train, rather than because they were inherently incapable,” Subramaniam says.\n\nIn the future, the researchers plan to expand NoT training to more architectures and enhance the replacement process to improve the performance of the target model. They also want to run experiments with NoT on real edge devices.\n\nThis research was funded, in part, by the U.S. Defense Advanced Research Projects Agency (DARPA), the National Science Foundation (NSF), the MIT-IBM Computing Research Lab, the U.S. Air Force Artificial Intelligence Accelerators, and the U.S. Air Force Office of Scientific Research.",
+  "begyujtve": "2026-12-09T15:23:18.450393+00:00",
+  "prioritas": {
+    "pont": 64,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 65,
+      "hirertek": 70,
+      "egyediseg": 85,
+      "hitelesseg": 75,
+      "aktualitas": 82,
+      "kozossegi": 59
+    },
+    "elofeszures": 80,
+    "tanult": 73,
+    "indok": "Értékes akatémiai alapkutatás az MI-modell hatékonyságának növelésére az MIT-től. Forrás-tapasztalat: -7.",
+    "tema": "mit deep learning efficiency",
+    "cim_hu": "Kevesebb memóriát és energiát igénylő mélytanulási megoldást fejlesztett az MIT",
+    "lead_hu": "Az MIT kutatói új módszert dolgoztak ki olyan mélytanulási modellek tervezésére, amelyek hatékonyabban futtathatók korlátozott erőforrású eszközökön.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-09T15:23:41+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-09T15:23:55+00:00"
+}

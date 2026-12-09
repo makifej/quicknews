@@ -1,0 +1,49 @@
+{
+  "id": "e5e5134547e2",
+  "slug": "how-epilot-powers-real-time-analytics-a-customer-data-lake-and-ai",
+  "forras_id": "dailydev",
+  "forras_nev": "ClickHouse (daily.dev)",
+  "url": "https://clickhouse.com/blog/epilot-clickhouse-data-platform",
+  "publikalva": "2026-12-08T18:50:02.950000+00:00",
+  "cim": "How epilot powers real-time analytics, a customer data lake, and AI agents with the ClickHouse platform",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 36 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/80ff699a6a22a360a6ebecf18f24edb7?_a=AQAEuop"
+  },
+  "cim_eredeti": "How epilot powers real-time analytics, a customer data lake, and AI agents with the ClickHouse platform",
+  "szoveg_eredeti": "Imagine a family in Munich orders a heat pump and solar panels. They configure the offer online, sign a contract with their utility, and wait for the grid operator to approve the connection. An installer then fits the system, followed by years of service, billing, and support.\n\n“For this one order, it takes five different parties working together,” says distinguished engineer Suresh Sivasankaran. “This is where epilot comes in.”\n\nepilot is an all-in-one cloud platform for the energy transition. Energy suppliers, grid operators, and solution providers use it to manage customers, contracts, products, meters, and grid assets. Today, more than 200 enterprises rely on the platform, including some of Germany’s largest municipal utilities.\n\nAs Suresh explains, every step of every order creates data, and “with every piece of data, people expect answers.” epilot’s customers want to know things like how many installs are waiting on grid approval. Internally, customer success, sales, and product teams want to know how customers are performing and which features they’re adopting.\n\nBefore ClickHouse, neither group could get answers easily. “The data was spread across different sources, and we had no easy way to bring it all together,” Suresh says.\n\nAt ClickHouse Open House Munich in October 2026, Suresh shared how epilot solved the problem by betting on the ClickHouse platform, and how that bet has since grown into the foundation for real-time analytics, a new revenue stream, and an AI layer.\n\nWhen epilot began looking for a new data foundation, they had three primary needs. The first was real-time analytics for customers. “They don’t want to wait hours to find out the status of some order for their end customers,” Suresh says.\n\nThe second was faster time to scale, with as little operational overhead as possible. As Suresh notes, epilot is fully serverless on AWS, with no infrastructure or platform team; one of the team’s engineering principles is “rent over build.” The third was giving internal teams the answers they needed to be more data-driven.\n\nIn epilot’s previous setup, analytical data was spread across Redshift Serverless, InfluxDB for time-series data, Aurora Postgres, and Athena on S3. Shipping a new metric meant stitching together data from multiple sources, none of them built for live, self-service queries.\n\nepilot built a first prototype on ClickHouse Cloud. On a minimal configuration, a benchmark query that took 36 seconds in Redshift Serverless finished in 4.7 seconds, and the team estimated warehouse costs at about a fifth of Redshift’s.\n\n“ClickHouse Cloud was both faster and cheaper while meeting our governance and security standards. That’s a rare combination, and it made our decision easy.” — Suresh Sivasankaran, Distinguished Engineer, epilot\n\nBut speed and cost were only part of the evaluation. ClickHouse also had to offer a developer experience that let product teams and engineers keep building on the platform. And it had to meet strict governance needs. As Suresh says, “We operate in really critical infrastructure in the energy system, and our customers really care about governance and security.”\n\nGetting data into ClickHouse follows the same serverless pattern as the rest of epilot’s architecture. Every microservice stores its data in DynamoDB, and every change streams into EventBridge. From there, SQS queues buffer the events, Lambda functions transform them, and the results land in ClickHouse Cloud over HTTP. As Suresh puts it, “This is a simple pipeline that’s very easy for us to get started with and adapt.”\n\nepilot’s ingestion pipeline, from DynamoDB change streams to ClickHouse Cloud.\n\nEach domain (e.g. entities, workflows, journeys, portals, telemetry) has its own pipeline. Today, epilot has 30 or 40 of them running into ClickHouse Cloud. A single pipeline peaks at around 25,000 events per minute; inserts stay steady without batch windows or nightly loads. A dead-letter queue catches any failed batches and replays them, so no events are lost.\n\nThe other half of the data foundation is governance. “Our customers really need to know that nobody else sees their data,” Suresh says. To guarantee that, epilot uses ClickHouse’s row policies, roles, and grants. Every tenant gets their own user, a row policy that filters every query to that tenant’s org_id, and a set of simplified views with plain column names. Internal workloads run on separate compute, so they don’t compete with customer queries.\n\nAll of this shows up as in-product dashboards that render live data as customers click around. Columnar storage and materialized views that track each entity’s latest state keep queries under 100 milliseconds at P95, with the same latency across all 200-plus tenants. “Running live queries is almost instant,” Suresh says. “Customers are really happy about it.”\n\nWith the foundation set, epilot’s larger customers came back with a new request. “They were very open, telling us, ‘We don’t want to use epilot dashboards, because our data analysts don’t live here,’” Suresh says. “They live in Power BI and Qlik.”\n\nThese customers wanted to analyze epilot data alongside ERP data from systems like SAP, in their own warehouses and reporting tools. Previously, that meant exporting CSVs and building their own pipelines to keep the data fresh. But with the new per-tenant setup on ClickHouse, epilot could give them a governed, direct connection to their own data.\n\nCustomers now connect Power BI through ClickHouse’s native integration and Qlik through its ODBC driver, and the credentials slot into their existing IT access controls. Today, data loads that used to take more than 30 minutes take under three minutes.\n\nepilot packaged this as Data Lake as a Service, a paid add-on for enterprise customers.\n\n“This was one of the key things for us to expand as a business. And this product, built on the ClickHouse platform, started generating revenue for us.” — Suresh Sivasankaran, Distinguished Engineer, epilot\n\nInternally, product managers wanted to see how new features were being adopted and to benchmark customer satisfaction. Sales wanted visibility into the pipeline, lost deals, and upsell opportunities. Customer success needed early warning on churn. “Let’s say there are 200 users in a tenant and only 30% are active,” Suresh says. “That’s a red signal for us, and we need to know before the customer gets to the point of escalation.”\n\nTo make those teams self-sufficient (and stop routing every question through engineers), epilot built Vigilos, an internal data agent that lets employees ask questions the way they’d ask a colleague. It runs in Slack and on the web, sits on a custom semantic layer built with business context about epilot, and draws on product telemetry plus Zendesk, HubSpot, and Jira data that Airbyte syncs into a separate ClickHouse database. “That made it much easier to get meaningful insights about how different teams are performing,” Suresh says. “Now we don’t have a data team or data analysts setting up central reports. It’s all powered by Vigilos.”\n\nOnce Vigilos proved itself internally, epilot brought conversational BI to customers through an agentic intelligence layer called Luna. Customers ask business questions in plain language, and Luna writes and runs the query on ClickHouse, returning a chart along with the reasoning behind it. Because Luna queries the same governed tenant data, with the same row policies, every answer draws only on that customer’s own data.\n\n“Both agents are exposed to ClickHouse, the same setup that powers epilot’s dashboards and Data Lake. The foundation we built in the first phase gave us an open platform to build AI agents on our own terms, with full ownership of our agents and data and no proprietary lock-in.” — Suresh Sivasankaran, Distinguished Engineer, epilot\n\nOnce the agents were in production, a new need emerged. “In my experience, building agents is the easy part,” Suresh says. “Making them better is the hardest",
+  "begyujtve": "2026-12-09T15:22:52.368590+00:00",
+  "prioritas": {
+    "pont": 36,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 20,
+      "hirertek": 15,
+      "egyediseg": 85,
+      "hitelesseg": 62,
+      "aktualitas": 66,
+      "kozossegi": 33
+    },
+    "elofeszures": 78,
+    "tanult": 59,
+    "indok": "Vállalati esettanulmány és promóció, nagyon alacsony általános hírértékkel.",
+    "tema": "clickhouse epilot ai case-study",
+    "cim_hu": "MI-ágensekkel teszi hatékonyabbá az energetikai folyamatokat az epilot",
+    "lead_hu": "Az epilot a ClickHouse platformját használja a valós idejű elemzések és az MI-ágensek meghajtására a zöldenergiára való átállás folyamatában.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-09T15:23:41+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-09T15:23:55+00:00"
+}
