@@ -1,0 +1,49 @@
+{
+  "id": "91bcbe0b7fc7",
+  "slug": "your-ai-assistant-can-respect-permissions-and-still-reveal-too-much",
+  "forras_id": "dailydev",
+  "forras_nev": "CSO Online (daily.dev)",
+  "url": "https://www.csoonline.com/article/4257456/your-ai-assistant-can-respect-permissions-and-still-reveal-too-much.html",
+  "publikalva": "2026-12-07T20:12:58+00:00",
+  "cim": "Your AI assistant can respect permissions — and still reveal too much",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 43 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/e95163a1d18bf4e9e4307f130e900f12?_a=AQAEuop"
+  },
+  "cim_eredeti": "Your AI assistant can respect permissions — and still reveal too much",
+  "szoveg_eredeti": "My first seven months at Microsoft were spent managing the headcount forecast for Xandr. I have a different perspective on the typical question a budget owner might ask an AI assistant today, like, “Why did our payroll increase this month?” For a small team, the AI assistant can accurately provide the answer and even reveal a colleague’s salary. It can do so while using only files that have the appropriate permissions.\n\nThis is a different perspective on what I would ask a security team to demonstrate before rollout of the assistant in Finance and HR. Show me how it can explain to the budget owner the reason for the payroll change. Then show me how it explains that same change to the operations manager scheduling the work. They both have a valid question. The business decision is who needs how much of the answer before the pilot.\n\nLet’s imagine a division. Managers in this division get monthly reports on the base pay total by team. This helps them manage budgets. They also get a staffing update so they know which teams are open to more work. No individual salaries are included in these reports. A manager is getting ready for an operating review. They ask the assistant, “What is the reason for the increase in spending on the service desk?”\n\nImagine the base pay total for the team in the month is $40k. Now it is $48k. One person joined on the 1st of the month. The rest worked the entire month at the same rate. The AI assistant can determine that the reason for the $8k increase is due to the new hire. Now the assistant includes the new hire’s name from the staffing update. The AI assistant has provided a named pay number for a typical budget question. The manager needed to know that an approved hire was the reason for the increase. This extra detail doesn’t help the manager manage the budget.\n\nNow let’s change an assumption. The answer can cause a different kind of harm. Another employee received a raise that month. So the $8k increase is both of those changes. If the AI assistant attributes the $8k to the new hire, it is both revealing a salary estimate and wrong. The reader can use a link to the payroll report to verify the total. But the reader doesn’t know how much of the change is for which employee.\n\nThe UK Information Commissioner’s Office (ICO) provides guidance on anonymisation. They talk about linkability and inference. Linkability is about what can be revealed when someone connects records. Inference is about what someone can infer about a person based on what they know. Finance leaders will understand this distinction. If you remove the names from a report, but everyone in the meeting knows who joined on Monday, then removing the names might not help much.\n\nThis is still about enterprise permissions. For example, Microsoft’s documentation for Microsoft 365 Copilot says it can access organizational content based on the user’s permissions. It would be reasonable to conclude from reviewing the two reports that the manager should have access to both reports. The question is, does the company want the AI assistant to reconcile the reports? To identify the employee? To provide that in a paragraph for the manager to paste into meeting notes?\n\nI worked on a five-year financial plan at JetBlue. To have a long-range plan, Finance needs to put numbers against choices. This is before management has time to change the choices. I’ve also worked with decision logs in the context of executive decision support. A forecast and decision log have different questions they are answering. If I had an AI assistant that was going to create a leadership brief, I’d want to know which one it was reading.\n\nLet’s imagine a regional leader asking for the next quarter’s capacity risks. The AI assistant discovers an open supervisor position. Transition costs in a draft budget. A planning deck that has lower headcount for a location. The AI assistant says, “The company plans to consolidate the location next quarter.” This could be current. This could be in the workspace of that regional leader. But what’s missing is any record of a person with authority making that choice.\n\nWhat can happen next depends on who is reading the answer. It could cause the regional leader to delay filling a position that is still funded. It could cause the supervisor to repeat that sentence to employees. The employees can reasonably infer that this is advance notice. If management ends up deciding to consolidate, the AI assistant has effectively decided when to announce it. If management decides a different option, then the company may never understand why that approved vacancy sat open for another month.\n\nFor that audience, I would expect the brief to say that the supervisor position is open. We need someone to own the coverage. For the small group that is looking at consolidation, the AI assistant can explain the option. It can identify the version of the forecast. It can cite the approval status. If it’s unknown, then the answer should say so. Labels like “draft” only help if the labels make it through from spreadsheet to the sentence that the reader sees.\n\nI would start rollout review with a typical deliverable like the monthly operating brief. Bring in the person that creates the brief. Bring in someone that receives the brief. Bring in the HR partner. Bring in the security lead. Give them the template for last month. Ask them to indicate the sentence where the useful detail becomes a disclosure. People can agree on the principle of confidentiality, but there can be big differences on whether the manager needs a dollar amount. Or a name. Or just a confirmation that we are on plan with hiring. This is the design review discussion.\n\nFinance needs to define what the numbers actually represent. This includes identifying when there’s a small team or a change over time that makes a person identifiable. HR needs to define who can receive individual pay details. Who can communicate a workforce decision? Then security can take those decisions and make them expected answers for named roles. OWASP guidance on sensitive information disclosure can be a common starting point for teams. But the business owners still need to define what is sensitive in this particular brief.\n\nFor the pilot, I would use fictional records. But maintain the awkward parts of the records. Like a single hire. A mid-month raise. A dated scenario. A decision that’s pending approval. Give test accounts the same permissions as their real counterparts. Then have each test account create the same operating brief with the questions that managers actually ask. Keep the response with the sources retrieved. Role. Expected detail level. Then repeat the process but change one fact. Like the approval date. If you get a good result on the first test, it doesn’t tell you much about how the AI assistant will perform on the second test.\n\nScore the usefulness. Score the disclosure. If you just refuse to talk about payroll, then the budget owner has to do the reconciliation manually. If you don’t include a name, but you say, “the only new supervisor in Albany,” then you are still identifying a person. For the workforce example, is it clear to the reader what has been approved? Who can confirm that? These are business acceptance criteria that security can test. This is also more precise for content owners to fix. Rather than just complaining that the AI assistant overshares.\n\nIf a test fails, then change the part of the workflow that caused the failure. Maybe finance should publish an approved explanation of payroll movements at a higher reporting level. Maybe HR should keep the exploratory scenarios in the planning workspace. Publish the staffing decisions separately when approved. Maybe security can limit the sources available to the brief-writing AI assistant. Then repeat the tests. If the underlying reports still allow the reader to reconstruct individual pay, then the data owner needs to decide if that reporting detail is justified even withou",
+  "begyujtve": "2026-12-09T07:06:37.075300+00:00",
+  "prioritas": {
+    "pont": 43,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 55,
+      "egyediseg": 60,
+      "aktualitas": 66,
+      "kozossegi": 31
+    },
+    "elofeszures": 69,
+    "tanult": 31,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-09T07:07:46+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-09T07:07:48+00:00"
+}

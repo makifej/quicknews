@@ -1,0 +1,49 @@
+{
+  "id": "759a3471ea4a",
+  "slug": "object-capabilities-for-ai-agents-preventing-credential-leaks-in",
+  "forras_id": "dailydev",
+  "forras_nev": "InfoQ (daily.dev)",
+  "url": "https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes",
+  "publikalva": "2026-12-07T11:00:00+00:00",
+  "cim": "Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 45 pont, tendencia 29%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/231d2e60bc056e5fd9db1bd480e6ab01?_a=AQAEuop"
+  },
+  "cim_eredeti": "Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes",
+  "szoveg_eredeti": "InfoQ Homepage Podcasts Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes\n\nIn this podcast episode, Ariadne Conill and Kavitha Daula from Edera detail how object capability-based bounded authority (OCAP) simplifies isolation by attaching authority directly to transferable capability objects rather than granting broad ambient permissions. For AI agentic workloads, this mechanism prevents credential leaking (such as OAuth 2 tokens) caused by prompt injection by routing API requests through a local broker that holds the necessary authority on the agent's behalf.\n\nEqual Experts helps organizations harness AI, modernize technology, and build better software through expert engineering, collaboration, and innovative delivery practices. Learn more.\n\nOlimpiu Pop: Hello, everybody. I'm Olimpiu Pop, an InfoQ editor, and today I have with me Ariadne Conill and Kavitha Daula to talk about probably the latest thing coming from Edera, and that's, authority. Hopefully, I didn't miss one. No, I missed one of the words, but, can you please introduce yourself and then, talk about the impact that your work, has brought,\n\nKavitha Daula: I can start. I'm, Kavitha Daula. I'm the VP of engineering at Edera, and, the work was mainly done by Ariadne, so she will be the one leading this whole, podcast to answer most of your questions. It is object capabilities, bounded authorities, so the capabilities is the word you missed. That's it, I'll give to Ariadne.\n\nAriadne Conill: Hi, I'm Ariadne, I'm a co-founder and distinguished engineer at Edera, and all of this object capability stuff has been kind of this two-year project that we've been doing in the background, because if you have perfect isolation, that's not particularly useful for doing arbitrary forms of computation, so, essentially our goal was to allow people to leverage isolation as a primitive more effectively.\n\nOlimpiu Pop: Okay. Great. Thank you. What's your target audience? What's the persona that you had in mind when, putting this together?\n\nAriadne Conill: Platform engineers and security engineers mostly.\n\nOlimpiu Pop: Okay. You're thinking about enterprise mainly, right?\n\nAriadne Conill: So the idea is to use object capabilities to represent authority, which is how we landed on object capability-based bounded authority, or OCAP bounded authority, as we like to call it. The way that we arrived at that, and the purpose behind that, was to give a very simple primitive that the typical software engineer could learn how to leverage in, like, five to ten minutes of just messing around with it. The reason is that, normally, when you talk about capability systems, it comes with hundreds of pages of literature you have to read before any of it makes sense.\n\nI think Fuchsia, for example, tried to implement a capability system in a practical way similar to what we did, but, of course, Fuchsia's future is unclear at this point.\n\nKavitha Daula: Ariadne, can you get folks up to date on what object capabilities are so that we could get everybody up to speed? That's one thing that's been a challenge for me.\n\nAriadne Conill: Yes, I can do that. So essentially, if you think about object capability in classical terms, a car key is a form of object capability, because if you possess a car key, you can start the car paired to that key. And you can also transfer that car key to somebody else, like, if you want to let them borrow your car. Not that I would recommend anybody do that in these ages, but, the point is that the authority is bound to the object that you can pass around. And so, what that allows you to do, especially with, like, agentic, is that the operator can go and get all of the authority pieces that an agent would need, and delegate them to the agent in a transparent way, without, risking the agent having more access to than it's intended.\n\nBecause, essentially, what you can do is something called, authority attenuation, where you take the larger ambient authority that you possess, and then you can narrow that down and hand that to an agent as an object capability to make use of.\n\nOlimpiu Pop: Okay, thank you for clarifying that. So, shortly, you'll want to have the ability to provide the access to the agent without risking the agent having the ability to get more access than actually intended, right?\n\nAriadne Conill: Okay. Because a lot of the security incidents involving agents have to do with agents possessing more authority than they actually need to do their work, because operators just give the agents full ambient authority in many cases, which leads to agents leaking, like, OAuth 2 tokens, for example, through prompt injection and things like that. So, what object capability work allows us to do is, instead of giving agents OAuth 2 tokens and other valuable targets, they can make the necessary API calls, et cetera, using an object capability instead.\n\nAnd the object capability holds the authority on the agent's behalf. And so, the capability contains the OAuth 2 token, for example, but the agent can't reach into the capability and pull that OAuth 2 out. The only way the OAuth 2 token can be used is by invoking the capability as intended.\n\nKavitha Daula: Is there a possibility of operator-related issues that could cause security challenges with this model? Like the ID10T issues,\n\nAriadne Conill: Yes. I mean, misconfiguration is always a risk, with any sort of, security tooling. However, the nice thing about object capabilities is that the exposure from, some sort of misconfiguration incident is typically narrower than if you accidentally give an agent to ambient authority. The reason why is because in the process of configuring these capabilities, you're already narrowing that authority down to scope it to each individual capability that you want to grant. You could do a capability that just grants everything, and obviously, that is going to be no different than just granting ambient authority to an agent.\n\nBut, that is not normally the intended, use case for using capabilities.\n\nOlimpiu Pop: So, to just see whether I understand it correctly. So, you actually have the token, as you gave an example, the OAuth token, which is wrapped into the capability, and depending on the context, it can invoke the given capability and have asked for access. Did I understand that correctly?\n\nAriadne Conill: By possessing access to the capability, it has the access to whatever that token represents. However, the capability, limits, the types of API calls that are allowed through. For example, say we have, like, an agent that wants to, open and post to GitHub issues. GitHub, you know, applications have a wide range of, authority that can be associated with a token. What we can do with capabilities is say, you can use this, this, and this API. But not these other APIs. And if you use the authorized APIs, then it'll inject the token.\n\nIf you don't use the authorized APIs, then it won't, and you'll get an error. Does that\n\nOlimpiu Pop: Make sense? Yes, thank you. What I wanted to ask is in terms of the dynamic policy and usually when an agent starts doing something and it has like a lot of back and forth and a dynamic list, would an object capability, hinder that, that part you need to reconfigure or, is it the possibility to give it more access to configuration or how would those kinds of things work?\n\nAriadne Conill: So to understand your question, you're asking,\n\nOlimpiu Pop: I'm asking whether you can narrow or, or extend the capability dynamically or you have multiple capabilities, around the given token?\n\nAriadne Conill: Yes, you can create as many capabilities around a given token. As you want. So for example, the way I would recommend doing the previous thing that we were talking about, like an agent wanting to use GitHub, what you do is you create different capabilities for each, API that you want the agent to be able to use. And so what that allows you to do is you have, this pool of capabi",
+  "begyujtve": "2026-12-09T07:06:37.075454+00:00",
+  "prioritas": {
+    "pont": 45,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 55,
+      "egyediseg": 60,
+      "aktualitas": 56,
+      "kozossegi": 54
+    },
+    "elofeszures": 65,
+    "tanult": 54,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 29%-ot fogadtál el.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-09T07:07:46+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-09T07:07:48+00:00"
+}

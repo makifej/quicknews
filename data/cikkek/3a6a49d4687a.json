@@ -1,0 +1,49 @@
+{
+  "id": "3a6a49d4687a",
+  "slug": "making-diffusion-go-faster",
+  "forras_id": "krea",
+  "forras_nev": "Krea",
+  "url": "https://www.krea.ai/blog/making-diffusion-go-faster",
+  "publikalva": "2026-12-09T06:15:00+00:00",
+  "cim": "Making Diffusion Go Faster",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 54 pont, tendencia 29%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://s.krea.ai/diffusion-go-faster/hero.webp"
+  },
+  "cim_eredeti": "Making Diffusion Go Faster",
+  "szoveg_eredeti": "Image diffusion models are bound by the GEMMs in their linear layers. We describe the inference stack behind Krea 3: (1) rowwise NVFP4 GEMMs with per-token dynamic scales; (2) fused CuTe DSL kernels that quantize where each row is produced; (3) allgather sequence parallelism; and (4) CFG skipping and timestep caching. Together they bring denoising for a 2K edit with one reference to 5–6 seconds on B300s, without distillation.\n\nImage diffusion models are primarily compute bound. More precisely, they are bound by the GEMMs in their linear layers. While attention becomes the major bottleneck past 128K tokens of context, when a request carries several high-resolution references, the vast majority of our production traffic is single-reference, high-resolution output requests. This lands in a GEMM-bound regime.\n\nBased on these observations, we built our optimizations around NVFP4 GEMMs, kernel fusion, timestep caching, and sequence parallelism. By stacking these improvements, we consistently achieve 5–6 s of denoising latency on B300s for 2K resolution output with a single reference, without introducing any form of distillation, all while having minimal degradation in perceptual quality.\n\nThis is the inference stack we promised in the Krea 3 Technical Report [2].\n\nOne FP32 scale per tensor, one E4M3 scale per 16 values, 4-bit E2M1 codes. Hover a block to quantize it.\n\nx ≈ e2m1 × s_block (E4M3) × s_global (FP32) mean abs error in this block: 0.050\n\nFigure 1: NVFP4 stores 4-bit E2M1 codes with one E4M3 scale per 16 values and one FP32 scale per tensor.\n\nAmong NVIDIA’s Blackwell GPUs, the B300 is highly optimized for 4-bit GEMMs with dedicated FP4 tensor cores. It offers 1.5x the FP4 FLOPs of the B200, and 3x its own FP8 FLOPs. Since GEMM is the most common operation in a diffusion transformer and the biggest bottleneck, using FP4 GEMMs is crucial to achieving good performance on B300s.\n\nThe most popular FP4 training and inference format on NVIDIA Blackwell is NVFP4. It uses one global FP32 scale per tensor and an E4M3 microscale per 16-element block [3]. The global scale has to put the tensor in the right range. For weights, this is easy, since they are known ahead of time. Activation scales, however, have to be computed at runtime, which introduces a tradeoff between quality and speed. Computing a global scale requires a reduction over the entire tensor, which blocks the FP4 GEMM that follows. One can avoid this by precomputing a static scale on a calibration set, but a static scale makes the model less robust to outliers.\n\nSix tokens, one outlier (the third row). The square marks where each row's scale comes from.\n\nFigure 2: Four ways to choose the activation scale. Drag the outlier to see which schemes saturate or lose precision.\n\nWe initially experimented with static scales. Using an internal validation set, we recorded each layer’s amax as its calibrated scale, then recorded the same on a different set of 112 editing tasks. Three in four calibrated scales were exceeded by requests the calibration set had not seen, and the amax of individual tokens exceeded the calibrated value by up to 2–3x.\n\nAnother complication is that activation ranges shift across timesteps, resolutions, and reference counts. Calibrating static scales across all these settings is cumbersome, so we converged on an FP4 scheme with dynamic scales.\n\nInstead of the standard NVFP4 scheme, which computes amax across the full tensor, we adopt a rowwise scheme that assigns a dynamic FP32 scale to each token. This approach has two advantages. A rowwise scale is more granular, which considerably reduces quantization error. And each row’s amax can be computed within a single CTA, instead of being blocked on a grid-level reduction over the whole tensor. Rowwise outer scales for NVFP4 have also been used for RL at Cursor [4]. Here, we apply them to diffusion inference and fold the scale computation into the kernels that produce each GEMM’s input.\n\nRowwise NVFP4 GEMMs can bring significant speedups with minimal quality loss, but these losses compound over timesteps and can lead to non-negligible degradation in fine details and small text. Hence, it’s crucial to choose which parts of the network adopt NVFP4rw (rowwise NVFP4).\n\nIn a standard MMDiT architecture, the most attractive targets for NVFP4 are the GEMMs in the transformer blocks, since they run at every timestep of the sampling loop. We keep the input, output, and timestep embedding layers in BF16, as they are sensitive to quantization and contribute little to the overall FLOPs. For similar reasons, we also leave the text encoder’s linear layers alone, since they run only once per rollout.\n\nIn our evaluation, MXFP8 on the linear layers in the DiT transformer blocks was perceptually lossless, so we adopt it as the default for these layers. We then apply NVFP4rw to the MLP up, gate, and down projections and the attention output projection, since these were the least susceptible to quality degradation. The MLP layers are the ideal target for NVFP4rw: MLP GEMMs are typically the most computationally expensive part of the transformer, so they benefit the most from quantization and amortize its overhead best.\n\nNVFP4 GEMMs cut significant latency, but the memory-bound components also add significant inference overhead. Each Krea 3 block contains five types of memory-bound operations: AdaLN, RMSNorm, RoPE, and two gating operations. In eager mode, 80% of the time is spent on these operations.\n\nThe most basic optimization is to fuse these operations to minimize HBM traffic and memory round trips. Starting from a basic torch.compile baseline, our custom CuTe DSL kernels speed up the memory-bound operations by 5x across request shapes.\n\nSpeed-up of the memory-bound ops over PyTorch ops. Higher is better.\n\nFigure 3: Speed-up of the memory-bound operations over PyTorch eager, per request shape.\n\nBefore diving into the details, let us recall the architecture we are working with. Krea 3 [2] uses a standard single-stream MMDiT architecture that closely follows Krea 2 [1].\n\nAt a glance, there are obvious candidates for fusion. To note a few:\n\nWith these operations fused to cut memory traffic, we use FlashAttention-4 [6] for attention and cuBLAS’s MXFP8 GEMM [7] for the MXFP8 linear layers. The interesting part is how the AdaLN + RMSNorm, attention gating, and GLU gating kernels work with our NVFP4rw scheme.\n\nAs mentioned in the previous section, computing a global FP32 scale for a whole tensor blocks every CTA from starting the FP4 work that follows. With NVFP4rw, quantization is per token, so a single CTA can compute every scale its row needs. In our design, each NVFP4 GEMM is preceded by a per-token operation such as AdaLN + RMSNorm or attention gating, so we fold the FP32 and E4M3 scale computation into those kernels.\n\nEach kernel computes its output in FP32 registers, reduces the row’s amax, and writes packed E2M1 codes, one E4M3 scale per 16 elements, and one FP32 scale per token. The BF16 activation never reaches HBM, and nothing waits on a reduction outside the CTA. We apply the same idea to the MXFP8 GEMMs: the prenorm in front of the attention projections writes MXFP8 values and scales directly.\n\nThe NVFP4rw GEMM builds on NVIDIA’s SM103 block-scaled FP4 GEMM [5], a persistent, warp-specialized kernel in which 2-CTA tcgen05 MMAs accumulate in tensor memory and the block scales are copied into tensor memory alongside them. NVFP4rw scales fit this design without touching the mainloop. Both FP32 scales are constant along K, and in the epilogue each thread owns one output row, since tcgen05.ld maps tensor memory lane t to thread t. Applying the token scale costs one load and one multiply per row. The same epilogue fuses the second gating operation, the residual update x + gate · out after wo and down.\n\nTime per transformer block on one B300. Lower is better.\n\nFigure 4: Time per transformer block on one B300, split into tensor-core work and memory-bou",
+  "begyujtve": "2026-12-09T07:04:18.063570+00:00",
+  "prioritas": {
+    "pont": 54,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 90,
+      "egyediseg": 60,
+      "aktualitas": 100,
+      "kozossegi": 33
+    },
+    "elofeszures": 86,
+    "tanult": 33,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -2. A forrás P3-as híreiből eddig kb. 29%-ot fogadtál el.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-09T07:07:46+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-09T07:07:48+00:00"
+}
