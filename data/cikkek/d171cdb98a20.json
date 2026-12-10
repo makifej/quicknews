@@ -1,0 +1,49 @@
+{
+  "id": "d171cdb98a20",
+  "slug": "how-snowflake-cut-variance-commentary-to-minutes-with-ai",
+  "forras_id": "dailydev",
+  "forras_nev": "Snowflake (daily.dev)",
+  "url": "https://www.snowflake.com/en/blog/ai-variance-commentary",
+  "publikalva": "2026-12-08T00:00:00+00:00",
+  "cim": "How Snowflake Cut Variance Commentary to Minutes with AI",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 35 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/d192cde5b526b75def3d6f3bcfbc5cf3?_a=AQAEuop"
+  },
+  "cim_eredeti": "How Snowflake Cut Variance Commentary to Minutes with AI",
+  "szoveg_eredeti": "Every month, after Snowflake's balance sheet and P&L close in our ledger, our accountants have to explain what moved. That means written variance commentary for every material account, grounded in evidence anyone can trace. Drafting one commentary used to take an accountant 2 to 4 hours.\n\nToday, a flux analysis solution we built on Snowflake drafts each one in under 5 minutes across 450+ accounts, before our accountants start their review. This post covers how it works, how we keep accountants in control and how another finance team could build something similar.\n\nFlux analysis is how accounting explains why account balances and expenses moved each month. Every material general ledger account needs a business explanation: what drove the variance, which suppliers, cost centers or regions were responsible and whether the change was expected or needs investigation.\n\nAt Snowflake, that means more than 450 accounts across the income statement and balance sheet, every month. Each one has to be investigated, documented and approved before the books can close.\n\nThe math is the easy part. The hard part is that every account follows its own rules. Some need a breakdown by supplier, others by cost center, spend category, product or region. Materiality thresholds differ, commentary conventions differ, and the same account may need month-over-month, quarter-over-quarter and year-over-year views.\n\nBefore we automated flux analysis, accountants pulled data from our ERP, built spreadsheets, worked out the drivers and wrote commentary for every material account by hand. Across hundreds of accounts each month, that added up to hours of repetitive work.\n\nBefore we wrote any code, we split the work into two parts: what has to be exact and what has to be read well.\n\nThe exact part is everything an auditor should be able to reproduce from the same inputs: materiality thresholds, how each account maps to its drivers, journal calculations and reviewer sign-off status. We built all of it as rules-based SQL and configuration, so the same inputs always produce the same output. No AI model touches these steps.\n\nThe part that has to be read well is the final explanation, written in the language each account has used for years. That's the only place AI is used, and only after the rules-based steps have already identified the drivers.\n\nThat split answers the first question finance leaders ask about AI-drafted commentary: can we stand behind it? The solution uses rules-based logic for the calculations and checks, then uses AI to draft the explanation in the accounting team's preferred style. Accountants review the draft before it is used.\n\nThe split also gives us a firm rule: no evidence, no sentence. If the rules-based steps don't find a material driver, the AI doesn't write one. Instead, the gap is flagged for an accountant to investigate.\n\nEverything runs against governed tables already in Snowflake: journal lines, the chart of accounts, trial balances and sign-off history. There's no copy of the data and no second system to secure.\n\nThe flux analysis solution runs on the accounting calendar. For us, that's business day 5 of the close, when our P&L and balance sheet close in the ledger.\n\nAt its core, flux analysis is a data problem. Once the rules, journal lines and commentary conventions lived in one governed place in Snowflake, explaining what moved became a scheduled run. The solution has three parts:\n\nApproved commentary also flows automatically into our close management platform, which removes copy and paste between tools.\n\nThe six-step pipeline. Steps 1–4 and 6 are rules-based. Step 5 is the only place AI is used.\n\nOur FP&A team took a different route to the same goal. Read how they replaced a budget-vs-actual workbook with a live dashboard.\n\nAccounting brought the procedures for every account: what counts as material, which drivers to check and how commentary should be read for the audit record. Snowflake's Data, Analytics and AI team, the group that builds data products and AI tools for our finance organization, built the data model, the automation and the AI. Accounting approved every version before we moved on. Early drafts read like a textbook. After a few rounds with the general ledger team, they read like the commentary our team has always written.\n\nIf another finance team copies one thing from us, it should be this pattern: the people who own the process and the people who own the data, building together on the same governed data.\n\nWe've packaged the approach behind our flux analysis solution as a Snowflake CoCo plugin that finance teams can install and run against their own data in Snowflake. Start with one account family. Set your materiality thresholds and driver rules in configuration, and let the plugin draft the first pass of variance commentary for your accountants to review.\n\nWatch the full Expedition 2026 session on how to Build and Automate Flux Analytics\n\nWant to see how finance teams at Snowflake, DoorDash, Stripe and Northern Trust are putting AI to work? Watch all the Expedition 2026 finance sessions on demand.\n\nGet the best, coolest and latest delivered to your inbox each week\n\nBy submitting this form, I understand Snowflake will process my personal information in accordance with their Privacy Notice.\n\nStay up to date on Snowflake’s latest products, expert insights and resources—right in your inbox!",
+  "begyujtve": "2026-12-10T07:20:50.179544+00:00",
+  "prioritas": {
+    "pont": 35,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 35,
+      "egyediseg": 70,
+      "hitelesseg": 70,
+      "aktualitas": 32,
+      "kozossegi": 47
+    },
+    "elofeszures": 65,
+    "tanult": 66,
+    "indok": "A Snowflake saját belső AI esettanulmánya, nem széles körű iparági újdonság. Forrás-tapasztalat: -8.",
+    "tema": "snowflake internal ai case-study",
+    "cim_hu": "A Snowflake MI segítségével percekre csökkentette a pénzügyi elemzések idejét",
+    "lead_hu": "A Snowflake egy saját fejlesztésű MI-megoldással 2-4 óráról kevesebb mint 5 percre csökkentette a havi pénzügyi eltérések elemzését és dokumentálását több mint 450 könyvelési számlánál.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-10T07:22:43+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-10T07:24:47+00:00"
+}

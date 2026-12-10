@@ -1,0 +1,49 @@
+{
+  "id": "507ea9acd4bf",
+  "slug": "machine-learning-threat-detection-in-elastic-security",
+  "forras_id": "dailydev",
+  "forras_nev": "Elastic Security Labs (daily.dev)",
+  "url": "https://www.elastic.co/security-labs/blog/machine-learning-threat-detection",
+  "publikalva": "2026-12-08T09:59:15+00:00",
+  "cim": "Machine learning threat detection in Elastic Security",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 35 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/7fe70c3def3dbd11acfd2ab8914e39ab?_a=AQAEuop"
+  },
+  "cim_eredeti": "Machine learning threat detection in Elastic Security",
+  "szoveg_eredeti": "Elastic Security has seven prebuilt integrations for machine learning threat detection, 60 detection rules behind them, and no training data for you to supply.\n\nElastic Security has seven prebuilt machine learning (ML) integrations, wired to 60 detection rules that are mapped to MITRE ATT&CK. Prebuilt anomaly detection jobs run alongside them. The jobs learn what normal looks like for each user and host in your environment and then flag the deviations. Supervised classifiers take a different route, scoring each event as malicious or benign. You can enable the jobs from the Elastic Security app or install an entire integration with one /security-ml-integrations command in Claude Code or Cursor. Neither path asks you for training data.\n\nIn this blog post, we cover what ships and how to read the results in Anomaly Explorer and Discover. And we look at how to tune the jobs and rules when your environment disagrees with the baseline.\n\nBy the end of this post, you’ll have a better understanding of:\n\nThe ML-based security detections available in Elastic Security.\n\nHow to configure and enable ML detections in your environment.\n\nHow anomaly detection jobs and supervised models are used to identify potentially malicious or unusual activity.\n\nHow ML detections work together with detection rules.\n\nHow to tune ML detections for your specific environment.\n\nElasticsearch provides a variety of ML capabilities that can be used to build security detections. The two main types of ML models currently used in Elastic Security detections are anomaly detection models and supervised models, such as classifiers and regression models. While anomaly detection identifies deviations from learned behavioral patterns, supervised models use labeled training data to recognize specific types of activity. Let's look at how each approach works.\n\nAnomaly detection uses unsupervised ML to establish a baseline of normal behavior from historical data and to identify activity that deviates from that baseline. Unlike traditional detection rules that rely on predefined conditions or static thresholds, anomaly detection models learn what’s typical for an environment and flag unusual patterns.\n\nElastic provides a variety of anomaly detection functions, each designed to identify different types of unusual behavior. Some commonly used functions in security detections include:\n\nhigh_count: Detects unusually high event counts within a given time period, such as a sudden increase in failed authentication attempts that may indicate a brute-force attack.\n\nhigh_sum: Detects unusually high aggregate numeric values, like an unexpected increase in outbound network.bytes that may indicate potential data exfiltration.\n\nrare: Identifies values or events that occur infrequently, such as a user executing a process rarely observed in the environment.\n\nhigh_info_content: Detects unusually high information content in string fields, like unexpected or highly variable command line arguments.\n\nAnomaly detection jobs can also use partitioning to establish separate behavioral baselines for entities like users or hosts. For example, an IT administrator may routinely access multiple servers, while a human resources (HR) employee typically interacts with a smaller set of systems. By partitioning on user.name, each user's activity is evaluated against their own historical baseline rather than a shared baseline.\n\nPopulation analysis identifies entities behaving differently from their peers. For example, a host transferring significantly more outbound data than other hosts may be identified as anomalous, even if its activity doesn’t represent a significant deviation from its own historical behavior.\n\nPartitioning and population analysis can be combined to compare entities within separate populations. For example, partitioning by host.os.type and using host.name as the population field allows hosts to be compared against other hosts running the same operating system.\n\nThe following detector configuration illustrates all three approaches (partitioning, population analysis, and a combination of the two):\n\nHere, partition_field_name establishes individual behavioral baselines, while over_field_name compares entities against their peers. Combining both enables population analysis within separate partitions, allowing hosts to be compared against others running the same operating system. The traffic examples assume that source.bytes represents outbound traffic in the analyzed dataset.\n\nElastic supports supervised ML models that can be trained directly on the Elastic Stack, as well as pretrained models that can be imported using the Python package Eland.\n\nSo far, for security detections, we’ve primarily shipped classification models. These models are trained on labeled datasets using tree-based algorithms and are designed to classify incoming events into categories, such as malicious or benign.\n\nFor pretrained models, we use an ingest pipeline to identify the events that the model was trained to analyze and to extract the required features from each event. For example, a model trained on Windows process events can first filter for host.os.type: windows and event.category: process. The pipeline then extracts relevant features from the process event, such as process.name, process.parent.*, and process.command_line, and passes them to the pretrained model for inference.\n\nIn our security use cases, the model generates a prediction of whether the event is malicious (1) or benign (0), along with a prediction probability. This allows the model to evaluate incoming events in real time and to provide a security signal that can be used as part of a detection.\n\nTo learn more about supervised models and inference in Elasticsearch, refer to:\n\nCooking up machine learning models: A deep dive into the supervised learning pipeline\n\nAccessing machine learning models in Elastic\n\nThe ML detections available in Elastic Security are delivered primarily through prebuilt ML jobs and Security ML integration packages. The main difference between prebuilt ML jobs and Security ML integrations is the scope and level of customization they provide.\n\nPrebuilt ML jobs are designed to identify general behavioral anomalies across a range of security data sources, including Windows and Linux events, authentication logs, network telemetry, and cloud service logs. These jobs use anomaly detection to identify patterns, like unusual authentication activity or rare process executions, as well as abnormal network behavior. You can find examples of the available prebuilt jobs in the Elastic documentation.\n\nSecurity ML integrations, on the other hand, are designed around specific security use cases. They combine ML jobs or pretrained models with additional assets, such as ingest pipelines and transforms, to preprocess security telemetry and to extract features required for detection. They allow us to build more targeted detections while handling the data preparation required for the individual use case.\n\nAs of Elastic Security 9.6, we have six Security ML integrations available in general availability (GA) and one in technical preview:\n\nSupervised classifier plus anomaly detection on model output\n\nSupervised classifier plus anomaly detection on model output\n\nElasticsearch transform plus query-based rules\n\nSupervised classifier plus anomaly detection on model output\n\nStatic detection rules identify known attack patterns, while ML detections complement them by identifying anomalous behavior and patterns learned from telemetry, providing additional signals for threat detection and investigation.\n\nML jobs and integrations work together with Elastic Security detection rules to turn ML results into actionable security alerts. The detection rules consume anomaly detection results or supervised model predictions and generate alerts when the results meet a defined threshold.\n\nFor anomaly detection models, we use detection rules of type machine_learning. These rules evaluate the ano",
+  "begyujtve": "2026-12-10T07:20:50.179662+00:00",
+  "prioritas": {
+    "pont": 35,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 30,
+      "egyediseg": 80,
+      "hitelesseg": 70,
+      "aktualitas": 42,
+      "kozossegi": 25
+    },
+    "elofeszures": 66,
+    "tanult": 33,
+    "indok": "Régibb termékismertető és PR-jellegű cikk kiberbiztonsági gépi tanulásról. Forrás-tapasztalat: -8.",
+    "tema": "elastic security ml threat detection",
+    "cim_hu": "Előre konfigurált gépi tanulással védi a rendszereket az Elastic Security",
+    "lead_hu": "Az Elastic Security beépített gépi tanulási integrációkkal és automatikus szabályokkal segíti a szokatlan hálózati viselkedések és kiberfenyegetések azonnali kiszűrését.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-10T07:22:43+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-10T07:24:30+00:00"
+}

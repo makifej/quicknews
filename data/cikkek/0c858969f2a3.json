@@ -1,0 +1,49 @@
+{
+  "id": "0c858969f2a3",
+  "slug": "ai-agent-audit-trails-4-questions-for-fullsend-observability",
+  "forras_id": "dailydev",
+  "forras_nev": "Red Hat Developer (daily.dev)",
+  "url": "https://developers.redhat.com/articles/2026/12/09/ai-agent-audit-trails-4-questions-fullsend-observability",
+  "publikalva": "2026-12-09T00:00:00+00:00",
+  "cim": "AI agent audit trails: 4 questions for Fullsend observability",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 33 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/s--foaA6JGU--/f_auto/v1722860399/public/Placeholder%2004"
+  },
+  "cim_eredeti": "AI agent audit trails: 4 questions for Fullsend observability",
+  "szoveg_eredeti": "Accelerate the development and deployment of enterprise AI solutions.\n\nExplore learning materials and tools, organized by task.\n\nClick through scenarios with Red Hat AI, including training LLMs and more.\n\nExpand your Red Hat OpenShift AI knowledge using these learning resources.\n\nFocused AI use cases designed for fast deployment on Red Hat AI platforms.\n\nRed Hat AI Factory with NVIDIA is a co-engineered, enterprise-grade AI solution for building, deploying, and managing AI at scale across hybrid cloud environments.\n\nFind answers, get step-by-step guidance, and learn how to use Red Hat products.\n\nExplore curated walkthroughs for common development tasks.\n\nReceive custom learning paths powered by our AI assistant.\n\nSpin up Red Hat's products and technologies without setup or configuration.\n\nLearn by doing in these hands-on, browser-based experiences.\n\nClick through product features in these guided tours.\n\nA downloadable, local development hub to experiment with our products and builds.\n\nSpin up Red Hat's products and technologies without setup or configuration.\n\nDownload Red Hat products and project builds, access support documentation, learning content, and more.\n\nCheck out popular resources, tools, and information from Red Hat. We'll recommend more as you browse.\n\nA subscription may be required for some services.\n\nAn AI agent audit trail can be better than the one a person's change leaves behind, because nobody has the time to write down the reasoning behind every change they make, and agents do. I work on Fullsend, an open source platform for what it calls the autonomous development lifecycle (ADLC). The platform puts AI agents to work across a team's repositories, where they can triage issues, write code, review pull requests, and fix what the review finds. Fullsend is a meta-harness, which means it configures, sandboxes, and orchestrates agent runtimes such as Claude Code and Codex rather than being one itself.\n\nWith Fullsend, a change can go from something said in a meeting to a reviewed pull request without a person writing any of it, under policies that people set. To try this workflow yourself, get started with Fullsend.\n\nSooner or later one of those changes will go wrong, the way any change can, and someone will have to work out what happened. Investigators look for specific details in logs and records to explain what happened. Even with an autonomous development platform like Fullsend, we need to leave clear records to trace those actions.\n\nFigure 1 shows the 4 questions I'd want that record to answer:\n\nThey're my working list, not Fullsend's roadmap, and they apply to any agent that changes your code.\n\nFour questions the record of an agent's change should answer, which are what the work was allowed to touch, what happened, how we knew it was good, and why this fix and why now, all in a form someone can check rather than take on trust.\n\nThose questions came out of the SANS AI Cybersecurity Summit in November 2026. Caleb Evans, a former Red Hat colleague, was teaching a workshop there on Mulder, his open source forensics agent, which took first place in the 2026 SANS Find Evil hackathon. I went along to learn what I could for Fullsend.\n\nI sat in an incident response workshop taught by Joshua Wright. People in his field know what you wish you had kept once something has gone wrong, because they're the ones who have to go looking for it.\n\nBefore the questions, here is how a change moves through Fullsend.\n\nEach agent works in its own sandbox, built on OpenShell, with only the access its job needs. Outside it, a pre-script fetches the agent's inputs, and a post-script checks its output, which is treated as untrusted, and decides what gets published.\n\nPeople write the policy all of this runs under, and they decide how much the agents may do without them. Figures 2 and 3 show the path and one step up close.\n\nQuestion 1 is what the work was allowed to touch. One idea I wrote down at the summit was to make agents task-bound instead of role-based.\n\nMy first reaction, written right underneath it, was that this sounded like a great deal of engineering for little gain. I'm no longer sure that was right, and here is why.\n\nThe principle behind it is least agency, which the Open Worldwide Application Security Project (OWASP) describes in its guidance for agentic applications as giving an agent no more autonomy than the job in front of it needs.\n\nIn Fullsend today, an agent's role defines what it can do, and each role acts under its own identity so you can trace its actions back to it. For more details on how this works, read how Fullsend authenticates agent runs.\n\nThe code agent can push only to its own branches, and the review agent can't approve a change that touches a protected path, so a person has to. Inside those limits, the code agent can propose a change to any file. Task-bound scope would narrow that to a list of the few files one piece of work ought to touch, as Figure 4 shows.\n\nThat list would shrink what a mistaken or manipulated run can touch. It also has to be written for every task and kept honest, whether by a person or by the triage agent, so the first step is finding out what it would cost.\n\nWhat I'd measure first. I added it to the issue our scribe agent filed for this idea. It takes the last 50 merged pull requests from our code agent, compares the files each one changed with the files its issue and triage comment named, and counts how many good changes a list written from the triage comment alone would have blocked.\n\nThen comes question 2, what happened. One line in my notes from Joshua Wright's workshop says, \"what data do you need in the audit?\" That question stayed with me for the rest of the summit. Monitoring tells you something is wrong now. The audit trail is what you read afterward.\n\nWhen I asked him about it, his advice was to look at the industry first, then the type of service, before arguing about what the data should look like.\n\nOur agent tracing covers a single run. Fullsend emits each run's trace in OpenTelemetry format, and by default the run's artifact holds the agent's whole conversation, reasoning included.\n\nAn entire agentic conversation is a long read. Caleb's Cordon keeps the one line that looks like nothing else and drops the same error repeated ten thousand times. The earliest version of Mulder used it to fit the output of forensic tools into a model's context, and I'd like to try it on what a large language model (LLM) judge would read to score our runs.\n\nInvestigators want to know what else was happening at the same time and what access was shared, beyond what any one actor did. In Fullsend several agents can work in one repository at once, so our records have to show what they did together. Each run leaves its own trace, and we had decided on a way to join the runs on one issue or pull request—though we hadn't finished it—when I wrote this.\n\nQuestion 3 is how we knew the change was good. More findings don't answer it. Michael Collins argued in his keynote for designing for the fix rather than the finding.\n\nIn Fullsend, when the review agent requests changes, the fix agent answers them with new commits, and the next review is given the earlier one so it can check whether each finding was addressed. The fix agent's result has a place for its decisions, each with the alternatives it considered and its reasons. We cap the loop at 5 rounds by default, and at the cap, the system labels the pull request for a person to step in.\n\nPart of question 3. The evidence an agent run produces could join a chain that already exists. Red Hat's build system produces attestations that a policy checks before a release.\n\nOne small place that question has already shown up is an issue that asks for our agent traces to be signed and attestable. I left a comment there about the word attestable, because a signature only shows who produced a record and that nobody changed it, while an attestation states what the run established in a for",
+  "begyujtve": "2026-12-10T07:20:50.179388+00:00",
+  "prioritas": {
+    "pont": 33,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 25,
+      "egyediseg": 80,
+      "hitelesseg": 72,
+      "aktualitas": 55,
+      "kozossegi": 25
+    },
+    "elofeszures": 72,
+    "tanult": 41,
+    "indok": "Promóciós jellegű fejlesztői anyag a Red Hattől, alacsony általános hírértékkel. Forrás-tapasztalat: -8.",
+    "tema": "red hat ai developer",
+    "cim_hu": "A Red Hat új megfigyelhetőségi eszközöket kínál az AI ágensek auditálásához",
+    "lead_hu": "A Red Hat új oktatási anyagokat és eszközöket tett közzé a vállalati AI-megoldások és nyílt kódú nyelvi modellek gyorsabb és biztonságosabb bevezetéséhez.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-10T07:22:43+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-10T07:23:09+00:00"
+}
