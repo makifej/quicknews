@@ -1,0 +1,92 @@
+{
+  "id": "59e896b56ef6",
+  "slug": "tobb-mint-150-millio-feherje-kolcsonhatast-josol-meg-a-google-uj",
+  "forras_id": "deepmind",
+  "forras_nev": "Google DeepMind",
+  "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+  "szerzo": null,
+  "publikalva": "2026-12-10T13:59:25+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://antigravity.google/og/index.png",
+    "kep_kicsi": "https://lh3.googleusercontent.com/LRLxiEEuPLUDi2M9RN3Q4FlHLiiT5Fkopb62MESMICuaWPtGDEUdUjohML21wO36hzHdNdfTA8vxArYGFdCyhapMLVnrc-hiOB4Eu9Xzs0WsHeIdOaE=w528-h297-n-nu-rw-lo"
+  },
+  "cim_eredeti": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+  "forrasok": [],
+  "szoveg_eredeti": "Our new model predicts how kinases switch proteins on and off to coordinate cellular decisions, helping deepen our understanding of disease\n\nToday, we are introducing AlphaFold Kinome, our new molecular biology model that reveals life’s cellular messaging networks. One of biology's fundamental challenges is to uncover how cells interpret and respond to changing external conditions, like temperature or lack of food, and internal signals, like cell stress and DNA damage. Built on AlphaFold 3, AlphaFold Kinome predicts how a cell’s signaling enzymes — called kinases, and collectively known as the kinome — flip the molecular switches that coordinate its responses, helping us better understand how cells function and the mechanisms of diseases like cancer.\n\nWith EMBL’s European Bioinformatics Institute (EMBL-EBI), we are releasing more than 150 million kinase signaling predictions across six species — humans and five model organisms — in the AlphaFold Database, alongside an AlphaFold Kinome Science Skill for Google Antigravity.\n\nKinases act on target proteins by attaching chemical phosphate tags to specific sites. Right now, definitively confirming which kinase modifies a given protein requires a complex and time-consuming wet-lab assay. There is a faster, approximate route, which involves examining kinases one by one and testing them against short protein fragments, called peptides, from which kinase-protein interactions can be predicted.\n\nHowever, even this short peptide screening approach is time-intensive and costly, and doesn’t fully capture how full-length proteins fold and meet in 3D space. AI models like AlphaFold have enabled accurate prediction of the 3D structure of proteins, but these predictions don’t show how proteins transiently interact in living organisms.\n\nAs a result, for more than 95% of known protein phosphate sites across species, scientists still do not know which kinase flips the switch. Without this wiring diagram of the cell, we cannot trace how cells coordinate complex decisions, such as when to grow, divide or repair DNA damage, or understand how faulty signaling drives diseases like cancer.\n\nWith AlphaFold Kinome, we can now start to map out our cells’ wiring diagrams, predicting how kinases regulate proteins across organisms, along with confidence scores for each short-lived kinase interaction, moving from static structures into network biology. To do this, the model leverages AlphaFold 3, modeling the kinase, full-length target protein, and essential chemical cofactors together in 3D space.\n\nAlphaFold Kinome predicts the missing links in this wiring, most of which are still unknown. Cells pass on signals, like growth cues or DNA damage, through chains of kinases that switch target proteins on or off.\n\nBecause the model looks at several components as a single interacting unit in 3D, it can capture physical effects that peptide screening misses, including distant docking interactions between the kinase and protein substrate.\n\nTo test the model where experimental data is richest, we evaluated it on unseen human sites against all 372 active human serine and threonine kinases — the enzymes that add more than 90% of the cell’s phosphate tags. AlphaFold Kinome outperforms both wet-lab peptide screens and leading sequence-based models.\n\nA single protein target site can be regulated by one or more kinases. For each site, AlphaFold Kinome ranks all candidate kinases from most to least likely. We measured where the highest-ranked known kinase appears in these rankings, and found that a known kinase typically appears in the top 12 predictions for tested sites, compared to the top 33 for wet-lab peptide screens. This would cut the typical shortlist of candidates a biologist needs to test by nearly two-thirds.\n\nStill, not every site is equally predictable. For some, the right kinase sits near the very top of the list, while others are much harder to call. Much like the AlphaFold Database, AlphaFold Kinome pairs its rankings with two scores that help biologists judge when the model is confident in a prediction, and when to be cautious:\n\nThe model’s top four trusted tiers contain roughly 80% of catalogued human protein sites. In the human Very High trust tier, the true kinase reaches a median rank of 5, approaching ground-truth accuracy.\n\nThese confidence scores let researchers prioritize which kinase-target pairs to test in the lab. Importantly, on Very Low trust sites, the trust tier flags predictions for abstention rather than pushing scientists to rely on a weak guess. Across human mass-spectrometry measurements, low-trust scores correlated with noisy lab detections, so abstention can protect scientists from chasing experimental artifacts as well as weak predictions.\n\nAlphaFold Kinome ranks a known kinase in its top 12 out of 372 candidates on average for tested sites. Lower is better.\n\nAlphaFold Kinome scores its own confidence. Its predictions get better as trust rises, and it flags the lowest-trust sites rather than guessing.\n\nKinome-wide peptide screens are resource-intensive, so they have historically been biased toward human and mouse kinases. This means that signaling maps barely exist for other organisms. Even though AlphaFold Kinome was trained only on human and mouse data, it learns the shared 3D physics of how kinases recognize their targets, letting it predict signaling in species it has never seen before.\n\nTo demonstrate this generalization, we used the model to predict signaling in the fission yeast Schizosaccharomyces pombe, an organism that diverged from mammals more than 1 billion years ago and with which we share little protein sequence similarity.\n\nWith zero yeast training examples, AlphaFold Kinome beats peptide screening predictions, placing the true kinase at a median rank of 4 across all 109 active yeast kinases, with performance approaching ground truth across trusted sites. This is accurate enough to recover canonical yeast signaling pathways from scratch and spot missing links in a conserved and essential cell-division pathway.\n\nTo test those predictions in living cells, we collaborated with Sir Paul Nurse's laboratory at the Francis Crick Institute, who engineered live fission yeast so that Ark1, an essential cell-division kinase, could be rapidly switched off on demand. Within minutes of shutting Ark1 off, our newly predicted targets lost their phosphate tags. These live-cell experiments confirmed rapid loss of phosphate tags on previously unlinked targets involved in chromosome separation and nuclear RNA processing, pointing to a broader role for Ark1 during cell division, and showing that AlphaFold Kinome can help researchers uncover new biology.\n\nTesting AlphaFold Kinome’s predictions in living cells AlphaFold Kinome recovered canonical yeast signaling pathways zero-shot. Dashed arrows show previously unannotated links, including newly predicted targets of the cell-division kinase Ark1 backed up by live-cell experiments.\n\nTo make these predictions broadly accessible and useful for scientists everywhere, we are releasing precomputed AlphaFold Kinome predictions at no cost for non-commercial research within the AlphaFold Database for humans and five model organisms: mouse, fruit fly, nematode worm, budding yeast, and fission yeast.\n\nIn the database, phosphate tag sites on any relevant 3D protein structure now also include a ranked, confidence-scored shortlist of candidate kinases to help map signaling pathways from scratch.\n\n3D chemistry tells us whether a kinase can modify a target, yet inside a living cell both proteins must also meet in the right tissue, compartment, and moment in time. Working with our AlphaFold Kinome skill on Google Antigravity helps connect biology across molecular scales: interpretable AI agents combine our 3D predictions with cellular expression and localization data alongside complementary models such as AlphaGenome.\n\nFor example, we tasked a Gemini agent inside Antigravity with c",
+  "modell": "gemini-3.5-flash",
+  "cim": "Több mint 150 millió jelátviteli jóslatot tesz közzé a Google új AI-modellje",
+  "lead": "A Google DeepMind bemutatta az **AlphaFold Kinome** modellt, amely a sejteken belüli jelátviteli hálózatok 3D-s térképét rajzolja meg.",
+  "osszefoglalo": "A Google DeepMind közzétette az **AlphaFold Kinome** nevű molekuláris biológiai modellt, amely az AlphaFold 3 alapjaira épül. Az eszköz képes előrejelezni, hogy a kináz nevű enzimek hogyan kapcsolják be és ki a fehérjéket a sejtekben, ami alapvető fontosságú a rákhoz hasonló betegségek megértéséhez. A tesztek során a modell a humán tesztelt helyeknél átlagosan az első 12 jelölt közé sorolta a tényleges kinázt a 372 lehetségesből, harmadára csökkentve a kutatók tesztelési listáját.\n\nA fejlesztők a modell segítségével **több mint 150 millió jelátviteli jóslatot** tettek ingyenesen hozzáférhetővé az [AlphaFold Database](https://alphafold.ebi.ac.uk/) felületén hat fajra vonatkozóan. A rendszer a 3D-s fizikai kölcsönhatásokat elemzi, így olyan fajoknál is pontos előrejelzést ad, amelyek adatait a betanítás során nem látta, ahogy ezt élő élesztősejtes kísérletekkel is igazolták.\n\nAz adatok a nem kereskedelmi kutatások számára díjmentesen érhetők el az AlphaFold adatbázisában, valamint elérhetővé vált egy dedikált AlphaFold Kinome Science Skill is a [Google Antigravity](https://antigravity.google/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=) platformon.",
+  "miert_szamit": "Noha a hír elsősorban az egészségügyi és biotechnológiai kutatásokat érinti, jól mutatja, hogy a **3D-s szerkezeti AI-modellek** miként gyorsítják fel drasztikusan a laboratóriumi kísérleteket és a biológiai alapkutatásokat.",
+  "cimkek": [
+    "Google DeepMind",
+    "AlphaFold",
+    "biológia",
+    "kutatás"
+  ],
+  "kategoria": "kutatás",
+  "forras_tipus": "bejelentés",
+  "fontossag": 4,
+  "video_szoveg": "",
+  "relevans": true,
+  "kiprobalhato": null,
+  "linkelendo_nevek": [
+    "AlphaFold Kinome",
+    "AlphaFold 3",
+    "AlphaFold Database",
+    "Google Antigravity"
+  ],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 96,
+    "szint": "P1",
+    "reszpont": {
+      "hatas": 92,
+      "hirertek": 95,
+      "egyediseg": 95,
+      "hitelesseg": 92,
+      "aktualitas": 98,
+      "kozossegi": 75
+    },
+    "elofeszures": 98,
+    "tanult": 68,
+    "indok": "A Google DeepMind új tudományos modellt adott ki, ami komoly áttörés a biológiai kutatásokban. Forrás-tapasztalat: +4.",
+    "tema": "google deepmind alphafold kinome",
+    "cim_hu": "A Google DeepMind bemutatta az AlphaFold Kinome modellt",
+    "lead_hu": "Az AlphaFold 3-ra épülő új molekuláris biológiai modell feltérképezi a sejtek belső jelátviteli hálózatát, segítve a betegségek megértését.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-10T14:06:10+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-10T14:06:21+00:00",
+  "megjelent": "2026-12-10T14:06:21+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-10T14:06:28+00:00",
+    "esemeny": "A Google DeepMind bemutatta az AlphaFold Kinome nevű molekuláris biológiai modellt, és az EMBL-EBI partnerrel közösen több mint 150 millió kináz jelátviteli előrejelzést tett hozzáférhetővé az AlphaFold Database adatbázisban.",
+    "forrasok": [
+      "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+    ],
+    "hibak": [
+      "A cím tévesen fehérje-kölcsönhatás jóslatát említi a 150 millió kináz jelátviteli jóslat (kinase signaling predictions) helyett.",
+      "A lead karakterszáma meghaladja a 160 karakteres korlátot (161 karakter volt)."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Több mint 150 millió fehérje-kölcsönhatást jósol meg a Google új modellje",
+      "lead": "A Google DeepMind bemutatta az AlphaFold Kinome modellt, amely a sejteken belüli jelátviteli hálózatok 3D-s térképét rajzolja meg.",
+      "osszefoglalo": "A Google DeepMind közzétette az **AlphaFold Kinome** nevű molekuláris biológiai modellt, amely az AlphaFold 3 alapjaira épül. Az eszköz képes előrejelezni, hogy a kináz nevű enzimek hogyan kapcsolják be és ki a fehérjéket a sejtekben, ami alapvető fontosságú a rákhoz hasonló betegségek megértéséhez. A tesztek során a modell a humán tesztelt helyeknél átlagosan az első 12 jelölt közé sorolta a tényleges kinázt a 372 lehetségesből, harmadára csökkentve a kutatók tesztelési listáját.\n\nA fejlesztők a modell segítségével **több mint 150 millió jelátviteli jóslatot** tettek ingyenesen hozzáférhetővé az AlphaFold Database felületén hat fajra vonatkozóan. A rendszer a 3D-s fizikai kölcsönhatásokat elemzi, így olyan fajoknál is pontos előrejelzést ad, amelyek adatait a betanítás során nem látta, ahogy ezt élő élesztősejtes kísérletekkel is igazolták.\n\nAz adatok a nem kereskedelmi kutatások számára díjmentesen érhetők el az AlphaFold adatbázisában, valamint elérhetővé vált egy dedikált AlphaFold Kinome Science Skill is a Google Antigravity platformon.",
+      "miert_szamit": "Noha a hír elsősorban az egészségügyi és biotechnológiai kutatásokat érinti, jól mutatja, hogy a **3D-s szerkezeti AI-modellek** miként gyorsítják fel drasztikusan a laboratóriumi kísérleteket és a biológiai alapkutatásokat."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "d2d64cd0c655b9a6"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-10T14:07:06+00:00",
+  "linkek_ellenorizve": true
+}
