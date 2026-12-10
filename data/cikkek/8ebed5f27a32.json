@@ -1,0 +1,49 @@
+{
+  "id": "8ebed5f27a32",
+  "slug": "meta-moves-velox-its-c-execution-engine-to-neutral-governance",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/10/meta-velox-linux-foundation-velox-foundation/",
+  "publikalva": "2026-12-10T11:12:51+00:00",
+  "cim": "Meta Moves Velox, Its C++ Execution Engine, to Neutral Governance",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8231-3-1024x768.png"
+  },
+  "cim_eredeti": "Meta Moves Velox, Its C++ Execution Engine, to Neutral Governance",
+  "szoveg_eredeti": "Meta has contributed Velox, its open-source C++ execution engine, to the Linux Foundation . This week, the Linux Foundation announced its intent to launch the Velox Foundation at Open Source Summit Japan in Tokyo. The Velox Foundation will be a vendor-neutral home for Velox and related projects. \n\n TL;DR \n\n Scale: 488 contributors and 4.2k GitHub stars, per velox-lib.io . Apache-2.0 license.\n\n Runs on: x86 CPUs with SSE4.2 or newer (AVX by default), Apple Silicon and Linux AArch64. NVIDIA GPUs through the experimental Velox-cuDF path.\n\n Performance: No new benchmarks ship with this news. It is a governance change, not a new engine.\n\n Best: Apache Gluten reports a 3.34x overall TPC-H speedup at 3 TB with its Velox backend (self-reported).\n\n Worst: No launch date, membership tiers or board structure have been published.\n\n What is Velox? \n\n Velox is a composable C++ execution engine library that data systems embed to run queries. It is not a database. It supplies the execution layer that query engines plug into.\n\n The GitHub repository lists its building blocks: \n\n Vectors: Arrow-compatible columnar memory with flat, dictionary, constant and sequence encodings.\n\n Expression evaluation: a vectorized engine that runs directly on encoded data.\n\n Functions and operators: scalar, aggregate and window functions, plus scans, filters, grouping, sorting, joins and exchanges.\n\n Connectors: ORC/DWRF, Parquet and Nimble formats over S3, HDFS, GCS, ABFS and local files.\n\n Why is Meta moving Velox to the Linux Foundation? \n\n Meta team states that Velox has grown beyond Meta. Hundreds of developers have contributed, and dozens of organizations have deployed it. Meta argues that an ecosystem this wide needs a neutral owner.\n\n According to Meta, the Velox Foundation will: \n\n promote reusable components and open APIs across the Velox ecosystem\n\n host and sustain those projects\n\n drive convergence on the interfaces between them\n\n provide governance and resources for long-term stability\n\n Who already runs Velox in production? \n\n The Linux Foundation release names 8 supporters: Ant Group, DataPelago, IBM, Google, Meta, Microsoft, NVIDIA and Uber. Several already ship Velox inside products: \n\n IBM: Velox is a core part of watsonx.data and powers Presto C++. IBM has contributed for over 3 years.\n\n Google Cloud: engineers co-develop Velox for the Lightning Engine, which speeds up Spark.\n\n Microsoft: Velox helps power the Native Execution Engine in Microsoft Fabric.\n\n NVIDIA: its Velox-cuDF module lets Velox users move workloads onto GPUs.\n\n Uber and Ant Group: both use Velox in internal data infrastructure.\n\n How does Velox speed up Spark and Presto? \n\n Most Spark users meet Velox through Apache Gluten . Gluten is a Spark plugin that moves compute-heavy work from the JVM into native C++ engines. It keeps data columnar through shuffle and falls back to vanilla Spark for unsupported operators. Application code does not change.\n\n Gluten reports these results with its Velox backend at 3 TB scale: \n\n TPC-H: 3.34x overall speedup, up to 23.45x on single queries\n\n TPC-DS: 3.02x overall speedup, up to 13.75x on single queries\n\n These are self-reported. Gluten’s own page metadata claims a smaller “doubling” of SparkSQL performance, so treat the headline as an upper range.\n\n On the Presto side, velox-lib.io highlights an IBM Research VLDB 2026 paper. It reports GPU-backed Presto up to 6x cheaper than CPU-only Presto.\n\n How does Velox compare with DataFusion and DuckDB? \n\n Metrics Velox Apache DataFusion DuckDB What it is Embeddable execution engine library Extensible query engine Analytical database system Language C++ Rust C++ (C++17 per README) License Apache-2.0 Apache-2.0 MIT Governance home Linux Foundation (Velox Foundation planned) Apache Software Foundation DuckDB Foundation , Netherlands nonprofit In-memory format Arrow-compatible columnar vectors Apache Arrow Not disclosed Spark acceleration Apache Gluten (Velox backend) DataFusion Comet Not disclosed GPU path Velox-cuDF (experimental) Not disclosed Not disclosed \n\n Velox and DataFusion target the same job: reusable execution for engine builders. DuckDB is a finished database, not a component.\n\n Key Takeaways \n\n Meta contributed Velox to the Linux Foundation on December 7, 2026.\n\n A vendor-neutral Velox Foundation is planned, with no launch date yet.\n\n Google, IBM, Microsoft, NVIDIA, Uber and Ant Group back it.\n\n Gluten with Velox reports 3.34x TPC-H speedups at 3 TB (self-reported).\n\n GPU execution via Velox-cuDF is still experimental.\n\n Check out the Meta’s announcement , the Linux Foundation release , the project site and the GitHub repo . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Meta Moves Velox, Its C++ Execution Engine, to Neutral Governance appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-10T11:35:01.867396+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 60,
+      "egyediseg": 100,
+      "hitelesseg": 76,
+      "aktualitas": 90,
+      "kozossegi": 45
+    },
+    "elofeszures": 90,
+    "tanult": 61,
+    "indok": "A Meta a C++ adatfeldolgozó motorját a Linux Foundationnek adja át, ez általános nyílt forráskódú infrastruktúra hír",
+    "tema": "meta velox linux foundation",
+    "cim_hu": "A Linux Foundation gondozásába adta a Meta a Velox motorját",
+    "lead_hu": "A Meta átadta a nyílt forráskódú Velox C++ adatfeldolgozó motorját a Linux Foundationnek, így független szervezet irányítja tovább a fejlesztést.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-10T11:35:26+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-10T11:35:32+00:00"
+}

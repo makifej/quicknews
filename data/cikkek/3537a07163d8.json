@@ -1,0 +1,49 @@
+{
+  "id": "3537a07163d8",
+  "slug": "what-is-the-shared-signals-framework",
+  "forras_id": "dailydev",
+  "forras_nev": "Nordic APIs (daily.dev)",
+  "url": "https://nordicapis.com/what-is-the-shared-signals-framework",
+  "publikalva": "2026-12-09T08:00:35+00:00",
+  "cim": "What Is the Shared Signals Framework?",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/63c51cba03510c27ca7c1f2db5d163f5?_a=AQAEuop"
+  },
+  "cim_eredeti": "What Is the Shared Signals Framework?",
+  "szoveg_eredeti": "In February 2025, Cisco Duo’s Hannah Mullman shared a blog post where she asked her partners at AppOmni and SGNL to create a scenario demonstrating the dangers of compromised authentication. The trio came up with a situation where some suspicious signs from an authenticated account could be detected before it could do any major damage. In their scenario, AppOmni detected anomalous behavior due to a series of identifying signals. The offending account was then punted to SGNL, which was able to cut off the entire session almost as soon as it started. This scenario speaks to both the dangers of compromised authentication as well as the potential of the Shared Signals Framework (SSF). As Mullman notes, “other identity-based techniques are difficult to detect because uncovering one stolen credential in a sea of valid sessions is like finding a needle in a haystack.”\n\nMullman’s warnings illustrate a very real problem: what do you do when an authorized or authenticated account becomes compromised? It’s one thing to protect your network against cyberattacks and unauthorized access. It’s another thing entirely to protect against traffic that’s allowed to be there. As Thomas Darimont, a Keycloak maintainer and member of the OpenID Foundation’s certification team, put it during his talk at this year’s Nordic APIs Summit, “We should assume that valid is not the same as trusted.” This is where the Shared Signals Framework comes in, as it’s an identity-based tool designed to catch suspicious activity before it can do any major damage.\n\nBut what is the Shared Signals Framework? How can it help protect against compromised credentials? Continue reading to find out how the OpenID Foundation standard helps to protect networks against suspicious activity by enabling security providers to work together to ensure that a user is who they say they are.\n\nThe Shared Signals Framework (SSF) is a standard created by the OpenID Foundation that lets security tools know when something’s off. Instead of each app watching over its own small space, it gives identity providers, SaaS platforms, and security services a common way to share what they see. Red flags noticed in one area are able to be acted on everywhere, in real time and long after login.\n\nIf a user signs in with Google or Okta, for example, that provider could use SSF to warn your app that an account has been compromised, letting the app know to ask the user to sign in again.\n\nThe specification calls the entities the signals are about Subject Principals. They can be users, devices, tenants, or groups. Each Subject Principal is described using a subject identifier, which RFC 9493 defines as a JSON object “containing information identifying a subject.” The RFC also sets out Identifier Formats, which are rules for encoding different kinds of identifying information. A subject identifier can be anything from an email address or phone number to an account name, an issuer-and-subject pair, or a URI.\n\nSSF delivers its signals as Security Event Tokens (SETs). A SET is a JSON Web Token (JWT) that contains a header and a payload. When signed, its compact representation also includes a signature. The header tells the receiver how the token was signed (alg), which key signed it (kid), and what kind of token it is (typ). Here typ is set to secevent+jwt, which marks it as a security event token instead of an access or ID token. SETs can be signed, encrypted, or both, and are typically sent over HTTP. The subject of a SET can be permanent, like a user account, or temporary, like an HTTP session. Crucially, a SET reports what happened without saying what to do about it, so each recipient can decide how to respond based on its own policies.\n\nAs Darimont puts it, SSF “gives you the protocols that define the transfer mechanism and the data structure,” but “it’s the profiles like CAEP or RISC that give you events and use cases.” The Continuous Access Evaluation Profile (CAEP) covers changes to active sessions, like a session being revoked or a device falling out of compliance, while Risk Incident Sharing and Coordination (RISC) covers account-level incidents like an account being disabled or a credential being compromised.\n\nAPIs typically validate JWTs locally, checking the signature, issuer, audience, and expiration without needing to contact the identity provider. As Darimont explains, “The whole premise is not having to call back to the issuer to validate the token. This is super fast and scalable. However, once the token is issued, [we are] blind to what happens afterwards.”\n\nAn example of SSF in action might include a transmitter issuing a SET with a header that specifies how the token is signed, alg, what key was used, kid, and what type of token it is, typ. The payload of that SET might look like this:\n\nThe issuer might get a payload similar to this in response:\n\nThis payload identifies who sent the event (iss, the identity provider) as well as its intended recipient (aud, the payroll app). The jti claim gives it a unique ID, which allows the receiver to recognize and discard a duplicate or a reused token. The iat field records when the SET was issued, and txn is a transaction ID that ties together related SETs coming from the same underlying incident.\n\nThe sub_id says who the event is about. It’s a complex identifier that associates a user (identified by email) with one specific session. That lets the payroll app revoke just that session instead of every session the user has open.\n\nFinally, the events claim contains the event itself. The URI identifies it as a CAEP session-revoked event, and the fields inside give the details: when it happened (event_timestamp), what triggered it (initiating_entity, in this case an automated policy instead of an admin or the user), and two explanations. One is for administrators’ logs (reason_admin) and the other is a friendlier message for the user (reason_user).\n\nSSF isn’t just limited to people. The spec defines Subject Principals as the entities about which an event can be sent by Transmitters and received by Receivers, which encompasses humans, bots, devices, tenants, and groups. An AI agent is able to be a subject in its own right, with its own identifier, instead of hiding behind the credentials it works for.\n\nSSF doesn’t fingerprint agents itself, however. That’s the job of tools like bot detection, behavior analytics, or an AI gateway. Once one of those tools spots an agent behaving oddly, SSF allows it to communicate with every other service the agent touches in a format they all understand.\n\nThis is especially important in the agentic era, as a rogue agent can wreak massive damage in a very short amount of time. SSF allows security tools to revoke access mid-task across many resources, allowing a single warning to stop a compromised agent everywhere at once. And since SET reports what happens instead of merely crafting a response, each recipient is able to respond as they see fit. This makes SSF ideal for human-in-the-loop scenarios, as suspicious activity can be forwarded to a person who can decide whether to escalate the issue or dismiss it if it’s unwarranted.\n\nRemember that SSF works at the session level, not on each individual request, though. Its signals report problems as they come up, but they can’t step in to approve or block each tool call an agent makes, especially when one agent passes work along to another. Deciding whether an agent should make a specific API call is a job for authorization standards like AuthZEN, which recently added draft profiles for human-in-the-loop approval.\n\nLost or stolen credentials are a cybersecurity team’s worst nightmare. Once a malicious actor gets their hands on authorized or authenticated credentials, they essentially have the keys to the kingdom. Once an attacker or AI agent is inside the system, no single tool can see enough to catch them all on their own.\n\nThe Shared Signals Framework solves that problem by giving identity providers, SaaS",
+  "begyujtve": "2026-12-10T11:35:05.831906+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 15,
+      "hirertek": 15,
+      "egyediseg": 100,
+      "hitelesseg": 68,
+      "aktualitas": 42,
+      "kozossegi": 25
+    },
+    "elofeszures": 72,
+    "tanult": 47,
+    "indok": "Informatikai biztonsági keretrendszer elemzése AI releváció nélkül",
+    "tema": "cybersecurity authentication framework",
+    "cim_hu": "Mi az a Shared Signals Framework a kiberbiztonságban",
+    "lead_hu": "A cikksorozat a kompromittálódott hitelesítések és a gyanús fióktevékenységek korai felismerését szolgáló biztonsági keretrendszert mutatja be.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-10T11:35:26+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-10T11:35:27+00:00"
+}
