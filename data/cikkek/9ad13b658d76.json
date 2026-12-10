@@ -1,0 +1,90 @@
+{
+  "id": "9ad13b658d76",
+  "slug": "halozatok-ezrein-tanitottak-be-egy-uj-modellt-svajcban",
+  "forras_id": "the-decoder",
+  "forras_nev": "The Decoder",
+  "url": "https://the-decoder.com/how-a-swiss-startup-turned-50000-neural-networks-into-training-data-for-a-single-ai-model/",
+  "szerzo": "Jonathan Kemper",
+  "publikalva": "2026-12-10T12:46:43+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://the-decoder.com/wp-content/uploads/2026/12/theta-00-featured-full.jpg"
+  },
+  "cim_eredeti": "How a Swiss startup turned 50,000 neural networks into training data for a single AI model",
+  "forrasok": [],
+  "szoveg_eredeti": "A new AI model has studied 50,000 others. It can compress neural networks, reconstruct them, and train them faster.\n\nSt. Gallen, Switzerland-based startup Weight Space Labs has introduced Theta, an AI model trained on other AI models. It reads their weights—the numbers encoding what a trained network has learned.\n\nIn its announcement, the team calls Theta the first foundation model for neural networks. It compresses a network to half its size and rebuilds it from that compact form. Image generators like Stable Diffusion work similarly: instead of manipulating individual pixels, they operate in a compressed space where small shifts yield meaningful changes in the image. Theta aims to create that same kind of space for neural networks.\n\nThe team trained Theta on 50,000 models selected from more than three million Hugging Face uploads using a custom scoring system that weighs downloads, likes, and documentation quality, among other factors. The dataset spans language, image, speech recognition, audio, time-series, and reinforcement learning models.\n\nThe training set leaves out very large language models. Most of its models top out at three billion parameters. Theta itself comes in three sizes, with 200 million, 1 billion, and 3 billion parameters. Training the largest took about 10 days on a single server with eight Nvidia H100 GPUs.\n\nTheta automatically groups models by function: language models cluster together, and variants of the same base model land nearby. That could make it easier to search platforms like Hugging Face and trace a model’s lineage.\n\nCompression comes at a cost, however. ResNet-50, a widely used image recognition network, normally classifies three out of four test images correctly; after passing through Theta, it gets just three out of five right. A few quick refinement steps bring accuracy back to about two-thirds. The team says the method also works on networks Theta never saw during training and on a small language model.\n\nModel size matters. While the two smaller versions produce unusable results on some image networks, the largest at least partially reconstructs them. According to the developers, comparison tests suggest scaling Theta up pays off more than training it longer.\n\nThough Theta wasn’t built for it, the team also uses it to train new networks by shifting a network’s position in Theta’s compressed space instead of adjusting its weights directly. A small image recognition network hit its target nearly three times faster than with conventional training, though the speedup was much smaller for two other networks. When the team swapped Theta’s decoder for a random mapping, the small image network still trained faster than usual, while the other two slowed down.\n\nFor comparison, a Claude Opus 5.5-based agent wrote the same network’s weights directly, reaching less than half the target accuracy while consuming many times more compute.\n\nWeight Space Labs hopes Theta will eventually generate working networks directly, making conventional training largely unnecessary. Theta can already take a text description of a desired model, though the announcement offers no proof yet that it can generate new ones. Next, the team plans to scale Theta up and fine-tune it to generate models for specific datasets or distill large models into smaller, specialized ones.\n\nIn early November, MIT researchers showed that OpenAI’s GPT-6 Astra can read and selectively rewrite other models’ weights. Weight Space Labs views that approach as too costly, since a language model must read every weight as text, quickly totaling millions of tokens for larger models. Theta processes the same volume at a fraction of the compute.\n\nAll three Theta models are available on Hugging Face, with code examples on GitHub.",
+  "modell": "gemini-3.5-flash",
+  "cim": "Hálózatok ezrein tanítottak be egy új modellt Svájcban",
+  "lead": "A **Weight Space Labs** bemutatta a Theta modellt, amely 50 000 mesterséges intelligencia súlyaiból tanulva felezi meg más modellek méretét.",
+  "osszefoglalo": "A svájci Weight Space Labs bemutatta a [Theta](https://weightspacelabs.ai/theta/) nevű modellt, amely nem szövegeken vagy képeken, hanem 50 000 különféle mesterséges intelligencia súlyain tanulva jött létre. Az eszköz képes felére tömöríteni más ideghálókat, majd az így kapott tömörített formából újjáépíteni azokat, a fejlesztők szerint lényegesen kevesebb számítási kapacitással, mint a hagyományos megoldások.\n\nA Theta automatikusan funkció szerint **csoportosítja a feldolgozott modelleket**, ami megkönnyíti a keresést az olyan platformokon, mint a Hugging Face. A tömörítés ugyanakkor némi pontosságvesztéssel jár: a teszteken használt képfelismerő hálózat pontossága csökkent a folyamat után, de gyors finomhangolási lépésekkel a korlátozottabb teljesítmény jelentős része visszahozható.\n\nA fejlesztők a jövőben arra szeretnék használni az eljárást, hogy szöveges utasítás alapján hozzanak létre **teljesen működőképes modelleket**, feleslegessé téve a hagyományos betanítási folyamatokat. A Theta mindhárom változata elérhető a Hugging Face modelltárában, a hozzá tartozó kódpéldák pedig a **GitHub kódtárában** találhatók meg.",
+  "miert_szamit": "Ez a technológia a jövőben **jelentősen gyorsabbá és olcsóbbá teheti a testreszabott AI-modellek létrehozását**, mivel a hagyományos tanítási folyamat töredékére csökkentheti az ehhez szükséges számítási kapacitást.",
+  "cimkek": [
+    "Weight Space Labs",
+    "Theta",
+    "Hugging Face",
+    "gépi tanulás"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "elemzes",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "kiprobalhato": {
+    "nev": "Theta",
+    "url": "https://weightspacelabs.ai/theta/"
+  },
+  "linkelendo_nevek": [],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 86,
+    "szint": "P1",
+    "reszpont": {
+      "hatas": 85,
+      "hirertek": 90,
+      "egyediseg": 95,
+      "hitelesseg": 82,
+      "aktualitas": 98,
+      "kozossegi": 73
+    },
+    "elofeszures": 86,
+    "tanult": 56,
+    "indok": "Kiemelkedően innovatív kutatási megközelítés a hálózati súlyok tömörítésére és tanulására egy svájci startup által. Forrás-tapasztalat: -1.",
+    "tema": "weight space labs theta",
+    "cim_hu": "Svájci áttörés: 50 ezer neuronhálón képeztek ki egyetlen új MI-modellt",
+    "lead_hu": "A Weight Space Labs bemutatta a Thetát, az első olyan modellt, amely más hálózatok súlyait elemzi, felére tömöríti és gyorsabban tanítja azokat.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-10T12:50:37+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-10T12:50:47+00:00",
+  "megjelent": "2026-12-10T12:50:47+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-10T12:50:50+00:00",
+    "esemeny": "A svájci Weight Space Labs bemutatta a Theta nevű modellt, amelyet 50 000 más mesterséges intelligencia modell súlyain tanítottak be. A modell képes más ideghálókat tömöríteni, újjáépíteni és gyorsabban betanítani.",
+    "forrasok": [
+      "https://huggingface.co/",
+      "https://github.com/"
+    ],
+    "hibak": [
+      "A szövegből hiányoznak a kötelező [szöveg](url) hivatkozások az elsődleges forrásokra.",
+      "A lead és az összefoglaló nem tartalmazza az előírt félkövér kiemeléseket az első bekezdésekben/részekben."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Hálózatok ezrein tanítottak be egy új modellt Svájcban",
+      "lead": "A Weight Space Labs bemutatta a Theta modellt, amely 50 000 mesterséges intelligencia súlyaiból tanulva felezi meg más modellek méretét.",
+      "osszefoglalo": "A svájci Weight Space Labs bemutatta a **Theta** nevű modellt, amely nem szövegeken vagy képeken, hanem 50 000 különféle mesterséges intelligencia súlyain tanulva jött létre. Az eszköz képes felére tömöríteni más ideghálókat, majd az így kapott tömörített formából újjáépíteni azokat, a fejlesztők szerint lényegesen kevesebb számítási kapacitással, mint a hagyományos megoldások.\n\nA Theta automatikusan funkció szerint csoportosítja a feldolgozott modelleket, ami megkönnyíti a keresést az olyan platformokon, mint a Hugging Face. A tömörítés ugyanakkor némi pontosságvesztéssel jár: a teszteken használt képfelismerő hálózat pontossága csökkent a folyamat után, de gyors finomhangolási lépésekkel a korlátozottabb teljesítmény jelentős része visszahozható.\n\nA fejlesztők a jövőben arra szeretnék használni az eljárást, hogy szöveges utasítás alapján hozzanak létre teljesen működőképes modelleket, feleslegessé téve a hagyományos betanítási folyamatokat. A Theta mindhárom változata, valamint a hozzá tartozó kód elérhető a **Hugging Face** és a **GitHub** felületén.",
+      "miert_szamit": "Ez a technológia a jövőben **jelentősen gyorsabbá és olcsóbbá teheti a testreszabott AI-modellek létrehozását**, mivel a hagyományos tanítási folyamat töredékére csökkentheti az ehhez szükséges számítási kapacitást."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "d49b8affe293c210"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-10T12:51:19+00:00",
+  "linkek_ellenorizve": true
+}
