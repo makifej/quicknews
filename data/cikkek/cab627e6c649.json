@@ -1,0 +1,49 @@
+{
+  "id": "cab627e6c649",
+  "slug": "proposal-a-suggestion-mode-experiment",
+  "forras_id": "dailydev",
+  "forras_nev": "Make WordPress Core (daily.dev)",
+  "url": "https://make.wordpress.org/core/2026/12/10/proposal-a-suggestion-mode-experiment",
+  "publikalva": "2026-12-10T00:00:00+00:00",
+  "cim": "Proposal: A Suggestion Mode Experiment",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 47 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/6ad4f5b66be737a1618019916626b1bd?_a=AQAEuop"
+  },
+  "cim_eredeti": "Proposal: A Suggestion Mode Experiment",
+  "szoveg_eredeti": "This post proposes a dedicated GutenbergGutenberg The Gutenberg project is the new Editor Interface for WordPress. The editor improves the process and experience of creating new content, making writing rich content much simpler. It uses ‘blocks’ to add richness rather than shortcodes, custom HTML etc. https://wordpress.org/gutenberg/ experiment for Suggestion Mode: a way to propose edits to a post that the author can accept or reject, built on Notes. The feature has been under development over the last year and is ready to receive wider testing as an experiment.\n\nIn Suggestion Mode, edits are not applied to the content. Each edit is captured as a suggestion, shown in context, and listed in the Notes sidebarSidebar A sidebar in WordPress is referred to a widget-ready area used by WordPress themes to display information that is not a part of the main content. It is not always a vertical column on the side. It can be a horizontal rectangle below or above the content area, footer, header, or any where in the theme. with Accept and Reject actions. The workflow matches the “Suggesting” mode in Google Docs and “tracked changes” in Word.\n\nThe work is tracked in Gutenberg issue #73411 (which includes testing instructions). The feature has already had user testing to confirm its readiness as an experiment.\n\nNotes let reviewers say what should change. Since WordPress 6.9, a reviewer can leave a note on a blockBlock Block is the abstract term used to describe units of markup that, composed together, form the content or layout of a webpage using the WordPress editor. The idea combines concepts of what in the past may have achieved with shortcodes, custom HTML, and embed discovery into a single consistent API and user experience., but the author still has to read the note, work out the intended edit, and make it by hand. The same holds when the reviewer is an AI agent which can use suggestion mode to provide edit suggestions in addition to contextual feedback with notes.\n\nThat gap sends editorial teams out of WordPress. Drafts are started in Google Docs or Word for review, then pasted in, which loses block structure and splits the history of a post across tools.\n\nSuggestion Mode is also the next step on the collaboration roadmap, following Notes in 6.9, and it is one of the most requested follow-ups in the Notes tracking issue (#73260).\n\nIn the current (non-final) design, the editor gains a mode switcher with two modes, Editing and Suggesting, each with a keyboard shortcut (a View only mode is purposely left off here and can be added in a follow up).\n\nIn Suggest mode, a reviewer works in the post as usual. Two kinds of change are captured:\n\nEvery suggestion becomes a note in the Notes sidebar with a plain-language summary (“Add”, “Delete”, “Format”, “Move block”) and Accept and Reject buttons. Accepting applies the change to the block. Rejecting removes it. Undo withdraws a fresh suggestion and its note.\n\nSuggestions are not shown on the front end. Site visitors see the published content only.\n\nSuggestion Mode is also a strong model for working with AI agents in the editor. An agent that suggests gives the author the same review flow used for a human collaborator: each proposed change is visible in context, attributed, and applied only when accepted. Any plugin or agent can create suggestions through the same storage and REST APIREST API The REST API is an acronym for the RESTful Application Program Interface (API) that uses HTTP requests to GET, PUT, POST and DELETE data. It is how the front end of an application (think “phone app” or “website”) can communicate with the data store (think “database” or “file system”) https://developer.wordpress.org/rest-api/ the editor uses. The experiment ships no AI feature itself – instead, it provides the shared, human-in-the-loopLoop The Loop is PHP code used by WordPress to display posts. Using The Loop, WordPress processes each post to be displayed on the current page, and formats it according to how it matches specified criteria within The Loop tags. Any HTML or PHP code in the Loop will be processed on each post. https://codex.wordpress.org/The_Loop primitive those tools can build on.\n\nSuggestion Mode is built on Notes rather than beside it. A suggestion is a note that carries a proposed change, so threads, permissions, the sidebar and the REST API are reused instead of duplicated.\n\nThe proposal is to merge Suggestion Mode into the Gutenberg plugin as an experiment in the next plugin release (version 24.7). That puts the feature in the hands of anyone who wants to try it, and their feedback will shape both the interface and the handling of edge cases.\n\nAs an experiment, Suggestion Mode carries no promise of stability for the feature or for the shape of its stored data (although suggestion data is versioned so stored suggestions can be migrated if the format changes).\n\nProps to @annezazu and @mamaduka for reviewing this post.\n\nAI Disclosure: I collaborated with Claude (Fable 5.2) when drafting this document.\n\n#collaboration, #gutenberg, #notes, #proposal",
+  "begyujtve": "2026-12-10T19:51:21.236351+00:00",
+  "prioritas": {
+    "pont": 47,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 55,
+      "egyediseg": 60,
+      "aktualitas": 84,
+      "kozossegi": 60
+    },
+    "elofeszures": 76,
+    "tanult": 60,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-10T19:51:42+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-10T19:51:44+00:00"
+}

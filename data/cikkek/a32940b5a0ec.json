@@ -1,0 +1,49 @@
+{
+  "id": "a32940b5a0ec",
+  "slug": "a-few-reflections-on-learning-and-building-with-ai-agents-over-the",
+  "forras_id": "dailydev",
+  "forras_nev": "Fatbobman (daily.dev)",
+  "url": "https://fatbobman.com/en/posts/learning-and-building-with-ai-agents",
+  "publikalva": "2026-12-09T14:00:00+00:00",
+  "cim": "A Few Reflections on Learning and Building with AI Agents Over the Past Few Months",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 46 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/a8bbe23de76ba23ff463386780780b11?_a=AQAEuop"
+  },
+  "cim_eredeti": "A Few Reflections on Learning and Building with AI Agents Over the Past Few Months",
+  "szoveg_eredeti": "Today, almost every developer uses AI. Over the past few years, as AI capabilities have continued to leap forward—and as my own habits have evolved alongside them—my understanding of what AI means for my work has been constantly shifting. This post captures a few reflections from my learning and development over the past several months.\n\nI have never really considered myself a traditional indie developer. The main reason is that, aside from the very first app I ever built, I have rarely spent extended periods developing and maintaining a complete product. For me, sustaining a project over the long haul can feel a bit tedious; by contrast, I much prefer exploring whatever technical details catch my curiosity at my own pace.\n\nBefore AI became ubiquitous, whenever I encountered an unfamiliar API, I liked writing code by hand to get a feel for its quirks. When I ran into unexpected behavior, I was happy to spend time working backward from the symptoms to uncover the root cause. That’s why my blog has so many “spot a problem, trace the cause, solve it” posts—unraveling a mystery step by step always gave me the same thrill as playing a puzzle game.\n\nAs I’ve collaborated more deeply with AI, however, I’ve come to a clear realization: when it comes to low-level familiarity with APIs and diagnostic techniques, I am already far behind AI. Recognizing that, I consciously shifted the focus of my learning from depth to breadth. That doesn’t mean skimming the surface—rather, it means using AI as leverage to reach and understand knowledge and domains I previously had neither the inclination nor the time to tackle.\n\nEven though today’s latest models update their knowledge rapidly (often trailing reality by only a few months), that doesn’t mean AI automatically knows how to synthesize and apply new ideas in context. As a human, I can bridge that gap and give AI sharper direction when we work together.\n\nIn that regard, editing my weekly newsletter has been my biggest advantage. As an editor, I read a large volume of technical articles every week, both intentionally and passively. Back when I prioritized depth, thoroughly digesting a single article could take considerable effort. Now, freed from much of the manual reproduction and trial-and-error, not only can I read more widely, I also rely on AI to extend what I read. Whenever I come across an intriguing idea or a new API, I ask AI to bring it into the context of my current codebase—to see where it might apply, or to compare it against my own assumptions and implementations.\n\nThis kind of back-and-forth lets me absorb new knowledge at a much lower cost. It may not stick quite as indelibly as the hard-won lessons of earlier years, yet it is far from a superficial glance. Here are two recent examples:\n\nOf course, I remain deeply grateful that AI didn’t exist when I first learned Swift and SwiftUI. The reason AI can help me absorb new ideas so efficiently today is precisely because of the foundation I built through traditional study. AI can leverage breadth, but core intuition and judgment still have to be forged by hand. Whenever I step into a genuinely unfamiliar domain, I will still reserve a substantial share of my learning for traditional methods.\n\nMore than raw speed, what I want from AI in development is help making things better—bringing a project to a level of polish and completeness I could never have reached on my own. Over the past few months, three shifts have stood out the most.\n\nIn traditional software engineering, premature abstraction is generally discouraged. When working with AI agents, however, the cost of abstraction drops dramatically while its efficiency climbs—so I now deliberately adopt an “abstract early” strategy (usually by extracting standalone SPM packages), and the results have been surprisingly good.\n\nEven though I consider myself someone who likes keeping a firm hand on the wheel, AI generates code far faster than I can read and internalize it. Look away for a moment, and it is easy to feel that uneasy sense of losing your grip on the project. So whenever I sense that a component is ripe for extraction, I pause the main project and spend time discussing the abstraction design in depth with AI. That conversation both deepens my own understanding and injects my design intent directly into the structure.\n\nIn aviation and military circles, there’s a classic saying: “If it looks right, it flies right.” Obviously, that doesn’t mean sleek-looking hardware is automatically superior; rather, machines honed through rigorous engineering tend to radiate a natural sense of balance and visual harmony.\n\nCodebases work much the same way. While AI is implementing changes, I like keeping Xcode open on a second monitor and watching how modified-file indicators spread across the Project Navigator on the left (I strictly pace AI’s progress, breaking work into small increments). Unlike diving straight into a git diff, the file tree offers a birds-eye view—the distribution of modified files is essentially a visual projection of whether the scope of a change aligns with your architectural boundaries. When a change that ought to stay neatly contained suddenly lights up several unrelated directories or SPM modules in the sidebar, the imbalance jumps out visually right away.\n\nWhenever I spot that “doesn’t look right” signal, I pause AI and review the step together. More often than not, those pauses uncover clunky implementations or reveal the right moment to extract an abstraction. Adjusting early almost always pays off.\n\nIt might sound a little mystical, yet in practice it has worked remarkably well for me.\n\nEver since Codex showcased its impressive Computer Use capabilities, major agents have made massive strides in interactive verification. In the past, writing and maintaining UI tests was simply too costly for an indie developer to achieve meaningful coverage. Today, verification goes far beyond traditional UITest—with visual inspection and audio capture in the mix, testing has moved from a supporting role right to the front line.\n\nEven in the early stages of development, I put a four-tier testing hierarchy in place: unit tests, Simulators, vphone or macOS virtual machines, and physical devices. I run vphone instances across multiple iOS versions and four different macOS virtual machines on two Mac minis. Once I handed agents access and sufficient operational freedom—purely through documentation—my entire development workflow underwent a qualitative shift.\n\nBefore building a new feature, the agent proactively runs preliminary checks across devices and OS versions, compares behavioral differences, and explores fallback paths. At the end of each milestone, verification reaches a level of granularity I never had before: the agent uses audio recording to verify that VoiceOver announces a Toast completely, and screen recording to catch subtle UI glitches that are easy for the human eye to miss.\n\nOne case in particular left a lasting impression on me:\n\nDuring a test run, I noticed an unusual black screen lasting several seconds when folding the simulated iPhone Duo. My first instinct was to chalk it up to a Simulator quirk, but on second thought, I suspected it might be a flaw in my own re-implementation of ArrangementView. I immediately filed an issue, logged the rough sequence of actions, and gave AI ample resources to try reproducing it.\n\nThe investigation proved my hunch right—the bug was indeed in my code. During the fold transition, a minuscule floating-point rounding error (1.14 × 10⁻¹³ pt) in the system-provided geometry data accidentally triggered a SwiftUI layout feedback loop. Under a very narrow set of conditions, the geometry callback fired hundreds of times per second, trapping the main thread in endless re-layout.\n\nTo pin down this elusive bug, AI tested various combinations of scenarios and executed over 400 fold cycles in the Simulator before reliably reproducing it. In the past, a defect with suc",
+  "begyujtve": "2026-12-10T19:51:21.237010+00:00",
+  "prioritas": {
+    "pont": 46,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 55,
+      "egyediseg": 60,
+      "aktualitas": 72,
+      "kozossegi": 57
+    },
+    "elofeszures": 73,
+    "tanult": 57,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-10T19:51:42+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-10T19:51:43+00:00"
+}

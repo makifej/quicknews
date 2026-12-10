@@ -1,0 +1,49 @@
+{
+  "id": "7009150110a1",
+  "slug": "understanding-how-to-use-microsofts-new-decision-model",
+  "forras_id": "dailydev",
+  "forras_nev": "InfoWorld (daily.dev)",
+  "url": "https://www.infoworld.com/article/4258732/understanding-how-to-use-microsofts-new-decision-model.html",
+  "publikalva": "2026-12-10T03:07:05+00:00",
+  "cim": "Understanding how to use Microsoft’s new decision model",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 47 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/f24b37a0dcc3c4452bdb7e5562bfe757?_a=AQAEuop"
+  },
+  "cim_eredeti": "Understanding how to use Microsoft’s new decision model",
+  "szoveg_eredeti": "Using AI at scale is expensive. As model providers move away from subsidizing inference token costs, “tokenmaxxing” is no longer a viable way to work (if it ever was). Instead, we’re having to minimize the number of tokens we use to ensure that live applications don’t run over budget.\n\nThat can mean using a mix of models, starting with cheaper, older ones, and switching to more expensive frontier models only where necessary. If we’re building autonomous agents, we need to ensure that our agent harnesses are built around this approach, ensuring that a basic operation doesn’t suddenly use up thousands of tokens with calls to expensive large language models (LLMs).\n\nIt’s clear that Microsoft has felt that pain internally, responding with its own low-cost MAI Flash models. Now the company is looking at ways to reduce the costs associated with running agents at scale, while making them faster and more efficient.\n\nThe key to delivering this is a way to gate and route calls to LLMs based on the content of the prompt and any associated data. Here we can use tools like Microsoft Foundry’s model router and decision models like the recently released Microsoft-Decision-1.1. Instead of generating lots of output tokens, we can ask a quick question and get a quick answer that can then be used to determine what happens next.\n\nA decision model like Microsoft-Decision-1.1 is that necessary gate. For a minimal spend it responds to queries with a simple yes or no, or a choice (“Which team should handle this ticket?”), or a score (“How severe is this incident?), along with probabilities. One substantial difference between using a properly trained decision model and using a general purpose LLM is speed; decision models are designed to have low latency, responding quickly to inputs, and giving outputs in as near to real time as possible. There is also the need to be able to work across multiple domains without requiring fine-tuning, as well as “knowing what it doesn’t know”.\n\nThis last point is critical. Decision models need to be trusted, so their outputs need to indicate confidence levels. They need to be able to indicate when they can’t proceed with current data. If decisions made by the model are to be trusted, then a result that indicates that the model can’t proceed based on current data is an important signal. (Some documentation describes this as “knowing what it doesn’t know”. However, this phrasing implies a form of sentience to what is only a set of complex statistical operations.)\n\nAnnounced at Microsoft Ignite 2026 in November, Microsoft-Decision-1.1 is a major update to the Microsoft-Decision-1 model launched in early October. Microsoft-Decision-1.1 is a heavily tuned and post-trained version of Google’s open-weight Gemma 4 26B-A4B model. It’s a mixture-of-experts model, designed for fast inference. Microsoft’s training data is a mix of public datasets, licensed data, and the company’s own synthetic data, with additional refinement using OpenAI and MAI frontier models.\n\nBuilding on this Gemma derivative makes sense, as it’s technically a 26 billion parameter model which uses a small subset of four billion parameters when inferencing. This allows the model to run much faster than similarly sized models, as well as to run on older, less expensive GPUs and inference accelerators.\n\nWhile Microsoft-Decision-1.1 is a medium-sized LLM under the hood, it’s used much in the same way as the original Azure Cognitive Service machine learning models, with a simple call returning a numeric value that can then be used to determine what steps an agent takes next, helping you choose what models it calls to handle the resulting operations. This approach gives you the control that’s missing from many LLMs, and at the same time helps to minimize cost, with quick decisions that incur token costs only for inputs, not for outputs.\n\nThere’s another side benefit of using decision models to route agent operations: they’re not incentivized to find solutions and generate human-friendly text outputs. Instead, by operating in a highly constrained manner without verbose outputs, they behave much more reliably and consistently than larger, more complex, models.\n\nMicrosoft has made its new decision model generally available very quickly indeed, likely because it’s an improved version of an existing model. The improvements in Microsoft-Decision-1.1 make it a lot more agent friendly as well as supporting more enterprise use cases.\n\nGetting started is simple enough. The model is hosted in Azure Foundry and runs like any other Azure model, called via a standard API. You’ll need to add Foundry support to your Azure tenant and start to build a Foundry project, where you can deploy Microsoft-Decision-1.1. The account calling the model needs the appropriate roles and permissions to do this, with an Entra ID account to authenticate calls.\n\nOnce the decision model has been added to a project you can start to build questions as text or JSON, with links to any uploaded images. There are three types of question you can ask, each with its own class of answer. The first, noul, is an “Is this true?” evaluation, which gives you a probability between 0 and 1 for the initial statement. The second, choice, takes a list of options, selects one, and gives you probabilities for them all. The third, score, scores and ranks the various options, and like the noul and choice decision operations, provides probabilities alongside the rankings.\n\nBecause decision models produce specific, typed outputs, you need to know what type of question your code is asking of the data attached to your prompt. Are you looking for a simple yes/no answer, or do you need to route your code to a specific path without the complexity of building and managing a rules engine? If implemented correctly, a decision model should be able to give the answers that would have required a significant engineering effort in the past.\n\nThe data sent to Microsoft-Decision-1.1 will be a structured JSON file, with an initial statement that is used as the state going into the model, either a user input or an output from another application or operation. The question that follows will be given a name, a type chosen from the three options, and a specific instruction associated with the input state. You then need to provide the criteria to be used to make the decision, detailing what a specific output means. This isn’t like implementing business rules. It’s a process that requires you to understand what you want from a decision as part of an application flow or how you expect an agent to use the model’s output.\n\nIt’s important to test with labeled examples before you commit to using a decision model in your code. You need to know what probabilities are associated with expected inputs, so you can then ensure data and actions are routed correctly. The model may well give a specific output a high rank, but a low probability. This is not a signal to accept the output; instead it should be a trigger to implement a human intervention. Decision models are useful tools, but they are not a substitute for a human in the loop.\n\nDecision models can do more than simply select and rank outputs. They can be used to score inputs by your own ratings, so for a list of ranked criteria they can score inputs against the list. This approach can be used to give human-understandable ranks for input data, answering a machine-generated question with a human output. This approach works well when you’re using agents to monitor logs or similar line-by-line inputs and you need to tag inputs for display on a dashboard.\n\nOnce you’ve decided how to use Microsoft-Decision-1.1, start by deploying it into your Foundry instance. This can be handled inside the Azure portal or via the Azure CLI. You can then get an Entra bearer token to authenticate access, and construct a REST call to the model endpoint, delivering a JSON body with your model’s name, your input state, and the question and criteria",
+  "begyujtve": "2026-12-10T19:51:21.236831+00:00",
+  "prioritas": {
+    "pont": 47,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 55,
+      "egyediseg": 60,
+      "aktualitas": 87,
+      "kozossegi": 63
+    },
+    "elofeszures": 75,
+    "tanult": 63,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-10T19:51:42+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-10T19:51:43+00:00"
+}
