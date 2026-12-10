@@ -1,0 +1,81 @@
+{
+  "id": "2a964702e794",
+  "slug": "kiadta-a-tether-ai-a-nyilt-forrasu-transcribepsy2-beszedfelismerot",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+  "szerzo": null,
+  "publikalva": "2026-12-10T09:18:08+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/6468b319b2321e47d3267049/UlkIoHF8utiV_2uPcieKD.gif"
+  },
+  "cim_eredeti": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+  "forrasok": [],
+  "szoveg_eredeti": "Today, Tether AI Research is releasing TranscribePsy2, the second generation of our open speech recognition family. It comes in two sizes: TranscribePsy2-0.6B, which covers 25 European languages and is more accurate than NVIDIA's Parakeet-TDT-0.6B-v3 on every test set of the Open ASR Leaderboard, and TranscribePsy2-250M-EU-sub, a 254M model for eight languages that makes a quarter fewer errors than the first generation at the same size. Both run on phones, laptops and workstations as GGUF (0.6B, 250M-EU-sub) with qvac-fabric-speech.cpp, and on GPUs in PyTorch or TensorRT through fast-gpu-asr.\n\nWe will take appropriate actions in response to notice of copyright infringement. If you believe your work has been used or copied in a manner that infringes upon your intellectual property rights, please email data-apps@tether.io identifying and describing both the copyrighted work and alleged infringing content to file a notice of infringement.\n\nTether Data, S.A. de C.V. (Tether AI Research, we, us, our) presents TranscribePsy2 in two models:\n\nLeaderboard comparisons in this blog were prepared and internally reviewed against the Open ASR Leaderboard as of 2 December 2026, and do not reflect later models or leaderboard changes. Every number below is measured with the Open ASR Leaderboard protocol and text normalizer.\n\nTranscribePsy2-0.6B is better on all 25 Open ASR Leaderboard test sets, with 19% fewer errors in English and 17% fewer in the multilingual track.\n\nFigure 1. TranscribePsy2-0.6B against Parakeet-TDT-0.6B-v3 on all 25 Open ASR Leaderboard test sets. Lower is better.\n\nOn Common Voice 25.0, a multilingual benchmark of 24 languages, it makes 20% fewer errors on average, with the largest gains in Slovenian, Latvian, Bulgarian and Swedish.\n\nFigure 2. Common Voice 25.0, 24 languages. Lower is better.\n\nAt the same size, TranscribePsy2-250M-EU-sub is better on all 25 test sets, with 27% fewer errors in English and 25% fewer in the multilingual track.\n\nFigure 3. TranscribePsy2-250M-EU-sub against TranscribePsy-250M-EU-sub on all 25 Open ASR Leaderboard test sets. Lower is better.\n\nAgainst every open model on the Open ASR Leaderboard, TranscribePsy2 adds new points to the frontiers of accuracy vs speed and accuracy vs model size.\n\nFigures 4–7. Average word error rate against speed (RTFx) and model size, English and multilingual tracks. Positions are projected from the official leaderboard data; the leaderboard submission is in progress.\n\nTranscribePsy2-0.6B is fine-tuned from NVIDIA Parakeet-TDT-0.6B-v3. We relabelled the training data with NVIDIA-Nemotron-3.5-Transcribe-30B-A4B and TheStageAI thewhisper-large-v3-turbo, keeping human transcriptions where available. Its optional clean mode builds on the clean-mode module of Fluid Speech Pro by FluidVoice, which we fine-tuned.\n\nTranscribePsy2-250M-EU-sub starts from the first generation, TranscribePsy-250M-EU-sub, and is distilled from TranscribePsy2-0.6B on its eight languages, with the same relabelled training data.\n\nBoth models are trained on Common Voice 25.0, Multilingual LibriSpeech, LibriSpeech (with LibriSpeech-PC), AMI, VCTK, the National Speech Corpus, VoxPopuli, YODAS2, YODAS-Granary, Libri-Light, Europarl-ASR, FalAR and People's Speech. A full technical report will follow this post.\n\nBoth models load with NeMo (nemo_toolkit[asr], tested with 2.7.2). Audio must be 16 kHz mono.\n\nTranscribePsy2-0.6B holds both transcription modes in one checkpoint, so it loads through the small transcribepsy2.py script in its repository; download the script first:\n\nClean mode is off by default, and we recommend leaving it off unless you want edited text without repeated words and filler words:\n\nBoth models have the same architecture family as Parakeet-TDT-0.6B-v3 and can be exported to fast-gpu-asr for much higher throughput on NVIDIA GPUs.\n\nOne NVIDIA H100, verbatim transcription on every test set. Speed depends on the GPU, the batch size and the software versions. The Pareto figures above show RTFx for the NVIDIA H200 used by the Open ASR Leaderboard; the numbers here are measured on an H100.\n\nTensorRT engines only run on the GPU they were built on and with the same software versions. Both model repositories include a sample build, but we recommend exporting the NeMo checkpoint on your own GPU. The exporter leaves the clean-mode weights out, so the engine transcribes verbatim.\n\nThe GGUF builds run unchanged in the qvac-fabric-speech.cpp engine on CPUs and GPUs. The 8-bit files match the NeMo checkpoints closely; for the 5-bit and 4-bit files, we keep the most sensitive parts of the model at higher precision.\n\nChange in average word error rate (absolute) against the NeMo checkpoint, greedy decoding.\n\nTranscribePsy2 is intended to support research and education in efficient multilingual speech recognition, such as transcription of meetings, media, dictation and voice interfaces on phones, laptops and GPUs.\n\nThe PyTorch (NeMo) checkpoints, a sample TensorRT build and GGUF builds from 16-bit to 4-bit which were created as described above, are licensed by Tether Data, S.A. de C.V. under the Apache 2.0 license for research and educational purposes.\n\nBuilt on NVIDIA's Parakeet-TDT-0.6B-v3 and the NeMo toolkit. Training labels from NVIDIA-Nemotron-3.5-Transcribe-30B-A4B and TheStageAI thewhisper-large-v3-turbo. Clean mode builds on Fluid Speech Pro by FluidVoice. GPU inference with fast-gpu-asr by SoundsGood AI. Evaluated with the Open ASR Leaderboard protocol and text normalizer.",
+  "modell": "gemini-3.5-flash",
+  "cim": "Kiadta a Tether AI a nyílt forrású TranscribePsy2 beszédfelismerőt",
+  "lead": "A nyílt forráskódú TranscribePsy2 beszédfelismerő modellcsalád telefonokon, számítógépeken és GPU-kon egyaránt futtatható.",
+  "osszefoglalo": "A Tether AI Research közzétette a **TranscribePsy2** elnevezésű, nyílt forráskódú beszédfelismerő modellcsaládját. A kiadás két méretben érhető el: a 0,6 milliárd paraméteres **TranscribePsy2-0.6B** 25 európai nyelvet támogat, míg a kisebb **TranscribePsy2-250M-EU-sub** 8 nyelvre lett optimalizálva.\n\nA nagyobb modell a teszteken felülmúlja az NVIDIA hasonló méretű Parakeet modelljét, és átlagosan 20 százalékkal kevesebb hibát vét a többnyelvű méréseken. Az eszközök képesek olyan tiszta szöveges átiratot is készíteni, amely automatikusan kiszűri a töltelékszavakat és az ismétléseket.\n\nMindkét modell ingyenesen használható az [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) licenc alatt. A **GGUF formátumnak** köszönhetően mobiltelefonokon és laptopokon is futtathatók, míg a szerveroldali GPU-s futtatáshoz PyTorch és TensorRT támogatás áll rendelkezésre.",
+  "miert_szamit": "A fejlesztők és vállalkozások **alacsony erőforrás-igényű, helyben futtatható beszédátíró rendszereket** építhetnek fel felhős szolgáltatási díjak nélkül.",
+  "cimkek": [
+    "beszédfelismerő",
+    "open source",
+    "Tether AI",
+    "GGUF"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "bejelentés",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "kiprobalhato": null,
+  "linkelendo_nevek": [
+    "TranscribePsy2",
+    "TranscribePsy2-0.6B",
+    "TranscribePsy2-250M-EU-sub"
+  ],
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 77,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 75,
+      "hirertek": 80,
+      "egyediseg": 90,
+      "hitelesseg": 90,
+      "aktualitas": 100,
+      "kozossegi": 73
+    },
+    "elofeszures": 93,
+    "tanult": 78,
+    "indok": "Nyílt forráskódú és hatékony beszédmegfejtő modell amely jobb teljesítményt nyújt a kategóriájában Forrás-tapasztalat: -4.",
+    "tema": "tether transcribepsy2 speech recognition",
+    "cim_hu": "Nyílt többnyelvű beszédmásoló modellt adott ki a Tether AI Research",
+    "lead_hu": "A Tether AI Research megjelentette TranscribePsy2 nevű nyílt beszédmegismerő modelljét, amely 25 európai nyelvet támogat és mobileszközökön is futtatható.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-10T09:20:54+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-10T09:21:08+00:00",
+  "megjelent": "2026-12-10T09:21:08+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-10T09:21:21+00:00",
+    "esemeny": "A Tether AI Research kiadta a TranscribePsy2 nyílt forráskódú beszédfelismerő modellcsaládot 0,6B és 250M méretben, amelyek az Apache 2.0 licenc alatt érhetők el és futtathatók mobilokon, laptopokon és GPU-kon.",
+    "forrasok": [
+      "https://huggingface.co/blog/qvac/transcribepsy2"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false,
+    "korok": 1,
+    "allapot": "rendben",
+    "szoveg_hash": "224d397e79d93921"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-10T09:21:45+00:00",
+  "linkek_ellenorizve": true
+}
