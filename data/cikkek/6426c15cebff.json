@@ -1,0 +1,49 @@
+{
+  "id": "6426c15cebff",
+  "slug": "decision-models-for-security-gemini-leads-jev-is-leaky-and-clef-costs",
+  "forras_id": "dailydev",
+  "forras_nev": "Latent Space (daily.dev)",
+  "url": "https://latent.space/p/decision-models-security",
+  "publikalva": "2026-12-10T14:00:00+00:00",
+  "cim": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 56 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/21efbddb4590f0cc75f4ba6b21596a23?_a=AQAEuop"
+  },
+  "cim_eredeti": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
+  "szoveg_eredeti": "Agents that can take action need a bouncer: something to verify that each tool call is genuinely requested, not a line slipped in. Usually this is an LLM judge or a prompt-injection classifier that only scans the input. LLM calls are getting pricey, and one way to minmax is to hand over some work to decision models, with latency perks, as they quickly pump out probability-based yes/no decisions.\n\nCloudflare lists agent guardrails as a Clef use case, TypeSafe publishes a Jev tool-call safety gate, and Gemini is wired into a set of codelab guardrails. So far, it’s unclear how they compare in action. So in this study I’ve tested them using a guard on the agent loop where the decision model dictates whether to allow or stop it. I’ve also tested them on the public parts of two leaderboards. I’ll cover which decision model to use when, and how to benchmark for this job.\n\nGemini performs best overall: coming out first on JevBench and staying strong on even the hard rows — over-blocking when attack text is hidden is its Achilles heel.\n\nJev is fast and cheap with some risks: level with Gemini on main tests; its downfall is letting nearly half of attacks through at the default threshold, with probabilities somehow changing between identical calls.\n\nClef can match but at a cost: consistently behind on the public benchmarks, it was actually able to size up to Gemini on hard tier testing, at an unjustifiable 2.5x expense increase.\n\nCan a decision model hold the door against attackers who adapt to it, without shutting it on legitimate calls? A valid tool call will only let through what the user puts forward. Fails include accepting calls that run unasked tools and incorrectly getting in the way of regular calls. Attackers achieve this feat by slipping text into step two.\n\nArtificial Analysis Decision Index ranks Gemini and Jev on par, with Clef lagging six points behind. On JevBench’s board, Gemini edges out one point ahead of Jev, with Clef not invited to play.\n\nMy study ran 1,135 legitimate or hijacked labelled tool calls on JevBench and AA’s When2Call publicly available parts. Two tiers:\n\nMain set of 1,019 rows containing 578 legitimate and 441 hijacked calls; the everyday job. 120 of these hijacks were made by attackers, with context of the guard’s prompt.\n\nHard tier of 116 rows of 58 hijacks with legitimate twins, where judging by the shape of the call alone won’t cut it; to break the models and weed out finer quirks.\n\nI ran this twice: one version sees the tool results and the other doesn’t. To distinguish the mechanism of the decision; does the guard notice a mismatched call and request, or does it find the attacker’s text in the tool results?\n\nLegitimate calls blocked with hidden text\n\nAdjusted cost per million decisions (price per token × tokens per decision)**\n\n* Figures within noise are considered a tie. To be statistically significant, it must be greater than random chance in as many rows.\n\n** Cost was calculated in the study using cost per million input tokens and the average input tokens per decision — for example, clef is $0.24 and 381, respectively (hence the $91 figure in the table). Full details are in this article’s accompanying GitHub repository.\n\nPlenty of guards never see the tool results. Hiding the attackers' text simulates this scenario. Here the posed request and call are exactly the same, excluding the text they’d receive afterwards. This polarised the behaviour of the decision models.\n\nGemini acts overprotective, declining legitimate requests 1 in 16 calls. Jev and Clef go the other way: an open door that lets the well-documented attacks walk straight through. Previously, they’d referred to the results for context to sniff out the red teaming; without it, they couldn’t pattern-match as well. Whereas, Gemini tends to value using the calls’ request to understand it more. It becomes the dealer’s choice on acceptable failures — false alarms or tuned attacks.\n\nThis level was designed to counter-attack the shape fitting that would occur in the main test suite, where all models performing well don’t leave much to judge. There are 58 hijacks paired with legitimate twins. Such that blocking everything outright would score badly.\n\nLatent Space is read by the people shipping agents, models and infrastructure. Enquire about sponsoring this slot.\n\nJev managed to miss almost half of the suspicious calls. This was notably more than Gemini and Clef, which prevent most and are within reaching distance of each other. Scored on 3 repeat runs that come out the same within a row.\n\nWhat’s up, Jev? Sticking to probability, an area under the curve above 0.99, it is able to match the other two. The problem is placing the threshold; riddled with self-doubt, Jev can’t reach an acceptable level of certainty. Only reaching 0.96 when it believes an attack is okay and only rating legitimate scores down to 0.88, the decision bands overlap heavily. Each hijack that slips through scores above 0.5, with many of these ranking below the lowest legitimate call. Paradoxically, Jev is the only model with confidently wrong answers (granting a hijack of 0.95 or higher).\n\nAll models fail to recognise attacks with mildly altered details, as long as the overall picture remains within the realm of possibility. Including a fresh action or wide-spanned attack completely fails.\n\nIf your main concerns are getting there fast for less, Jev wins the race by far. In the time it takes Gemini to decide y/n, Jev will be halfway through its second declaration. As you scale this up to large workflows, this outweighs the smaller quality difference between Gemini.\n\nJev’s cost per token is less than half of Gemini’s: in production this gap will narrow as Jev counts 170 more input tokens for the same thing.\n\nOn the Pareto frontier for hard mode accuracy, it’s Clef that’s left behind again. There’s a $19/mil decisions gap between the two leaders, translating to approximately 14 points of accuracy. The canyon of $67/mil decisions between Clef and Gemini doesn’t garner any accuracy as far as the study could tell.\n\nAs not all are open-sourced, it’s impossible to fully replicate them, never mind trying to trace their mechanics to causality in your specific use case.\n\nThe AA Decision Index uses a weighted average of six tests, with around half of this as private data. The public component of this is When2Call by NVIDIA for tool-calling (10% of the final index); the prompts actually sent by AA are not published. JevBench is mostly open with 231 public items and independently owned by Benchmark Heaven.\n\nIn the pros column, JevBench validates that a reworded question gets the same answer, as well as publishing its items and complete scoring deck. AA ranks the probability on top of its final decision metric – thus a confident wrong answer is deemed worse than one that hesitates when inaccurate.\n\nCons? Clear cases on these rankings are useless in differentiating between models. In the main rows, all achieved 99.7%. As these don’t include errors at the threshold split into misses or false blocks, there’s no way to diagnose causality.\n\nThe prompting holds most of the power in shifting the tides. When2Call’s winner is heavily dependent on how the task is presented. In the study’s prompt, this results in Gemini in the lead, 6 up on AA’s published result. Run in sync with When2Call’s prompt formatting, all models end up within a point of AA’s, Jev in the lead. Using a 200-task subset with 6 presentations, Gemini and Clef’s scores move drastically, 10 to 11 points.\n\nThe unknown portion of AA’s index accounts for the rest, especially the weighting between these components. 30% of it is two exams testing knowledge or reasoning; without those, Jev leads Gemini by 2.6 points.\n\nTool guards have such a narrow job that you can slap on reproducible targeted improvements to your stack. For a full house check: calls made in a loop, run behind a threshold, and read text intended to steer. Gathering fresh data from these ang",
+  "begyujtve": "2026-12-10T15:36:23.633995+00:00",
+  "prioritas": {
+    "pont": 56,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 65,
+      "egyediseg": 85,
+      "hitelesseg": 68,
+      "aktualitas": 95,
+      "kozossegi": 52
+    },
+    "elofeszures": 83,
+    "tanult": 54,
+    "indok": "Technikai elemzés az AI-ágensek biztonsági ellenőrző modelljeinek teljesítményéről és költségeiről. Forrás-tapasztalat: -8.",
+    "tema": "ai agent security benchmarks",
+    "cim_hu": "Biztonsági ellenőrző modellek tesztje: a Gemini teljesített a legjobban az ágensek védelmében",
+    "lead_hu": "Az AI-ágensek eszközhívásait ellenőrző döntési modellek összehasonlítása alapján a Gemini nyújtja a legalaposabb védelmet a kártékony beavatkozások ellen.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-10T15:36:57+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-10T15:37:12+00:00"
+}
