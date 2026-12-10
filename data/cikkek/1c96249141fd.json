@@ -1,0 +1,49 @@
+{
+  "id": "1c96249141fd",
+  "slug": "how-guess-builds-shoppable-looks-with-amazon-bedrock",
+  "forras_id": "google-news-ai",
+  "forras_nev": "Amazon Web Services (AWS)",
+  "url": "https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/",
+  "publikalva": "2026-12-10T16:52:43+00:00",
+  "cim": "How GUESS builds shoppable looks with Amazon Bedrock",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 42 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-21044-featured-image-1121x630.png"
+  },
+  "cim_eredeti": "How GUESS builds shoppable looks with Amazon Bedrock",
+  "szoveg_eredeti": "This post was co-written with Nina Rhone from GUESS.\n\nTo help shoppers discover complete, shoppable looks instantly, GUESS built a virtual styling assistant powered by Amazon Bedrock. When a shopper enters “I need a date night outfit that sparkles”, the assistant searches the live GUESS catalog and returns a curated set of matching items.\n\nIn this post, we describe the architecture behind that shopper request, including the search-plan contract, retrieval strategy, and validation of selected products.\n\nFashion requests combine several kinds of information. Date night describes an occasion, whereas sparkles expresses a styling preference that might be reflected in sequins, studs, or jewelry. A shopper might also specify a category, color, brand, or budget. Translating those words into search operations requires both semantic interpretation and structured catalog data.\n\nAn outfit request asks for coordinated products across categories. The response can contain up to three suggested looks. In the date-night example, the first look combines a pink sequined mini dress, gold-tone earrings, and metallic strappy heels. The second combines a black sequined mini dress, gold-tone earrings, and black strappy heels. The interface displays each item with its catalog image.\n\nFor a request that emphasizes sparkle, the curation prompt asks the model to pair a bold piece with neutral or supportive items. It also guides color, pattern, and formality choices.\n\nFigure 1 shows the two suggested looks, with separate product cards and example prices for each item.\n\nFigure 1: Two suggested date-night looks, each shown as separate product cards with example prices\n\nTo produce these suggested looks, the workflow follows a fixed sequence. One model call translates the shopper’s message into a search plan. Application code retrieves and filters products, then a second model call selects combinations from those candidates.\n\nWith these boundaries, you can inspect a search plan, reproduce a retrieval query, or evaluate curation without changing every stage at once. You can also change the model configuration for each generative stage independently.\n\nAmazon Bedrock provides model inference for intent parsing and outfit curation, plus text and image embeddings for catalog retrieval. Separate model configurations let GUESS evaluate each generative stage independently. A smaller model might suit constrained selection, but its quality, latency, and cost need testing on representative shopper requests.\n\nAmazon Simple Storage Service (Amazon S3) and Amazon CloudFront serve the React frontend. Requests pass through Amazon API Gateway to an orchestration function on AWS Lambda. The function loads conversation context from Amazon DynamoDB. It then invokes the intent-parsing and search functions.\n\nThe intent-parsing function calls a model on Amazon Bedrock. The search function generates query embeddings and retrieves candidates from Amazon OpenSearch Serverless. It adds availability information through an integration, then calls a separate model on Amazon Bedrock to curate looks.\n\nFigure 2 separates catalog preparation from the retrieval and curation that runs when a shopper makes a request.\n\nFigure 2: Logical calls and data flow for shopper requests and catalog preparation, with model versions and deployment topology as configuration choices\n\nGUESS manages a continuously rotating catalog of seasonal stock keeping units (SKUs) across apparel, accessories, and sub-brands.\n\nAn indexing AWS Lambda function loads prepared product records and available product images from Amazon S3. It builds descriptive text and generates text vectors with Amazon Titan Text Embeddings V2. Amazon Titan Multimodal Embeddings generates the image vectors. The product index contains two 1,024-dimensional vector fields alongside descriptive text, exact-value attributes, prices, and display information.\n\nText queries and catalog text use the text embedding model. For image reranking, query text is embedded with the multimodal model and compared with product-image vectors from that same model. Matching dimensions alone does not make vectors from different models comparable.\n\nThis post covers batch catalog preparation. For your deployment, define how product changes, deletions, prices, and availability reach the index or another authoritative source. Specify the refresh cadence and how you will monitor freshness.\n\nThe workflow processes “I need a date night outfit that sparkles” in six steps.\n\nThe frontend separates intent parsing from resolution and polls a status endpoint. This is a two-stage interaction with additional polling requests. Time to parsed intent and time to display looks are different measurements.\n\nA JSON search plan forms the boundary between intent interpretation and retrieval. The intent model does not decide how many search-tool calls to make. Instead, its output describes what the search layer should look for.\n\nThe prompt-defined contract includes search type, occasion, persona, and gender. It also includes style modifiers, seasonality, exclusions, color preferences, and items array. Each proposed item resembles a catalog record, with a category, descriptive fields, parsed attributes, and search keywords.\n\nThe following illustrative JSON shows one dress item in a possible date-night search plan.\n\nCatalog vocabulary matters. The prompt instructs the model to use recognized attribute values, convert suitable negations into positive filter values, and keep search keywords close to the shopper’s language. Descriptive fields can still add semantic evidence when you do not implement them as exact filters.\n\nValidate required fields, types, allowed values, and item-level constraints before you run retrieval. Valid JSON is only the first check. When you change models, test both structural validity and whether the plan still preserves the shopper’s intent.\n\nDescriptive text helps retrieve products that match an occasion or style even when the shopper’s wording differs from the catalog. Exact fields support decisions that need explicit values, such as product category or an allowed brand.\n\nThe index uses analyzed text fields for keyword retrieval and keyword fields for exact filtering. Dedicated color and gender fields support filters, although those words might also occur naturally in product descriptions.\n\nOutfit retrieval combines four operations:\n\nEvaluate these weights against representative requests from your catalog before adopting them. For single-item requests, the implementation uses keyword retrieval followed by model selection.\n\nUse a shared, versioned function to build descriptive text for catalog indexing and shopper queries. Test retrieval when that function changes.\n\nThis section describes how the assistant behaves when filters return no results, covering the k-NN progressive relaxation path, the keyword retry path, and the constraints that must be preserved throughout.\n\nSparse attributes can make an otherwise reasonable filter return no results. A product might lack a neckline or fit tag even when its description and image suggest a match.\n\nThe k-NN path explores progressive filter relaxation in this order: neckline, rise, seasonality, length, pattern, fit, sleeve length, and color. If neither retrieval branch returns candidates for any requested item, the interface displays “No products found matching your style.” The shopper can revise the request in the chat.\n\nIn the k-NN fallback described here, the final broad search retains supplied gender and category plus indexed stock status. It can broaden beyond brand, so applications that treat brands as mandatory must preserve that filter explicitly.\n\nThe keyword path retries only after zero hits, removing the last word while retaining its starting filters and product exclusions. These filters cover supplied gender, color, brand, and category, plus indexed stock status. For example, “crop top solid basic” becomes “crop top solid,” then “crop top,",
+  "begyujtve": "2026-12-10T18:05:41.989888+00:00",
+  "prioritas": {
+    "pont": 42,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 35,
+      "egyediseg": 85,
+      "hitelesseg": 72,
+      "aktualitas": 88,
+      "kozossegi": 35
+    },
+    "elofeszures": 76,
+    "tanult": 36,
+    "indok": "Vállalati esettanulmány az Amazon Bedrock használatáról, PR-ízzel. Forrás-tapasztalat: -7.",
+    "tema": "guess amazon bedrock integration",
+    "cim_hu": "A GUESS az Amazon Bedrock segítségével készít virtuális stílustanácsadót",
+    "lead_hu": "A GUESS divatmárka az Amazon mesterséges intelligenciájára támaszkodva épített ki egy virtuális asszisztenst, amely a vásárlók kívánságai alapján állít össze ruhaszetteket.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-10T18:06:16+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-10T18:06:34+00:00"
+}
