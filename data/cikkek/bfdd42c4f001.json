@@ -1,0 +1,49 @@
+{
+  "id": "bfdd42c4f001",
+  "slug": "artificial-intelligence-assisted-spatial-correction-of-augmented",
+  "forras_id": "google-news-ai",
+  "forras_nev": "Bioengineer.org",
+  "url": "https://bioengineer.org/artificial-intelligence-assisted-spatial-correction-of-augmented-reality-projections-implementing-radiation-mapping-during-radioguided-robotic-surgery/",
+  "publikalva": "2026-12-10T20:50:27+00:00",
+  "cim": "Artificial intelligence-assisted spatial correction of augmented reality",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 45 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://bioengineer.org/wp-content/uploads/2026/12/stackrss-featured-3546.png"
+  },
+  "cim_eredeti": "Artificial intelligence-assisted spatial correction of augmented reality",
+  "szoveg_eredeti": "Artificial intelligence-assisted spatial correction of augmented reality projections; implementing radiation mapping during radioguided robotic surgery\n\nIn a retrospective proof-of-concept study, surgeons and nuclear medicine specialists preferred AI-corrected augmented reality radiation map overlays over conventional drop-in gamma probe displays in most scored video comparisons. In evaluations by seven experienced end-users, the overlays were preferred over conventional displays in the large majority of scored video comparisons.\n\nThe study analyzed 20 consecutive prostate cancer patients who underwent radioguided robot-assisted surgery between 2023 and 2025. Nine of them, showing no tumor-positive lesions on PSMA-PET/CT, received a hybrid sentinel node procedure as part of routine care, using the hybrid tracer ICG-[99mTc]Tc-nanocolloid. Eleven patients underwent PSMA-targeted radioguided surgery with the purely radioactive tracer 99mTc-PSMA I&S: one for primary prostate cancer and ten for recurrent disease, of whom seven had nodal recurrence and three had local recurrence identified on preoperative PSMA-PET/CT.\n\nPreoperative imaging identified 40 surgical targets across the cohort: 24 sentinel nodes in nine patients and 16 PSMA-avid lesions in eleven patients. All operations were performed with a multiport da Vinci Xi system, and the surgeons navigated with a CE-marked, sterilizable drop-in gamma probe from Crystal Photonics, fitted with three green ring-shaped polyetheretherketone fiducials that allow the probe tip to be tracked in the video image. Counts-per-second outputs were relayed to the surgical console through TilePro, and the recorded endoscopic videos were synchronized to the probe readouts for each target.\n\nThe central problem the researchers set out to solve is perceptual. In conventional radioguided surgery, the drop-in probe provides a dimensionless counts-per-second readout and an audible tone. Close to the patient, an experienced surgeon can use changes in pitch to find a tracer-avid node, but at a robotic console the surgeon sits far from the readout unit, weakening that feedback. Hybrid tracers that combine fluorescence and radioactivity can bridge the gap, because the da Vinci system’s Firefly fluorescence imaging gives first-person visual confirmation, but such hybrid radiopharmaceuticals are not yet routinely available for PSMA-guided surgery, even though 99mTc-PSMA I&S is widely accessible in most European countries.\n\nPortable gamma cameras can capture snapshot images of radiopharmaceutical uptake during open surgery, and efforts have been made to register those images to white-light camera views. During robotic surgery, however, these systems are impractical because the robot occupies space that restricts camera access. Simple augmented reality projections of unprocessed images onto the endoscopic view have been used before, but they tend to block the surgeon’s line of sight to the dissecting instruments working in the small space around the target. The team’s answer was to make the overlay aware of instrument kinematics and correct it accordingly.\n\nThe ARRM pipeline works as follows. Adapted SAM2 (Segment Anything 2) AI algorithms segment the robotic instruments, including the drop-in probe, in each video frame. Computer-vision tracking of the three PEEK fiducials yields the pixel position of the probe tip over time, producing a two-dimensional trajectory. This positional data is connected to the radiometric readout and stored in 20-by-20-pixel bins spanning the endoscopic field of view, with values normalized to the highest counts-per-second measured during each scan. Custom Python software then superimposes the radiometric data on the video, updating every frame and adjusting opacity so that lower readings recede and higher intensities stand out. Finally, a binary mask of each segmented instrument is subtracted from the display, so the overlay shifts dynamically as the instruments move.\n\nFrom the nine sentinel node patients, the researchers generated 32 retrospective ARRM videos, and from the eleven PSMA patients they generated 22 overlay videos. In the sentinel node groups, the maximum counts per second per lesion had a median of 244, with a median maximum signal-to-background ratio of 15 and a median scan time per lesion of 25 seconds. Because the hybrid tracer allowed Firefly fluorescence imaging, fluorescence served as a reference for superficially located nodes, but it identified only 9 of 19 (47.4 percent) of the sentinel nodes pursued, with visible nodes showing variable fluorescence intensity. Independently of fluorescence intensity, the counts-per-second readout and the new ARRM overlay supported identification of the targets, including deeper-lying nodes that fluorescence could not detect.\n\nThe PSMA group presented a harder signal environment. Counts per second per lesion had a median of 19, with a median maximum signal-to-background ratio of 7.3 and a median scan time of 33.5 seconds, reflecting the substantially lower signal-to-background ratios of PSMA-guided surgery compared with sentinel node procedures. Notably, in seven patients the drop-in gamma probe detected the tracer-avid targets even though those targets were not visualized on the patients’ preoperative SPECT/CT scans. Pathology confirmed that 31 of the 89 excised lymph nodes or local recurrences were tumor positive, and 4 of 11 patients (36.4 percent) showed biochemical recurrence within 12 months. Three patients in this group had complications: one case of constipation (Clavien-Dindo grade 1), and two grade 2 events, a lymphocele with urinary retention requiring an indwelling catheter, and a urinary tract infection treated with antibiotics. No positive surgical margins were recorded in this group.\n\nTo assess how the overlays were perceived, the team asked seven end-users, five urologists and two nuclear medicine physicians from six different hospitals, all with prior drop-in gamma probe experience, to retrospectively score anonymized videos of identical targets shown with different displays. The comparisons were divided into three groups: sentinel node counts-per-second versus ARRM, sentinel node fluorescence versus ARRM, and PSMA radioguided surgery counts-per-second versus ARRM. Scores ranged on a bipolar scale from minus 5, an extreme preference for the standard method, to plus 5, an extreme preference for ARRM, with zero indicating no preference.\n\nThe results favored the new display. Of 371 possible scores, 364 were returned, a response rate of 98.1 percent. Overall, 72.5 percent of scores (264 of 364) indicated a preference for the ARRM overlays and 10.4 percent (38 of 364) indicated equivalence. Preference was largest in the first sentinel node group, where 79.1 percent of votes (72 of 91) were above zero with a median score of 2, followed by the second sentinel node group at 68.1 percent (90 of 132; median 3) and the PSMA group at 68.9 percent (102 of 148; median 2), each with a p-value below 0.001 on the Wilcoxon signed-rank test. Individual evaluators’ combined average scores nonetheless ranged from 0.3 to 4.7, and some evaluators accustomed to conventional readouts reported confusion when the ARRM display marked healthy tissue, such as intestines, covering a tracer-avid target.\n\nThe AI integration itself proved largely stable. Across the generated videos, only one video in the first sentinel node group, amounting to 1.8 percent of the 54 ARRM overlays, showed improper instrument segmentation, and only for about one second, or 2.1 percent of that scan’s duration, when overlapping instruments briefly caused the probe’s segmentation mask to be lost. The other sentinel node and PSMA groups had no segmentation errors.\n\nThe authors frame the technology’s value in two ways. First, ARRM converts cognitively demanding third-person radiometric datasets into first-person images that are intuitive to interpret. Second, because the overlays are norm",
+  "begyujtve": "2026-12-10T21:06:24.438884+00:00",
+  "prioritas": {
+    "pont": 45,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 60,
+      "egyediseg": 60,
+      "aktualitas": 100,
+      "kozossegi": 23
+    },
+    "elofeszures": 74,
+    "tanult": 23,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -7.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-10T21:06:34+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-10T21:06:35+00:00"
+}
