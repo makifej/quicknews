@@ -1,0 +1,49 @@
+{
+  "id": "8c66b20305a5",
+  "slug": "hashicorp-suspends-its-hcp-terraform-cloud-service-after-unauthorized",
+  "forras_id": "techmeme",
+  "forras_nev": "Help Net Security",
+  "url": "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/",
+  "publikalva": "2026-12-11T16:35:51+00:00",
+  "cim": "HashiCorp suspends its HCP Terraform cloud service after unauthorized access, days after restricting new releases over malicious activity in its build systems (Sinisa Markovic/Help Net Security)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/10093414/hashicorp-1500.webp"
+  },
+  "cim_eredeti": "HashiCorp suspends its HCP Terraform cloud service after unauthorized access, days after restricting new releases over malicious activity in its build systems (Sinisa Markovic/Help Net Security)",
+  "szoveg_eredeti": "Unauthorized access inside HCP Terraform has led IBM subsidiary HashiCorp to suspend the cloud service, days after the company disclosed malicious activity in its build systems.\n\n“An investigation is underway in accordance with our established incident response process and steps have been taken to contain the activity, including suspending HCP Terraform services,” reads the security bulletin.\n\nHCP Terraform, previously known as Terraform Cloud and Terraform SaaS, is HashiCorp’s cloud-based service for Terraform, a tool companies use to build cloud infrastructure from code.\n\nThe bulletin gives no date for restoring the service, only a pledge of regular status updates on bringing HCP Terraform back. It doesn’t name the attacker or say what data, if any, was accessed, but promises to notify clients if it finds an impact on them or their data.\n\nAccording to HashiCorp, self-managed and on-premises products, including Vault, Terraform, Packer, Boundary, Consul and Nomad, are not affected by the unauthorized access. Based on its investigation to date, Vault Self Hosted and Terraform Self Hosted customers are not impacted either.\n\n“We have not identified any evidence of compromise to published community or enterprise product releases,” the company noted.\n\nSo far, HashiCorp has verified the authenticity of releases for those products and the integrity of its Terraform providers (including those for AWS, Azure and GCP) and Vault plugins.\n\nHashiCorp first reported the incident on December 7, two days after it spotted potentially malicious activity involving its continuous integration (CI) systems, the automated pipelines that build, test and ship its code. The concern at that stage was possible unauthorized access to credentials used to build, sign and distribute HashiCorp software.\n\nThe company restricted new software releases as a precaution while it rotates potentially affected credentials, including signing credentials. Although both incidents appear in the same bulletin, HashiCorp hasn’t indicated whether they are connected, or whether any of those credentials were used to get into HCP Terraform. Nor has it explained how the attacker got in or when the compromise started.\n\nIn a December 8 update, the company said it had finished looking into the exposure of its “Signore1” signing key and “did not identify evidence that the key was compromised or exfiltrated.” Its review of recorded release-signing activity between December 4 and 8 found no successful unauthorized signing.\n\nHashiCorp stressed that these findings applied only to the systems, credentials and artifacts it had examined, and that it was still assessing other credentials, releases and distribution processes, with priority on its Terraform providers and the credential engines for Vault, its secrets management tool.\n\nAikido Security, a software security company, tied the CI activity to two HashiCorp GitHub bot accounts that pushed secret-stealing code into 12 company repositories on December 5. Credentials were taken from at least six of them, including Vault, Packer and the AWS, Google and Azure Terraform providers.\n\nAikido’s list of stolen secrets includes production and staging release keys, the Signore client ID and secret, GitHub tokens, and a Vercel API token that could be used to change download links on HashiCorp’s developer site.\n\n“Those credentials are what an actor needs to build, sign and publish a release,” Aikido researcher Oliver Smith wrote in the company’s analysis.\n\nHashiCorp is asking customers to review activity logs for suspicious or unauthorized behavior, including anything linked to the indicators of compromise it published. It wants them to pin Terraform dependencies with lock files, get providers only through official channels such as the Terraform Registry, and temporarily avoid automated upgrades of Terraform, providers and other HashiCorp software.\n\n“The precautionary guidance provided in our December 7 security bulletin remains applicable while our investigation and validation activities continue,” HashiCorp said, adding that it will update its guidance if the recommendations change.\n\nSubscribe to our breaking news e-mail alert to never miss out on the latest breaches, vulnerabilities and cybersecurity threats. Subscribe here!",
+  "begyujtve": "2026-12-11T16:50:49.578530+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 65,
+      "egyediseg": 85,
+      "hitelesseg": 84,
+      "aktualitas": 95,
+      "kozossegi": 31
+    },
+    "elofeszures": 91,
+    "tanult": 39,
+    "indok": "Komoly kiberbiztonsági incidens, de a szövegben nincs AI-vonatkozása.",
+    "tema": "hashicorp terraform breach",
+    "cim_hu": "Illetéktelen hozzáférés miatt leállította a HCP Terraform felhőszolgáltatást a HashiCorp",
+    "lead_hu": "Az IBM leányvállalata, a HashiCorp illetéktelen hozzáférés miatt felfüggesztette a HCP Terraformot, napokkal azután, hogy kártékony tevékenységet jelzett a build rendszereiben.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-11T16:54:10+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-11T16:54:12+00:00"
+}
