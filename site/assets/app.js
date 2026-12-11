@@ -545,6 +545,8 @@ function qnKep(k){ return (typeof k === 'string' && (/^\/assets\/[\w.\/-]+$/.tes
     var ua=navigator.userAgent||'';
     if(!/Android/i.test(ua) || /; wv\)|quicknews-android|bot|crawl|spider|Lighthouse/i.test(ua)) return;
     var ut=location.pathname;
+    // Heni 2026-12-11: az ingyenes elemzések (elemzes.py INGYENES) a böngészőben is olvashatók
+    var ingyen=["agyi-implantatum-neuralink-kina-verseny", "ai-javitasi-hajsza-novemberi-leallasok", "ai-kereso-gyogyszerkutatas-brp-peptid", "ai-zene-streaming-tidal-tiltas-suno-perek", "blackwell-ujjlenyomat-kinai-modellek", "letoltheto-orvosi-ai-medgemma-2-lingsante-cellgemma", "robotaxi-2026-tesla-waymo-europa", "spokenly-elo-forditas", "tiltott-nvidia-chipek-kina-exportszabaly", "ur-adatkozpont-spacex-google-szamitasi-kapacitas"], ingyenes=function(u){ return ingyen.indexOf(u.split(/[?#]/)[0].replace(/^\/elemzes\//,'').replace(/(\.html)?\/?$/,''))>=0; };
     function kapu(zarhato){
       if(document.querySelector('.app-kapu')) return;
       var d=document.createElement('div'); d.className='app-kapu'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','app-kapu-cim');
@@ -564,11 +566,11 @@ function qnKep(k){ return (typeof k === 'string' && (/^\/assets\/[\w.\/-]+$/.tes
         box.hidden=false;
       }).catch(function(){});
     }
-    if((ut==='/elemzesek'||ut.indexOf('/elemzes/')===0) && ut.indexOf('/elemzes/elonezet')!==0){ kapu(false); return; }
+    if((ut==='/elemzesek'||ut.indexOf('/elemzes/')===0) && ut.indexOf('/elemzes/elonezet')!==0 && !ingyenes(ut)){ kapu(false); return; }
     document.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
       var h=a.getAttribute('href')||''; h=h.replace(/^https?:\/\/(www\.)?quicknews\.hu/,'');
-      if(h==='/elemzesek'||h.indexOf('/elemzes/')===0){ if(h.indexOf('/elemzes/elonezet')===0) return; e.preventDefault(); kapu(true); }
+      if(h==='/elemzesek'||h.indexOf('/elemzes/')===0){ if(h.indexOf('/elemzes/elonezet')===0||ingyenes(h)) return; e.preventDefault(); kapu(true); }
     },true);
   })();
   document.querySelectorAll('.lejatszo').forEach(function(box){
