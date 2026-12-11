@@ -15,7 +15,7 @@
   "fontossag": 1,
   "video_szoveg": "",
   "relevans": false,
-  "kihagyva": "P3: 45 pont, tendencia 25%, jóváhagyás után fordul",
+  "kihagyva": "prioritás: 33 pont",
   "media": {
     "tipus": "kep",
     "kep": "https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs44573-026-00052-8/MediaObjects/44573_2026_52_Fig1_HTML.png"
@@ -24,26 +24,26 @@
   "szoveg_eredeti": "Congenital heart disease remains a leading cause of early mortality, with wide anatomical variation and lifelong consequences. Artificial intelligence has improved detection and prediction in cardiology, yet most models remain opaque. Clinicians struggle to trust outputs they cannot interpret. Explainable AI aims to bridge this gap, but its role in congenital cardiology is still uneven and poorly examined globally today. We conducted a narrative review of PubMed, Scopus, Web of Science, and Google Scholar for studies applying XAI to CHD and CHD related cardiovascular datasets. 26 studies met the inclusion criteria. A deductive thematic analysis was performed across seven themes: data modality and source, clinical task, machine learning paradigm, XAI technique and timing, scope and target of explanation, evaluation of XAI outputs, and validation status. Out of the 26 studies, 20 were CHD-specific, 5 involved mixed cardiovascular cohorts with a defined CHD subgroup, and one involved a broader pediatric cardiac surgery cohort. Thirteen studies used structured tabular data from electronic health records or clinical registries, eight used signal-based data, three used imaging, and two used multimodal inputs – tabular + signal data and signal + imaging data. Outcome prediction was the predominant clinical task followed by diagnosis or screening. Tree-based ensemble methods were the most common machine learning paradigm, used in 13 studies. Post-hoc explanation methods predominated, with SHAP being the most frequently reported technique. Eighteen studies described explanations intended for clinical interpretation. No studies formally evaluated explanation faithfulness, stability, or robustness. XAI research in CHD and related cardiovascular contexts is predominantly based on post-hoc explanations. Evaluation of explanation quality remains limited as it is generally secondary to predictive model development. Future approaches may benefit from graph-based models of cardiac circuits, counterfactual reasoning, temporal concept frameworks for staged palliation, similarity-based reasoning for rare phenotypes, and hybrid physiological–machine learning models.\n\nCongenital heart disease (CHD) is a structural abnormality of the heart and great vessels occurring at birth that results in a series of short- and long‐term adverse sequelae. It accounts for 3% of neonatal death and 46% of death from all congenital malformations and is the leading cause of neonatal mortality1. The spectrum of CHD includes patent foramen ovale, atrial septal defect, ventricular septal defect, atrioventricular septal defect, patent ductus arteriosus, coarctation of the aorta, transposition of the great arteries, congenitally corrected transposition of the great arteries, coronary anomalies, left and right ventricular outflow tract obstruction, tetralogy of Fallot, and Ebstein anomaly2.\n\nThe risk of CHD is influenced by several maternal, genetic, and environmental factors. These include family history and genetic predisposition, maternal smoking during pregnancy, exposure to teratogenic drugs such as angiotensin-converting enzyme (ACE) inhibitors during the first trimester, and maternal medical conditions such as diabetes, phenylketonuria, or viral infections like rubella. Among these, smoking is considered a significant teratogenic exposure. Smoking-induced hemodynamic disturbances may contribute to morphological or functional abnormalities in the developing fetal cardiovascular system, while toxic components such as carbon monoxide and nicotine can adversely affect fetal cardiac development3,4.\n\nCHD is one of the most common congenital anomalies worldwide and remains a major contributor to childhood morbidity and mortality. According to the Global Burden of Disease (GBD) 2021 analysis, the global age-standardized prevalence rate of CHD remained relatively stable between 1990 and 2021, whereas mortality and DALY rates showed significant declines over time. Infants younger than 28 days exhibited the highest prevalence (1,539.77 per 100,000 population) and mortality rates (760.25 per 100,000 population) in 20215. Artificial intelligence (AI) has made a major impact on cardiovascular imaging and has numerous applications such as computer-assisted diagnostics, risk prediction and stratification, clinical decision support, deep phenotyping, precision medicine, and personalized treatment recommendations6. Despite these advances, many machine learning (ML) models function as “black boxes,” meaning that their internal decision-making processes are not easily interpretable. In clinical settings, this lack of transparency and explainability in ML-based predictions raises concerns regarding trust, accountability, and clinical reliability which limits widespread adoption.\n\nTo address this limitation, explainable artificial intelligence (XAI) has emerged as an important field aimed at improving the transparency of ML models and making their outputs more understandable to human users. XAI techniques seek to clarify how ML algorithms generate specific predictions, enabling clinicians to interpret model outputs, validate results, and make informed decisions based on AI-assisted recommendations7. Given the high global burden of cardiovascular disease, healthcare systems face increasing pressure to deliver efficient and accurate care. AI therefore represents an opportunity to reduce this burden and translate emerging medical advances into routine clinical practice8. Interpretability refers to the extent a ML model is inherently understandable due to its structure, where the reasoning process is transparent by design. Explainability refers to post-hoc techniques that aim to explain the outputs of complex or opaque models. XAI is an umbrella term that encompasses both interpretable models and post-hoc explainability methods designed to improve transparency in machine learning systems. Within XAI, we further distinguish between intrinsically interpretable architectures, model-derived feature importance, post-hoc attribution methods, perturbation-based methods, attention-based visualization, and formally validated explanations.\n\nIn CHD, AI applications are expanding across multiple stages of care. These include improving prenatal and postnatal CHD diagnosis, enhancing fetal CHD detection rates and early outcomes, supporting procedural planning for precision surgery, predicting outcomes such as arrhythmia and mortality, enabling automated measurement of cardiac structures such as the left atrium and left ventricle, and assisting in personalized treatment recommendations9.\n\nDespite the growing use of AI in CHD, no review has mapped how XAI is used across CHD including what data, models, and explanation methods are being applied, and whether the explanations are clinically meaningful. The objectives of this study are:\n\nTo review the current body of literature on XAI across the CHD care pathway including diagnostic, imaging, prognostic, perioperative, and postoperative applications.\n\nTo examine the types of data, machine learning models, and explainability techniques used across existing studies.\n\nTo identify gaps in the evaluation and clinical integration of XAI in congenital cardiology research.\n\nThis study was conducted as a narrative review. Structured literature searching, study selection, and deductive thematic coding were done to enhance the transparency of narrative synthesis rather than to perform a formal systematic review. Its details can be found in Supplementary Material S1.\n\nThis review was conducted through structured searches of PubMed, Scopus, Web of Science, and Google Scholar, covering the period from database inception to March 2026. The search strategy combined three groups of terms: (1) CHD-related terms, including “congenital heart disease”, “congenital heart defect”, “adult congenital heart disease”, and “pediatric cardiology”; (2) XAI-related terms, including “explainable artificial intellig",
   "begyujtve": "2026-12-11T07:21:36.403960+00:00",
   "prioritas": {
-    "pont": 45,
-    "szint": "P3",
+    "pont": 33,
+    "szint": "X",
     "reszpont": {
-      "hatas": 50,
-      "hirertek": 50,
-      "hitelesseg": 60,
-      "egyediseg": 60,
-      "aktualitas": 100,
-      "kozossegi": 21
+      "hatas": 20,
+      "hirertek": 18,
+      "egyediseg": 65,
+      "hitelesseg": 72,
+      "aktualitas": 72,
+      "kozossegi": 14
     },
     "elofeszures": 76,
     "tanult": 21,
-    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -7. A forrás P3-as híreiből eddig kb. 25%-ot fogadtál el.",
-    "tema": "",
-    "cim_hu": "",
-    "lead_hu": "",
+    "indok": "Szűk szakmai irodalmi áttekintés, új eredmény nélkül.",
+    "tema": "explainable ai cardiology",
+    "cim_hu": "A magyarázható MI szerepét vizsgálták a veleszületett szívbetegségek ellátásában",
+    "lead_hu": "Egy szakirodalmi áttekintés szerint a magyarázható MI szerepe a veleszületett szívbetegségek kezelésében még egyenetlen és kevéssé vizsgált.",
     "klaszter": null,
-    "ai": false,
-    "ido": "2026-12-11T07:21:49+00:00"
+    "ai": true,
+    "ido": "2026-12-11T08:29:56+00:00"
   },
   "jovahagyas_kell": true,
-  "megjelent": "2026-12-11T07:21:51+00:00"
+  "megjelent": "2026-12-11T08:34:55+00:00"
 }
