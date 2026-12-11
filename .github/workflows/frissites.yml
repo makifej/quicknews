@@ -9,6 +9,10 @@ on:
         description: "Éjszaka is fusson (kézi indításhoz)"
         type: boolean
         default: false
+      mac_nelkul:
+        description: "Próba: fusson úgy, mintha a Mac nem lenne online (Claude API, fizetős)"
+        type: boolean
+        default: false
   schedule:
     - cron: "7,37 6-21 * * *"
 
@@ -26,7 +30,7 @@ permissions: {}
 jobs:
   frissit:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     permissions:
       contents: write
     outputs:
@@ -83,13 +87,26 @@ jobs:
           path: data/vektor
           key: dupla-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: dupla-
-      - name: Gyűjtés, fordítás, linkek, renderelés
+      - name: Gyűjtés
         if: steps.ido.outputs.fut == 'igen'
         env:
           DAILYDEV_TOKEN: ${{ secrets.DAILYDEV_TOKEN }}
+        run: python3 build/gyujt.py --nem-tipus x_profil --nem-forras producthunt
+      # 2026-12-11 (Heni): ha a Mac nincs online, a Claude API fordít, a havi 250 dolláros keretből; online Macnél ez a lépés semmit nem hív
+      - name: Tartalék fordítás (csak ha a Mac nincs online)
+        if: steps.ido.outputs.fut == 'igen'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_INGYENES: ${{ secrets.GEMINI_INGYENES }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          GEP_KULCS: ${{ secrets.GEP_KULCS }}
+          MAC_NELKUL: ${{ inputs.mac_nelkul }}
+        run: bash build/felho_fordit.sh
+      - name: Linkek, renderelés
+        if: steps.ido.outputs.fut == 'igen'
+        env:
           GEP_KULCS: ${{ secrets.GEP_KULCS }}
         run: |
-          python3 build/gyujt.py --nem-tipus x_profil --nem-forras producthunt
           echo "duplikátum-gyorsítótár: $(ls data/vektor 2>/dev/null | wc -l) ujjlenyomat, $(ls data/vektor/dontes 2>/dev/null | wc -l) döntés"
           # 2026-12-11 (Heni): a fordítás, pontozás, tényellenőrzés és linkkeresés a Macen fut, a Claude-előfizetésről
           # (build/ai_kor.sh); a felhő csak gyűjt, renderel és élesít, fizetős modellt nem hív
