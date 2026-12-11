@@ -1,0 +1,50 @@
+{
+  "id": "dddc240ec15e",
+  "slug": "meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4",
+  "forras_id": "dailydev",
+  "forras_nev": "PyTorch (daily.dev)",
+  "url": "https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan",
+  "publikalva": "2026-12-10T16:52:32+00:00",
+  "cim": "Meta and NVIDIA Accelerate a Muse Spark Open Pretraining Workload 4× on Vera Rubin NVL72 with TorchTitan",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 50 pont, tendencia 20%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/4e960b1c8cec23c6a6612826b5a2bd80?_a=AQAEuop"
+  },
+  "cim_eredeti": "Meta and NVIDIA Accelerate a Muse Spark Open Pretraining Workload 4× on Vera Rubin NVL72 with TorchTitan",
+  "szoveg_eredeti": "Meta’s PyTorch team and NVIDIA sped up a workload modeled on Muse Spark Open pretraining by 4x on NVIDIA Vera Rubin NVL72 versus an initial NVIDIA GB300 NVL72 baseline, with TorchTitan, the open source, PyTorch-native training platform. The result reflects what advancing open AI takes: open models, training software developers can inspect and extend, and systems built for the scale of today’s models.\n\nThese results were measured on early-access Vera Rubin NVL72 systems that Meta is standing up. They reflect deep hardware-software co-design: the rack-scale NVL72 is built for mixture-of-experts (MoE) training and deployment. Engineers from both teams co-optimized TorchTitan for this Muse Spark Open pretraining workload to take full advantage of its architecture.\n\nOpenness is what makes this milestone useful beyond one result. The model weights and training code are all openly available, and the software improvements have been contributed upstream to PyTorch and TorchTitan. The benchmark recipes used in this post will soon be upstreamed in TorchTitan, so developers can see how the results were achieved and build on them.\n\n“Open models need open tools that keep pace with the newest hardware,” said Ujval Kapasi, VP, AI & HPC Frameworks and Libraries at NVIDIA. “Running Muse Spark Open with TorchTitan on Vera Rubin NVL72 shows what the PyTorch community can do with NVIDIA’s rack-scale platform, and these early results are just the start.”\n\n“TorchTitan was built so anyone can train frontier-scale models with PyTorch-native tools,” said Jana van Greunen, Director of PyTorch Engineering at Meta. “Working with NVIDIA to bring Muse Spark Open pre-training recipe to Vera Rubin shows that the open stack is ready for the next generation of AI infrastructure.”\n\nThe 4x speedup comes from hardware and software co-design. Starting from our initial MXFP8 baseline on NVIDIA GB300 NVL72, co-optimizing TorchTitan for Muse Spark Open doubled throughput on GB300 NVL72 alone. Further optimizations on Vera Rubin NVL72 added another 2x, for a combined 4x.\n\nNVIDIA GB300 NVL72 and Vera Rubin NVL72 are both designed for mixture-of-experts models. They pair fast low-precision compute with high-bandwidth NVLink connectivity, and MoE training needs both: efficient compute for each token’s selected experts, and fast token movement between experts spread across GPUs. TorchTitan was co-optimized for Muse Spark Open to make full use of both.\n\nThese results ran within a single NVL72 rack. As models and training runs grow beyond one rack, ConnectX-9 SuperNICs over Quantum-X800 InfiniBand or Spectrum-X Ethernet extend the same performance across racks, with adaptive routing and congestion control to handle bursty MoE traffic.\n\nThe PyTorch and TorchTitan improvements behind these results have landed upstream, so they benefit PyTorch users on any hardware.\n\nWe measured steady-state throughput over short benchmark runs on a single rack with 64 GPUs, a 32K sequence length and approximately 2.1M tokens per step, using NVIDIA GB300 NVL72 as the baseline. This workload uses force-balanced expert routing in the optimized runs, and learned routing in the initial baseline.\n\nOn a single Vera Rubin NVL72 rack, TorchTitan delivered up to 4x the per-GPU training throughput of the initial NVIDIA GB300 NVL72 baseline on Muse Spark Open (MXFP8; BF16 reached about 3x).\n\nThese are early results, and ongoing software optimization will continue to improve performance.\n\nWe also present microbenchmarks for Dist-MoE that demonstrate Vera Rubin’s compute, memory and communication superiority over GB300. We use expert width 6,144 · balanced routing · 2,048 tokens/GPU\n\nNext, we’re extending the TorchTitan stack on Vera Rubin with features that make large-scale training more efficient end to end:\n\nThe draft PR for torchtitan https://github.com/pytorch/torchtitan/pull/6346 adds the two Muse Spark Open 816B benchmark recipes (BF16 and MXFP8) for 64 Vera Rubin GPUs used in this blog, plus a release README.\n\nTo run on a single Vera Rubin NVL72 rack with 64 GPUs:",
+  "begyujtve": "2026-12-11T11:36:02.048525+00:00",
+  "prioritas": {
+    "pont": 50,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 46,
+      "hirertek": 52,
+      "egyediseg": 85,
+      "hitelesseg": 70,
+      "aktualitas": 75,
+      "kozossegi": 54
+    },
+    "elofeszures": 84,
+    "tanult": 86,
+    "indok": "Hiteles, de erősen technikai, saját mérésű teljesítményadat, szűk közönségnek. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 20%-ot fogadtál el.",
+    "tema": "vera rubin pretraining",
+    "cim_hu": "Az Nvidia új gépein akár négyszer gyorsabban tanulhat egy AI-modell",
+    "lead_hu": "A Meta és az Nvidia az új Vera Rubin rendszerrel és jobb szoftverrel érte el a gyorsulást, a fejlesztéseket a PyTorchban bárki ingyen használhatja.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-11T11:53:12+00:00",
+    "copy_editor": true
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-11T11:54:53+00:00"
+}
