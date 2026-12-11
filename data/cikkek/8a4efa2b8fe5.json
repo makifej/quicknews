@@ -1,0 +1,49 @@
+{
+  "id": "8a4efa2b8fe5",
+  "slug": "alibaba-s-qwen-team-unveils-qwen-svg-an-ai-model-that-generates",
+  "forras_id": "the-decoder",
+  "forras_nev": "The Decoder",
+  "url": "https://the-decoder.com/alibabas-qwen-team-unveils-qwen-svg-an-ai-model-that-generates-images-animation-text-and-sound-as-code/",
+  "publikalva": "2026-12-11T17:47:29+00:00",
+  "cim": "Alibaba's Qwen team unveils Qwen-SVG, an AI model that generates images, animation, text, and sound as code",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 70 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://the-decoder.com/wp-content/uploads/2026/12/qwen-svg-00-hero-butterfly.jpg"
+  },
+  "cim_eredeti": "Alibaba's Qwen team unveils Qwen-SVG, an AI model that generates images, animation, text, and sound as code",
+  "szoveg_eredeti": "Images, animation, subtitles, and a voice, all in one file that plays in any browser: Alibaba's Qwen team has an AI model writing short cartoon scenes entirely in code.\n\nMultimodal AI models typically map images and audio into latent spaces—internal numerical representations that are hard to interpret. With Qwen-SVG, Alibaba's Qwen-Image team instead uses code to represent text, images, video, and sound. Each element in the code specifies what gets rendered and can be edited directly. That lets Qwen-SVG treat generating all of these media as a single programming task.\n\nIn its blog post, the team shows examples ranging from a photo turned into a vector graphic to an animated butterfly and a cartoon scene with movement, subtitles, and a voice. Every example is available to download as an SVG file.\n\nQwen-SVG draws objects with paths and basic shapes, using gradients for light, shadows, and materials. Named groups keep objects and their parts together, making it easy to find a guitar's strings or a sliced orange in the code. The team says previous SVG approaches were largely limited to simple icons. Qwen-SVG, by contrast, draws interiors, street scenes, and still lifes, and converts photos into vector graphics.\n\nFor motion, the model uses SVG animations or CSS keyframes to move, rotate, and scale objects. For gestures, it also swaps between different drawings of the same body part—two arm positions, for instance.\n\nQwen-SVG handles text in two ways. For standard typesetting, a text element stores the characters along with the font, position, and spacing, keeping the words and layout editable.\n\nFor calligraphy, the model traces character outlines as SVG paths. Adjusting their control points changes the shape of the characters.\n\nFor sound, the team built a format called CodeAudio. It breaks speech, sound effects, or music into short, overlapping time windows and represents each as a sum of cosine waves. The method relies on the modified discrete cosine transform (MDCT), a technique also used by audio codecs like AAC.\n\nFor each window, the code specifies when it starts, how much each frequency contributes, and how loud it is. Qwen-SVG describes background noise separately across 11 frequency bands, and a JavaScript decoder reconstructs the waveform during playback.\n\nThe team compares the approach to the Bézier curves that give vector graphics their rounded shapes. Move a control point, and the curve changes shape. In CodeAudio, tweaking a single coefficient adjusts a specific wave: in the team's example, changing a value from -3 to -6 quadruples the amplitude of the tone at 429.7 hertz. A speech clip with just over 73,000 samples takes 107 lines of code.\n\nThe report covers nine tasks. Qwen-SVG generates calligraphy, images, animation, and sound from text descriptions, turns photos and videos into animated vector graphics, and combines animation and sound in a single scene. In one example, the model takes a photo and a prompt and produces an animation of a girl lowering a book into a box with a dull thud. Audio examples range from English and Chinese speech to cartoon sound effects, flute, and clarinet.\n\nThe team has yet to publish benchmarks or performance comparisons with other models. It hasn't released the model weights either, and it's unclear whether Alibaba plans an open-weight release at all. The report also omits details on the base model, training data, and model size. The authors see code as a possible foundation for a new paradigm in multimodal understanding and generation.\n\nJust under a year ago, Alibaba introduced Qwen-Image-Layered, which splits images into individually editable layers. Qwen-Image-3.0, by contrast, still generates infographics and newspaper pages as raster images. Earlier this week, Google released Nano Banana 3, which can split an image into up to six layers and export it as an SVG.",
+  "begyujtve": "2026-12-11T17:50:55.380541+00:00",
+  "prioritas": {
+    "pont": 70,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 62,
+      "hirertek": 66,
+      "egyediseg": 80,
+      "hitelesseg": 83,
+      "aktualitas": 89,
+      "kozossegi": 74
+    },
+    "elofeszures": 100,
+    "tanult": 82,
+    "indok": "Újszerű modell nagy labortól, kép, animáció és hang egyetlen kódfájlban; a bejelentés már ismert lehet. Forrás-tapasztalat: -1.",
+    "tema": "qwen svg launch",
+    "cim_hu": "Képet, animációt és hangot is kódként ír az Alibaba új modellje, a Qwen-SVG",
+    "lead_hu": "Az Alibaba Qwen csapata olyan AI-modellt mutatott be, amely rövid rajzfilmjeleneteket ír kódban. Az eredmény egyetlen, böngészőben lejátszható és közvetlenül szerkeszthető fájl.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-11T17:53:44+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-11T17:53:46+00:00"
+}
