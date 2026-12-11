@@ -86,30 +86,22 @@ jobs:
       - name: Gyűjtés, fordítás, linkek, renderelés
         if: steps.ido.outputs.fut == 'igen'
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DAILYDEV_TOKEN: ${{ secrets.DAILYDEV_TOKEN }}
           GEP_KULCS: ${{ secrets.GEP_KULCS }}
-          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
         run: |
           python3 build/gyujt.py --nem-tipus x_profil --nem-forras producthunt
           echo "duplikátum-gyorsítótár: $(ls data/vektor 2>/dev/null | wc -l) ujjlenyomat, $(ls data/vektor/dontes 2>/dev/null | wc -l) döntés"
-          python3 build/fordit.py
+          # 2026-12-11 (Heni): a fordítás, pontozás, tényellenőrzés és linkkeresés a Macen fut, a Claude-előfizetésről
+          # (build/ai_kor.sh); a felhő csak gyűjt, renderel és élesít, fizetős modellt nem hív
           # 30 napnál régebbi bejegyzés nem kell (a szűrő 7 napra néz vissza), így a gyorsítótár nem nő a végtelenségig
           find data/vektor -type f -mtime +30 -delete 2>/dev/null || true
-          python3 build/tenyellenor.py
           # Heni pultbeli döntései: a jóváhagyott hír a Mac nélkül is lefordul és kikerül (render előtt)
           python3 build/jovahagyas_atvetel.py || echo "jóváhagyás-átvétel kihagyva"
           # a pult Beérkező és Ajánlott listája a friss adatból (a számláló és a jelzés ugyanezt a listát nézi)
           python3 build/posztsor.py --pillanatkepek || echo "pult-pillanatkép kihagyva"
           # a jóváhagyásra váró hírek jelzése Heninek a felhőből is, hogy ne a Mac ébrenlétén múljon
           python3 build/admin_jelzes.py || echo "admin-jelzés kihagyva"
-          python3 build/kiprobal_potlo.py --ir
-          python3 build/termek_linkelo.py --ir
           python3 build/entitas_link.py
-          python3 build/kep_minoseg.py || echo "képminőség-ellenőrzés kihagyva"
-          python3 build/link_ellenor.py
-          python3 build/forras_kutato.py
-          python3 build/rovat_csoport.py
           python3 build/render.py
       - name: Változások visszaírása (a titkosított útvonalak újra titkosítva mennek)
         if: steps.ido.outputs.fut == 'igen'
@@ -124,7 +116,9 @@ jobs:
           # ütközésnél a generált fájloknál a mi friss változatunk nyer; a máshol törölt fájlt (modify/delete) töröljük,
           # hogy a rebase ne akadjon el (2026-10-11: egy átnevezett fájl miatt bukott el a futás)
           rebase() {
-            if git pull --rebase -X theirs; then
+            # --autostash (2026-12-11): a renderelés a data és site mappán kívül is átírhat fájlt (api/_privat/elemzes);
+            # enélkül ütközésnél a visszaírás elakadt, és a kör munkája elveszett
+            if git pull --rebase --autostash -X theirs; then
               # Heni 2026-11-10: a közben kézzel feltöltött rögzített médiát és szövegjavítást a felhő nem írhatja felül
               python3 build/kezi_vedelem.py origin/main && git add -A data/cikkek && { git diff --cached --quiet || git commit -q -m "Kézi mezők megtartva"; }
               return 0
