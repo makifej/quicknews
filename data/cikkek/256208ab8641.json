@@ -1,0 +1,49 @@
+{
+  "id": "256208ab8641",
+  "slug": "what-can-we-learn-about-post-training-from-openais-loss-curve",
+  "forras_id": "dailydev",
+  "forras_nev": "Sebastian Raschka (daily.dev)",
+  "url": "https://sebastianraschka.com/blog/2026/openai-pretraining-loss-vs-benchmark-scores.html",
+  "publikalva": "2026-12-09T02:03:12+00:00",
+  "cim": "What Can We Learn About Post-training From OpenAI’s Loss Curve?",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 37 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/83514a2296836ba6c0882216cf43f62d?_a=AQAEuop"
+  },
+  "cim_eredeti": "What Can We Learn About Post-training From OpenAI’s Loss Curve?",
+  "szoveg_eredeti": "Recently, OpenAI proposed using pre-training loss as a proxy for LLM progress. I thought it’d be interesting to use this to get a glimpse of the post-training contributions.\n\nThe plot below shows the base-model loss (as log-perplexity1) on held-out code of the pre-trained models versus the Artificial Analysis Progress Index v1 scores of their released post-trained models. The index score combines several benchmarks (MMLU-Pro, AIME 2024, LiveCodeBench, and others).\n\nThe Progress Index is on a rescaled log-odds scale. For a given task, a fixed increase in the index multiplies the estimated odds of success by the same factor anywhere on the scale.\n\nI aligned the axes at the GPT-3.5 and GPT-4 slope to make the curves easier to compare. However, keep in mind that the two measures (log-perplexity and index scores) can relate nonlinearly. What caught my eye was the jump at o1-preview while pre-training loss on held-out code barely moved.\n\nThe jump is even clearer if we plot the AA scores directly against base-model log-perplexity.\n\nI suspect pre-training progress is still essential to the steep overall slope reflected in the Artificial Analysis scores.\n\n(If OpenAI staff is reading this and has some extra compute lying around, it would be interesting to keep GPT-4o base fixed and then apply all the post-training methods from Q2 2024 to today and see how that slope compares.)\n\nWith natural logs, perplexity = eloss, so ln(perplexity) = loss. ↩",
+  "begyujtve": "2026-12-11T19:50:31.303004+00:00",
+  "prioritas": {
+    "pont": 37,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 40,
+      "egyediseg": 80,
+      "hitelesseg": 65,
+      "aktualitas": 36,
+      "kozossegi": 40
+    },
+    "elofeszures": 72,
+    "tanult": 55,
+    "indok": "Szakmai elemzés egy ismert kutatótól, de vélemény jellegű és szűk közönségnek szól. Forrás-tapasztalat: -8.",
+    "tema": "llm post-training analysis",
+    "cim_hu": "Mit árul el az OpenAI veszteséggörbéje az utótanítás szerepéről?",
+    "lead_hu": "Sebastian Raschka az alapmodellek veszteségét veti össze a kiadott modellek benchmarkpontszámaival, hogy megbecsülje az utótanítás hozzájárulását.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-11T20:00:32+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-11T20:00:33+00:00"
+}
