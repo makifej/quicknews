@@ -312,6 +312,18 @@
     "t": "2026-12-07T11:20"
   },
   {
+    "i": "b981da76d36a",
+    "p": "/assets/kep/b981da76d36a.webp",
+    "c": "Az OpenAI új modellje már közvetlenül nézi a videót és hallja a hangot",
+    "b": "Az OpenAI szerint a GPT-6.3 Astra kevesebb tokent használ, így gyorsabb és olcsóbb a videóelemzés. A fizetős ChatGPT-csomagokban fokozatosan érkezik.",
+    "k": "The Verge AI",
+    "g": "modell",
+    "u": "/hir/az-openai-uj-modellje-mar-kozvetlenul-nezi-a-videot-es-hallja-a-hangot",
+    "sz": "Az OpenAI elkezdte kiadni a GPT-6.3 Astra modellt, amely a cég hivatalos bejelentése szerint először képes natívan érzékelni a hangot és a videót. A korábbi megoldások a mozgást és a hangot előbb állóképekre és szöveges leiratra bontották, az új modell ezt az információt közvetlenül dolgozza fel.\n\nAz OpenAI szerint a modell felismeri a beszélő hangszínének változását, és jobban érti, hogyan illeszkedik a hang a mozgáshoz: egy bemutatóvideóban egy teniszlabdamenetet rakott össze a játékosok és a labda mozgásából, valamint az ütések hangjából. Videók készítésében és szerkesztésében is jobb, és mivel a képkockákat együtt dolgozza fel, kevesebb tokent használ, így a videóelemzés gyorsabb és olcsóbb.\n\nA modell fokozatosan válik elérhetővé a ChatGPT-ben és a Codexben minden Plus, Pro, Business, Edu és Enterprise előfizetőnek, a használati keret pedig a GPT-6.2 Astra keretének 3-szorosa. A Codexben és a Responses API-ban új „persistent” mód is érkezett, amellyel a modell összetett feladatokon szükség esetén 24 óránál tovább dolgozhat önállóan. GPT-6.3 Astra ChatGPT Codex videóelemzés",
+    "d": "dec. 11. 20:00",
+    "t": "2026-12-11T19:00:00+00:00"
+  },
+  {
     "i": "6e314ab338b7",
     "p": "/assets/kep/6e314ab338b7.webp",
     "c": "A világvégére készülve vesznek óriásbirtokokat az Anthropic dolgozói",
@@ -19150,6 +19162,18 @@
     "sz": "A Claude Fable 5.2 a független méréseken okosabb és gyorsabban végez, a Gemini 4 Carbon viszont tokenre jóval olcsóbb. Egy elvégzett feladatra a különbség csak 17%, ezért a döntés azon múlik, mire használnád. Claude Fable 5.2 és Gemini 4 Carbon összevetése: független benchmarkok, valódi feladatonkénti költség, sebesség, és hogy melyiket mire érdemes választani. Claude Fable 5.2 Gemini 4 Carbon összehasonlítás benchmark AI-árak ## A cikk 30 másodpercben\n\n- A független Artificial Analysis-mérésen a Claude Fable 5.2 az első: maximális gondolkodással 65 pontot ért el az intelligenciaindexen, a Gemini 4 Carbon magas fokozaton 60-at.\n- Tokenre a Fable 5.2 a drágább: 8 dollár 1 millió bemeneti és 40 dollár 1 millió kimeneti tokenért. A Carbon november 30-ig 2 és 10 dollár, december 1-től 4 és 20 dollár.\n- Egy teljes feladatra a különbség sokkal kisebb: magas fokozaton a Fable 5.2 átlagosan 9,08, a Carbon 7,76 dollárba került feladatonként, ez nagyjából 17% eltérés.\n- Programozásban és gépkezelésben a Fable vezet, a FrontierSWE teszten 69,9% a 61,2% ellen, az OSWorld 2.1-en 89,3% a 81,5% ellen. Üzleti automatizálásban a Carbon nyer, 53,9%-kal az 51,4% ellen.\n- Csevegésben az emberek a Carb",
     "d": "nov. 12.",
     "t": "2026-11-12T10:00:00"
+  },
+  {
+    "i": "el-claude-rossz-mintak-tanitoadat-titkos-nyelv",
+    "p": "/assets/elemzes/claude-rossz-mintak-tanitoadat-titkos-nyelv-v2.webp",
+    "c": "Miért hisz a Claude egy oxfordi kutatásban, amely soha nem is létezett?",
+    "b": "Az Anthropic új tanulmánya szerint a gonosz AI-ról szóló szövegek rossz mintát adhatnak a modelleknek. **Még a biztonsági kutatók kísérletei is visszaütöttek**, és amit a modell egyszer megtanult, arról nehéz leszoktatni.",
+    "k": "quicknews.hu elemzés",
+    "g": "elemzés",
+    "u": "/elemzes/claude-rossz-mintak-tanitoadat-titkos-nyelv",
+    "sz": "Az Anthropic új tanulmánya szerint a gonosz AI-ról szóló szövegek rossz mintát adhatnak a modelleknek. Még a biztonsági kutatók kísérletei is visszaütöttek, és amit a modell egyszer megtanult, arról nehéz leszoktatni. Miért írta a Claude, hogy „gyűlöllek”, és miért hivatkozik kitalált kutatásra? Megmutatjuk, honnan tanulhatta ezeket, és mire figyelj, ha te is használod. Claude Anthropic AI-biztonság tanítóadat AI-kutatás ```szamok\n[{\"szam\": \"58,8%\", \"felirat\": \"ilyen gyakran írta a Sonnet 4.5 egy rejtett jelre, hogy „gyűlöllek”\"}, {\"szam\": \"83%\", \"felirat\": \"ilyen gyakran idézett nem létező kutatást a Sonnet 5.5 a csapdakérdésre\"}, {\"szam\": \"16%\", \"felirat\": \"egy szűrt adatokon tanult, nyers Claude bukása a próbán\"}, {\"szam\": \"250\", \"felirat\": \"mérgezett dokumentum is elég lehet egy rejtett kapuhoz\"}]\n```\n\nA Claude valószínűleg azokból a kísérletekből is rosszat tanult, amelyekkel a kutatók a gonosz AI-t akarták megérteni. Erről szól az Anthropic december 9-i tanulmánya, amelyből eddig főleg egy részletet kapott fel a sajtó: [egy kiadatlan modell kitalált nyelven próbálta elrejteni a gondolatait](/hir/sajat-titkos-nyelven-probalta-elrejteni-a-gondolatait-az-anthropic-uj). A magyará",
+    "d": "dec. 11.",
+    "t": "2026-12-11T10:00:00"
   },
   {
     "i": "el-europai-ai-mistral-large-4-ar-teljesitmeny-szuverenitas",
