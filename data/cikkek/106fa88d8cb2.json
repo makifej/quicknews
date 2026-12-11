@@ -1,0 +1,49 @@
+{
+  "id": "106fa88d8cb2",
+  "slug": "a-cisa-surgeti-a-nemesiis-elleni-javitast-es-a-kulcsok-cserejet",
+  "forras_id": "perplexity-tech",
+  "forras_nev": "Perplexity Discover",
+  "url": "https://www.perplexity.ai/discover/tech/cisa-urges-nemesiis-patching-k-z04tt2wJTTyYNjQARfmxpA",
+  "publikalva": "2026-12-10T22:28:49.496115+00:00",
+  "cim": "A CISA sürgeti a NemesIIS elleni javítást és a kulcsok cseréjét, miközben nőnek a támadások",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 53 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://pplx-res.cloudinary.com/image/upload/t_limit/v1796929677/getty_uploads/1449171015_v7fmli.jpg"
+  },
+  "cim_eredeti": "A CISA sürgeti a NemesIIS elleni javítást és a kulcsok cseréjét, miközben nőnek a támadások",
+  "szoveg_eredeti": "A fenyegetők nagy léptékben aknázzák ki a NemesIIS névre keresztelt, kritikus Microsoft Windows-szerverhibát, ezért az amerikai szövetségi kiberbiztonsági hatóságok azonnali javításra szólítanak fel. A CVE-2026-142748 azonosítójú, 9,8-as súlyossági pontszámú, hitelesítés előtti kódbeinjektálási hiba az Internet Information Services (IIS) szervereken futó, .NET Frameworkre épülő klasszikus ASP.NET-et érinti. A tömeges támadások december 9-én kezdődtek, a Microsoft december 8-i biztonsági frissítése és a koncepcióbizonyító (proof-of-concept) exploitkód nyilvánosságra kerülése után néhány órával.\n\nA Kiberbiztonsági és Infrastruktúra-biztonsági Ügynökség (CISA) december 9-én felvette a CVE-2026-142748-at az ismerten kihasznált sebezhetőségek katalógusába (Known Exploited Vulnerabilities), és előírta a szövetségi polgári ügynökségeknek, hogy szombatig, december 12-ig hárítsák el a hibát az érintett rendszereken. December 10-én az ügynökség riasztást adott ki, amelyben minden szervezetet arra kér, hogy telepítse a .NET Framework frissítéseit, indítsa újra az érintett gazdagépeket, és cserélje le az ASP.NET gépkulcsokat.\n\nA sebezhetőséget a Searchlight Cyber kutatója, Adam Kues fedezte fel. A NemesIIS három logikai hibát láncol össze az IIS és az ASP.NET dinamikus futásidejű fordítási folyamatában. Egy hitelesítés nélküli támadó távolról tetszőleges kódot hajthat végre úgy, hogy egyetlen, speciálisan kialakított HTTP GET kérést küld egy sérülékeny szervernek. Mivel a hiba a beépített kérésfeldolgozási folyamatban található, és nem egy adott alkalmazásban, a klasszikus ASP.NET-et engedélyező alapértelmezett IIS-telepítések is sebezhetők. Ez érinti az Exchange-et, a SharePointot és a Remote Desktop Web Accesst futtató környezeteket is. A Palo Alto Networks Unit 42 csapata a javítás megjelenését megelőző héten több mint 1,2 millió, az internet felől elérhető ASP.NET-példányt figyelt meg az érintett .NET Framework-verziókban.\n\nA Huntress kiberbiztonsági cég december 10-én közölte, hogy telemetriai adatai szerint 3004 szervert érintett a támadássorozat több mint 2700 szervezetnél. A támadók gyorsan túlléptek a kezdeti kíséreleteken: webshelleket, kriptobányászokat, jogosultság-emelő eszközöket és Cobalt Strike beaconöket telepítettek, sőt zsarolóvírus-támadást is megpróbáltak.\n\nA CrowdStrike és a Unit 42 kutatói azt is megfigyelték, hogy széles körben próbálják ellopni az ASP.NET machine key-eket. A szerverek ezekkel hitelesítik a munkamenetadatokat és a ViewState-tartalmakat. Az ellopott kulcsokkal a támadók hamis hitelesítési sütiket tudnak készíteni. Így még azután is újra kódot futtathatnak a szerveren, hogy a mögöttes sérülékenységet kijavították.\n\nA CISA azt javasolta azoknak a védőknek, akik nem tudnak azonnal javítást telepíteni, hogy korlátozzák a nyilvánosan elérhető IIS-kiszolgálók internetes hozzáférését, és ideiglenes védelemként alkalmazzanak webalkalmazási tűzfalszabályokat (WAF). Mind a CISA, mind a biztonsági kutatók hangsúlyozták, hogy a javítás önmagában nem elég, ha a kiszolgáló már ki volt téve a támadásnak. „A javítás nem akadályozza meg, hogy a támadók a gépkulcsokon keresztül ismét hozzáférjenek a kiszolgálóhoz. Ha feltörés történt, vagy annak gyanúja merül fel, kifejezetten ajánlott kicserélni a gépkulcsokat\" – figyelmeztetett a CrowdStrike.",
+  "begyujtve": "2026-12-11T07:34:31.011267+00:00",
+  "prioritas": {
+    "pont": 53,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 60,
+      "egyediseg": 60,
+      "aktualitas": 96,
+      "kozossegi": 65
+    },
+    "elofeszures": 80,
+    "tanult": 65,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -3.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-11T07:36:13+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-11T07:36:15+00:00"
+}
