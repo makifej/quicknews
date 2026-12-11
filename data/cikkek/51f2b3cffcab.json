@@ -1,0 +1,49 @@
+{
+  "id": "51f2b3cffcab",
+  "slug": "swarms-solos-messageboards-and-artifactory-when-does-it-help-to-let-a",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/training-swarms-part-2",
+  "publikalva": "2026-12-11T00:00:00+00:00",
+  "cim": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 38 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://huggingface.co/blog/assets/training-swarms-part-2/thumbnail.png"
+  },
+  "cim_eredeti": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+  "szoveg_eredeti": "Part 2 of a blog series on how to build Agent Swarms from scratch. Read part 1.\n\nIn this series, we want to train agents to collaborate in multi-agent systems. We want to do it locally, and we want to do it cheaply, so that it can be fun! In Part 1, each of four small agents received one number, and training helped them share their numbers and return a sorted list. That shows a small model can learn to communicate, but the task is somewhat contrived. No single agent could see all four numbers, so there was no single-agent baseline to measure the team against. That leaves the question this series keeps asking: when agents communicate, does it help, or did we only spend more compute?\n\nIn Part 1, each agent held information the others needed. Here we ask when it’s worth spending tokens on communication. At the same generation budget, does sharing lead to better answers? At the same answer quality, does it get us there sooner? We start with the first question on a laptop. We run the same questions with clues split across agents and with every clue visible to everyone.\n\nWe want agents to solve harder tasks together or solve the same tasks faster. The sketch shows what that could look like using the same model in every setup. Higher means more tasks solved. Farther left means less time to answer.\n\nIn this sketch, the team moves up by sharing useful clues and left by doing work in parallel. In practice, the time saved has to outweigh the time spent coordinating. We have a solo agent performing the task, a slower serial solo, an improved but slower independent vote of 4 agents, and an improved faster communicating team.\n\nTo measure what communication adds, compare the team with independent agents at the same token budget. To measure speed, compare how long each setup takes to reach the same solve rate.\n\nWe’ll use the evaluation ladder from Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems. The ladder tests when communicating agents beat independent attempts at the same cost.\n\nWe compare three ways to spend the same token budget on the same questions. Serial solo gives one agent the entire budget. An independent vote splits it across four agents and takes their most common answer. A communicating team adds a message board before the vote. Here’s what that looks like with 4,096 generated tokens per question.\n\nSuppose four agents answer independently to some question and give answers B, A, A, A, whilst the correct answer is B. One agent got it right on its own, but the majority vote picks A. If the agents can talk, the agent that chose B could share the evidence behind its answer. If two others switch to B, the team gets it right. We want to measure how often sharing evidence leads to a better answer than voting on independent attempts.\n\nThe evaluation ladder raises the bar at each level. At level 1, the swarm beats one ordinary independent attempt. At level 2, it beats the vote from as many independent attempts as its tokens would buy. At level 3, it beats pass@n at that same cost. Pass@n gives the independent group credit whenever any of its answers is correct. We can calculate it after the fact using the answer key. A team that clears this bar can do more than pick well from independent answers.\n\nFor example, a team that generates as many tokens as six ordinary solo attempts faces maj@6 and pass@6. In our practical example below, Serial solo gets the whole team’s generation cap in one attempt. We calculate pass@4 from the four independent answers to see how often a correct answer was available.\n\nSelect@4 is another way to use four independent attempts. A separate model call reads the four answers and chooses one. Pass@4 tells us how often a perfect selector could succeed on those same answers. The laptop experiment uses the independent vote. Select@4 is a useful baseline for future runs, especially when answers are too different to vote on.\n\nWe’ll use HiddenBench to explore how four agents reach a decision. They all receive clues pointing to a plausible wrong answer, and each starts with different private evidence. In one evacuation-site problem, the shared-context protocol lets agents share facts with comments. One agent reports that three agents independently picked Lunar Base. Even the agent with all the facts follows that lead, and all four answer incorrectly. When fact forwarding is added, one agent passes along a clue about the cleared landing pads, and all four answer correctly in that run. He et al., Figure 6(b)\n\nThe figure below shows the accuracy margin for each communication protocol. Each protocol faces its own pass@n reference because each spends a different number of completion tokens.\n\nAcross those decisions, the ordinary blackboard, where agents send messages, scored 36.9%. That was enough to beat the independent vote. Several agents voting for the same decoy make a surprisingly easy opponent. In the fact-forwarding protocol, the agents were told the facts were split and asked to pass along their own evidence. They scored 95.9%, about 31 percentage points above independent pass@n, while spending the equivalent of 6.2 independent attempts. The ordinary board spent 8.6. For another point of comparison, a single agent given all the facts at equal budget scored 94.2%.\n\nTable 2. HiddenBench results by communication protocol\n\nA facts-only blackboard enforces the rule in software. An agent can copy a line of evidence to the shared board. If it adds its recommendation, the host rejects the post. An agent might still spend tokens arguing for Lunar Base in private. The board keeps that argument out of three other agents’ contexts, where each might spend more tokens following the same false lead.\n\nIf you give multiple agents the same hard science question, the same clues are less helpful. In He et al.’s tests across six benchmarks where agents all saw the same information, debate, a shared blackboard and a coordinator agent all scored at or below the token-matched vote for Qwen3.5-9B.\n\nIn DocSweep, every agent could open the same documents, but the facts needed for an answer were spread across more documents than one agent could read within its limit. The team assigned different documents to different readers, then combined their findings into one answer. It beat pass@n at a matched generation budget. In other words, the team answered more questions correctly than the independent runs could cover, even if we used the answer key to pick a correct response whenever any of those runs produced one. DocSweep results and setup, Section 5.2\n\nHe et al. also trained a 9B model on turns from its own group conversations. After one generation, a solo agent scored the same. Yet on questions that both generations could solve alone, the trained team gained 17.7 percentage points when the facts were split. It got better at using the other agents.\n\nAccuracy is only half the decision if you’re waiting for an answer. In General Reasoning’s preliminary Avalon-M1 report, one agent tackling AIME 2026 was allowed to think for as many output tokens as an organisation with up to eight hires. Both reached 96.7%. General Reasoning estimates latency by replaying the run, accounting for tokens and tool time along the longest chain of dependent work.\n\nThe ordinary Solo run finished in about five minutes with a lower score. Serial solo took about 32 minutes with the organisation’s token budget. The organisation reached the same score in about ten minutes. To see how much of that speedup comes from communication, we’d also compare with independent agents running in parallel and include the time needed to pick a result.\n\nWe can ask two questions about the same swarm. Give each setup the same generation budget and see which produces better answers. Then give each setup the same deadline and see what quality it reaches. The second comparison also works for tasks scored on a scale. If we grade code by the fraction of tests it passes, we ca",
+  "begyujtve": "2026-12-11T13:18:27.706334+00:00",
+  "prioritas": {
+    "pont": 38,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 22,
+      "hirertek": 28,
+      "egyediseg": 70,
+      "hitelesseg": 82,
+      "aktualitas": 73,
+      "kozossegi": 42
+    },
+    "elofeszures": 92,
+    "tanult": 71,
+    "indok": "Technikai oktató blogsorozat második része kis ágensrajokról, szűk szakmai közönségnek, valódi hírérték nélkül. Forrás-tapasztalat: -4.",
+    "tema": "agent swarm training",
+    "cim_hu": "Mikor segít, ha egy ágensraj tagjai beszélgethetnek egymással?",
+    "lead_hu": "A Hugging Face blogsorozatának második része azt vizsgálja, mikor hasznos a kommunikáció a többágenses rendszerekben. A cél, hogy a kis ágensek helyben és olcsón tanuljanak meg együttműködni.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-11T13:34:48+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-11T13:34:50+00:00"
+}
