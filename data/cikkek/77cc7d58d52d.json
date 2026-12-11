@@ -1,0 +1,49 @@
+{
+  "id": "77cc7d58d52d",
+  "slug": "build-conversational-voice-agents-on-webrtc-with-amazon-ivs",
+  "forras_id": "google-news-ai",
+  "forras_nev": "Amazon Web Services (AWS)",
+  "url": "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/",
+  "publikalva": "2026-12-10T21:29:28+00:00",
+  "cim": "Build conversational voice agents on WebRTC with Amazon IVS",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 48 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22251-featured-image-1121x630.png"
+  },
+  "cim_eredeti": "Build conversational voice agents on WebRTC with Amazon IVS",
+  "szoveg_eredeti": "Users judge a conversational voice agent in the first few seconds. If replies lag or arrive in choppy bursts, the conversation stops feeling natural, no matter how capable the model is. WebRTC supports real-time communication over the internet, which makes it a natural fit for voice agents. However, running WebRTC reliably for users around the world is a major infrastructure project.\n\nAmazon Interactive Video Service (Amazon IVS) Real-Time Streaming manages that WebRTC infrastructure for you and delivers audio with latency as low as 80 milliseconds. With the recently released Amazon IVS Broadcast SDK for Linux, your server-side voice agent can join the same WebRTC session as your users.\n\nIn this post, you build a conversational voice agent with Amazon Nova 2.5 Sonic and connect it to a web application using Amazon IVS. The sample has two parts: a web application and a Go service. The Go service bridges Amazon IVS and Nova 2.5 Sonic. It receives the user’s spoken audio, streams it to Nova 2.5 Sonic, and publishes the agent’s spoken reply back to the user. Amazon IVS handles the real-time media transport, so your application can focus on the conversation.\n\nPicture a traveler in a crowded airport terminal, using her airline’s mobile app to ask a voice agent to rebook a canceled flight. Hundreds of other travelers share her cell tower, and her connection loses packets now and then. How quickly the answer reaches her depends less on the model than on how the audio travels. If replies stall, she repeats herself, talks over the agent, or gives up and asks for a human.\n\nWebSockets and WebRTC are the two most common ways to send audio to and from voice agents. Each has its pros and cons:\n\nOver a WebSocket, audio travels on TCP, which delivers every byte in order. This guarantees that media data reaches the recipient. However, when one packet is lost, TCP holds back everything behind it until that packet is resent. A gap of a few milliseconds turns into a stall of at least one full network round trip. After the stall, the held-back audio arrives all at once.\n\nUnless your application adds logic to skip ahead, each stall adds to the delay, and the conversation falls further behind real time. The same delay applies to her voice going the other way. The agent hears late that she has finished speaking, or that she has started talking over it.\n\nOver WebRTC, audio travels on UDP, and each packet plays when it’s due. If a packet is lost, the receiver fills in the short gap and keeps playing, so she hears a brief blip instead of a pause. WebRTC has built-in mechanisms to keep conversations flowing: a jitter buffer smooths out uneven arrival, and the connection adapts its bit rate as the network changes. The conversation stays in real time.\n\nThat doesn’t make WebSockets the wrong choice. On stable connections, such as between servers inside AWS, ordered delivery works well. But on the user’s side of the conversation, WebRTC provides the media handling that you’d otherwise need to build yourself: buffering, codec handling, and network adaptation. The protocol also supports real-time latency by default. Running WebRTC reliably for users around the world remains a major infrastructure project. Amazon IVS Real-Time Streaming manages that infrastructure for you.\n\nAmazon IVS Real-Time Streaming is managed WebRTC. You create a stage, give each participant a token, and Amazon IVS handles the audio between your users and your agent.\n\nThe Amazon IVS Real-Time Streaming Linux broadcast SDK extends Amazon IVS to headless server applications. In Amazon IVS, a stage is a resource you create so participants can exchange audio and video in real time. With the Linux broadcast SDK, your agent server joins a stage as a participant, and the SDK handles signaling, connection setup, and audio transport. The SDK is a single native library with a C API, plus a Go package, ivsclient, that wraps it. This sample uses the Go package.\n\nThe sample you build connects a user in a web application to a voice agent built with Amazon Nova 2.5 Sonic. It creates a stage that the web application and the Go service each join as a participant. To join, each participant uses a short-lived participant token. The token also sets what the participant can do on the stage: publish to send audio, and subscribe to receive audio from other participants. Amazon IVS moves audio between the browser and the Go service over WebRTC. The Go service then connects to Nova 2.5 Sonic through the Amazon Bedrock InvokeModelWithBidirectionalStream API, a bidirectional HTTP/2 event stream. Each connection uses the transport that fits its network: WebRTC for the user’s changing connection, and an ordered stream for the stable connection inside AWS.\n\nFigure 1: A browser and agent exchanging WebRTC audio with an Amazon IVS Real-Time stage. The agent receives audio from the internet over WebRTC and forwards it to Nova 2.5 Sonic\n\nThe browser joins the stage with the IVS sample CodePen, which uses the Amazon IVS real-time streaming Web broadcast SDK, to publish the user’s microphone audio to a stage. The agent server, called the bridge, joins the same stage using the Amazon IVS real-time streaming Linux broadcast SDK. When someone joins, the bridge works as follows:\n\nNote: Amazon Bedrock closes a bidirectional stream after 8 minutes, so the Go service opens a new Nova 2.5 Sonic stream for the same participant shortly before that limit.\n\nWhen a user talks over the agent (barge-in), the sample responds in three places:\n\nComplete these steps from a terminal on the EC2 instance, except where a step says otherwise. The repository includes the Go bridge, test tools, and setup scripts.\n\nThe script checks the glibc version and installs Go 1.24 and gcc, because the Linux broadcast SDK calls its native library through cgo. During the build, Go downloads the SDK module, which includes the native library. The script then builds three programs into bridge/bin/:\n\nThe commands create a private temporary directory, TOKEN_DIR, to hold the stage details and, in the next step, the participant tokens. Running the AWS CLI with create-stage creates the stage that the browser and the agent both join.\n\nThe agent’s token includes the role=bot attribute. Start the agent before the token expires, and create a fresh token each time you start it. The browser token prints to the terminal and you paste it into the browser in step 7.\n\nSetting the AWS Region tells the agent and nova-check which Region to call Amazon Bedrock in. Running nova-check streams question.wav, a short recording of “What is the capital of France?” included in the repository, to Nova 2.5 Sonic the same way the agent does. It saves the reply to reply.wav. Expect the question and answer as text, the time to first audio, and “PASS” printed to your terminal. If this step fails, check the model ID, model access, IAM permissions, and Region.\n\nThe agent uses the Linux broadcast SDK to join the stage as a participant, then waits for someone to join. The SDK also writes detailed WebRTC diagnostics to the same output. The grep keeps only the agent’s own log lines, and tee saves everything to the log file. Expect to see “bot joined the Stage”, then “bridge ready; waiting for users to join the Stage.”\n\nThe EC2 instance, active stage participants, and Amazon Bedrock model usage can incur charges. For details, refer to Amazon EC2 pricing, Amazon IVS pricing, and Amazon Bedrock pricing.\n\nYou can extend this sample without changing its architecture. For example:\n\nUsers judge a voice agent by how the conversation feels, and that depends as much on the audio transport as on the model. With Amazon IVS Real-Time Streaming carrying the audio, replies keep arriving in real time on a congested network, and when the traveler talks over the agent, it stops and listens. The Linux broadcast SDK connects your agent server to the same managed, global WebRTC service your users connect to. You can then spend your time on the vo",
+  "begyujtve": "2026-12-11T07:21:39.935988+00:00",
+  "prioritas": {
+    "pont": 48,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 60,
+      "egyediseg": 60,
+      "aktualitas": 95,
+      "kozossegi": 57
+    },
+    "elofeszures": 78,
+    "tanult": 57,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -7.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-11T07:21:49+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-11T07:21:51+00:00"
+}

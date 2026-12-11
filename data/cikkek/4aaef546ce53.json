@@ -1,0 +1,49 @@
+{
+  "id": "4aaef546ce53",
+  "slug": "using-evals-edd-and-fluxnova-to-build-trusted-agentic-workflows",
+  "forras_id": "dailydev",
+  "forras_nev": "Scott Logic (daily.dev)",
+  "url": "https://blog.scottlogic.com/2026/12/10/evals.html",
+  "publikalva": "2026-12-10T00:00:00+00:00",
+  "cim": "Using Evals, EDD and Fluxnova to build trusted agentic workflows",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 43 pont, tendencia 20%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/ad219b609a2ada40b9923a7e5d4373f9?_a=AQAEuop"
+  },
+  "cim_eredeti": "Using Evals, EDD and Fluxnova to build trusted agentic workflows",
+  "szoveg_eredeti": "AI functionality allows us to build systems that can handle open-ended tasks that deterministic functions cannot. However, this capability comes with a trade-off: Large Language Models (LLMs) are non-deterministic, meaning the same input can produce different outputs. This makes their behaviour harder to predict and, consequently, more difficult to test.\n\nAs with any software system, if we cannot test it effectively, we will struggle to have confidence in what we deploy to production. We also risk introducing breaking changes with each release. While this is a concern in any context, it can be particularly problematic when building non-deterministic systems in highly regulated environments, such as finance. Evals and Eval-Driven Development (EDD) can help address this challenge, giving us greater confidence in deploying non-deterministic systems to production.\n\nIn deterministic systems, we assure quality by writing tests that isolate functionality and assert that a given input produces the expected output. With an agent, however, we cannot rely on this exact-match approach alone. Instead, we need a different way to evaluate its behaviour.\n\nRather than simply asserting that an output is correct, we define what good looks like for our specific use case. We do this by establishing a set of criteria that, taken together, describe a high-quality response. As a result, evals are tailored to the problem an agent is designed to solve. What good looks like will vary from one agent to another, and so will the criteria we use to evaluate it.\n\nAn Eval works like this. We give the agent an input, then capture its response and, ideally, a trace of what happened while it performed the task e.g. how many times the LLM was called, which tools were called and how often etc. We then run a set of scorers against that output. Each scorer checks one aspect of quality and falls into one of two categories:\n\nThese are standard functions, with no LLM involved, that check one aspect of the output, such as \"how many tool calls were made?\" or \"does the output contain an expected keyword?\".\n\nUsually LLM-as-a-judge: we give the agent's output to a different LLM and ask it to rate the response against some criteria. For example, we might ask the judge to rate the tone of a customer-facing agent, or to check that a decision is backed by reasonable evidence. The judge should use a different model, and ideally a different provider, from the LLM under test so the model isn't marking its own homework.\n\nFinally, we need to define what an acceptable score is. Some scorers are a simple pass or fail while some, such as one assessing the quality of evidence, return a percentage. We set thresholds for what counts as a pass, both for each scorer and for the system as a whole.\n\nFor example, below are some deterministic and non-deterministic Scorers:\n\nEvals give us confidence in an agent both in development and in production.\n\nIn this post I’ll use a loan approval process for an example. All of the code, BPMN models and Evals are available in the accompanying repository.\n\nWhile developing a system, we need to be able to define the behaviour we expect, determine when we have achieved our goals, and identify whether subsequent changes have broken existing functionality.\n\nIn deterministic systems, Test-Driven Development (TDD) provides this capability. We write tests that describe the desired functionality, then develop the code until those tests pass. This gives us a clear target to work towards and a regression baseline that alerts us when changes break existing functionality.\n\nEval-Driven Development (EDD) applies the same principles to agentic systems. We define what good looks like upfront through a set of evaluations (evals), then develop and refine the agent until it meets the expected standard.\n\nTo evaluate an agent during development, we need a way to test it without relying on live traffic. We do this by creating a set of Golden Scenarios, ideally based on real-world cases. Each scenario provides an input for the agent, along with an example of a good response, often written by a subject matter expert.\n\nThe following is an example of a Golden Scenario from the demo. Alongside the input and expected response, it includes metadata, such as the expected outputs from each tool, allowing us to mock the scenario accurately.\n\nOur regression suite then runs each Golden Scenario through the agent, captures the output and runs the Scorers against it. Alongside the other Scorers, we can give the expert’s reference response to an LLM judge and ask it to compare the agent’s answer against it.\n\nNot all scorers are equal. Just as the scorers must be bespoke to the use case, the set of scorers we run should be chosen per scenario. LLM-as-a-judge scorers are expensive compared with deterministic ones, in both time and tokens: each one means a round trip to an LLM, which is far slower than running a function, and those calls add up quickly when we run several judges per response.\n\nIn regression testing we want to prioritise depth, we often care less about the time taken to run the tests or even the associated cost than we do about getting as much feedback as we can on our agent’s response. We will usually run several LLM judges here, because we want as much confidence as possible before the agent reaches production. We can also run scorers that would couldn’t in production. Because we know the input and the expected output in advance, we can check things that rely on that knowledge, for example asserting that a particular tool was called for a scenario we know requires it.\n\nWhat we end up with is a suite of regression tests built around Golden scenarios which capture the breadth of use-cases we expect our agentic system to be able to handle. We score each sceanario with as many Scorers as we can to fully capture all aspects of the output quality we can and gain confidence that our system meets our threshold for quality a high percentage of the time.\n\nOnce things move to production our scenario changes slightly as in production we usually don’t know the input in advance. Agents are good at handling free-form, varied input, so production input typically comes straight from users rather than from a known set of scenarios. However well the agent did in regression testing, we still need to evaluate its output in production, to understand the quality of response across the full variety of real-world cases it handles.\n\nTo do this we need to capture the agent’s response and trace so we can score them. There are several ways to capture this data; a common approach is telemetry, recording metrics and traces using a standard such as the OpenTelemetry GenAI semantic conventions. An example of what the tracing looks like is:\n\nWe can then run scorers against the captured data. The production Scorers we use will differ from the development set: scorers that depend on knowing the input in advance won’t work, and we will probably want fewer LLM judges.\n\nOn a heavily used system, scoring every trace may not be practical, so we would typically score a sample to build a view of quality over time. Even then, several LLM judges per sampled trace can become costly, so it pays to be selective with them in production.\n\nIn short, regression testing optimises for depth of confidence, while production Evals optimise for breadth of coverage at a sustainable cost. In the demo, the scorer sets compare like this:\n\nOver time, production Evals will build a picture of what the agent handles well and where it underperforms.\n\nWe can then feed this back into our regression suite to close the loop: take common failing cases, turn them into new Golden Scenarios with expert reference answers, and improve the agent until it passes them, while the existing suite tells us we haven’t made anything else worse.\n\nSo far we’ve treated Evals as a way to observe quality but we can go further, and let the result of an Eval change what the system does next",
+  "begyujtve": "2026-12-11T07:21:20.862410+00:00",
+  "prioritas": {
+    "pont": 43,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 55,
+      "egyediseg": 60,
+      "aktualitas": 70,
+      "kozossegi": 29
+    },
+    "elofeszures": 68,
+    "tanult": 29,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 20%-ot fogadtál el.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-11T07:21:49+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-11T07:21:51+00:00"
+}

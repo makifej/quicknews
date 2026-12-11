@@ -1,0 +1,49 @@
+{
+  "id": "f953270e65a7",
+  "slug": "sakana-ai-autosim-turns-physical-data-into-executable-simulation-code",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/10/sakana-ai-autosim-agents-write-simulators-from-data/",
+  "publikalva": "2026-12-11T03:32:19+00:00",
+  "cim": "Sakana AI AutoSim Turns Physical Data Into Executable Simulation Code",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 50 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1901-1-scaled.png"
+  },
+  "cim_eredeti": "Sakana AI AutoSim Turns Physical Data Into Executable Simulation Code",
+  "szoveg_eredeti": "Sakana AI has released AutoSim , an open-source system in which coding agents write physics simulators from observed data. Sakana AI AutoSim returns executable simulation code instead of a neural network. The equations, parameters and assumptions stay in plain view. For developers building scientific models, the output is a simulator you can run, audit and edit. The paper reports the lowest final-step error on 9 of 20 physical datasets. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n TL;DR \n\n Size: AutoSim drives your own coding agent. Each paper search had a 30-iteration budget and used a median 90M provider-counted tokens.\n\n Runs on: CPU. Paper searches took a median 10 hours on 8 CPU cores. The CLI needs macOS or Linux, Node.js 22.13+ and Python 3.10 to 3.14 .\n\n Performance: Strongest on long rollouts. Weaker at short horizons and on real measurements.\n\n Best: Lowest final-step error on 9 of 20 datasets, versus 6 for ShinkaEvolve and 3 for DISCO.\n\n Worst: At t+4 it led on only 6 datasets, behind ShinkaEvolve’s 8.\n\n What is AutoSim? \n\n AutoSim is a programmatic regression framework from Sakana AI that searches over complete simulation programs.\n\n The idea sits between symbolic regression and neural surrogates. Tools like PySR find compact equations. Neural operators predict well but act as black boxes. AutoSim lets an agent revise equations, boundary conditions, numerical method and fitted parameters together. The result reads like hand-written simulation software.\n\n How does programmatic regression work? \n\n Each search builds a tree of candidate programs stored in a local SQLite knowledge base. Every iteration runs 4 steps: \n\n Selection: an agent picks a parent program from the tree and earlier analyses.\n\n Modification: an agent edits equations, boundaries, discretization or parameter fitting.\n\n Evaluation: the framework runs the candidate in an isolated process and scores rollouts on held-out validation windows.\n\n Analysis: an agent writes what improved and what still misses the data.\n\n Scoring happens outside the candidate program. The agent cannot grade its own output. Candidates are scored over 32 prediction steps during search and up to 256 steps afterward. The selected version is then tested on a separate test split.\n\n How does AutoSim perform on the 20 benchmarks? \n\n The benchmark spans 20 datasets. Nine come from The Well , 6 from RealPDEBench, plus 3 constructed systems, ScalarFlow and Droplets. Five are real observations, including smoke plumes and oil droplets.\n\n AutoSim was compared against 7 baselines. Neural surrogates: DISCO, FNO, CNext U-Net and U-Net. Symbolic regression: PySR and SymTorch. LLM program search: ShinkaEvolve . The metric is vRMSE, and ties count for each tied method.\n\n Datasets where each method was best, per the project page : \n\n Method t+4 t+16 t+32 t+max AutoSim 6 7 9 9 ShinkaEvolve 8 3 2 6 DISCO 4 7 7 3 SymTorch 0 1 1 2 PySR 0 0 0 1 FNO 1 2 1 0 \n\n On all 12 established simulations, AutoSim’s median terminal vRMSE beat each of the 4 neural methods. It was lowest overall on 7 of those 12. An expert audit of 3 generated solvers found identifiable physical terms and numerical schemes.\n\n The main runs used Sakana’s Fugu-ultra through Codex and generated Julia programs. Sensitivity tests with GPT-5.6-sol and Claude Opus 4.8 showed no significant difference across agents (Friedman p = 0.075).\n\n How does AutoSim compare with other approaches? \n\n Metrics AutoSim ShinkaEvolve DISCO PySR Type Agentic program search LLM program evolution Neural operator Symbolic regression Output Full simulator code Evolved program Network weights Equation Readable mechanism Yes Yes No Yes License Apache 2.0 Apache 2.0 Not disclosed Apache 2.0 Compute in AutoSim paper Median 10 h, 8 CPU cores per search 5.4 h, 1 CPU core 3.2 H100 GPU-h + 306 GPU-h shared pretraining 0.4 CPU-h Best at t+max (of 20) 9 6 3 1 Best at t+4 (of 20) 6 8 4 0 \n\n Compute and win counts come from the AutoSim paper and project page . \n\n How do you run AutoSim? \n\n The CLI installs from npm as @sakana-ai/autosim . A local evaluator check runs without a model account. Searches need an authenticated coding agent.\n\n Supported harnesses are Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI and Antigravity. One iteration makes up to 3 agent calls. The README measures about 0.7M to 1.8M tokens per iteration, mostly cached input.\n\n The repo ships 4 agent skills: quickstart, data preparation, search and literature. An interactive viewer compares rollouts, residuals, metrics and code. Its Code tab maps each equation term to its implementation lines.\n\n Key Takeaways \n\n AutoSim returns runnable, readable simulator code, not black-box weights.\n\n Best final-step error on 9 of 20 datasets, ahead of ShinkaEvolve’s 6.\n\n ShinkaEvolve still wins short horizons: 8 datasets versus 6 at t+4.\n\n CPU-only search: median 10 hours on 8 cores, about 90M tokens.\n\n Apache 2.0, works with 7 coding-agent harnesses.\n\n Check out the paper , try the code and explore the interactive blog . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Sakana AI AutoSim Turns Physical Data Into Executable Simulation Code appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-11T07:21:17.099675+00:00",
+  "prioritas": {
+    "pont": 50,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 50,
+      "hitelesseg": 62,
+      "egyediseg": 60,
+      "aktualitas": 100,
+      "kozossegi": 62
+    },
+    "elofeszures": 92,
+    "tanult": 62,
+    "indok": "Csak gépi pontozás (az AI-pontozás nem futott le); érdemes ránézni. Forrás-tapasztalat: -6.",
+    "tema": "",
+    "cim_hu": "",
+    "lead_hu": "",
+    "klaszter": null,
+    "ai": false,
+    "ido": "2026-12-11T07:21:49+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-11T07:21:52+00:00"
+}
