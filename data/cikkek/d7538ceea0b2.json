@@ -1,0 +1,49 @@
+{
+  "id": "d7538ceea0b2",
+  "slug": "decision-models-in-adk",
+  "forras_id": "dailydev",
+  "forras_nev": "Google Cloud (daily.dev)",
+  "url": "https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk",
+  "publikalva": "2026-12-10T00:00:00+00:00",
+  "cim": "Decision models in ADK",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 34 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/9e50a117b90e298822bf63c223715ab2?_a=AQAEuop"
+  },
+  "cim_eredeti": "Decision models in ADK",
+  "szoveg_eredeti": "The new classifier API in Agent Development Kit (ADK) offers specialized decision models to help you make fast, low-cost agent decisions without full LLM calls. In this post, we'll show you the model-agnostic API, two real-world code samples, and our benchmark results so that you can try a decision model in your own workflow.\n\nAgents make many small decisions, like which sub-agent should take a ticket, whether a tool call is safe to run, and whether a request needs a bigger model. Most agents handle these decisions by prompting an LLM and parsing the reply. This approach works, but every decision costs a full model call, and you get back a string that you then have to validate.\n\nA new class of model is built for exactly these decisions: instead of generating text, a decision model scores a fixed set of answers in a single forward pass and returns a calibrated probability for each one. Google launched the Gemini Decisions API with Gemini Decision 1, and several other decision models are available, such as OpenAI's Decisions API and TypeSafe AI's Jev. They typically answer in a couple hundred milliseconds, a fraction of the time and cost of an LLM turn.\n\nWe've added the classifier API to ADK so your agent can use any of them. The classifier takes an input and a set of typed questions, and it returns a probability for every possible answer. The API is model-agnostic: the same code runs on Gemini Decision 1, GPT-6 Luna, Jev, or on an LLM like Gemini 4 Hydrogen while you prototype. Read on to learn more about the API, where we found it to be useful, and how decision models compare with LLM-based classification in our tests.\n\nEvery classifier answers the same three kinds of question:\n\nThe chosen label, plus a probability for each label.\n\nThe expected level, plus a probability for each level.\n\nYou can ask several questions about the same input in one call:\n\nYou always get back one of your own labels, along with a probability that you can check against a threshold. You can swap the model in one line: the OpenAIDecisionsClassifier(), TypesafeClassifier(), or LlmClassifier(model=\"gemini-4-hydrogen\") instances all return the same answer types.\n\nIn ADK workflows, a node can choose which edge runs next. The ClassifierNode class makes that choice with a classifier: it asks one Choice or Binary question about its input and routes on the answer. Because you pass the classifier in, the same workflow runs on whichever decision model you configure.\n\nThis approach is safer than routing with an LLM agent for a few reasons:\n\nThe route is always a label. A Choice question can return only one of its criteria keys, so the workflow never receives a route that it has no edge for.\n\nADK checks the graph when you build it. If a label doesn't have an outgoing edge, or if an edge names a label that the node never emits, then ADK raises an error before anything runs.\n\nYou control the threshold. A Binary node routes to the True edge only when the probability is at or above the threshold parameter, so you decide how sure it must be before it pages someone.\n\nThe full example is in the contributing/samples/workflows/classifier_node directory.\n\nADK can ask the user to confirm a tool call with the require_confirmation parameter, but when you set that parameter to the True value, ADK asks on every call. The same run_sql tool can run a harmless SELECT statement or a DELETE statement that removes every customer.\n\nInstead of the True value, you can pass a function that decides from the call's arguments, and a classifier can be that function:\n\nNow \"Which customers are on the pro plan?\" runs immediately, while \"Delete every customer on the free plan\" waits for the user to approve it. If the classifier is down, then the call also waits for approval, so an outage can't let a dangerous call through. Because the check runs on every call to the tool, it has to be fast. Decision models are built for this use case: they answer in a single forward pass instead of generating a reply.\n\nTo gate every tool on an agent with one check, or to block risky calls instead of asking, see the sample in the contributing/samples/hitl/classifier_tool_gate directory.\n\nADK ships four classifiers. They share one interface, so you can switch between them by changing one line.\n\nGeminiDecisionsClassifier calls the Gemini Decisions API with Gemini Decision 1. It evaluates every question in one forward pass and bills no output tokens, and the input can be text, images, audio, video, or PDFs. It needs a Gemini API key from Google AI Studio and no extra package.\n\nOpenAIDecisionsClassifier calls the OpenAI Decisions API with GPT-6 Luna. Install ADK with the openai extra and set the OPENAI_API_KEY environment variable.\n\nTypesafeClassifier calls Jev, a System One model from TypeSafe AI. Jev is in early access. You can request an API key at typesafe.ai.\n\nLlmClassifier works with any model that ADK supports. It asks the model for a probability for every option by using structured output that's constrained to your labels. It's the one to start with when you already have a model configured and you don't want another API key yet.\n\nTo plug in other decision models, you can implement the BaseClassifier class, the same way that model providers implement the BaseLlm class.\n\nOn 265 hand-labeled cases from the preceding uses, we compared Gemini Decision 1 with three LLMs that were used through the LlmClassifier class.\n\nAccuracy was similar across all four models, but the decision model was 14–35x faster, at a median of 205 ms per decision. Use a decision model for decisions that run on every step, like routing a workflow or gating each tool call, and keep the LlmClassifier class for prototyping or for decisions that need a long free-form rationale.\n\nThe classifier API is in the google.adk.labs.classifiers module in ADK Python v2.16.0. It's in labs because decision models are new and changing quickly.\n\nInstall ADK: run the pip install google-adk command.\n\nGet an API key: Google AI Studio for Gemini Decision 1.\n\nSee the guides for the ClassifierNode, GeminiDecisionsClassifier, OpenAIDecisionsClassifier, TypesafeClassifier, and LlmClassifier classes.\n\nRun the classifier_node and classifier_tool_gate samples.\n\nAdd a ClassifierNode instance to one of your workflows, see how much faster your routing gets, and tell us how it went: open an issue or discussion in the google/adk-python repository, or build an adapter for another decision model and send a pull request!\n\nBy Gopinath Balakrishnan • 8-minute read",
+  "begyujtve": "2026-12-12T07:05:22.136471+00:00",
+  "prioritas": {
+    "pont": 34,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 40,
+      "egyediseg": 70,
+      "hitelesseg": 68,
+      "aktualitas": 36,
+      "kozossegi": 30
+    },
+    "elofeszures": 69,
+    "tanult": 44,
+    "indok": "Fejlesztői eszközfrissítés blogposzt formájában, szűk szakmai közönségnek, már két napos. Forrás-tapasztalat: -8.",
+    "tema": "google adk decision models",
+    "cim_hu": "Döntési modellekkel gyorsítja az ügynököket a Google Agent Development Kit",
+    "lead_hu": "A Google ADK új osztályozó API-ja specializált döntési modellekkel teszi lehetővé az ügynökök gyors és olcsó döntéseit teljes LLM-hívás nélkül.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-12T07:28:40+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-12T07:35:43+00:00"
+}

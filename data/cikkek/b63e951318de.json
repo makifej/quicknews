@@ -1,0 +1,49 @@
+{
+  "id": "b63e951318de",
+  "slug": "unreal-engine-5-9-released",
+  "forras_id": "dailydev",
+  "forras_nev": "Unreal Engine (daily.dev)",
+  "url": "https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274",
+  "publikalva": "2026-12-10T17:31:59+00:00",
+  "cim": "Unreal Engine 5.9 Released",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/s--VDukGCjf--/f_auto/v1722860399/public/Placeholder%2002"
+  },
+  "cim_eredeti": "Unreal Engine 5.9 Released",
+  "szoveg_eredeti": "unreal-engine-5-9-forum-header.jpg1600×200 101 KB\n\nUnreal Engine 5.9 is now available to download on the Epic Games Launcher, GitHub, or our Linux page.\n\n(Note: The new Unreal Engine GitHub repo contains versions starting with UE 5.9 under the updated EULA of Dec 10, 2026, which enables distribution of Unreal Engine source code to anyone, including your own modified versions of the engine. Read more about the updated EULA\n\nThe old Unreal Engine Github repo continues to be available under previous EULA terms.)\n\nThe release also adds new animation, rendering, and worldbuilding tools and enables you to build and ship Unreal Engine projects for the web.\n\nYou can check out the full release notes, with some highlights picked out below!\n\nExpanded Python APIs expose more of the editor, so you can automate tasks, connect Unreal Engine to your existing tools, and build repeatable production workflows. The APIs cover audio, MetaSounds, modeling, physics, Niagara, materials, PCG, networking, UI, Sequencer, and animation.\n\nUnreal MCP (Experimental) now launches automatically with the editor and keeps agent sessions connected across restarts. Agents can see viewport screenshots and use expanded toolsets to render scenes, profile performance, debug and test gameplay, and build levels.\n\nUnreal Assistant, formerly the Epic Developer Assistant, connects Claude Code, Codex, Cursor, or OpenCode directly to the Unreal Editor. Your agent gets access to editor tools and scene context, and deep links take you to the Material or Blueprint nodes it edited.\n\nUnreal Canvas (Experimental) generates concept art, images, and 3D meshes in the editor from text prompts, reference images, or your own scenes. You can preserve your composition and camera perspective as you iterate, then bring results straight into your project.\n\nMetaHuman Animator can now be automated with an AI agent or Python script, from importing footage to exporting animations. For example, you can ask an agent to process every take from a shoot and apply the results to a MetaHuman.\n\nThe new experimental GaiA plugin brings AI-assisted animation generation to Sequencer, with NVIDIA Kimodo as its first pose generator. Use a text prompt to describe the motion, draw a spline for your character to follow, or set target poses at keyframes. Then refine the generated animation by hand.\n\nSkeletal mesh quads stay intact when you import with Retain Polygons turned on, and you can select and paint quads directly in the Skeletal Mesh Editor. Quads export back to FBX, so your rigging and animation work starts from your artists’ original topology.\n\nWeb export (Experimental) brings Unreal Engine experiences to web browsers with no installation required, powered by WebAssembly and WebGPU. It currently requires a source build and a C++ project, and Chrome offers the best experience.\n\nGaussian Splats (Experimental) bring captured 3D scenes into your levels. Drag PLY or SPZ files into the Content Browser and place them alongside your existing assets, with cluster-based culling and dynamic level of detail to keep large captures efficient.\n\nLore is Epic’s open source version control system, now available in Unreal Engine through the new Lore plugin (Experimental). Track and manage project changes in the editor using a local or self-hosted Lore server, or use AI agents to automate source control tasks.\n\nRead more about what’s new in UE 5.9, and make sure you give us some feedback on the update!\n\nThe following are known issues new to Unreal Engine 5.9 to be aware of:\n\nKnown Issue: UE-419831 Web on iPhone with iOS 26.0.1: packaged games draw no UI (menus, text boxes, virtual joysticks) in any browser; the 3D scene renders and input works. Caused by that WebKit version missing a WebGPU vertex format the UI renderer uses. Confirmed working on iOS 26.3, 26.5 and 27; versions between 26.0.1 and 26.3 are untested. Android unaffected.\n\nWorkaround: Update iOS, or set the ue-min-apple-version meta in index.html to 26.3 so older devices get the compatibility card instead of a broken game. Fix in 5.9.1.\n\nKnown Issue: On the new Epic Games Launcher, if you installed a version of 5.8 or 5.9 with a launcher version prior to 0.132.0, the install only included Core Components. New 5.9.0 installs get the normal defaults.\n\nWorkaround: Users updating existing installs of 5.8 or 5.9, and want the default experience need to manually update modules using the following steps:\n\nNiagaraComponents → FX System Toggle Track not working in Sequencer (AutoActivate = false), AutoActivate also not working:\n\nIs the Oodle SDK also covered by the new EULA? Can we distribute it in our projects if we include a copy of the EULA with the source and make clear the code is licensed under it?\n\nits 5.8.5 + ai, there was no need to release it as a major version\n\n非常非常垃圾的一个版本,基本就是修复一些BUG.这应该作为5.8.5发布,而不是发布全新的5.9,已经对epic彻底失望了兄弟们,5.8还有一堆基础性严重影响使用的bug没修就发布5.9,简直搞笑.\n\nwell… glitchered setup is glitchered oob. tried again. somehow the engine doesn’t play well with my driver framerate restrictions. raytracing performance got a lil hit. feels a lil slower than 5.8. light falloff and certain fog shadows still haven’t been fixed. i see an improvement in volumetric fog de-blocking tho. that’s something. project59 in progress.\n\nI am unable to access the new GitHub repo or clone it locally. Is it still being created or something?\n\nHey Unreal Engine, make me AAAA blockbuster game. Make no mistakes\n\n5.9 is completely bugged down to the hell. The forward renderer makes meshes flickering if there visibility is switched\n\nWell There is access to the source and download the source using\n\nDownload Git Bash/Git CMD from Redirecting…\n\ngit clone https://github.com/EpicGames/UnrealEngine.git --depth 1 5.9\n\nand download the code or click the green button straight into Visual Studio\n\nPlease check your login details are correct\n\nERROR: Repository ‘UnrealEngine/UnrealEngine’ is disabled is the WRONG ADDRESS\n\nthe correct path is EpicGames/UnrealEngine: Unreal Engine source code\n\nThe URL in my post is the one Epic officially links for UE 5.9 and later: UnrealEngine/UnrealEngine. The old EpicGames/UnrealEngine repo still exists, but it isn’t the new public upstream.\n\nI already had the clone URL; the issue was that GitHub was returning “Repository is disabled” when I tried to clone it. I was able to access the same repo a few hours after I posted, without changing my login. Seems like it was an intermittent issue.",
+  "begyujtve": "2026-12-12T07:05:22.136252+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 50,
+      "egyediseg": 80,
+      "hitelesseg": 75,
+      "aktualitas": 49,
+      "kozossegi": 34
+    },
+    "elofeszures": 80,
+    "tanult": 56,
+    "indok": "Játékmotor-frissítés MI-vonatkozás nélkül, ráadásul már nem friss",
+    "tema": "unreal engine 5.9",
+    "cim_hu": "Megjelent az Unreal Engine 5.9, a forráskód módosított változatban is továbbadható",
+    "lead_hu": "Az Epic kiadta az Unreal Engine 5.9-et. Az új GitHub-tárhely frissített licence szerint a motor forráskódja, akár módosítva is, bárkinek továbbadható.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-12T07:28:40+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-12T07:34:20+00:00"
+}
