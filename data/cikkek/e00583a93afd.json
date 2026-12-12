@@ -1,0 +1,49 @@
+{
+  "id": "e00583a93afd",
+  "slug": "molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision",
+  "forras_id": "the-decoder",
+  "forras_nev": "The Decoder",
+  "url": "https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/",
+  "publikalva": "2026-12-12T12:41:15+00:00",
+  "cim": "Molmo 3 brings open-source 3D spatial understanding to compact vision models",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 68 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://the-decoder.com/wp-content/uploads/2026/12/molmo-3-01-hero.jpg"
+  },
+  "cim_eredeti": "Molmo 3 brings open-source 3D spatial understanding to compact vision models",
+  "szoveg_eredeti": "The Allen Institute for AI (Ai2) has released Molmo 3. The open model is designed to understand spatial relationships in images and beats large API models on some 3D tasks.\n\nToday's vision models can usually identify what's in a photo. But they often get it wrong when asked how far away an object is, which way a surface faces, or where the same point appears from a different camera angle.\n\nMolmo 3 aims to close that gap. It estimates distances in meters and identifies which way surfaces face. It also matches points across camera views and tells when a point is hidden in one of them. On request, it marks an object with a point, traces its outline, or draws a 3D bounding box around it.Ad\n\nMolmo 3 traces those outlines without a separate model like Meta's SAM. Ai2 offers versions with 4 billion and 8 billion parameters. Alongside the weights and code, it has also released the training data, going beyond the open-weight releases typical of many other labs.Ad\n\nAi2 also taught Molmo 3 to show how to operate a device right on a photo, a feature it calls DoPoints. Show it a photo of a water distiller, for example, and ask how to use it. Molmo 3 walks through the steps, marking the relevant part of the device at each stage, such as the handle or the start button. An arrow or icon shows whether to hold, slide, press, or pull. For the training data, language models drafted the steps, and 552 people marked the corresponding locations and movements in the images.\n\nAccording to Ai2's technical report, Molmo 3's distance estimates for individual points in an image land close to the true value 83 percent of the time, compared with 62 percent for Gemini 4 Argon. Its lead is largest when it has to match a point across multiple views and estimate its distance. GPT-6 Astra trails by a wide margin on that task. On Ai2's own benchmark, Molmo 3 narrowly beats Metric3D v2, a specialized model, at telling which way surfaces face. But specialized models still lead on established benchmarks like NYUv2.Ad\n\nGemini 4 Argon still beats Molmo 3 at marking objects and cutting them out of images. On questions about spatial relationships, Molmo 3 is the best open model, though several commercial models score higher. Even the smaller 4B version outperforms the much larger Qwen3.8-27B on those questions. Ai2 says Molmo 3 retains the general capabilities of its predecessor, Molmo 2, but is slightly weaker on long videos.\n\nAi2 also tested Molmo 3 as the basis for a robot controller. On simple tasks in simulation, it performs about as well as Qwen models of the same size. On harder tasks that demand more spatial understanding, robots using Molmo 3 succeed much more often. In tests on a physical robot arm, a version of Ai2's MolmoBot built on Molmo 3 picked up and placed objects more reliably than the original.Ad\n\nThe weights and training data are on Hugging Face, and the code is on GitHub. You can try the 8B version in the Ai2 Playground.Ad\n\nMolmo 3 is the last of four releases in Ai2's Beyond the Model series. An earlier release was DR Tulu 2, a research agent that learned in a miniature internet Ai2 built itself. In March, Ai2 introduced MolmoBot, a family of robotics models trained entirely in simulation. On StationeryBench, GPT-6 Astra recently beat Ai2's MolmoAct2 by a wide margin on desk tasks.",
+  "begyujtve": "2026-12-12T12:50:36.619516+00:00",
+  "prioritas": {
+    "pont": 68,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 70,
+      "egyediseg": 85,
+      "hitelesseg": 82,
+      "aktualitas": 98,
+      "kozossegi": 55
+    },
+    "elofeszures": 100,
+    "tanult": 71,
+    "indok": "Friss nyílt modellkiadás az Ai2-tól valódi újdonsággal a térbeli megértésben, de nem csúcslabor nagy modellje. Forrás-tapasztalat: -1.",
+    "tema": "ai2 molmo 3 release",
+    "cim_hu": "Az Ai2 Molmo 3 nyílt modellje 3D térlátást hoz a kompakt látásmodellekbe",
+    "lead_hu": "Az Allen Institute for AI kiadta a nyílt Molmo 3 modellt, amely méterben becsli a távolságokat, felismeri a felületek irányát, és egyes 3D feladatokban nagy API-modelleket is megver.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-12T12:54:44+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-12T12:55:10+00:00"
+}
