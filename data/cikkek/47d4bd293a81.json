@@ -1,0 +1,49 @@
+{
+  "id": "47d4bd293a81",
+  "slug": "if-we-stop-reading-the-code-what-do-we-read",
+  "forras_id": "dailydev",
+  "forras_nev": "Aviator Blog (daily.dev)",
+  "url": "https://www.aviator.co/blog/not-reading-code",
+  "publikalva": "2026-12-09T21:29:22+00:00",
+  "cim": "If we stop reading the code, what do we read?",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 39 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/31494bddff9cb88932f8931a46c6dfe9?_a=AQAEuop"
+  },
+  "cim_eredeti": "If we stop reading the code, what do we read?",
+  "szoveg_eredeti": "“Human beings are too slow when dealing with code. So if we’re going to move at the speed of the agents, we’re all going to have to back off a little bit and maintain the high-level supervision, but at the level of code, that’s probably out of our domain now.”\n\nThat’s Robert ‘Uncle Bob’ Martin, who wrote Clean Code almost twenty years ago, and a whole generation of engineers learned from it that code is written for other humans to read. When I had him on The Hangar DX podcast, he told me he never sees 95% of the code his agents write.\n\nI didn’t expect to hear that from him. I also don’t think he’s wrong about the speed. Agents open pull requests faster than anyone can read them, and most teams stopped reading line by line a while ago.\n\nThe next thing he said was, “I try to get as much intelligence about what it has done as I can without forcing myself to go all the way to code.”Even the person who just declared code out of scope for humans is still reading something.\n\nHe showed me what that something is. Partway through our conversation, he shared his screen and walked me through the tool he reviews with now.\n\nAn agent breaks his project down into something close to UML, and he can expand, collapse, and drill into any part of it. Problems show up in red:\n\nThe agent is attached to the diagram, so he can run what-if scenarios, ask it to move components into different layers, and review the proposed structure before any of it becomes source code. He can still drill down to a module, but usually he doesn’t.\n\nHe’s checking the partitioning, the direction of the dependencies, and whether the parts that change often are decoupled from the parts that don’t.\n\n“This was the old dream of UML,” he told me, “but UML was conceived back when it was a static thing that you did before you wrote the code. This is now a dynamic thing that you do after the code is produced.”\n\nThat works for one engineer and one agent. On a team, where other people need to understand the change too, what should the reviewer be looking at when they approve it?\n\nRay Myers has spent a good part of this year arguing against the idea that we should stop reading code. When he came on the podcast, he summed up the people on the other side better than they do themselves: “Most of the people who are telling you don’t read code are actually doing some lowercase form of actually reading the code.”\n\nLowercase reading takes a few forms. Some engineers skip the code on throwaway, low-stakes tasks and read carefully everywhere else. Some lean on automated verification, so a passing test suite, a harness, or a dashboard becomes the thing they read. Some read selectively, skip the bug hunt, and look only at design and maintainability. Some read at the very end. None of them read nothing.\n\nI’ve argued before that code review was doing two jobs at once, alignment and standards checking, and that AI broke each of them differently. The review I’d build today hands the reviewer three things to read.\n\nWhat the change is for, what’s in scope, and what’s deliberately left out. Intent gets captured where decisions actually happen, in the prompts and the back-and-forth with the agent.\n\nThese come in two layers. The first is the criteria for this specific change; the second is the invariants from the team’s AI slop registry, the patterns your senior engineers keep correcting, which apply to every matching change automatically. A verifying agent with no context from the agent that wrote the code checks each criterion and returns a verdict and evidence. This is how we built Verify at Aviator. The reviewer reads the criteria and the evidence with one question in mind: are we solving the right problem with the right constraints?\n\nThe architectural, behavioral, and technical calls made along the way. Which library, which data model, what happens when the downstream service times out, what we chose not to build. Most of what an agent writes is boilerplate.\n\nThe decisions are what a human actually contributed, so another human should look at them. When two engineers disagree about one of them, the team needs a place to argue it out, and that deserves its own article.\n\nUncle Bob described the new human job as taking responsibility “just above the code level.” Intent, criteria, and decisions live there.\n\nKnowledge sharing and building mental models of the codebase were never side effects of code review; they were part of the job. Mitchell Hashimoto calls his version of this the whiteboard defense. Anyone who ships a customer-facing system should be able to explain how it works and defend the decisions behind it. He doesn’t expect them to remember function names. He does expect a confident answer when he asks, “Why did you do X instead of Y?” or “Where does this fail?”\n\nReading intent, acceptance criteria, and decisions keeps the mental model alive even if engineers can’t realistically read every line of AI-generated code. You still know why the system works the way it does and how its parts fit together, even if you haven’t looked at every function. And the team no longer depends on the one senior engineer who remembers how everything works.\n\nFew people are closer to what code review looks like across the industry than David Poll, who leads GitHub’s pull request and code review team. When we talked, he told me that asking whether to read the code or not is the wrong question.\n\n“The question is not whether I read or not read the code; it’s whether my attention gets directed to where it’s actually useful. Can I be pointed at the parts that are meaningful for me to go and look at and apply my judgment and expertise, and the things that can be with high confidence removed from my attention set, can fall away more and more over time.”\n\nHe’s right. Most teams already read some parts of their codebase closely and barely look at others. What lets you move along it safely is the quality of what you read in place of the code. Clear intent, criteria backed by real evidence, and decisions recorded where they were made let more of the code fall out of your attention set with confidence.\n\n“The agents are not responsible for anything. They’re entirely irresponsible. Only humans can be responsible.”\n\nThat’s Uncle Bob again, and it’s the one part of this debate nobody can automate away. When I laid out the new shape of code review, I split it into five layers: argue, capture, codify, debate, and own. Own is the layer he’s talking about that no tool takes off your plate. The engineer who merges a change owns it, whether they read every line or none.\n\nYou can stop reading the code. You can’t stop owning it.\n\nThis article was originally published on The New Stack.\n\nAnkit Jain is a cofounder and CEO of Aviator, a developer productivity platform used by modern engineering teams to ship AI-generated code at scale. He also leads The Hangar, a community of senior DevOps and senior software engineers focused on developer experience, and Xoogler, the ex-Google alumni network.\n\nTransform scattered processes into reliable, collaborative Runbooks.",
+  "begyujtve": "2026-12-12T15:20:59.976615+00:00",
+  "prioritas": {
+    "pont": 39,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 25,
+      "egyediseg": 70,
+      "hitelesseg": 58,
+      "aktualitas": 33,
+      "kozossegi": 50
+    },
+    "elofeszures": 62,
+    "tanult": 58,
+    "indok": "Podcastinterjúra épülő véleménycikk az AI-ügynökök és a kódolvasás jövőjéről, friss tény nélkül.",
+    "tema": "uncle bob agentic coding",
+    "cim_hu": "Ha már nem olvassuk a kódot, mit olvasunk? Uncle Bob az AI-ügynökök korszakáról",
+    "lead_hu": "Robert „Uncle Bob” Martin, a Clean Code szerzője szerint az ember túl lassú az ügynökök tempójához, ezért a kód szintje helyett a magas szintű felügyeletre kell átállnunk.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-12T15:28:18+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-12T15:28:20+00:00"
+}
