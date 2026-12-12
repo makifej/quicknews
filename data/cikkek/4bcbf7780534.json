@@ -1,0 +1,49 @@
+{
+  "id": "4bcbf7780534",
+  "slug": "how-to-build-a-browser-agent-with-gemini-computer-use",
+  "forras_id": "dailydev",
+  "forras_nev": "Flavio Copes (daily.dev)",
+  "url": "https://flaviocopes.com/gemini-computer-use",
+  "publikalva": "2026-12-12T14:00:00+00:00",
+  "cim": "How to build a browser agent with Gemini Computer Use",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 32 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/b269b8d893338ccc749d920363d92336?_a=AQAEuop"
+  },
+  "cim_eredeti": "How to build a browser agent with Gemini Computer Use",
+  "szoveg_eredeti": "Computer Use lets a Gemini model choose actions from screenshots. Google made the tool generally available in the Gemini API on October 30, 2026, for both the Interactions API and GenerateContent API.\n\nYour application stays in control of the screen. You send a screenshot and a goal, and the model answers with a UI action like a click at a coordinate or some text to type.\n\nYour code performs the action, takes a new screenshot, and sends it back.\n\nThe model never touches your computer directly. You run the actions yourself, which also means you decide what’s allowed.\n\nIt supports three environments: browser, mobile (Android), and desktop. In this tutorial we’ll build a small browser agent in Node.js with Playwright. For a native desktop app, agent-desktop is a CLI that drives the window through the accessibility tree.\n\nEvery Computer Use agent runs the same loop:\n\nA text-only response stops the action loop. Our application then checks whether the requested page is open.\n\nThe docs list four models that support Computer Use:\n\nWe’ll use gemini-3.8-flash, the one Google recommends for computer use.\n\nCreate a folder and install the Google GenAI SDK and Playwright:\n\nThe SDK reads your key from the GEMINI_API_KEY environment variable. Get one in Google AI Studio, then export it:\n\nBefore connecting Playwright, let’s check that we can make a request with the computer_use tool enabled. Save this as first-request.js and run it with node first-request.js.\n\nThis probe supplies a goal with no screenshot, so it doesn’t show the model your browser yet:\n\nA coordinate action uses a normalized 0 to 999 grid, and we’ll scale those values to the real viewport once Playwright is connected.\n\nHere is the shape of a click action (the probe above may return a different action):\n\nThe intent field describes why the model chose the action. Print it beside the action name so you can compare the intended result with what the browser does.\n\nSave this complete executor as executor.js. It implements the browser actions listed in Google’s guide.\n\nCoordinates are integers from 0 to 999, and the helper converts them to viewport pixels. type writes into the currently focused field, so the model normally clicks that field first.\n\nEvery action returns a result. Invalid arguments, unknown actions, denied confirmation, and blocked navigation all return an error alongside the screenshot so the model can correct its next step instead of assuming a failed action succeeded.\n\nThe route check applies to document navigation, including links and frames. It fetches redirects one hop at a time and checks each destination before following it.\n\nThis read-only demo accepts GET navigation only. Because the final response is fulfilled at the original request, the address bar keeps the requested URL after a redirect, and the same origin check runs before direct navigation and after every action.\n\nKeep in mind this is a browsing boundary, not network isolation, since pages can still load external scripts and resources. Use a sandbox without private credentials for untrusted websites.\n\nA require_confirmation decision calls our terminal prompt before running the action, while other blocking decisions return an error. An acknowledgement is only attached after you approve it, and yield_to_user pauses the loop so you can inspect the visible browser and decide whether to continue.\n\nNow save agent.js. This version has one concrete goal: open the Gemini API pricing page, and verify the final URL and visible heading instead of trusting the model’s final sentence.\n\nThe browser uses a fresh context, blocks service workers, rejects downloads, and closes additional tabs. The executor sends one function_result for every call, including the current URL and a fresh screenshot.\n\nprevious_interaction_id continues the server-side conversation. The API has a 60-second request timeout, Playwright actions have their own timeouts, and the loop allows ten model responses.\n\nAfter each batch of actions, the loop checks the URL and heading. Reaching the pricing page on the tenth response succeeds without requesting an eleventh response, while hitting the limit without that result leaves a nonzero exit status. The terminal confirmation also waits for your input rather than treating silence as approval.\n\nRun it with node agent.js and watch both the action log and the visible browser. The default task uses only the two Google documentation origins, so update both the origin list and the final condition when you give it a different goal.\n\nHere is a real run of that loop against gemini-3.8-flash on a 1440×900 viewport. The browser starts on the Gemini API docs overview:\n\nOn turn 1, gemini-3.8-flash inspected the screenshot and returned a single click call pointing at the Pricing item in the left sidebar (x: 40, y: 281 on the 0–999 grid, scaled to pixel 57, 252):\n\nClicking those coordinates opened https://aistudio.google.com/docs/pricing in one turn, where our URL and heading check verified the goal:\n\nTo test the executor without paying for a model call, point it at a local page with a text field and links. Send a valid click/type sequence, an unknown action, an out-of-range coordinate, a denied confirmation, and a link to another origin, then check the result’s error and confirm that blocked navigation never reaches the other server.\n\nGoogle’s own note says Computer Use may contain errors and security vulnerabilities, and recommends supervising it on important tasks. The docs list safety best practices, and these are easy to apply to our agent:\n\nThe same request-result pattern applies to desktop and mobile, though their executors need their own action handlers (such as open_app on Android) and permission boundaries. Playwright only supplies the browser executor we used here.",
+  "begyujtve": "2026-12-12T19:35:49.283333+00:00",
+  "prioritas": {
+    "pont": 32,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 20,
+      "egyediseg": 70,
+      "hitelesseg": 62,
+      "aktualitas": 65,
+      "kozossegi": 52
+    },
+    "elofeszures": 85,
+    "tanult": 84,
+    "indok": "Fejlesztői útmutató egy már október végén általánosan elérhetővé vált funkcióhoz, friss hírérték nélkül. Forrás-tapasztalat: -8.",
+    "tema": "gemini computer use",
+    "cim_hu": "Így építhetsz böngészőágenst a Gemini Computer Use segítségével",
+    "lead_hu": "Útmutató a Gemini Computer Use eszközhöz, amely képernyőképek alapján választ felhasználói felületi műveleteket. A Google október 30-án tette általánosan elérhetővé a Gemini API-ban.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-12T19:48:08+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-12T19:48:10+00:00"
+}

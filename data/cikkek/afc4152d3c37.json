@@ -1,0 +1,49 @@
+{
+  "id": "afc4152d3c37",
+  "slug": "the-durable-execution-behind-always-on-agents",
+  "forras_id": "dailydev",
+  "forras_nev": "Temporal (daily.dev)",
+  "url": "https://temporal.io/blog/the-durable-execution-behind-always-on-agents",
+  "publikalva": "2026-12-11T00:00:00+00:00",
+  "cim": "The Durable Execution behind always-on agents",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 28 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/7cba744d071782867c560754ecc7b0cb?_a=AQAEuop"
+  },
+  "cim_eredeti": "The Durable Execution behind always-on agents",
+  "szoveg_eredeti": "You ask an always-on agent for a morning briefing, then close the app and go to bed. While you’re asleep, the team ships an update and restarts the backend. When you open the app in the morning, your briefing is there. What had to happen overnight for it to be ready?\n\nAnthropic’s article on Building always-on agents lays out the surrounding architecture: an event inbox, timers, memory, permissions, and an outbox. It mentions Durable Execution as an option for scheduling. Those requirements also create coordination work across the rest of the agent’s lifecycle: retaining unfinished work, managing its environment, and carrying information from one session into the next.\n\nIn a chat agent driven only by user requests, work begins with a message and ends by returning a response. This is called a turn. In between turns the agent is idle. The session can resume when the agent reloads the conversation and continues with another turn in response to further input.\n\nWith an always-on agent, work continues in the time between user turns. Say you tell your personal agent, “Check for stock moves in my portfolio every hour, provide a daily summary each morning, and alert me immediately if something important is happening.” Now work has to start every hour without your input to scan the tickers in your portfolio. The agent also needs to retain where to find your portfolio, remember the output, and assess if anything is important enough to alert you proactively. Separately, it needs to assemble the output of each of these hourly checks into the next morning’s report. Other work you’ve asked the agent to do is happening in parallel, too. This stock checking can be spread across multiple agents performing work and talking to each other every hour without a single user turn taking place.\n\nBeyond hiding most of the work from you, this change leads to a few important paradigm shifts in agent and overall system design:\n\nWork can finish at one time and be delivered at another: A routine hourly update on your portfolio at noon can wait for the next morning’s summary for delivery. A large swing an hour later on a specific stock needs to be sent to you immediately. Several sessions can work on different timelines while you experience them through one conversation. If one session has already sent you an alert about the swing, the briefing should pick up from there and explain what changed. Takeaway: you need a system for scheduling work and delivering messages independently.\n\nThe number of active agents will fluctuate a lot: Agent activity will not mirror your activity, and will spike up and down throughout the day as work is done behind the scenes. Takeaway: A control plane for providing these agents with the required compute, context, tools, and permissions is critical.\n\nThe reliability of your individual agents matters a lot: You expect these background tasks to happen reliably and without your intervention. Recovery cannot depend on your noticing a failed model call and retrying the agent. Supporting common automation patterns and schedule management with a code-based spine gives each job a defined way to retry, escalate, or clean up if it cannot finish. Takeaway: reliable background jobs create the magical “it just works” experience.\n\nTemporal customers are using Durable Execution to coordinate this work. The patterns below show how Temporal can simplify agent wake-ups without maintaining a timer service, release compute without losing workspace files, and recover a memory update without repeating completed inference. The portfolio assistant connects these patterns; the application decides what to do and when to notify you.\n\nCustomer observations are anonymized from architecture discussions and production workload reviews. The briefing assistant is an illustrative example used throughout the article. The diagrams simplify observed responsibilities or show reference designs, as their captions indicate.\n\nThe Temporal platform provides Durable Execution. It retains pending work and recorded results outside the Worker processes running your code, so an agent’s work can outlast crashes, restarts, and long waits.\n\nA Workflow coordinates a process, while Activities perform operations involving external systems, such as calling a model or querying a database. Workflows can wait for time to pass or for an external event without keeping a process running. Teams can keep their existing models and agent SDKs while using Temporal for that coordination.\n\nFigure 1 compares two ways to coordinate the work surrounding the agent. The following sections expand the three changes from the introduction: scheduling and delivery, resource management, and reliability.\n\nFigure 1. An illustrative comparison of application-managed coordination and a Temporal-based design. Workflow and Activity code runs on application Workers; Temporal retains and dispatches the execution. The application keeps its agent SDK, data stores, provider integrations, and product policies.\n\nThe portfolio assistant has at least two clocks to manage: the hourly check and the morning report. An hourly check may also decide to send an immediate alert or schedule a follow-up. Each decision creates work that needs to happen without another user message.\n\nIn Anthropic’s database-backed design, the agent saves a timer, a scheduler checks for due entries, and the scheduler adds an event to the inbox so a Worker can start the next run. The application has to retain the request and coordinate that handoff even if the process that accepted it has stopped.\n\nTemporal retains the wait. A Workflow can set a durable Timer and continue when it expires without holding a Worker process open. If the service or Workers are unavailable at the due time, execution continues when they are available again. A delayed start (below) lets the application submit work now for Temporal to dispatch later.\n\nFor a one-off wake-up, a Standalone Activity gives the agent a simple scheduling tool. It submits the job, its arguments, and a start delay. A delay of zero makes the work available now; a positive delay makes it available later. The application uses the same path in both cases, and Temporal handles persistence, dispatch, and configured retries. No timer table or due-work poller is needed for this path, and the Temporal server functions as the inbox.\n\nThis helper submits the registered run_briefing_turn Activity. The due time can be now or a future timestamp; the helper calculates the delay:\n\nAny inbound message handlers and the agent’s timer tool can call this same helper. To prevent duplication, reuse the due time when retrying a submission: its ID identifies that briefing, and another start with that ID is rejected while the Activity is pending or running.\n\nFigure 2. An illustrative wake-up flow: the application submits a wake-up now; Temporal retains the delayed job and dispatches it later. The same submission path handles immediate work.\n\nOnce the delay elapses, an available Worker runs the Activity and calls the agent service. A failure covered by its retry policy triggers another attempt without applying the original start delay again. The application does not need separate recovery loops for the overnight wait and the failed handoff.\n\nAt high wake-up volumes, this execution shape also matters for cost. A Standalone Activity start uses one billable Action in Temporal Cloud. A Workflow that only wraps that Activity uses two, so removing the wrapper halves the base Action count for that path. Retries, Heartbeats, and other operations add to those counts.\n\nTemporal Schedules are a second important tool for recurring work such as the hourly portfolio scan, especially when the application needs overlap policies or a dedicated schedule object to inspect, pause, or change. Schedules provide out-of-the-box support for policies around overlapping jobs, handling outages, and more. A Workflow can also manage a sequence of waits and runs. A Schedule firing th",
+  "begyujtve": "2026-12-12T19:35:49.283765+00:00",
+  "prioritas": {
+    "pont": 28,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 15,
+      "hirertek": 15,
+      "egyediseg": 60,
+      "hitelesseg": 58,
+      "aktualitas": 40,
+      "kozossegi": 21
+    },
+    "elofeszures": 64,
+    "tanult": 29,
+    "indok": "Céges technikai blogbejegyzés, amely termékpromócióként épít az Anthropic cikkére.",
+    "tema": "durable execution agents",
+    "cim_hu": "Tartós végrehajtás a folyamatosan futó AI ágensek mögött",
+    "lead_hu": "A Temporal blogja azt mutatja be, hogyan biztosítja a tartós végrehajtás a mindig futó ágensek működését, az Anthropic ágensarchitektúráról szóló cikkére építve.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-12T19:48:08+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-12T19:48:17+00:00"
+}
