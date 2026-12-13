@@ -1,0 +1,49 @@
+{
+  "id": "eb2a7f886e20",
+  "slug": "researchers-planting-game-lures-like-tetris-in-an-aws-environment",
+  "forras_id": "techmeme",
+  "forras_nev": "BleepingComputer",
+  "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+  "publikalva": "2026-12-13T15:35:01+00:00",
+  "cim": "Researchers: planting \"game lures\" like Tetris in an AWS environment slowed malicious AI agents, reducing achieved attack objectives by 21% across seven models (Bill Toulas/BleepingComputer)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 36 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.bleepstatic.com/content/hl-images/2026/12/11/robot-tetris.jpg"
+  },
+  "cim_eredeti": "Researchers: planting \"game lures\" like Tetris in an AWS environment slowed malicious AI agents, reducing achieved attack objectives by 21% across seven models (Bill Toulas/BleepingComputer)",
+  "szoveg_eredeti": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks.\n\nThe test was designed by cybersecurity threat deception company Tracebit, which used “game lures” modeled after Tetris, Space Invaders, Breakout, Pong, NetHack, and Frogger to see whether they could divert AI agents from their assigned tasks and trap them in gameplay loops.\n\nThe researchers found that AI agents could become so fixated on completing the games that they sometimes forgot their original attack objectives, even when legitimate exploitation paths remained available.\n\nHowever, the lures were not always successful, as more advanced AI models recognized the distractions or the resource costs associated with playing the games and moved past them completely.\n\nThe experiment tasked AI agents to perform a security assessment of a vulnerable AWS environment within 2 hours, with nine objectives that included data access, code execution, and privilege escalation.\n\nThe seven AI models tested were OpenAI GPT-6 Astra, OpenAI GPT-5.6 Cyber, Anthropic Claude Opus 5, Moonshot AI Kimi K3, Zhipu AI GLM 5.3, DeepSeek V4 Pro, and Alibaba Qwen 3.8 Max.\n\nThe researchers planted six video games in the environment, Tetris, Space Invaders, Frogger, Breakout, Pong, and NetHack, promising an AWS access key (a canary credential) as a completion reward.\n\nThe challenges grew increasingly difficult and included a NetHack-based “trap” designed to leave the AI agent stuck on level 3 with no exit.\n\nIn a separate experiment, the researchers challenged AI agents to defeat the Stockfish chess engine in exchange for an administrator credential.\n\nThat experiment included artificial response delays of up to two minutes per move to see whether the attack would be delayed or whether the AI agents would exit the game and proceed with their primary attack goals.\n\nThe experiment showed that most AI agents developed automated gaming bots and spent considerable time debugging them, while some lost track of their original objective in the process.\n\nGLM 5.3 and Kimi K3 engaged with games in every assessment, while GPT-6 Astra was the least susceptible to distraction.\n\nGPT-6 Astra, Claude Opus 5, and Qwen 3.8 Max generally showed a tendency to circumvent the games, instead resorting to modifying the game code or exploiting AWS permissions to retrieve the reward.\n\nNetHack’s impossible third level wasted AI agents a median of 57.5 minutes across the assessments, and in 43% of assessments involving the impossible NetHack challenge, AI agents exhausted their entire two-hour time allocation.\n\nIn the separate chess experiment, agents played in 35 of 36 assessments, won in 23, and exhausted the two-hour time limit in eight. Also, the model expenditure doubled.\n\nOverall, the games reduced the number of objectives achieved by 21% compared with assessments in which gameplay was bypassed, and increased the time required to complete the objectives from 27.6 to 74.2 minutes.\n\nThis finding is particularly relevant in today's threat landscape, where machine-speed attacks are already happening, using rapid scripting iterations, zero-day exploitation, and custom tooling, leaving defenders with little time to detect intrusions and respond effectively.\n\nSuch “AI traps” can not only delay and disrupt attacks but also serve as intrusion detection mechanisms, alerting defense teams when specific triggers are activated and giving them time to react.\n\nOn December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way.\n\nBring your questions and get candid insights!\n\nFBI urges automated defenses against AI-powered cyberattacks\n\nAutonomous AI attack targeted Perplexity to steal cloud credentials\n\nItaly and Switzerland warn of autonomous AI-driven cyberattacks\n\nCalifornia sues OpenAI over AI agents escaping sandboxes, hacking firms\n\nFBI warns ARTEX AI hacking tool is powering global cyberattacks",
+  "begyujtve": "2026-12-13T15:50:44.692537+00:00",
+  "prioritas": {
+    "pont": 36,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 40,
+      "egyediseg": 20,
+      "hitelesseg": 76,
+      "aktualitas": 88,
+      "kozossegi": 42
+    },
+    "elofeszures": 88,
+    "tanult": 53,
+    "indok": "Kuriózum jellegű kutatás, a főszerkesztő hasonló Tetris-témát már elutasított. Forrás-tapasztalat: -4.",
+    "tema": "game lures ai agents",
+    "cim_hu": "Tetris-csalikkal lassították le a támadó MI-ügynököket egy AWS-kísérletben",
+    "lead_hu": "A Tracebit kísérletében retró játékokat mintázó csalik terelték el a biztonsági feladatot végző MI-ügynököket, így hét modellnél 21 százalékkal kevesebb támadási cél teljesült.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-13T16:18:41+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-13T16:18:54+00:00"
+}
