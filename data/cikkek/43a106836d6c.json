@@ -1,0 +1,49 @@
+{
+  "id": "43a106836d6c",
+  "slug": "ship-agent-skills-and-a-spectre-console-card-in-a-nuget-package",
+  "forras_id": "dailydev",
+  "forras_nev": "Khalid Abuhakmeh (daily.dev)",
+  "url": "https://khalidabuhakmeh.com/posts/ship-agent-skills-in-a-nuget-package",
+  "publikalva": "2026-12-11T00:00:00+00:00",
+  "cim": "Ship Agent Skills and a Spectre.Console Card in a NuGet Package",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 32 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/786e8f1e7dcadca24be3e77158dd652d?_a=AQAEuop"
+  },
+  "cim_eredeti": "Ship Agent Skills and a Spectre.Console Card in a NuGet Package",
+  "szoveg_eredeti": "NuGet packages can now carry agent skills. Put each skill at skills/<name>/SKILL.md in the package root with Pack=\"true\" and an explicit PackagePath, then copy it into .agents/skills or .claude/skills after restore, because agents don't read the NuGet cache. Khalid.Abuhakmeh ships one skill next to a Spectre.Console library.\n\nI’ve written about how to go from an idea to a published NuGet package, but I’ve never put myself in one. When NuGet started shipping agent skills inside packages, I had my excuse: a package that prints a calling card in your terminal and gives your AI agent a “local Khalid” who knows my blog.\n\nIn this post, we’ll build Khalid.Abuhakmeh: a Spectre.Console calling card, an agent skill bundled in the same package, and a weekly release that versions itself with dates. I’m also showing every experiment that didn’t work, because there were a lot of them, and they’re the fun part.\n\nYou can try it from nuget.org right now:\n\nOr, with .NET 10’s file-based apps, skip the project entirely:\n\nAn agent skill is a folder with a SKILL.md file that tells an AI agent how to do something specific. The Agent Skills specification keeps the format small: YAML frontmatter with a name and description, Markdown instructions, and optional scripts/, references/, and assets/ folders.\n\nIn November 2026, the .NET team wrote about delivering skills in NuGet packages. A library can ship skills alongside its assemblies, so knowledge of how to use it travels with the library. The layout is a skills folder at the package root:\n\nTwo rules to keep in mind when bundling skills. The skill’s name must match its folder name exactly, and it can only use lowercase letters, numbers, and hyphens. The description is capped at 1,024 characters, and it’s what your agent (and harness) reads to decide whether the skill is relevant to your current session.\n\nHere’s the first “gotcha” you should know, especially as a .NET developer. I added the package, restored, opened a new OpenCode session, and asked about my blog. The skill didn’t load and the agent had no idea what I meant.\n\nRestore puts the skill in the global packages folder (~/.nuget/packages/khalid.abuhakmeh/<version>/skills/) and lists it in project.assets.json, but agents don’t look there (unless you’ve told them to, but why would you?). GitHub Copilot looks in .github/skills, .claude/skills, or .agents/skills, and Claude Code looks in .claude/skills. Something has to copy the skill over.\n\nThat something is the dotnet-package-skills tool from the .NET team’s announcement post. Be aware, the tool was still prerelease when I wrote this:\n\nYou can also copy the folder from the NuGet cache into .agents/skills/ yourself (ugh, manual work?! Are you serious?). Either way, it’s an explicit step, and honestly, it’s the right call by the .NET team. A package silently dropping instructions into your agent’s context would not be good.\n\nMy first design was way too much. I planned two skills, one to search posts and one for curated learning paths, plus a new JSON endpoint on the blog for them to query. Then I asked myself what I wanted: a friendly neighborhood .NET person who says, “Oh, I wrote about that”, and hands you a link.\n\nSo the package ships one skill, local-khalid. Its instructions boil down to:\n\nWhile I like to think my friendly neighborhood .NET persona is important, the instructions included in the skill matter more:\n\nThere are no scripts/ and no allowed-tools in the skill. It’s Markdown instructions and a text file. If I’m going to put something into strangers’ agents (oh my 🫢), the less it can do, the better.\n\nThe skill needs a list of posts. My first thought was the RSS feed, but it only has the 20 newest posts, each wrapped in a pile of HTML. That’s not much help when someone is looking for a post from 2021.\n\nInstead, I added an llms.txt endpoint to this site. The llms.txt convention is a Markdown file at the root of a site: a title, a short summary, and sections of links with notes. I looked at the community Astro integrations for it, but they crawl every built page, including tag pages, pagination, and tools, which isn’t what I wanted. A static endpoint was about 40 lines of TypeScript using the same getAllPosts() filter the rest of the site uses, so drafts and future-dated posts never leak:\n\nSo why not have the skill fetch /llms.txt directly and skip bundling? I went back and forth on this, and the package bundles a copy for three reasons. The file is about 114 KB, and some agent web-fetch tools truncate or summarize a page that size, while grepping a local file is reliable. Lots of agents run without network access, or ask permission for every fetch. And bundled content is reviewable: what’s in the package is what you get, and it can’t change after you install it.\n\nThe skill still falls back to the live file when nothing in the bundled index matches, or when someone asks about recent posts.\n\nThe card is a Spectre.Console Panel wrapping a Grid. The avatar goes in the left column, and a Rows of Markup goes in the right. Links use Spectre’s [link=...] markup, so they’re clickable in terminals that support OSC 8 hyperlinks.\n\nFirst, Panel doesn’t have a background color. The card is crimson and white on black, which looks great on a dark terminal and terrible on a light one. Spectre’s renderables are segments of text with styles, though, so a tiny wrapper can paint every segment black:\n\nSecond, naming. The package is Khalid.Abuhakmeh, so the obvious namespace is Khalid.Abuhakmeh. But with a class named Khalid inside that namespace, Khalid.Hello() resolves Khalid to the namespace, not the class, and nothing compiles. The namespace is Abuhakmeh instead, which gives you using Abuhakmeh; and Khalid.Hello();. The test project hit the same problem and became Abuhakmeh.Tests.\n\nFor testing, Hello() is a one-liner that calls an overload taking an IAnsiConsole, which is the pattern Spectre recommends:\n\nThe tests render the card into a TestConsole at 100 and 60 columns, with color and Unicode on and off, and snapshot the output with Verify. I also attempted to test every fallback: narrow terminals drop the avatar, no color gets a monochrome avatar, and no Unicode gets ASCII borders.\n\nI tried my best, but I’m under no illusions that my calling card will be preserved in every situation. I expect to see some “jank”. If you do install the package and see a janky screenshot, please send it to me. I’m curious to see what terminal horrors await. 🤣\n\nThis is where I spent way too much time. The image source is my neutral avatar that you find on this blog: a flat illustration in four colors, black, crimson, white, and a shadow pink.\n\nI’ve put GIFs in the console with ImageSharp and Spectre.Console before, so my first idea was Spectre’s CanvasImage. I dropped it quickly. It lives in a separate Spectre.Console.ImageSharp package that targets .NET 8 and later, it would ship an image decoder to print one picture, and ImageSharp 4.x needs a commercial license for some uses (more on that at the end). Converting the image ahead of time and embedding a string made much more sense.\n\nThe first attempt mapped brightness to an ASCII ramp, \" .:-=+*#%@\". Technically, it’s a face.\n\nNext up was the upper half-block character, ▀. Give it a foreground color for the top pixel and a background color for the bottom one, and every terminal cell holds two vertical pixels. In color, it’s great. Without color, which is what my first capture looked like, it’s TV static.\n\nThe color half-block version looked a bit soft, so I ran a bake-off with four candidates:\n\nThe hand-drawn sprites were crisp, and they looked like a generic bearded guy with a halo. D was the most faithful to the illustration, but its eyes were blobs. A won. It’s the softest, but it looks the most like me. At 36 pixels wide, my eyes are about three pixels each.\n\nA small build-time tool converts the PNG into a generated Avatar.g.cs with two const string values: Spectre markup for color, and plain",
+  "begyujtve": "2026-12-13T11:05:39.910002+00:00",
+  "prioritas": {
+    "pont": 32,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 15,
+      "hirertek": 25,
+      "egyediseg": 70,
+      "hitelesseg": 58,
+      "aktualitas": 34,
+      "kozossegi": 22
+    },
+    "elofeszures": 69,
+    "tanult": 39,
+    "indok": "Fejlesztői blogbejegyzés egy szűk NuGet trükkről, csekély hírérték és régi.",
+    "tema": "nuget agent skills",
+    "cim_hu": "Így csomagolhatók agent skillek NuGet csomagba",
+    "lead_hu": "Egy fejlesztő bemutatja, hogyan szállíthatók agent skillek NuGet csomagokban, és miért kell azokat a visszaállítás után a .claude/skills mappába másolni.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-13T11:09:48+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-13T11:09:54+00:00"
+}
