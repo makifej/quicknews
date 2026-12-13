@@ -1,0 +1,49 @@
+{
+  "id": "bbcc7a3b2793",
+  "slug": "cloudflare-releases-clef-2-an-open-weight-decision-model-on-workers-ai",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/",
+  "publikalva": "2026-12-13T02:41:28+00:00",
+  "cim": "Cloudflare Releases Clef 2, an Open-Weight Decision Model on Workers AI",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 54 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1901-3-scaled.png"
+  },
+  "cim_eredeti": "Cloudflare Releases Clef 2, an Open-Weight Decision Model on Workers AI",
+  "szoveg_eredeti": "Cloudflare has released Clef 2 , the second generation of its open-weight decision models. The Cloudflare Clef 2 decision model is live on Workers AI as @cf/cloudflare/clef-2 . It ships under Apache 2.0 with weights on Hugging Face . Developers get typed answers their code can branch on, with better accuracy than the first Clef. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n TL;DR \n\n Size: 57B total parameters per the Hugging Face listing ; active count not disclosed. 65,536-token context on Workers AI .\n\n Runs on: Cloudflare-hosted Workers AI, or your own CUDA GPU via Transformers or vLLM. VRAM needs not disclosed; community quantizations exist.\n\n Performance: Tops 9 of 12 decision benchmarks against 6 models in Cloudflare’s own table.\n\n Best: PhishNChips accuracy of 99.8, versus 98.1 for Baseten Bison 1.\n\n Worst: ToolRet nDCG@10 of 65.3, behind Bison 1 (72.9) and the first Clef (69.1).\n\n What is Clef 2? \n\n Clef 2 is a multimodal decision model from Cloudflare that returns probabilities instead of generated text. You send a state (text, JSON or images) and typed questions. The model scores every allowed option for every question in 1 pass.\n\n Question types are noul (yes/no), choice and score . A request holds up to 64 questions. The format matches Clef, which Cloudflare launched in October as Jev-API compatible.\n\n How does Clef 2 work? \n\n Cloudflare Clef 2 runs on a new mixture-of-experts “Qwen4” backbone. This includes Qwen4-35B-A3B in BF16, including its vision encoder. A joint schema head scores options for all questions together.\n\n That design skips token-by-token generation. Output tokens are therefore free. The first Clef sat on a frozen Qwen3.8-27B with low-rank adapters.\n\n Images are the biggest input change. Clef 2 accepts up to 32 images per request, up from 4. For a separate answer per image, the limit is 12. Each image costs at most 1,024 tokens. Audio and video go to Clef-omni instead.\n\n How does Clef 2 score on benchmarks? \n\n All scores below come from Cloudflare’s changelog. They are self-reported, and no independent run is cited yet.\n\n Clef 2 leads 9 of the 12 benchmarks in its main table. The largest margins are on classification and reasoning: \n\n MMLU-Pro: 91.0, versus 82.1 for TypeSafe Jev 1.14.\n\n Amazon ESCI macro-F1: 72.9, versus 63.0 for Bison 1.\n\n When2Call: 96.7, up from 72.5 on the first Clef.\n\n MuSR: 94.9, versus 89.1 for Bison 1.\n\n On Cloudflare’s 0 to 100 Decision Score, Clef 2 posts 60.1 on HLE. OpenAI GPT-6 Luna (Decisions) scores 42.6 there.\n\n Where does Clef 2 fall short? \n\n It does not win everywhere. Bison 1 leads ToolRet (72.9) and the home appliances task (100.0). Clef 2 scores 87.5 on home appliances, behind Clef-flash at 97.7.\n\n On BRIGHT, Perplexity Decider v1.3 leads at 48.9. Clef 2 posts 47.2, just under the first Clef.\n\n On TypeSafe workflow evals , Clef 2 trails Jev on customer service, 74.5 to 78.3. It leads the other 3 workflows.\n\n Price is the other trade-off. Clef 2 lists at $0.24 per million input tokens. Jev 1.14 lists at $0.042 . Bison 1 lists at $0.10 .\n\n How fast is Clef 2? \n\n Cloudflare team reports about 100 ms on a typical request. Speedups over Clef grow with input length. Median latency on PhishNChips fell from 201 ms to 109 ms. On ToolRet, it fell from 1,802 ms to 677 ms, a 2.7x gain.\n\n How do you deploy Clef 2? \n\n Clef 2 runs on Workers AI through the env.AI.run() binding or REST at /ai/run . AI Gateway works with both endpoints.\n\n Migration from Clef is 2 edits. Change the model ID to @cf/cloudflare/clef-2 and the selector to clef-2 . Question types, limits and response format stay the same.\n\n Self-hosting is possible with the open weights. The Hugging Face card shows Transformers and vllm serve \"Cloudflare/clef-2\" . Docker Model Runner is listed too. \n\n Pricing is unchanged from Clef: $0.24 per million input tokens , with output free. Media inputs bill at the input rate.\n\n How does Clef 2 compare? \n\n Feature Clef 2 Clef Baseten Bison 1 TypeSafe Jev 1.14 Perplexity Decider v1.3 Size 57B total ( HF listing ) Built on Qwen3.8-27B 31B Not disclosed Not disclosed Active params Not disclosed Not disclosed Not disclosed Not disclosed Not disclosed Backbone Qwen4-35B-A3B MoE Qwen3.8-27B Gemma 4 31B Not disclosed Not disclosed Context 65,536 64K 131,072 65.5K 262,144 Weights / license Open, Apache 2.0 Open, Apache 2.0 Open on Hugging Face Closed, hosted API Open, Apache Inputs Text, JSON, up to 32 images Text, JSON, up to 4 images Text, images Text Text, images Input price / 1M tokens $0.24 $0.24 $0.10 $0.042 $0.02 BFCL case exact* 99.4 98.5 98.1 96.4 97.8 ToolRet nDCG@10* 65.3 69.1 72.9 65.1 67.6 MMLU-Pro* 91.0 66.0 74.9 82.1 72.2 PhishNChips* 99.8 79.4 98.1 83.8 82.4 \n\n *Benchmark rows: Cloudflare’s changelog , self-reported. \n\n Key Takeaways \n\n Clef 2 tops 9 of 12 decision benchmarks in Cloudflare’s table.\n\n Images per request jump from 4 to 32.\n\n Long-input latency drops up to 2.7x versus Clef.\n\n Apache 2.0 weights; $0.24 per million input tokens, output free.\n\n Weak spots: ToolRet, home appliances, and price versus rivals.\n\n Check out the changelog , model card and Workers AI docs . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Cloudflare Releases Clef 2, an Open-Weight Decision Model on Workers AI appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-13T07:04:46.184361+00:00",
+  "prioritas": {
+    "pont": 54,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 60,
+      "egyediseg": 85,
+      "hitelesseg": 71,
+      "aktualitas": 90,
+      "kozossegi": 39
+    },
+    "elofeszures": 84,
+    "tanult": 44,
+    "indok": "Nyílt súlyú modell egy nagy szolgáltatótól, de szűk fejlesztői réspiacra szól Forrás-tapasztalat: -6.",
+    "tema": "cloudflare clef 2 model",
+    "cim_hu": "A Cloudflare kiadta a Clef 2 nyílt súlyú döntéshozó modellt a Workers AI platformra",
+    "lead_hu": "A Cloudflare kiadta Clef 2 nevű, 57 milliárd paraméteres döntéshozó modelljét Apache 2.0 licenccel. A fejlesztők típusos válaszokat kapnak, és a modell pontosabb az elődjénél.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-13T07:11:23+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-13T07:13:00+00:00"
+}

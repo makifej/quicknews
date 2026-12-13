@@ -1,0 +1,50 @@
+{
+  "id": "a8056f643a9d",
+  "slug": "autonomous-ai-agents-3x-serving-throughput-39-less-memory",
+  "forras_id": "dailydev",
+  "forras_nev": "Salesforce Engineering (daily.dev)",
+  "url": "https://engineering.salesforce.com/autonomous-ai-agents-unlock-hidden-performance-gains-3x-serving-throughput-39-less-training-memory",
+  "publikalva": "2026-12-10T21:53:39+00:00",
+  "cim": "Autonomous AI Agents: 3X Serving Throughput, 39% Less Memory",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 41 pont, tendencia 20%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/ca5195fced2aafeec570fcd8fb009011?_a=AQAEuop"
+  },
+  "cim_eredeti": "Autonomous AI Agents: 3X Serving Throughput, 39% Less Memory",
+  "szoveg_eredeti": "In our Engineering Energizers Q&A series, we highlight the engineering minds driving innovation across Salesforce. Today, we spotlight Shafiq Rayhan Joty, Senior Director of AI Research at Salesforce. Shafiq leads the team that challenged autonomous AI agents to uncover performance gains in software that experienced engineers and researchers had spent years optimizing.\n\nAcross multiple experiments, the agents delivered up to 17x speed gain and 39% memory consumption reduction, and discovered novel training strategies that improved model performance by up to 25%. Explore how Shafiq’s team engineered Salesforce Research Auto R&D (SFR Auto R&D) to orchestrate autonomous AI agents at scale, optimize mature software codebases, discover novel machine learning training strategies, and verify that those breakthroughs deliver genuine performance improvements.\n\nGiven goals, artifacts, budgets, SFR-AutoR&D agents develop, test, and adapt empirically.\n\nWe were not asking AI agents to optimize untested software or implement solutions we had already conceived. We were challenging them to discover engineering breakthroughs that experienced researchers had overlooked while expanding our research capacity beyond what human experts could investigate alone. That meant engineering autonomous AI agents capable of generating novel optimization strategies, conducting experiments at scale, and verifying performance gains without compromising system integrity or exhausting computational budgets.\n\nOur team develops intellectual property that looks six to 12 months ahead. However, even domain experts face two fundamental limitations: how many experiments they can conduct simultaneously and how much knowledge they possess across different research domains.\n\nWe developed SFR Auto R&D (https://sfr-autornd.github.io/) to overcome those limitations, initially targeting two activities that consume a significant portion of our researchers’ time: software performance optimization and AI model training. Drawing on internet-scale knowledge, autonomous AI agents can investigate approaches from neighboring disciplines, explore hypotheses in parallel, and conduct experiments around the clock.\n\nRather than prescribing how to solve an engineering problem, we can define a performance objective and guide agents as they discover, implement, and verify potential solutions. This expands our engineering capabilities while retaining human oversight.\n\nGenerating thousands of research hypotheses means little if most are variations of the same idea, the phenomenon referred to as “idea basin”. A potentially transformative optimization could remain undiscovered while agents consume computational resources investigating similar approaches. Even worse, seemingly successful experiments could conceal reward hacking, where agents exploit evaluation metrics rather than improve the underlying system.\n\nTo diversify our investigations, SFR Auto R&D draws inspiration from different research domains. In machine learning optimization, for example, promising ideas can originate in seemingly unrelated fields such as transportation and number theory.\n\nWe organize autonomous AI research around four interconnected stages:\n\nThe challenge is to prioritize promising hypotheses without prematurely discarding potentially valuable ideas and to distinguish genuine performance improvements from misleading evaluation results. By treating agent-generated ideas as hypotheses rather than proven solutions, we can pursue novel software and machine learning optimization strategies while maintaining experimental integrity.\n\nWe targeted mature software libraries such as Pandas, USearch, and hnswlib that experienced engineers had already extensively optimized. Uncovering additional performance gains was difficult enough. We also needed to coordinate potentially hundreds of AI agents pursuing different optimization strategies without duplicating experiments or wasting computational resources rediscovering the same breakthroughs.\n\nTo address this challenge, we developed SFR Auto R&D’s AutoR&D-Engineer. Given a software performance objective, the agent identifies relevant codebase components, reviews research across technical domains, and generates potential optimizations.\n\nMultiple agents can implement promising ideas in parallel, with a shared memory system enabling multi-agent orchestration and coordination. When one agent discovers a performance improvement, another can use that result as its next checkpoint, building upon the discovery rather than repeating the same experiments.\n\nThis approach to autonomous software optimization has delivered measurable improvements across several established codebases:\n\nWe also seek external validation by submitting contributions to software library maintainers. In the case of USearch, its maintainer acknowledged our contribution and extended the optimization idea to other parts of the library.\n\nOur researchers had spent years optimizing our reinforcement learning (RL) infrastructure, publishing contributions at leading machine learning conferences. Yet training a 26-billion-parameter mixture-of-experts (MoE) model still required two compute nodes containing 16 NVIDIA H200 GPUs. We challenged SFR Auto R&D to train that same AI model on a single node.\n\nWe provided the agent with our existing reinforcement learning codebase and defined the performance objective. Drawing inspiration from neighboring research domains, the agent discovered and implemented a training memory optimization that our researchers had not previously considered.\n\nThe optimization reduced peak training memory consumption by 39%, enabling us to train the same model on a single compute node, halving the number of nodes required. The discovery, alongside two additional ideas, subsequently became part of a research paper submitted for conference consideration.\n\nThis breakthrough demonstrated the potential of giving autonomous AI agents measurable engineering objectives without prescribing optimization strategies. It encouraged us to extend SFR Auto R&D to additional codebases and machine learning infrastructure optimization problems.\n\nWe wanted AI agents to take on some of the most demanding responsibilities of an AI researcher: diagnose why an existing model underperforms, invent training strategies to address its weaknesses, and even create the training data needed to implement those strategies. Supporting these experiments at scale while verifying genuine improvements presented another formidable engineering challenge.\n\nWe developed SFR Auto R&D’s TrainForge to automate this process. Starting with an existing model checkpoint, such as Nemotron or Gemma, we define an objective targeting a capability such as mathematical reasoning, function calling, or tool calling. TrainForge then evaluates the baseline model, identifies shortcomings, investigates potential training strategies, and obtains or creates the data needed to address those weaknesses.\n\nSupporting autonomous AI model training meant building upon two to three years of investment in reinforcement learning infrastructure. That infrastructure evolved through four generations of research requirements: instruction following, mathematical reasoning, combined reasoning and tool calling, and autonomous AI research.\n\nTrainForge has discovered novel machine learning training strategies that delivered improvements across held-out model evaluations:\n\nDeveloping our AI model training infrastructure in-house enables us to address emerging research requirements without waiting for open-source frameworks to catch up. We are already using our autonomous R&D capabilities to help train subsequent generations of AI models, including models that have reached general availability.\n\nWe confronted a fundamental paradox in AI agent evaluation: How do you engineer an agent to expose weaknesses in another agent when those weaknesses may not yet be apparent and some capabilities lack objective measures",
+  "begyujtve": "2026-12-13T07:04:48.379242+00:00",
+  "prioritas": {
+    "pont": 41,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 40,
+      "hirertek": 40,
+      "egyediseg": 80,
+      "hitelesseg": 62,
+      "aktualitas": 40,
+      "kozossegi": 50
+    },
+    "elofeszures": 67,
+    "tanult": 73,
+    "indok": "Érdekes kutatási eredmény, de céges interjúsorozatban, PR jelleggel és kétnapos késéssel érkezett Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 20%-ot fogadtál el.",
+    "tema": "salesforce autonomous agents optimization",
+    "cim_hu": "A Salesforce AI-ügynökei évekig csiszolt programokat is felgyorsítottak",
+    "lead_hu": "A cég szerint a memóriahasználat akár 39 százalékkal csökkent, az ügynökök által talált tanítási módszerek pedig akár 25 százalékkal javítottak a modelleken.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-13T07:11:23+00:00",
+    "copy_editor": true
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-13T07:12:46+00:00"
+}
