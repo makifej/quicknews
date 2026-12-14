@@ -1,0 +1,49 @@
+{
+  "id": "e7b97ece5579",
+  "slug": "ep236-9-popular-mcp-servers-every-engineer-should-know",
+  "forras_id": "dailydev",
+  "forras_nev": "ByteByteGo (daily.dev)",
+  "url": "https://blog.bytebytego.com/p/ep236-9-popular-mcp-servers-every",
+  "publikalva": "2026-12-12T16:30:42+00:00",
+  "cim": "EP236: 9 Popular MCP Servers Every Engineer Should Know",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 30 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/d49f39551fa012fa7fb484d9dcb5e6d5?_a=AQAEuop"
+  },
+  "cim_eredeti": "EP236: 9 Popular MCP Servers Every Engineer Should Know",
+  "szoveg_eredeti": "Google Antigravity is made for how you actually ship software now. Built with Google’s frontier Gemini models, it lets you direct autonomous agents to plan changes, write code, run terminal commands, and verify their work in a real browser. Review inspectable plans and diffs as you go, from weekend prototypes to production codebases. Get started today. Rate Limits and Terms apply.\n\nHow to Evaluate an AI Agent (Free Live Workshop)\n\n9 Popular MCP Servers Every Engineer Should Know\n\nBlue-Green vs Canary vs Rolling Deployments\n\n9 Distributed Systems Patterns You Should Know\n\n“If there is one thing we can teach people, it’s that writing evals is probably the most important thing.” — Mike Krieger (Anthropic CPO)\n\nWriting evals is becoming a core skill for engineers and PMs. In fact, it’s now a part of the Anthropic, Meta, and Google interview processes. But there’s very little formal training on how to build this skill.\n\nOn December 15 at 12pm PT, we’re hosting a free live workshop with Manjeet Singh, Sr. Director of PM at Salesforce and creator of our top-selling course AI Evals in Practice.\n\n📅 Tuesday, Dec 15 @ 12pm PT (45 min)💻 Live on Zoom\n\nYou’ll learn how to: ✔️ Define what success and failure look like before you test an agent ✔️ Verify what the agent actually did, not just what it said it did ✔️ Make sure your grader can’t be fooled by a convincing answer\n\nMCP gives your agent access to external tools. This is powerful because more tools often translate to more capability. The diagram below groups 9 popular MCP servers into 4 categories.\n\nBrowser and web: Use these MCP servers to let agents drive and debug from your browsers. They can do automation, traces, and network inspection.\n\nCode and files: These MCP servers connect agents to repos or files on your local system. When you use them, your agent can interact with PRs and issues, and read, write, or search on your filesystem.\n\nDocs and design: These servers ground agents in fresh documents and knowledge bases, which leads to fewer hallucinations.\n\nProd and data: These MCP servers connect agents to your production systems and databases. They let your agent investigate errors or run SQL queries.\n\nOver to you: Which category do you connect to your agent first?\n\nBlue-Green deployment: You maintain two separate identical environments. The blue environment runs the current application version. The new version is deployed and tested in the green environment. Once the new application looks ready, all the production traffic is switched to the new version. The main trade-off in this type of deployment is the cost of maintaining two identical environments.\n\nCanary deployment: In this type of deployment, instead of sending all the traffic to the new version, only a small percentage of the traffic or the users are redirected to the new version. You observe the results, and if nothing breaks, then gradually redirect more traffic to the new version until the complete switch is done.\n\nRolling deployment: In this type of deployment, you start off by replacing the old version of your application with the new one on a small number of instances. If application behavior is normal, then you deploy on more instances until every instance runs the new version.\n\nIn replication, you make exact copies of your data and store them on different servers.\n\nIn sharding, you break a large database horizontally, so different rows live on separate machines.\n\nIn consistent hashing, you distribute data across different machines or servers using a virtual circular ring.\n\nPubSub is an asynchronous messaging pattern that decouples service creators from service consumers.\n\nIn circuit breaker distributed pattern, it stops an application from repeatedly executing an operation that is likely to fail.\n\nIn Retry with a backoff pattern, you handle temporary network glitches or brief service timeouts. It is a resiliency pattern.\n\nIn the leader election pattern, you designate a single master node to manage actions and maintain cluster state. It’s what stops two nodes from thinking they’re in charge.\n\nIn quorum read/write pattern, you ensure enough replicas agree on each read and write so that the set overlaps. It is a data consistency pattern that is used in distributed databases to guarantee up-to-date information.\n\nSaga is a design pattern that manages distributed transactions through a sequence of local transactions across multiple microservices. If one step fails, each earlier step is undone by its own compensating action.\n\ngit revert looks straightforward until it throws a conflict. Here’s why that happens.\n\nWhat git revert actually does: Unlike reset, a revert doesn’t rewrite history. Instead, it creates a new commit that undoes the changes from an earlier one. This keeps your history clean, traceable, and safe for shared branches.\n\nWhy revert conflicts happen: Conflicts appear when a later commit changed the same lines as the commit you’re trying to undo.\n\nReverting C2 now collides with changes from C3\n\nGit can’t know which version is correct, so a revert conflict is triggered.\n\nHow to resolve it:1. Run git revert C22. Git pauses when it hits the conflict3. You manually fix the file4. Stage it5. Continue the revert\n\nGit then creates a new commit that cleanly undoes C2 while keeping C3 intact.\n\nOver to you: Have you ever hit a revert conflict at the worst possible moment? How did you resolve it?",
+  "begyujtve": "2026-12-14T07:04:45.773286+00:00",
+  "prioritas": {
+    "pont": 30,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 15,
+      "hirertek": 15,
+      "egyediseg": 60,
+      "hitelesseg": 58,
+      "aktualitas": 44,
+      "kozossegi": 37
+    },
+    "elofeszures": 71,
+    "tanult": 55,
+    "indok": "Szakmai hírlevél listacikk MCP szerverekről és promóció, nincs valódi újdonság.",
+    "tema": "mcp servers list",
+    "cim_hu": "Kilenc népszerű MCP szerver, amelyet minden fejlesztőnek ismernie kell",
+    "lead_hu": "A ByteByteGo hírlevele összegyűjti a fejlesztők körében népszerű MCP szervereket, a szám mellett szponzorált Google Antigravity ajánlóval.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-14T07:17:50+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-14T07:21:52+00:00"
+}

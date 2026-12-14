@@ -1,0 +1,49 @@
+{
+  "id": "08ea715365fd",
+  "slug": "ml-algorithm-for-detecting-lateral-movement",
+  "forras_id": "dailydev",
+  "forras_nev": "Securelist (daily.dev)",
+  "url": "https://securelist.com/ml-algorithm-for-detecting-lateral-movement/122219",
+  "publikalva": "2026-12-11T10:00:07+00:00",
+  "cim": "ML algorithm for detecting lateral movement",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 39 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/b14b68f6b8686fa8c7a9e994f7c8e5fc?_a=AQAEuop"
+  },
+  "cim_eredeti": "ML algorithm for detecting lateral movement",
+  "szoveg_eredeti": "Lateral movement is a MITRE ATT&CK tactic (TA0008) where attackers move between compromised systems within the same network. At this stage, the attackers already have a valid compromised account, which they use to access other, potentially more interesting hosts in the victim’s infrastructure. To stay hidden, attackers may rely on legitimate tools for lateral movement, such as RDP, SMB, WinRM, or WMI. Administrators, service accounts, and regular users all use these same tools, so telling a malicious logon apart from a legitimate one is a difficult detection problem.\n\nThat is why we decided to develop our own ML-based approach to detecting lateral movement. Our SOC and Data Science teams ran this experiment together, working side by side at every stage of the research. In this post, we share our experience building the ML model, what worked and what did not, and the final solution we arrived at and integrated into our analysts’ workflows.\n\nAn MDR service covers many different infrastructures, each with its own approaches to IT administration. This makes it hard to create correlation rules for detecting lateral movement. What makes this tactic distinctive is a large number of logon events across many hosts, over either a long or a short period of time. In this situation, simple, non-tailored correlation rules would generate a huge number of alerts, so we decided to develop an approach that looks for anomalies in logon events.\n\nWe searched Windows events with IDs 4624 (successful logon) and 4625 (failed logon). From these events, we selected only network logons, that is, events with a LogonType value of 3 or 10.\n\nSample Windows events with IDs 4624 and 4625\n\nWe decided to start simple and split events into three types, depending on whether the IP address and the target host were new:\n\nThese events can be reduced to two types of anomalies: “known account + unknown host” and “unknown IP address + known account”. Events where both parameters were unknown fell into both categories but were not duplicated, since we looked at the statistics for each account separately. Once we had collected statistics on the anomalies, we began analyzing them. We started with a naive approach: treat any event with previously unseen parameters as suspicious. We ran into difficulties right away: our telemetry records about 60 million successful logons per day from more than 2 million accounts, and we need to track all of them and regularly process them in real time. Examining and analyzing each logon event individually would take a huge amount of resources, and we would not be able to keep up with this volume of events.\n\nClearly, handling such a large data stream requires optimizing how the data is collected. Aggregation helped here: it let us group events instead of examining each one separately. We can build aggregates:\n\nWe chose these three types of aggregates because they were convenient for filtering in this particular study, but it’s worth noting that the system allows other fields to be added. For example, if you add the relevant fields to the aggregate, you can filter the collected data by source host name (WorkstationName), country, or logon success.\n\nAggregates helped us optimize data collection, and we began collecting a history of the IP addresses and target hosts for a specific account over a set period. In our experiment, a history of several months worked well. Then, every few minutes throughout the day, we checked these values for novelty: we queried the event store, built an aggregate of the hosts logged on to during those minutes, and checked whether each host was known for that account. If it was, no suspicious behavior was recorded. If it was a new host, it was flagged as an anomaly. We collected history and ran checks in the same way to detect logons from anomalous IP addresses. As expected, this still-naive approach produced a huge number of anomalies.\n\nThis approach detected about 187,000 anomalies over the eight days of the experiment, so we decided to try optimizing the detection logic. We started adding various filters. For example, excluding domain controllers cut false positives by a third – the algorithm now flagged 121,000 anomalies on the same sample. We tried to identify VPN subnets, which turned out to be a non-trivial task in itself. However, excluding the cases where we could identify them through known networks had little effect on the total number of alerts. We also excluded accounts with a short history from the sample, which left us with 104,000 anomalies. Recalculating the anomaly threshold proved to be the most effective method. When we set the threshold to three or more new IP addresses or hosts per day, we got fewer than a hundred anomalies over eight days. That is a reasonable number of alerts that won’t overwhelm analysts.\n\nHowever, there were still few true positive anomalies at this stage, so we kept researching. We realized we had hit the limits of the algorithm and decided to use an ML model. We chose Isolation Forest, a machine learning algorithm for anomaly detection. Note that the training data for our algorithm had labeling limitations, so we tried several experimental approaches. In the end, we settled on unsupervised learning.\n\nWe used one day of account activity as a single observation point. This meant each account could have up to 30 observation points per month, and we looked for anomalies among these points across many users. We tried expanding the feature set, for example, by adding filtering by the number of successful and failed logons. We also introduced the standard score (z-score) method. Instead of looking at the absolute values of features, we looked at how they deviated from the account’s statistics: how typical the current observation (the number of successful or failed logons per day) was for a specific user.\n\nWe added various combinations of features, but not all of them improved detection accuracy. For example, the algorithm produced false correlations for failed logons, which led to overdetection. The model flagged not only malicious activity, but also administrator activity or the results of misconfigurations, such as service accounts with passwords that hadn’t been updated. We concluded that making ML algorithms more complex was not a one-size-fits-all solution. We do expect algorithms with more parameters to perform better, but in practice, this approach can hurt both data interpretability and model performance.\n\nTo get the best results, we decided to combine the strengths of several approaches: the naive algorithm and the ML hypotheses we came up with later. We still collect the history of a specific account over the available time interval, for example, all hosts it logged on to over several months. Then we separately collect another statistic: the daily number of new hosts for that account (hosts that don’t appear in the collected history). Note that the resulting time series are very sparse because regular users rarely log on to new hosts. What we got were clear, stationary series of zeros with occasional spikes.\n\nLogons to new hosts for a single account\n\nThe example above shows that the sample for this user in May contained a new host only twice. The rest of the time, the user logged on to hosts already in their history.\n\nSo, we first collect the account’s history, then build the time series day by day and calculate various statistical metrics from it that we can use to detect anomalies, such as the z-score mentioned earlier. This is the version of the algorithm we use now.\n\nWe use a Redis key-value database, with two stores: one for logon history and one for daily statistics. Each account is stored in both to keep our system fast.\n\nLet’s look at how our algorithm works. It queries telemetry data, gets an aggregated view of new logon events, and checks them against the database. When the detector receives a new value that we haven’t seen before, the daily statistics aggregate counter is increme",
+  "begyujtve": "2026-12-14T07:04:45.773757+00:00",
+  "prioritas": {
+    "pont": 39,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 30,
+      "egyediseg": 70,
+      "hitelesseg": 65,
+      "aktualitas": 28,
+      "kozossegi": 39
+    },
+    "elofeszures": 61,
+    "tanult": 67,
+    "indok": "Szakmai kiberbiztonsági blogposzt egy ML módszerről, közel három napos, szűk közönségnek szól.",
+    "tema": "ml lateral movement detection",
+    "cim_hu": "Gépi tanulási algoritmus a hálózaton belüli oldalirányú támadások felismerésére",
+    "lead_hu": "A Securelist bemutat egy gépi tanulásra épülő módszert, amely a hálózaton belül rendszerről rendszerre mozgó támadókat igyekszik kiszűrni a legitim RDP, SMB és WMI forgalomból.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-14T07:17:50+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-14T07:17:51+00:00"
+}
