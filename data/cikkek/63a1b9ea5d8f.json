@@ -1,0 +1,49 @@
+{
+  "id": "63a1b9ea5d8f",
+  "slug": "why-wont-this-hoverbot-follow-the-player-let-rider-set-up-an-ai-agent",
+  "forras_id": "dailydev",
+  "forras_nev": "JetBrains (daily.dev)",
+  "url": "https://blog.jetbrains.com/dotnet/2026/12/14/why-won-t-this-hoverbot-follow-the-player-let-rider-set-up-an-ai-agent-to-find-out",
+  "publikalva": "2026-12-14T00:00:00+00:00",
+  "cim": "Why Won’t This HoverBot Follow the Player? Let Rider Set up an AI Agent to Find out",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 33 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/7ad43bd0495a4b8781d3138ee038b97f?_a=AQAEuop"
+  },
+  "cim_eredeti": "Why Won’t This HoverBot Follow the Player? Let Rider Set up an AI Agent to Find out",
+  "szoveg_eredeti": "Essential productivity kit for .NET and game developers\n\nA Unity bug can live in a script, a prefab, or a scene override. To investigate it, an AI agent may need to inspect the scene in the running Unity Editor instance, understand the project’s code, and check what happens after a change is made.\n\nRider 2026.3.1 brings Unity for agents setup into the IDE. It detects missing Unity tooling and helps you install the Unity CLI, Pipeline package, and unity-cli skill in one guided flow. You can then assign your agent tasks that involve both the open Unity scene and the project files.\n\nLet’s set up the tools, look at the optional MCP connections, and try a real example: a HoverBot that won’t follow the player.\n\nDepending on the client, you can work with an agent in Rider through JetBrains Air or run the same agent externally. Ensure your agent is installed and signed in before trying the example below.\n\nOpen your Unity project in Rider. The setup checks three components:\n\nIf components are missing, Rider shows the Set up Unity tooling for your agents notification. Choose Install to start the guided setup, or Set Up Manually to open the configuration options.\n\nAfter clicking Install, review and approve the setup request. Rider installs the missing CLI, adds the Pipeline package to Packages/manifest.json, and installs the unity-cli skill for supported agents. You can follow the installation progress in the IDE.\n\nIf you’ve dismissed the notification, open the AI Agent Setup widget. Under Unity, click the Install All link to install the missing components.\n\nOpen Settings | Languages & Frameworks | Unity Engine | Unity Agents Setup to review the result. The page shows the CLI and Pipeline package versions, the unity-cli skill status, and actions for installing anything still missing.\n\nThese installed statuses confirm that the components are present. The Unity MCP section can still show Not configured, as in this screenshot. Agents with the ability to run shell commands can use the CLI directly.\n\nThe unity-cli skill provides the starting point. To explore other Unity skills, click Browse all Unity skills or open Settings | AI | Skills and search for Unity.\n\nRider’s guided setup installs the unity-cli skill in your project. In this example, Claude Code can use it when launched from the Microgame project directory. Additional Unity skills default to IDE scope. To use one in a terminal, choose a project installation for your agent, such as Claude Agent (Project) for Claude Code. If Rider detects skills outside the IDE, the Skills page gives you the option to Import to JetBrains Rider, so you can make them available to agents in the IDE.\n\nYou can skip both MCP connections for the HoverBot walkthrough. Claude Code uses the Unity CLI directly. For other workflows, choose the connection that gives your agent the tools it needs.\n\nIf your agent cannot run shell commands, it can use the Unity CLI’s built-in MCP server to interact with the Unity Editor. On the Unity Agents Setup page, find your client in Unity MCP (Optional) and select Auto-Configure. Restart the client if it needs to reload the new configuration.\n\nThis is the MCP server supplied by the Unity CLI. Unity’s migration guide explains how it replaces the deprecated MCP server from the AI Assistant package in the Unity Editor.\n\nRider’s built-in MCP server gives external agents access to IDE capabilities such as code navigation and analysis. You configure it separately from Unity tooling.\n\nOpen Settings | AI | IDE as MCP Server. Enable the server, review its access settings, and use Auto-Configure for your client. Restart the external client to pick up the configuration. See the Rider MCP documentation for the full setup steps.\n\nHere’s an example from a Unity FPS Microgame project. MainScene is open in the Unity Editor, with Enemy_HoverBot selected. The task is to determine why the enemy is not following the player, fix the issue, and verify the result in Play mode.\n\nYou can work with supported AI agents through JetBrains Air in Rider or use an external agent client. For this walkthrough, we used Claude Code with the unity-cli skill to investigate the HoverBot issue and verify the fix in the Unity Editor.\n\nThe resulting agent report describes a scene-level issue:\n\nThe prefab’s detection range was 20 m, but this HoverBot had its own 2 m value in MainScene. Removing the override let it inherit the prefab value again. Review the saved scene change and check the behavior in Play mode before accepting the result.\n\nOpen a Unity project in Rider 2026.3.1 or later, then install the missing components via the setup notification or the AI Agent Setup widget. Then pick a small task with a clear result to check in Play mode. For current CLI requirements and capabilities, see the Unity CLI documentation.\n\nWhich agent are you using with Unity, and what would you like it to check in the Unity Editor?\n\nBy submitting this form, I agree that JetBrains s.r.o. (\"JetBrains\") may use my name, email address, and location data to send me newsletters, including commercial communications, and to process my personal data for this purpose. I agree that JetBrains may process said data using third-party services for this purpose in accordance with the JetBrains Privacy Policy. I understand that I can revoke this consent at any time in my profile. In addition, an unsubscribe link is included in each email.\n\nRider 2026.3.1 is out! This update adds one-click Unity setup for AI agents, bundles Chrome DevTools Connect, and lets you run unit tests in lightweight Native mode for WSL. If you missed what came with Rider 2026.3, you can catch up by checking out the What's New page, reading our Rider 2026.3 r…\n\nDid you know? In C#, the async keyword does not automatically create a new thread. Instead, await allows a method to suspend execution while waiting for an asynchronous operation and resume once it completes, without keeping a thread occupied in the meantime. This is particularly useful for handling…\n\nRider 2026.3 brings improvements to the workflows you rely on to write, run, and debug games. This release connects Rider more closely with the Godot Editor, improves debugging for Unreal Engine and custom C++ engines, adds support for Unity CoreCLR Players, and introduces new Lua and Verse plugins …\n\nReSharper 2026.3 adds Claude Agent and Codex to Visual Studio and supports .NET 11 and C# 15 from day one.",
+  "begyujtve": "2026-12-14T19:20:40.691805+00:00",
+  "prioritas": {
+    "pont": 33,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 20,
+      "hirertek": 30,
+      "egyediseg": 85,
+      "hitelesseg": 68,
+      "aktualitas": 64,
+      "kozossegi": 33
+    },
+    "elofeszures": 80,
+    "tanult": 60,
+    "indok": "Apró IDE-frissítés Unity-fejlesztőknek, szűk szakmai kör és kis hatás. Forrás-tapasztalat: -8.",
+    "tema": "jetbrains rider unity agents",
+    "cim_hu": "A Rider 2026.3.1 segít AI-ügynököt beállítani a Unity-hibák felderítéséhez",
+    "lead_hu": "A JetBrains Rider 2026.3.1 egyetlen vezetett folyamatban telepíti a Unity CLI-t és a kapcsolódó eszközöket, így egy AI-ügynök a futó Unity Editorban is vizsgálhatja a hibákat.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-14T19:39:24+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-14T19:40:22+00:00"
+}
