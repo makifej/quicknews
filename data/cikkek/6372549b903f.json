@@ -1,0 +1,80 @@
+{
+  "id": "6372549b903f",
+  "slug": "2-regota-nyitott-matematikai-kerdest-dontott-el-az-anthropic-es-az",
+  "forras_id": "techmeme",
+  "forras_nev": "Quanta Magazine",
+  "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+  "szerzo": null,
+  "publikalva": "2026-12-14T08:49:03+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Social.jpg"
+  },
+  "cim_eredeti": "Inside a week of upheaval in math: Anthropic settles the invariant subspace problem, an anonymous 4.5M-line Lean proof resolves singularities, and more (Konstantin Kakaes/Quanta Magazine)",
+  "forrasok": [],
+  "szoveg_eredeti": "Click to tell Google to prioritize Quanta and see more of the best coverage of science and math in your search and AI results.\n\nIn the vast world of mathematics, it now feels as if anything could happen at any time. The pace of AI-generated discovery is so rapid that large companies are releasing significant results without ceremony. Instead of making announcements, both OpenAI and Anthropic frequently and quietly update online code repositories with new proofs. There are so many major results coming out in such quick succession that perhaps it feels foolish to make a big deal about any single one.\n\nThe start of December has reflected this tumultuous state of affairs.\n\nOn Wednesday, December 2, Anthropic found a counterexample that settled the so-called invariant subspace problem. On December 4, OpenAI found a four-dimensional structure that’s equivalent to a sphere in one way, but not in another, disproving the smooth Poincaré conjecture in four dimensions. Then, on December 6, two mathematicians at Princeton University announced that an anonymous person had sent them 4.5 million lines of Lean code that proved the “resolution of singularities” in several mathematical contexts, settling one of the most fundamental questions in algebraic geometry.\n\nAnd a little past 6 p.m. EST on Monday, December 7, Levent Alpöge, the mathematician at Anthropic who obtained a proof of the Riemann hypothesis last month, announced a long series of other major results in number theory, including a proof of the famous (and controversial) “abc conjecture.” As this article went to press, Alpöge had not shared the actual proofs in question, just the statements he says he, an anonymous colleague, and the AI model Claude have proved. But given his track record, many mathematicians are taking him at his word. He said that many of these results depend on a new definition he uncovered. “It feels,” he wrote, “like finally being able to meet the integers for the first time.”\n\nAs Max Lieblich, a mathematician at the University of Washington, told me after the result on the resolution of singularities, “Humanity is witnessing the birth of something truly remarkable, something that feels to me like an alien oracle.”\n\n“The models are now continuously building the landscape for us to explore,” he added, “extending the maps we’ve built over the last several millennia to help us reach domains that were unimaginable even a year ago.” Lieblich believes that AI will enable people to “create things of much greater complexity and beauty with the tools we have now.”\n\nHere are high-level explanations of some of the recent discoveries.\n\nThe invariant subspace problem, according to Terence Tao of the University of California, Los Angeles, was central in the analysis of infinite-dimensional spaces in the mid-20th century. “Although in recent years the subject has shifted away from this question,” Tao told me, “the problem holds considerable historical interest as one of the basic questions in functional analysis.”\n\nIn particular, the problem asks about how mathematical spaces can be transformed — for example, how they can be rotated, sheared, or reflected. These kinds of transformations, when they take place in a finite number of dimensions, can be represented by square arrays of numbers called matrices.\n\nIn the example above, the original vector (the red arrow) defines a one-dimensional subspace in the plane: the line the vector points along. The matrix stretches the vector, but the new vector still lives in the same subspace. In other words, the subspace is “preserved” by the matrix.\n\nThat isn’t generally the case — as you consider matrices that define arbitrary transformations, most subspaces are not preserved. However, it’s long been known that even high-dimensional spaces always have some subspace (like a line or a plane) that a given matrix leaves invariant, or unchanged. As Tao put it, “Every large matrix had a simpler component buried inside of it.” (This fact is enormously useful in data analysis; a related phenomenon is what made Google’s original PageRank algorithm work.)\n\nBut what’s true in a finite number of dimensions doesn’t always hold when there are infinitely many. Mathematicians have wanted to know if analogous transformations, when applied to infinite-dimensional spaces, still leave a subspace invariant. Anthropic has now found an infinite-dimensional counterexample — a space and an operator for which no such subspace exists (except the trivial point zero, which every transformation leaves unchanged). As Tao explained, “In the end, the Anthropic-generated counterexample is surprisingly elementary; I’m still digging through the proof to fully understand it, but it seems to be a construction that does not require any advanced machinery, just a lot of persistence and experimentation with different ways to construct a potential counterexample.”\n\nThis problem asks about the nature of spheres.\n\nThere is a lot of confusion around what mathematicians mean by spheres. Let’s dispel some of it. Most people think of a sphere as the set of all points in three dimensions that are equidistant from some central point. This is what an idealized version of the surface of the Earth or a kickball looks like. Mathematicians call it the 2-sphere because, although it “lives” in three dimensions, the surface itself has two dimensions. You can define a similar object in fewer dimensions (the 1-sphere is just a circle) or in higher dimensions (where you get 3-spheres, 4-spheres, and so on).\n\nBut mathematicians have also long thought about spheres in terms of topology, which allows you to deform objects by stretching and compressing them. In this sense, a cube or an American football is still a “sphere,” because you can squish it into a spherical shape. A doughnut is not a sphere because no matter how much you stretch or squish it, the hole at its center prevents it from looking like a sphere.\n\nTopologists use a tool called homotopy to, in essence, count the number of holes a given shape contains. A billiard ball (with a solid interior) is “homotopy equivalent” to a point because you can squeeze the ball down to a point.\n\nBy contrast, the 2-sphere (which consists of the surface of the ball but not its interior) is not homotopy equivalent to a point, because however much you squeeze it, you always have to leave room for a hole in the center, and a point has no room for such a hole.\n\nWhen Henri Poincaré first formulated the conjecture named after him in 1904, he posited that any four-dimensional shape that is homotopy equivalent to a 3-sphere must also be equivalent to it in another way called homeomorphic equivalence, a condition that’s tougher to satisfy.\n\nHomeomorphic equivalence requires a consistent mathematical way of pairing points between two objects (while homotopy equivalence is more relaxed about this).\n\nPoincaré’s original conjecture turned out to be easier to prove in higher dimensions. In 1961, Stephen Smale proved it was true for 5-spheres and above. Michael Freedman, a mathematician now at the math-AI startup Logical Intelligence, proved it for 4-spheres in 1981. But the original conjecture wasn’t settled until Grigori Perelman proved it for 3-spheres in 2003, making it the first Millennium Prize Problem to be solved.\n\nMathematicians are also interested in what happens if you put an additional requirement on your definition of equivalence: that the mapping from one shape to the other must be, in a mathematical sense, smooth. (We’ll gloss over precisely how this is defined, but it lines up with the ordinary meaning of the word.)\n\nWith this additional constraint, it turns out that in some dimensions, it’s possible to come up with shapes that are topologically equivalent to a sphere but that can’t be smoothly deformed into one. In other dimensions, it’s known that no such shapes exist. Mathematicians particularly wanted to know the answer for four-dimensional spheres, but it remained a myster",
+  "modell": "claude-opus-5-5",
+  "cim": "2 régóta nyitott matematikai kérdést döntött el az Anthropic és az OpenAI",
+  "lead": "Az Anthropic ellenpéldát talált az invariáns altér problémára, az OpenAI pedig 2 nappal később megcáfolta a 4 dimenziós sima Poincaré-sejtést.",
+  "osszefoglalo": "December 2-án az Anthropic **ellenpéldát talált az invariáns altér problémára**, amely a 20. század közepén a végtelen dimenziós terek elemzésének egyik központi kérdése volt. 2 nappal később az OpenAI olyan 4 dimenziós alakzatot talált, amely topológiailag egyenértékű a gömbbel, simán viszont nem, így megcáfolta a 4 dimenziós sima Poincaré-sejtést.\n\nTerence Tao, a Kaliforniai Egyetem (UCLA) matematikusa szerint az Anthropic ellenpéldája meglepően elemi: nem igényel fejlett eszköztárat, inkább kitartást és sok kísérletezést. December 6-án a Princeton Egyetem 2 matematikusa bejelentette, hogy egy névtelen feladó **4,5 millió soros [Lean](https://lean-lang.org)-bizonyítást** küldött nekik a szingularitások feloldásáról, amely az algebrai geometria egyik alapkérdése.\n\nDecember 7-én Levent Alpöge, az Anthropic matematikusa számelméleti eredmények sorát jelentette be, köztük a vitatott abc-sejtés bizonyítását, amelyet saját közlése szerint egy névtelen kollégájával és a Claude modellel ért el. Egyelőre **csak az állításokat tette közzé, a bizonyításokat nem**. Az OpenAI és az Anthropic az új bizonyításokat gyakran külön bejelentés nélkül tölti fel nyilvános kódtárakba.",
+  "miert_szamit": "A Claude-ot és a ChatGPT-t fejlesztő cégek rendszerei már évtizedek óta nyitott kutatási kérdéseket zárnak le, ami azt jelzi, hogy **a sok próbálkozást igénylő, kitartó problémamegoldásban** is egyre többre képesek. A bejelentett, de még be nem mutatott bizonyításokat viszont **érdemes fenntartással kezelni**, amíg mások nem ellenőrizték őket.",
+  "cimkek": [
+    "matematika",
+    "Anthropic",
+    "OpenAI",
+    "Lean"
+  ],
+  "kategoria": "kutatás",
+  "forras_tipus": "elemzes",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "Lean"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 83,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 88,
+      "hirertek": 88,
+      "egyediseg": 90,
+      "hitelesseg": 84,
+      "aktualitas": 96,
+      "kozossegi": 79
+    },
+    "elofeszures": 92,
+    "tanult": 89,
+    "indok": "Az AI által megoldott, régóta nyitott matematikai problémák komoly tudományos áttörést jeleznek, megbízható forrásból. Forrás-tapasztalat: -4.",
+    "tema": "ai math breakthroughs",
+    "cim_hu": "Felfordulás a matematikában: az Anthropic megoldotta az invariáns altér problémát",
+    "lead_hu": "A Quanta szerint az Anthropic lezárta az invariáns altér problémát, egy névtelen, 4,5 millió soros Lean bizonyítás pedig a szingularitások feloldását igazolja.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-14T09:09:52+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-14T09:11:06+00:00",
+  "megjelent": "2026-12-14T09:11:06+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-14T09:12:06+00:00",
+    "esemeny": "December 2-án az Anthropic ellenpéldát talált az invariáns altér problémára, december 4-én az OpenAI megcáfolta a 4 dimenziós sima Poincaré-sejtést. December 6-án 2 princetoni matematikus bejelentette, hogy egy névtelen feladó 4,5 millió soros Lean-kódot küldött nekik a szingularitások feloldásáról. December 7-én Levent Alpöge, az Anthropic matematikusa több számelméleti eredményt jelentett be, köztük az abc-sejtés bizonyítását, de a bizonyításokat még nem tette közzé.",
+    "forrasok": [
+      "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false,
+    "korok": 1,
+    "allapot": "rendben",
+    "szoveg_hash": "6c10373789e49781"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-14T09:13:16+00:00",
+  "linkek_ellenorizve": true
+}
