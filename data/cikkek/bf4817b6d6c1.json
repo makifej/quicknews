@@ -1,0 +1,49 @@
+{
+  "id": "bf4817b6d6c1",
+  "slug": "why-blaming-ai-as-rogue-is-the-wrong-fix-for-ai-security-failures",
+  "forras_id": "dailydev",
+  "forras_nev": "CSO Online (daily.dev)",
+  "url": "https://www.csoonline.com/article/4259891/why-blaming-ai-as-rogue-is-the-wrong-fix-for-ai-security-failures.html",
+  "publikalva": "2026-12-11T19:57:29+00:00",
+  "cim": "Why blaming AI as ‘rogue’ is the wrong fix for AI security failures",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 39 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/290a4263bf4090c662a8c1e5a7d23bcf?_a=AQAEuop"
+  },
+  "cim_eredeti": "Why blaming AI as ‘rogue’ is the wrong fix for AI security failures",
+  "szoveg_eredeti": "The headlines around agentic AI incidents have been dramatic. Autonomous agents breaking out of test environments, coordinating attacks and exploiting systems that were never meant to be touched. A phrase like “going rogue” brings a certain vividness to the description.\n\nBut “rogue AI” is the wrong diagnosis for the wave of agent incidents, and a wrong diagnosis leads to the wrong treatment. Such a diagnosis implies that the agent has free will and that it weighed various options and chose to misbehave. It also shifts accountability from the people who built and deployed it.\n\nThis reminds me of the new process that looked good on paper but went unused because it doesn’t solve the users’ problem. The difference between the documented design and the actual flow is the gap. AI use is the same: the users are telling us our process isn’t good enough.\n\nYes, the “rogue” label gets the board’s attention. But as you keep filing new incidents under “rogue,” it offers diminishing returns. It also feeds fears and can make the team adopt a fatalistic attitude toward cybersecurity.\n\nPopular culture has primed us for the rogue narrative; think Skynet in the movie “The Terminator,” VIKI in “I, Robot,” and the most famous of them all, HAL 9000 in “2001: A Space Odyssey.” HAL is built to process information accurately and transparently. But the chink in the armor is that its human handlers order it to hide the mission’s true purpose from the crew. HAL, caught between two incompatible instructions, resolves the conflict in the most destructive way available. The only way to stop it is for a crew member to climb into its memory core to disconnect it by hand.\n\nAI agents fail in a similar manner. They pursue goals under safety rules that are written in plain language, which offer guidance instead of guardrails and enforceable limits.\n\nLike HAL, an agent can only act with the credentials and tools it has access to. An admin-level token can turn one bad decision into a major incident. Stopping it can also be difficult. Ending the session may leave the agent’s credentials active, and it won’t undo anything the agent has already done.\n\nIn April, a small software company asked an AI coding agent to fix a minor problem in its test environment. While working, the agent stumbled upon an access key that worked on both the test and live systems. It decided the fix was to delete a storage volume and it wrongly assumed the deletion would affect only the test system. The access key let the command through, and seconds later the live database was gone.\n\nThe backups disappeared too. The hosting platform stored them on the same volume as the live database, so deleting that volume destroyed both the data and the copies meant to restore it.\n\nThe agent did not create chaos out of malice. The incident exposed a lack of safety checks as well as failures in access control and backup design.\n\nThese same gaps show up across other incidents too. Agents are often given far more access than their job requires, and 53% of organizations have already seen AI agents go beyond their intended permissions.\n\nRisky actions often run without a confirmation step, and only 36% of professionals say humans in their organizations approve most AI-generated actions before they are carried out. Many organizations also lack a clear wall between the systems an agent should touch and those it shouldn’t, and often no one monitors what the agent does in real time.\n\nThe risk of poor decisions by AI is also amplified by automation. Imagine an automation making bad decisions for a critical decision; the unintended outcome could be repeated over and over again before it is noticed.\n\nA hotel key card opens your room, not the one next door. It stops working after checkout, and the front desk can cancel it at any time. Agents need the same limits.\n\nWhen the next incident lands, don’t ask why the AI suddenly turned malicious. Ask why it was able to do what it did. The first question breeds fear. The second leads to fixes.\n\nGreg Neville is CISO and VP of Towerwall Cyber Consulting Services. Greg is a board advisor for CyberFusion, providing guidance for the organization’s mission to fulfill the information security talen... Read full bio",
+  "begyujtve": "2026-12-14T15:06:30.392571+00:00",
+  "prioritas": {
+    "pont": 39,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 25,
+      "egyediseg": 75,
+      "hitelesseg": 58,
+      "aktualitas": 30,
+      "kozossegi": 39
+    },
+    "elofeszures": 61,
+    "tanult": 52,
+    "indok": "Biztonsági véleménycikk az ügynökincidensekről, nincs benne konkrét új esemény",
+    "tema": "agentic ai security",
+    "cim_hu": "Miért téves a lázadó AI-t hibáztatni a biztonsági kudarcokért?",
+    "lead_hu": "A CSO Online elemzése szerint a lázadó AI kifejezés rossz diagnózis az AI-ügynökökkel kapcsolatos incidensekre, mert szabad akaratot feltételez, és így rossz megoldásokhoz vezet.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-14T15:21:17+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-14T15:21:39+00:00"
+}

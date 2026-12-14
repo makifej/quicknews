@@ -1,0 +1,50 @@
+{
+  "id": "113dd6d45714",
+  "slug": "are-ai-agents-changing-the-economics-of-software-abstraction",
+  "forras_id": "dailydev",
+  "forras_nev": "thoughbot (daily.dev)",
+  "url": "https://thoughtbot.com/blog/are-ai-agents-changing-the-economics-of-software-abstraction",
+  "publikalva": "2026-12-14T00:00:00+00:00",
+  "cim": "Are AI agents changing the economics of software abstraction?",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 43 pont, tendencia 20%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/803bec82f58643bac5277962dc5752e4?_a=AQAEuop"
+  },
+  "cim_eredeti": "Are AI agents changing the economics of software abstraction?",
+  "szoveg_eredeti": "Shopify recently announced that it was moving away from React Native, citing the competence of AI coding agents in native development as a significant incentive for the decision.\n\nIn Shopify’s view, agents have reduced the advantage of sharing implementations across platforms while retaining the benefits of building natively: direct access to platform capabilities, first-class tooling and fewer framework-specific constraints.\n\nIn a parallel vein, DHH’s controversial Rails World 2026 keynote could partly be summarised as an argument for moving closer to the metal. In a world where agents can take on much of the implementation work, the productivity advantages of higher-level languages may no longer justify their runtime costs.\n\nI do not think the ideas behind Shopify’s announcement or DHH’s keynote are new. They are longstanding debates in software engineering:\n\nWhat has changed is the economics of these decisions. If agents can reduce the cost of writing and maintaining software, should we reconsider the abstractions we adopted primarily to make software development easier for humans?\n\nThe history of programming is one of increasing layers of ideas being piled upon existing ideas. These layers have not always served the same purpose. Some hide implementation complexity, others make software development accessible to a broader population, while others allow developers to reuse established solutions.\n\nThe standardisation of networking protocols allowed developers to build applications without having to implement the underlying mechanisms of network communication themselves. A developer making an HTTP request today does not need to concern themselves with packet ordering, retransmission or congestion control.\n\nThe complexity still exists, but it is delegated to another layer.\n\nJavaScript represents a slightly different development.\n\nCreated by Brendan Eich in 1995, JavaScript was designed to make web pages dynamic and to be approachable to people without extensive programming experience. Developers could introduce interactivity into web pages without needing to understand the lower-level programming involved in browser implementations.\n\nWith the arrival of Node.js in 2009, JavaScript developers could extend their work beyond the browser and into server-side development. What followed was the growth of full-stack JavaScript, where developers could build entire applications within a familiar language and ecosystem.\n\nUnlike TCP/IP, the significance here was not primarily the abstraction of implementation details. It was the reduction of specialised knowledge required to participate in another area of software development. Both developments improved developer productivity, but through different mechanisms.\n\nIncreasing levels of abstraction also provided a framework for reusing established software designs. Opinionated frameworks such as Ruby on Rails allowed developers to adopt architectural conventions, established patterns and integrated tooling without having to make every decision independently. Rather than repeatedly solving problems around routing, persistence, validation and application structure, teams could concentrate on the business problems they were trying to solve.\n\nCross-platform frameworks such as React Native offered a similar benefit through implementation reuse. By sharing application logic and user interface code between iOS and Android, teams could reduce duplicated engineering effort and the need for separate platform-specific implementations.\n\nThese frameworks did not simply hide complexity. They encoded decisions and implementations that individual teams would otherwise have had to reproduce.\n\nThere is a common economic argument behind these developments: they reduced the amount of specialised knowledge, implementation effort or repeated decision-making required to deliver software. Businesses could build applications with smaller teams, shorten development cycles and direct more engineering effort towards capturing business value.\n\nBut these benefits came with trade-offs.\n\nThese abstractions and frameworks came at a cost. By knowing less about the internals, developers could also become less familiar with the peculiarities of the platforms on which their software operated. Platform capabilities were sometimes exposed through incomplete interfaces, performance characteristics became harder to reason about, and debugging could require navigating several layers of indirection. The guarantees offered by the underlying platforms did not necessarily carry over to every abstraction built on top of them.\n\nIn some cases, frameworks explicitly accepted additional runtime overhead in exchange for improved developer experience. We can see attempts to recover some of these costs in performance-oriented implementations and architectures such as PyPy, TruffleRuby, React Native’s New Architecture and Nitro Modules. These technologies take different approaches, but they share an underlying motivation: retaining the productivity benefits of an abstraction while reducing some of its performance penalties.\n\nAnother dimension to the trade-offs was the silver bullet fallacy. Because frameworks lowered the barrier to entry, it became easier for technical nuance to be lost in the eagerness to capture business value. The famous Airbnb article on sunsetting React Native comes to mind. Airbnb did not conclude that React Native was fundamentally a bad framework. Its engineers found that the technical and organisational costs of maintaining React Native alongside their existing native applications outweighed the benefits they had expected.\n\nReact Native remains a capable cross-platform framework. There are simply applications and engineering organisations for which adopting it may not be the most pragmatic long-term choice. Applications that depend heavily on platform-specific APIs, SDKs, native UI behaviour or low-level integrations may eventually require substantial amounts of platform-specific code.\n\nIn the extreme, a team might find itself maintaining two native implementations alongside a relatively small collection of shared React components. At that point, the abstraction has not necessarily eliminated the cost of native development. It may have introduced another layer of complexity that the team must maintain.\n\nThe question becomes whether the benefits of sharing code are still greater than the cost of maintaining the abstraction.\n\nIf frameworks and increasing abstractions were partly a way to improve the experience of humans working with complex software systems, what use are they in an agent-driven development world?\n\nFor some teams, the answer seems to be considerably less than before. We are seeing examples of:\n\nAgents have reduced the human effort required to explore some of these alternatives. Previously, rewriting a substantial application in another programming language could require months or years of engineering effort, with uncertain returns.\n\nToday, teams can use agents to explore implementations, build prototypes, migrate components and test architectural assumptions considerably faster. I find this development exciting. I admire software teams who have taken bets on agents. Agents appear to have compressed many of the intermediate stages involved in rewriting software. There are potentially significant benefits to doing this.\n\nHowever, it remains to be seen whether some of these decisions will prove prudent in the long term. I think a few assumptions underpin the more aggressive approaches to agent-driven development:\n\nThese assumptions are plausible, but they are not inevitable.\n\nThere is another dimension to Shopify’s decision that I find particularly interesting. Shopify may not be abandoning abstraction as much as changing its intended consumer. React Native provides an abstraction that allows human developers to share implementations across platforms. By moving towards native development supported by agents, Shopify is effectively",
+  "begyujtve": "2026-12-14T15:06:30.392842+00:00",
+  "prioritas": {
+    "pont": 43,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 40,
+      "egyediseg": 80,
+      "hitelesseg": 62,
+      "aktualitas": 74,
+      "kozossegi": 36
+    },
+    "elofeszures": 78,
+    "tanult": 23,
+    "indok": "Érdekes elemzés a Shopify React Native elhagyásáról, de véleménycikk, nem friss hír Forrás-tapasztalat: -8. A forrás P3-as híreiből eddig kb. 20%-ot fogadtál el.",
+    "tema": "ai agents software abstraction",
+    "cim_hu": "A Shopify a kódíró AI miatt külön írja meg az appjait iOS-re és Androidra",
+    "lead_hu": "A React Native egyetlen kódból készít appot iOS-re és Androidra, de a Shopify szerint a kódíró AI már jól boldogul a két rendszer saját eszközeivel is.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-14T15:21:17+00:00",
+    "copy_editor": true
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-14T15:21:21+00:00"
+}

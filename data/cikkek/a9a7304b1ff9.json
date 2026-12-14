@@ -1,0 +1,49 @@
+{
+  "id": "a9a7304b1ff9",
+  "slug": "i-asked-gemma-4-qwen4-and-glm-4-7-flash-to-build-the-same-web-app-and",
+  "forras_id": "dailydev",
+  "forras_nev": "XDA Developers (daily.dev)",
+  "url": "https://www.xda-developers.com/i-asked-gemma-4-qwen4-and-glm-47-flash-to-build-the-same-web-app-and-only-one-came-close-to-working",
+  "publikalva": "2026-12-13T17:30:19+00:00",
+  "cim": "I asked Gemma 4, Qwen4 and GLM-4.7-Flash to build the same web app, and only one came close to working",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 32 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/1faa23edb0c435208cb4500eda224394?_a=AQAEuop"
+  },
+  "cim_eredeti": "I asked Gemma 4, Qwen4 and GLM-4.7-Flash to build the same web app, and only one came close to working",
+  "szoveg_eredeti": "Converting your files just to get through a portal that wants a specific format shouldn't involve handing it to the first website Google recommends based on who paid for the top spot, but that's how most of my conversions go. When I am lucky, some hand the result that I want back, and when I'm not, they hold it hostage until I give them my email address. If I ever find myself in a spot where I need batch conversions, there's usually a $4.99 subscription waiting that would sneakily renew every month.\n\nA browser should be able to do all of this on its own, so I figured that a local LLM should be able to build me a converter that never uploads anything to a stranger's server. With that in mind, I gave Gemma 4, Qwen4, and GLM-4.7-Flash the same prompt and my GPU time to get out of this cycle. Here's how it went.\n\nI'm well aware of the fact that I am not the only person with this problem, because websites based around conversion tools somehow still keep making money in 2026. Most people search first and ask questions later, and whichever converter shows up at the top gets the file and the credit card details. What I wanted instead was a single HTML file that runs in my browser and never uploads anything, handling images, PDFs, and Word documents.\n\nEach model that I deployed got the same prompt in the OpenCode coding agent, running on llama.cpp and my PC's RTX 4070 Ti Super. I picked each lab's newest open-weight model that runs well on a 16GB card, all of them mixture-of-experts models that use only 3-4 billion parameters per token.\n\nAll the models also got a 64K context window, thinking/reasoning enabled, and its model card's settings. The only nudge I allowed for this test was \"continue\" if a model stopped before saving its file. When it came to models choice, Ministral 3 was my original third pick, but it was the group's only dense model, and as such, it made more sense to go with GLM-4.7-Flash.\n\nEvery finished application would go through the same five checks with test files, which included converting between PNG, JPG and WebP, merging photos into one PDF, turning a PDF into images, turning a Word document into a PDF with its formatting intact, and turning a PDF back into a Word document.\n\nQwen4, as I'd expected, was the most methodical of the three. It spent its first two minutes checking whether every library link existed, but then, it attempted to write the entire app in one go and hit its output limit in seven minutes.\n\nEventually, it rebuilt the file in five chunks, polished the code, ran a syntax check, and even started a web server for me. That's precisely where my expectations peaked. The result it posted within the harness was promising, with a clean layout, clearly labeled tools, and a helpful message when I dropped in a .zip.\n\nThen I actually tried converting something and discovered the horrible little surprise awaiting me. Only the image conversion tools worked, and everything else broke in its own way. I later found that the reason for this problem, in the PDF tools, at least, was a tidy-up step that reached for a page it no longer had:\n\nThe fix here is simply deleting the page.cleanup(); from both the tools, which is a two-line fix to get it in proper working order, which I tested, meaning it was really, really close. This did, however, cost Qwen4 points in the evaluation, on which it scored a humbling one out of five.\n\nIf Qwen4 overthought the job, then GLM-4.7-Flash barely thought about it, at all. It wrote its entire app in one response and wrapped up in a little over three minutes, without ever checking a link, and then promised that the converted Word documents would keep their headings and lists.\n\nMy test files disagreed strongly. Its image converter only produced PNGs, so a PNG came back as... well, a PNG. A three-page PDF gave me three download buttons that all returned with page one, merging images and Word to PDF both crashed, and PDF to Word enthusiastically announced \"Conversion complete!\" before handing me absolutely nothing. GLM scored zero out of five.\n\nIf you go through the reasoning traces alone, you'd be excused for thinking that Gemma 4 had the messiest, most haphazard run of the three. It skipped checking its library links, botched two edits by trying to replace nearly the whole file, and wrote the entire app three times over. It then gave every conversion a pass in its own report card and pulled in styling, icons, and a font from three sites I hadn't allowed or recognized.\n\nAnd yet, its app passed most checks out of the three. Every single image conversion worked, my JPGs merged into a PDF in the right order, and PDFs turned into images. Word to PDF preserved bold, italics, and pictures, but flattened headings and lists, which seemed like a nitpick at this point. Labeling every image as a JPEG, however, broke PNG merges, and PDF to Word produced a web page with a .docx extension. Counting the two partial passes as half, Gemma 4 got three out of five, and the closest to replacing converter websites for me.\n\nIn the end, an important issue that I've noticed is that none of the three models in the test went through testing their own work, which had me wondering whether a different harness such as Claude Code, a bigger quant, or a larger model would have changed that.\n\nIn my experience, on my 16GB GPU, the best way to make use of local models in such projects is to get a more capable cloud model to augment parts of the development process, such as drafting the plans, while the local model handles the implementation. For my limited compute, that is usually enough.\n\nOpenCode is an open-source agentic coding harness for a variety of local and cloud LLMs.",
+  "begyujtve": "2026-12-14T15:06:30.393060+00:00",
+  "prioritas": {
+    "pont": 32,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 30,
+      "egyediseg": 70,
+      "hitelesseg": 52,
+      "aktualitas": 66,
+      "kozossegi": 49
+    },
+    "elofeszures": 76,
+    "tanult": 56,
+    "indok": "Házi teszt nyílt modellekkel, szórakoztató, de nem hír és nem módszeres összehasonlítás Forrás-tapasztalat: -8.",
+    "tema": "open models coding comparison",
+    "cim_hu": "Gemma 4, Qwen4 és GLM-4.7-Flash ugyanazt a webappot építette, csak egy járt közel a sikerhez",
+    "lead_hu": "Az XDA Developers szerzője három nyílt modellt kért meg ugyanannak a webalkalmazásnak az elkészítésére, és csak egyikük eredménye volt közel a működőhöz.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-14T15:21:17+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-14T15:21:39+00:00"
+}
