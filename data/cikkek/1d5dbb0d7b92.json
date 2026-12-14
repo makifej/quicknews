@@ -1,0 +1,49 @@
+{
+  "id": "1d5dbb0d7b92",
+  "slug": "survival-stacking-turns-right-censored-data-into-a-binary",
+  "forras_id": "dailydev",
+  "forras_nev": "R-bloggers (daily.dev)",
+  "url": "https://www.r-bloggers.com/2026/12/survival-stacking-turns-right-censored-data-into-a-binary-classification-problem-with-carets3-classifiers-vs-cox",
+  "publikalva": "2026-12-13T00:00:00+00:00",
+  "cim": "Survival stacking (turns right-censored data into a binary classification problem) with caretS3 classifiers vs Cox",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/39a59b0db939274b5f29ef4b54aacf54?_a=AQAEuop"
+  },
+  "cim_eredeti": "Survival stacking (turns right-censored data into a binary classification problem) with caretS3 classifiers vs Cox",
+  "szoveg_eredeti": "Survival stacking (Craig, Zhong & Tibshirani, 2021, arXiv:2107.13480) turns right-censored data into a binary classification problem:\n\nThis notebook loops over untuned caretS3 classifiers on five datasets from survival, and compares their test-set C-index with Cox PH on the same splits.\n\nSet the Colab runtime to R. Install takes a few minutes; the loop takes about 5–8 minutes.\n\nsurvstack() takes a coxph-style formula. Time enters as a natural spline of log-time, and max_times = K coarsens the grid to K event-time quantiles for speed. The risk score used for the C-index is minus the restricted mean survival time over the grid.\n\nFive classic datasets (complete cases). All learners use caret’s default hyperparameters via caretS3 (no resampling), except glmnet, which gets one fixed λ because caret’s default grid can give NA without resampling. ranger and svmRadial are left out: they only return probabilities with classProbs = TRUE, which caretS3 does not set.\n\nFor each dataset, n_rep stratified 70/30 splits (one seed per split). Cox and every stacked learner are scored on the same test set.\n\nMean C-index per learner and dataset (Cox in the first row), then the mean paired difference from Cox and the number of splits (out of all datasets × n_rep) on which the learner beat Cox.",
+  "begyujtve": "2026-12-14T11:06:07.766347+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 5,
+      "hirertek": 10,
+      "egyediseg": 70,
+      "hitelesseg": 58,
+      "aktualitas": 43,
+      "kozossegi": 28
+    },
+    "elofeszures": 70,
+    "tanult": 63,
+    "indok": "Technikai R oktatóanyag statisztikai módszerről, nem hír.",
+    "tema": "survival stacking tutorial",
+    "cim_hu": "Survival stacking: osztályozók és a Cox-modell összevetése R-ben",
+    "lead_hu": "Egy R notebook több caretS3 osztályozót hasonlít össze a Cox PH modellel öt túlélési adatkészleten a C-index alapján.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-14T11:10:20+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-14T11:10:31+00:00"
+}
