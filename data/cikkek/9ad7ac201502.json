@@ -1,0 +1,50 @@
+{
+  "id": "9ad7ac201502",
+  "slug": "deepseek-v4-1-flash-1214-adds-computer-use-and-parallel-tool-calls",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/",
+  "publikalva": "2026-12-14T18:23:33+00:00",
+  "cim": "DeepSeek-V4.1-Flash-1214 Adds Computer Use and Parallel Tool Calls",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "duplikátum: 742859f1a4ed",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1902-2-scaled.png"
+  },
+  "cim_eredeti": "DeepSeek-V4.1-Flash-1214 Adds Computer Use and Parallel Tool Calls",
+  "szoveg_eredeti": "DeepSeek has released DeepSeek-V4.1-Flash-1214 , an open-weight update to its V4.1-Flash model. It is now live on web, app and API . The release targets agent developers. It adds desktop computer use and parallel tool calls. Weights ship under the MIT License on Hugging Face and ModelScope .\n\n TL;DR \n\n Size: 552B MoE backbone plus 196B Engram memory. 8B active in prefill, 16B in decode. 1M-token context.\n\n Runs on: Multi-GPU servers. The checkpoint is about 511 GB. vLLM lists 614 GB minimum VRAM, for example one 8x H200 node. MXFP4 experts, MXFP8 elsewhere.\n\n Performance: Large gains over 1017 on agent benchmarks. Still trails top proprietary models on most rows.\n\n Best: SWE-sweep 13.1, the top score in DeepSeek’s 6-model table (Claude Opus 5.5: 10.1).\n\n Worst: THU-ResearchMath 65.7, versus 86.2 for GPT 6.2 Sol.\n\n What is DeepSeek-V4.1-Flash-1214? \n\n DeepSeek-V4.1-Flash-1214 is a multimodal Mixture-of-Experts model from DeepSeek built for coding agents and computer use. It builds on V4.1-Flash and V4.1-Flash-1017 . The API model ID stays deepseek-flash . \n\n How does the architecture work? \n\n The 1214 release keeps the V4.1-Flash design. That design is a Causal Encoder-Decoder : 20 encoder layers feed 20 decoder layers. The decoder’s global KV cache is projected from the final encoder states. This lets the model activate 8B parameters per token in prefill and 16B in decode.\n\n Each MoE layer has 1 shared and 384 routed experts, with 6 routed per token. A 196B-parameter Engram memory adds sparse n-gram lookups. FP4 KV caching brings the global cache to 890 bytes per token.\n\n What changed in 1214? \n\n The main change is parallel tool calling. The model can request several independent tool calls in one round trip. DeepSeek states that total output length stays comparable to 1017 . Fewer round trips cut wait time and end-to-end task time.\n\n DeepSeek’s Pareto chart shows the effect. On Terminal-Bench 4.1 at Max effort, wall-clock time drops from roughly 1.45 hours to roughly 0.97 hours. Those values are read from the chart, not stated in text.\n\n How does DeepSeek computer use work? \n\n The model reads the app window and decides where to click, what to type or when to scroll. The client executes each action and returns the result. The Computer Use guide lists 1214 and later as supported. It marks 1017 and V4-Pro as not recommended.\n\n Supported clients include DeepSeek Harness (DSH), Codex, Claude Code and OpenCode. DSH also exposes a Computer Use MCP server over stdio . Requirements and guardrails: \n\n macOS 14 or later, or Windows 11 x64. WSL is not supported.\n\n DSH asks for consent per app by default ( DSH_CUA_CONSENT=elicit ).\n\n A locked screen or UAC prompt blocks the agent on Windows.\n\n How does it score on benchmarks? \n\n All figures below are self-reported by DeepSeek. Coding-agent runs used the Claude Code harness.\n\n Benchmark 1214 1017 Terminal-Bench 4.1 61.1 39.2 Terminal-Bench Science 0.1 46.5 11.3 SWE-sweep 13.1 4.9 OSWorld V2.1 (offline subset) 83.3 74.9 THU-ResearchMath 65.7 42.7 \n\n The SWE-sweep score is the top result in DeepSeek’s table. GPT 6.2 Sol posts 11.6 and Claude Opus 5.5 posts 10.1. On Terminal-Bench 4.1, 1214 trails Kimi K3.1 Pro (68.2) and Claude Opus 5.5 (66.4).\n\n How does it compare with other open-weight models? \n\n Feature DeepSeek-V4.1-Flash-1214 DeepSeek-V4.1-Flash-1017 Kimi K3.1 Pro MiniMax M4 Total params 552B backbone + 196B Engram 552B backbone + 196B Engram 2.8T 2.74T Active params 8B prefill / 16B decode 8B prefill / 16B decode 104B 66B Context 1M 1M 1M 1M License MIT MIT Kimi K3.1 Pro License Not disclosed (weights not yet released) Modality Text + image in Text + image in Text, image Multimodal Self-host footprint ~511 GB checkpoint, 614 GB min VRAM ( vLLM ) Same config ( vLLM ) Not disclosed Not disclosed Terminal-Bench 4.1* 61.1 39.2 68.2 56.6 Terminal-Bench Science 0.1* 46.5 11.3 38.1 42.9 OSWorld V2.1 83.3 (offline subset) 74.9 (offline subset) 79.6 80.0 SWE-sweep* 13.1 4.9 2.9 3.9 API price per 1M (in / out) $0.15 to $0.30 / $0.60 to $1.20 ( DeepSeek ) Replaced by 1214 on API Not disclosed $0.80 / $3.10 ( MiniMax ) \n\n *Cross-model figures in starred rows come from DeepSeek’s model card . Kimi’s own card confirms its Science and OSWorld scores but reports Terminal-Bench 4.0, not 4.1. MiniMax’s technical report confirms its Terminal-Bench 4.1 and OSWorld scores. \n\n Where can developers run it? \n\n The API keeps peak and off-peak pricing . Cache-miss input costs $0.15 off-peak and $0.30 at peak per 1M tokens. Output costs $0.60 and $1.20. Cache hits cost $0.003 and $0.006. Context is 1M tokens, max output is 384K, and concurrency is capped at 2,500.\n\n For self-hosting, the vLLM recipe lists a 614 GB VRAM minimum. That fits one GB200 NVL4 tray or one 8-GPU H200 node. H200 setups use TP4 with Engram tables offloaded to host memory. vLLM verified the September checkpoint. It notes 1214 shares that config but was not re-run. An Unsloth GGUF repo for 1214 is also live.\n\n Key Takeaways \n\n Parallel tool calls cut agent wall-clock time at similar output length.\n\n Terminal-Bench 4.1 jumps from 39.2 to 61.1 over 1017.\n\n Computer use now works through DSH, Codex, Claude Code and OpenCode.\n\n MIT weights, but self-hosting needs about 614 GB of VRAM.\n\n API ID and prices are unchanged: deepseek-flash .\n\n Check out the model card , ModelScope weights , Computer Use guide and V4.1 technical report . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post DeepSeek-V4.1-Flash-1214 Adds Computer Use and Parallel Tool Calls appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-14T18:35:38.027359+00:00",
+  "prioritas": {
+    "pont": 53,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 72,
+      "hirertek": 45,
+      "egyediseg": 40,
+      "hitelesseg": 74,
+      "aktualitas": 94,
+      "kozossegi": 56
+    },
+    "elofeszures": 92,
+    "tanult": 58,
+    "indok": "Duplikátum: 742859f1a4ed",
+    "tema": "deepseek v4.1 flash 1214",
+    "cim_hu": "Számítógép-vezérlést és párhuzamos eszközhívást kapott a DeepSeek V4.1 Flash 1214",
+    "lead_hu": "A DeepSeek MIT-licenccel kiadta a V4.1 Flash nyílt súlyú frissítését, amely asztali számítógép-vezérlést, párhuzamos eszközhívást és 1 millió tokenes kontextust kínál.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-14T18:53:48+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-14T18:54:04+00:00",
+  "dupla_of": "742859f1a4ed"
+}
