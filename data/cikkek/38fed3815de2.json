@@ -1,0 +1,49 @@
+{
+  "id": "38fed3815de2",
+  "slug": "touch-how-to-make-a-3d-film-with-gpt-6-3-astra",
+  "forras_id": "krea",
+  "forras_nev": "Krea",
+  "url": "https://www.krea.ai/blog/touch",
+  "publikalva": "2026-12-13T16:00:00+00:00",
+  "cim": "Touch: How to Make a 3D Film with GPT 6.3 Astra",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 38 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://s.krea.ai/blog-posts/touch/Stills/Cover.jpg"
+  },
+  "cim_eredeti": "Touch: How to Make a 3D Film with GPT 6.3 Astra",
+  "szoveg_eredeti": "We set out to make a 12-second film. A few hours later we were trying to figure out where to put someone’s shoulder.\n\nOur first prompt was “Do something crazy with blender and the Krea logo.”\n\nWe tried chrome cameras, fluids, even a current of zeros and ones. We kept asking for more. Faster, crazier, more realistic.\n\nThen we saw a hand behind a piece of white cloth and asked to get rid of pretty much everything else.\n\nThere’s a moment when a second hand comes in from above. Try watching it twice. The first time, look at the fingertips. The second time, look at the little bit of fabric between them.\n\nThat little fold is the reason we ended up writing a cloth simulator.\n\nWe wanted to be able to say “bring that other hand in half a second later” without losing everything we liked about the shot.\n\nWe made a second take so you can see what we mean.\n\nOn the left, it feels like two people reaching for each other. On the right, it feels like somebody’s answering.\n\nYou don’t need to install anything to follow along. We’d do the whole thing in Krea Agent. It can write the code, run it on the computer attached to the session, make the reference image with Krea 3 and show you each render in the same conversation.\n\nUnzip the portable project on your computer and work on a copy. Install what requirements.txt asks for, then run render.py. Show us the finished clip and the frame at 1.8 seconds.\n\nWhen the clip comes back, ask for the reference without leaving the session.\n\nMake a reference image with Krea 3. A hand pushes into thick white stretch fabric from behind. We never see the hand, only where the fingertips dent the cloth. Soft, hazy, white on white, 4:5.\n\nEvery prompt further down this page works the same way in the session. Ask for one change, look at the frame it shows you and ask for the next.\n\nThe session’s computer renders on the CPU, so it runs the portable project. The full-resolution film uses Apple’s Metal framework and still needs a Mac.\n\nWe’ve included the code, both takes, the 3D hand and the four pieces of the Krea mark. If you just want to try the interactive version, all you need is a browser.\n\nFor the tutorial, start with the portable project. It runs on the CPU with Python 3.12, NumPy, OpenCV and FFmpeg. We made this smaller version so you can change the motion on Windows or Mac. For the full-resolution film we used Apple’s Metal framework on a Mac.\n\nOpen Terminal. Check for the Apple developer tools with xcode-select -p. If that reports a missing developer directory, run the following and complete the Apple installer.\n\nIf brew --version fails, follow Homebrew’s installation steps, including its printed instructions for adding Homebrew to your shell. Reopen Terminal. Install Python 3.12 and FFmpeg.\n\nLook for Python 3.12 and a line containing libx264. The Mac film also uses Apple Clang and the macOS SDK from the developer tools. The film compiles its Metal shaders at runtime.\n\nSave Portable.zip in a new folder. Open Terminal there. If Safari has already unpacked the archive, start in the folder containing Portable and skip the first command. After cd Portable, check that you see render.py in that directory.\n\nThe requirements file installs NumPy and the headless build of OpenCV. Use a separate virtual environment for the production code.\n\nOn 64-bit Windows 11, install the Python install manager from Python.org and open a new PowerShell window. Use WinGet to install the FFmpeg build.\n\nClose and reopen PowerShell to pick up the new PATH. Verify both tools.\n\nIf WinGet is missing, install or update App Installer from the Microsoft Store. You can also get a Windows build linked by FFmpeg. Extract it and add the folder containing ffmpeg.exe to your user PATH. Open PowerShell again. Check that the result includes libx264.\n\nSave Portable.zip in an empty folder. Open that folder in File Explorer, right-click the background and choose Open in Terminal. In PowerShell, run the following. Skip the first line if you already unpacked the archive.\n\nCalling the environment’s Python directly works without changing PowerShell’s script policy. See the Python Windows guide if the launcher cannot find 3.12.\n\nThe following projects use the Mac’s Metal GPU. Windows users can edit the CPU study or the browser interaction and inspect the finished production passes. Running the original Metal scripts requires macOS.\n\nDownload Relief-Source.zip into a new working folder. Allow roughly 2 GB for the source, cache and renders, and another 2 GB for the optional passes. Open Terminal in that folder and start a fresh environment.\n\nThis environment installs NumPy, Pillow, OpenCV and SciPy. Look in Relief/Renders for the eight-second Signature and the 12-second Relief cuts. Each is a silent H.264 movie in 1080 × 1920 and 1080 × 1350. The same output names will be reused if you render again.\n\nRun the following targets separately from the same parent folder to make the material cut, the eight-second foam title and the portrait foam motion studies.\n\nTo keep an earlier take, use a fresh output directory. The motion target will stop if its files are already present.\n\nSave Timing.zip next to the Relief archive. In the same Mac environment, run the following. Compare the upper hand at 1.95 seconds in Timing/Renders/Timing.mp4.\n\nSave Passes.zip in that same working folder. The pass renderer has its own copy of the shaders. Edits in Relief won’t automatically appear here.\n\nLook in Passes/Renders. Six movies use every other frame of the 60 fps simulation. The mesh view runs at 60 fps for six seconds. The last command simulates from the start and saves six PNGs for frame 144, which is 2.4 seconds into the film.\n\nMac and Windows installation guide · Portable example\n\nWe tested both renderers on a Mac. The Windows commands haven’t been tested on Windows. You can run the supplied code without a model subscription.\n\nWe made this reference in Krea 3 for the tutorial. Look at the fingertips. You can see exactly where they touch. By the time you get to the wrist, you’re mostly guessing.\n\nKrea 3 study · 1824 × 2288 · Image prompts\n\nWe wrote this prompt for Krea 3 at 1824 × 2288. Each generation will vary.\n\nAn out-of-focus, overexposed black-and-white photograph of a thick, fully opaque white stretch fabric with a hand pushing into it from behind. The hand itself is never visible: we see only a smooth white bulge in the cloth, the same white as everything around it, like a relief under a bedsheet. No skin, no fingernails, no palm lines, no dark fingers. The shape sits just right of center and a little below the middle, about a third of the frame wide, palm toward us, fingers close together pointing up and leaning slightly right. The four fingertips make small soft dents at the top with short blurred gray creases, and the thumb tip pulls a separate little pucker at the left. The palm is barely there and the wrist melts into blank white below. Everything is soft and hazy, as if shot with a slow shutter and shallow focus, with nothing sharp anywhere. A broad pale gray shadow drifts from the fingertips toward the upper left. High-key white on white, faint film grain, wide empty fabric filling the vertical frame. No text, no borders, no other objects.\n\nIn Krea Agent, attach the Krea 3 reference to the session you started above. Anywhere else, open a working copy of the project in a workspace with GPT 6.3 Astra and attach it there. Give it access to the project files and a terminal if you want it to run the code. You can also ask for the edits and run them yourself.\n\nWe’ve condensed a long back-and-forth into a few prompts you can try. We’d start by asking for a single frame.\n\nRead the project and work on a copy. Use this image as a guide for the light and tension. Put a hand behind a taut white sheet. Let the fingertips touch first. Keep the wrist almost invisible. Render the cloth without the titles and show us the frame at 1.8 seconds.\n\nIf we can count every finger before the hand even touches, we’re",
+  "begyujtve": "2026-12-15T07:04:10.167539+00:00",
+  "prioritas": {
+    "pont": 38,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 20,
+      "hirertek": 30,
+      "egyediseg": 70,
+      "hitelesseg": 78,
+      "aktualitas": 46,
+      "kozossegi": 53
+    },
+    "elofeszures": 84,
+    "tanult": 88,
+    "indok": "Céges kreatív blogbejegyzés, inkább promóció, mint hír Forrás-tapasztalat: -3.",
+    "tema": "krea gpt astra film",
+    "cim_hu": "Így készített a Krea 3D-s rövidfilmet a GPT 6.3 Astra segítségével",
+    "lead_hu": "A Krea csapata leírja, hogyan alkotott meg egy 12 másodperces 3D-s filmet Blenderrel és a GPT 6.3 Astra modellel.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-15T07:21:55+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-15T07:22:28+00:00"
+}

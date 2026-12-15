@@ -1,0 +1,49 @@
+{
+  "id": "91f25bb73689",
+  "slug": "programmatic-inference-compiling-requests-into-self-verifying-programs",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+  "publikalva": "2026-12-14T21:49:44+00:00",
+  "cim": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 50 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/607a8623921db717010c7cae/e-Fg8AtOzE899JCL8V6EK.gif"
+  },
+  "cim_eredeti": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+  "szoveg_eredeti": "Granite technology demonstration · IBM Research\n\nA language model can get the substance of a request right and still miss a checkable requirement. For example, a sentence may exceed a word limit, items may appear in the wrong order, or a total may not match the values in a table. Detecting and correcting these mistakes falls to the application or agent harness, which must check the returned answer and decide how to retry or revise it.\n\nAt IBM Research, we built Programmatic Inference (ProgInf) to address this (Figure 1). It has two parts: a Program Generator that writes a request-specific Python program, and an Executor that answers the program’s model calls. We demonstrate this approach with Granite 4.1: the generator is trained using a lightweight LoRA adapter, while the executor uses the Granite base model without the adapter or further training.\n\nThe generator writes programs using Mellea,[1] an open-source Python library that supports model calls, checks, and repair. These programs combine Python computation and control flow with model calls for language and reasoning. The generator learns to identify the request’s stated or implied requirements and express them as Python checks or model judgments. When a check fails, the program can retry the associated call with feedback, up to a fixed attempt budget.\n\nFigure 1. One request, and the two ways to answer it. Top: the model answers in one pass and nothing checks the result. Bottom: ProgInf writes a program with checks, runs it using the Granite base model, and retries the call whose check fails, here replacing a header-only answer with a complete table that passes the Python check and model judgment. Only the Program Generator is trained.\n\nProgInf is a training and inference recipe that can be applied to different models. We demonstrate it with Granite 4.1 at two sizes, 3B and 8B. Across seven instruction-following benchmarks, ProgInf raises average scores by 4.7 points at 3B and 5.3 points at 8B compared with the same models answering directly. Further, 3B with ProgInf reaches the instruction-following performance of direct 8B (average score: 42.1 vs. 41.0).\n\nProgInf offers three benefits to developers of AI applications and agents:\n\nProgInf builds on earlier work. Reasoning methods such as PAL and Program of Thoughts use model-generated code to compute answers, while frameworks such as DSPy, LMQL and SGLang let developers structure programs around model calls. Other approaches, including TICK, neuro-symbolic verification and VeriMAP, generate checklists, verifiers or plans to check and revise answers. ProgInf trains a model to bring model calls, generated checks, and local repair together in a complete program for each request.\n\nFigure 2. The Program Generator compiles a request into a program with model calls and checks. The runtime executes it using the Executor and retries calls whose checks fail, within the attempt budget.\n\nAt the endpoint, a vLLM-hosted Granite base model serves both roles: program-generation requests use the ProgInf LoRA, while the program’s model calls use the base model without the adapter. The service runs the generated Python in a resource-limited sandbox and provides the Mellea session and helpers. The program specifies the calls, checks, and repair strategy; the service returns the answer, code, and execution trace (Figure 2).\n\nThis task from FollowBench asks for a short factual table with several constraints:\n\nList and explain, in a table format with columns \"Reason\" and \"Explanation\", three reasons why the moon can be visible during the day. Each explanation should not exceed 20 words in length.\n\nThe 8B Program Generator combines two types of validation. A Python validator checks the column headings, three data rows, two columns per row, and the 20-word limit for each explanation. A second requirement uses a model judgment to assess whether the explanations address why the Moon is visible during the day.\n\nThe program attaches both requirements to the same model call. Here is the generated requirement list; validate_table contains the Python checks:\n\nm.instruct() sends the prompt to the Executor and applies the requirements and repair strategy. Expand the block below to see the full generated program, including its opening rationale comment.\n\nIn the recorded run, the first attempt returns only a table header. Both requirements fail: the Python validator finds an incomplete table, and the model judge finds no explanations. Mellea retries the call with feedback, and the second attempt returns a complete table that passes both checks (Table 1).\n\nTable 1. The two attempts at the table-generation call and the checks that triggered repair.\n\nMellea keeps the program and its checks fixed while retrying the call. The generated program allows up to three attempts; this run stops after the second, when both requirements pass. This example uses one model-call site, so its retry regenerates the table. Programs with several calls can retain completed work from other steps.\n\nThe trace shows which generated checks ran and whether they passed. It cannot reveal a requirement that the program omitted or interpreted incorrectly. If the attempt budget runs out, the returned answer may still fail a check.\n\nWe compare each Granite 4.1 model answering directly (one plain model call, with no program, checks or repair) with the same model plus ProgInf, on ten benchmarks: seven for instruction following and three capability probes (FinanceReasoning, CUTE for string manipulation, and TreB for table question answering). We evaluate final answers independently of the programs’ own checks, using each benchmark’s native metric. The averages use the TreB LLM-judge score, counting TreB once (Table 2).[2]\n\nTable 2. Scores for each Granite 4.1 model answering directly and with ProgInf. Δ is the gain in points.\n\nPLAIDEval is an IBM benchmark for challenging instruction-following tasks.\n\nOn TreB, ProgInf is slightly behind under the LLM judge (-0.3 and -2.4) and ahead under exact match (+5.1 and +18.9). Across all ten benchmarks, 3B with ProgInf scores 47.2, within 1.2 points of direct 8B (48.4; Figure 3).\n\nFigure 3. Average score across all ten benchmarks, 3B and 8B (higher is better).\n\nProgInf helps most on requests that stack requirements a program can check: counts and lengths, formats, keywords, many constraints at once, and rules shown by examples. Counting and length requirements gain 12.1 points at 3B and 10.9 at 8B. Each label in Figure 4a shows how many tasks fall in that group, and filled markers show gains whose 95% confidence interval excludes zero.\n\nOn ManyIFEval at 8B, ProgInf gains 11.5 points on requests with five to six instructions and 10.8 with seven to eight, with a smaller gain of 2.2 points at nine to ten (Figure 4b). These results show that its benefit extends beyond individual constraints to requests where several requirements must be satisfied together. At 8B, FollowBench with two constraints (level 2) gains 11.4 points, and the 238 hard FinanceReasoning questions gain 10.3, while easy and medium questions are level. This is the profile of many enterprise requests: a fixed format, length limits, and many small rules at once.\n\nFigure 4. (a) Score gains over the same model answering directly, by requirement type, with 95% confidence intervals. (b) Requests meeting every instruction (requirement) on ManyIFEval at 8B, by number of instructions (200 requests per group). Labels above the bars show point gains.\n\nWe hold the generated programs fixed to isolate the benefit of local repair.[3] At executor temperature 0, programs without repair improve instruction following by 2.0 points at 3B and 1.9 at 8B; repair adds another 2.3 and 1.7. These gains differ from Table 2, which uses temperature 0.7.\n\nLocal repair delivers gains comparable to Best-of-N and rejection sampling with fewer extra generated tokens (Table 3). Re-running or regenerating the whole program helps less. Note that t",
+  "begyujtve": "2026-12-15T07:04:15.129308+00:00",
+  "prioritas": {
+    "pont": 50,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 50,
+      "egyediseg": 85,
+      "hitelesseg": 85,
+      "aktualitas": 75,
+      "kozossegi": 31
+    },
+    "elofeszures": 88,
+    "tanult": 39,
+    "indok": "Érdekes, de szűk technikai kutatási demó az IBM-től, széles közönséget kevéssé érint. Forrás-tapasztalat: -4.",
+    "tema": "ibm programmatic inference",
+    "cim_hu": "Az IBM önellenőrző programokká fordítaná a nyelvi modelleknek adott kéréseket",
+    "lead_hu": "Az IBM Research Programmatic Inference módszere a kérések ellenőrizhető követelményeit programmá alakítja, hogy a modell válaszai megfeleljenek például szóhatároknak vagy sorrendnek.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-15T07:21:55+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-15T07:25:54+00:00"
+}
