@@ -1,0 +1,49 @@
+{
+  "id": "41b15dccb8d2",
+  "slug": "a-researcher-posts-hotd0g-an-ios-zero-day-that-lets-malicious-apps",
+  "forras_id": "techmeme",
+  "forras_nev": "CyberInsider",
+  "url": "https://cyberinsider.com/hotd0g-ios-sandbox-escape-zero-day-exploit/",
+  "publikalva": "2026-12-15T19:20:04+00:00",
+  "cim": "A researcher posts hotd0g, an iOS zero-day that lets malicious apps read and modify other apps' data, saying it works on 27.3 RC and Apple was notified in July (Bill Mann/CyberInsider)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cyberinsider.com/wp-content/uploads/2026/12/iOS-zero-day-lets-apps-escape-sandbox-and-access-private-data.jpg"
+  },
+  "cim_eredeti": "A researcher posts hotd0g, an iOS zero-day that lets malicious apps read and modify other apps' data, saying it works on 27.3 RC and Apple was notified in July (Bill Mann/CyberInsider)",
+  "szoveg_eredeti": "A new zero-day exploit dubbed “hotd0g” allows applications on iPhones and iPads to bypass operating system restrictions and gain read and write access to data belonging to other apps.\n\nThe exploit was published on GitHub over the weekend by a security researcher known as ‘lostfnm,’ who says it affects iOS versions 15.0 through 27.3 Release Candidate (RC).\n\nThe researcher claims to have discovered and reported the vulnerability to Apple on July 24, 2026, but decided to disclose it publicly after nearly five months without a fix.\n\nSandboxing is a fundamental security feature on Apple’s mobile operating systems, isolating apps from one another and preventing them from accessing sensitive data outside their assigned directories without authorization.\n\nThe exploit targets siriactionsd, a system service responsible for executing and synchronizing automations created in Apple’s Shortcuts app.\n\nThe researcher found that the service fails to perform a permission check when processing file bookmarks, a mechanism that lets applications retain access to files outside their sandbox.\n\nAdditionally, the service fails to validate the integrity of certain file identifiers, allowing an application to request access to resources it was not originally authorized to use.\n\nBy combining these weaknesses with a path traversal vulnerability in Apple’s Photos file provider, hotd0g extends access beyond iCloud storage to the local data containers of other applications and media files.\n\nThe same bookmark validation weakness also grants access to the user’s Library directory through Apple’s local storage provider.\n\nThe exploit could enable a malicious app running on the device to extract or modify private files, including application databases and locally stored media.\n\nHowever, it does not provide unrestricted system access or bypass dedicated protections for the Keychain, privacy permission database (TCC), or live Health data.\n\nHotd0g has already been incorporated into WQ Files, an open-source file management utility that accesses other apps’ data without requiring a jailbreak.\n\nIts developer reports successful testing on several iPhone and iPad models running different operating system versions. A user testing an iPhone 11 on iOS 17.6.1 also confirmed that the exploit worked after resolving an initial issue with the Shortcuts service.\n\nSeparately, a contributor to the ForceDuo project reported successfully using hotd0g on iOS 27.3 RC.\n\nAccording to lostfnm, Apple had initially estimated that a fix would arrive in fall 2026, but that timeframe subsequently disappeared from the vulnerability report.\n\nThe researcher says at least two other people had obtained the exploit and feared losing both recognition and a bounty if someone else published it first.\n\nApple’s bug bounty guidelines stipulate that vulnerabilities must remain undisclosed until the company releases a fix and accompanying security advisory for researchers to qualify for rewards.\n\nAt the time of writing, Apple’s security releases page lists no fix for hotd0g, and CyberInsider has found no public reports of malicious exploitation.\n\nThe exploit requires code to be running on the device and is not, on its own, a remote or zero-click attack. Until Apple addresses the vulnerabilities, users should avoid installing untrusted apps, particularly from unofficial sources, and install security updates as soon as they become available.\n\nIf you liked this article, be sure to follow us on X/Twitter and also LinkedIn for more exclusive content.\n\nBill specializes in explaining complex technical topics to a non-technical audience. In his 30+ year career, he has covered many of the technological advances that shape our lives. Today, Bill uses those skills to help people protect their privacy and security against the ever-growing assaults on both.",
+  "begyujtve": "2026-12-15T19:35:58.333427+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 60,
+      "hirertek": 70,
+      "egyediseg": 85,
+      "hitelesseg": 71,
+      "aktualitas": 95,
+      "kozossegi": 58
+    },
+    "elofeszures": 97,
+    "tanult": 85,
+    "indok": "Jelentős iOS biztonsági rés, de nincs köze az AI-hoz, így nem illik a portál profiljába.",
+    "tema": "ios hotd0g zero-day",
+    "cim_hu": "Nyilvánosságra hozták a hotd0g iOS nulladik napi sebezhetőséget, amely más appok adataihoz enged hozzáférést",
+    "lead_hu": "Egy lostfnm nevű kutató a GitHubon tette közzé a hotd0g exploitot, amely szerinte az iOS 15.0 és a 27.3 RC közötti verziókat érinti. Az Apple-t állítása szerint júliusban értesítette.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-15T19:52:37+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-15T19:52:50+00:00"
+}

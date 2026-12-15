@@ -1,0 +1,49 @@
+{
+  "id": "c829835dd4b7",
+  "slug": "vaadin-25-4-production-ready-ai-video-and-audio",
+  "forras_id": "dailydev",
+  "forras_nev": "Vaadin (daily.dev)",
+  "url": "https://blog.vaadin.com/vaadin-25-4-release",
+  "publikalva": "2026-12-15T14:17:42+00:00",
+  "cim": "Vaadin 25.4: Production-ready AI, video and audio",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 36 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/58407e678aed630e6ee0fd203048df94?_a=AQAEuqN"
+  },
+  "cim_eredeti": "Vaadin 25.4: Production-ready AI, video and audio",
+  "szoveg_eredeti": "In Vaadin 25.4 the AI features leave preview and are ready for production. Your users can ask for what they need in plain language and get a filled-in form, a filtered Grid or a new Chart. New Video and Audio components play recordings in your views, including ones only signed-in users may see. Any button or menu item can now start a download or open a file in a new tab. Each open browser tab also takes about a third less memory on your server, with no code changes.\n\nThere is also one preview feature in this release for you to try: a PDF Viewer component. Read more below, give it a go, and tell us what you think.\n\nSince 25.2, Vaadin components can work with an LLM. A user types a request, and the model fills a form, queries a Grid or builds a Chart. In 25.4 this AI support is ready for production and no longer needs a feature flag.\n\nYou can connect any model through Spring AI or LangChain4j. Ready-made AI support for Grid, Chart and forms comes with a commercial subscription. To connect the model to your own components, use the free, open-source core.\n\nAsked in plain words, answered in a Grid. The model writes the query, your code runs it, and no rows go to the model.\n\nTake the AI-powered Grid. In an order management app, a user might ask \"Which Nordic customers have unpaid orders over €5,000? Largest first.\" The model writes the SQL from the schema you describe, and your code runs it on a read-only database account. The results go straight to the grid, and the rows never reach the model.\n\nThe AI-generated Chart works the same way, and the form filler fills in a form from text or an attached file. You can also give the model your own documents to search and Java methods to call. The AI integration docs show how to get started.\n\nYour data doesn't have to be in a SQL database. A new guide shows how to put the AI Grid and Chart on data behind a REST API or a service, and the AI Grid now loads large results page by page. In the chat, the Message List typing indicator, which shows that the assistant is working on a reply, no longer needs a feature flag.\n\nThe model only fills in the form. Saving the order stays with the user, after checking the marked fields.\n\nYour views can now play video and audio. The new Video and Audio components use the browser's own players, with the controls users already know. They can also play files that aren't public, such as recordings only signed-in users may see. Your code can start playback and react when the user pauses or the clip ends.\n\nDownloads get simpler too. Any button, Menu Bar or Context Menu item, or other component can now start a download, or open a file such as a PDF invoice in a new browser tab. Popup blockers don't stop it, because it starts with the user's click.\n\nMeasured on test views modeled on typical screens, each open browser tab takes about 27 to 40 percent less server memory than in 25.3. That means more users on the same server. Components now share internal data that each one used to keep its own copy of, and Vaadin compresses the last response it keeps for resending. The serialized session is also up to 30 percent smaller. How much your own application saves will vary, but any view with many components should use less.\n\nThe test views were built to look like Vaadin components. Grid and the other real components weren't part of the test.\n\nLabels beside fields. Any field can now show its label beside it instead of above it, as many desktop business applications do, with the new label-aside theme variant. In a Form Layout, fields placed directly in the layout get their labels beside them too, with no Form Item wrapper needed.\n\nWith labels beside the fields, more of the form fits on one screen. Select All picks every warehouse in one click.\n\nFaster selection. Select all in Multi-Select Combo Box picks every item that matches the user's filter in one click, and in a multi-select Grid a click anywhere on a row can now select it.\n\nNo double submits. A Button that disables itself on click can now turn itself back on once the server has handled the click, with no code to re-enable it. When a server-side validation takes longer than usual, an impatient second click still can't send the order twice.\n\nSmall but handy. Your code can select text in a Text Field or move its cursor, Upload can open the camera on a phone, and you can find the Context Menu attached to a component.\n\nAccessibility. Screen reader users find their way around more easily: Dialog and Confirm Dialog titles take a heading level, Select is announced as a combo box, and a dialog's description is read out.\n\nSecurity reviews often ask for a strict Content Security Policy, which lets the browser run only the scripts your server approved and blocks injected ones. Vaadin applications couldn't run under one until now. In 25.4 the framework's JavaScript moves into the build, and your application can run under a strict policy.\n\nYour own JavaScript can move there too. Declare it once in a Java interface, and call it the way you call a Java method. The build puts it into the bundle, where a strict policy lets it run. Code that sends JavaScript as a string, such as executeJs(), keeps working as before, but a strict policy blocks it until you move it.\n\nStart by setting vaadin.contentSecurityPolicy to warn. Your application keeps working, and the log points to each piece of your code that would break under the policy. When the log is clean, switch to strict, and Vaadin enforces the policy in production. If you use Spring Security, it can send the policy for you. Under strict, Chart formatters written as JavaScript strings need a format string or a ChartFunction instead, and some add-ons need their strings declared as fallbacks. The Migrate to a strict CSP guide walks through each step.\n\nPDF Viewer shows a PDF inside your view, so users can read an invoice or a contract and act on it without leaving the app. It has page navigation, zoom and page thumbnails, and you can add your own buttons to its toolbar, such as Approve. It can also show a report your code generates on the fly.\n\nThe approval form sits beside the viewer here. You can also put an Approve button in the viewer's own toolbar.\n\nPDF Viewer needs a commercial subscription. In 25.4 it is a preview: turn it on with the com.vaadin.experimental.pdfViewerComponent feature flag. Tell us in the Forum what your documents need from it before it leaves preview.\n\nUI Test Recorder, until now experimental in Copilot, is ready for prime time. Click through a user flow in your running application, and it writes a TestBench test or, new in 25.4, a browserless test. Copilot also places fields in an auto-responsive Form Layout when you drag them into a row. Copilot's optimistic edits, an experimental feature, show a change in your running application right away, so Copilot feels much more responsive. Turn it on and try it: we would especially like your feedback.\n\nBrowserless tests can now reload the page, check the JavaScript your application sent, and test the upload button, drop zone and file list, including failed uploads. They no longer need the Kotlin runtime.\n\nNavigation menus can now nest a view under another entry, so a menu with sections comes straight from your routes.\n\nObservability Kit now also times browser interactions in production, which helps you find slow views. Your own code can now see how long each request and navigation takes, too.\n\nSpring Security configuration takes less code: where users land after login, what a failed login does, Keycloak roles and expired sessions are now built-in options instead of code you write. When a user's session expires because they logged in elsewhere, the browser now shows Vaadin's session-expired dialog instead of a plain-text page.\n\nTypeScript code generation for client-side views no longer starts Node.js, and fewer libraries end up in your application.\n\nAlso new: a NativeForm that password managers recognize as a login form, and CSS cascade layers for st",
+  "begyujtve": "2026-12-15T19:35:57.950809+00:00",
+  "prioritas": {
+    "pont": 36,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 22,
+      "hirertek": 35,
+      "egyediseg": 80,
+      "hitelesseg": 68,
+      "aktualitas": 78,
+      "kozossegi": 46
+    },
+    "elofeszures": 83,
+    "tanult": 92,
+    "indok": "Szűk fejlesztői körnek szóló keretrendszer-frissítés, a magyar közönség számára csekély jelentőségű. Forrás-tapasztalat: -8.",
+    "tema": "vaadin 25.4 release",
+    "cim_hu": "A Vaadin 25.4-ben élesben használhatók az AI-funkciók",
+    "lead_hu": "A Vaadin 25.4-ben az AI-funkciók kikerültek az előzetes állapotból: a felhasználók természetes nyelven kérhetnek kitöltött űrlapot, szűrt táblázatot vagy diagramot. Új videó- és hangkomponensek is érkeztek.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-15T19:52:37+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-15T19:53:03+00:00"
+}
