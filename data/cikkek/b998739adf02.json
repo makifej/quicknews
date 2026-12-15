@@ -1,0 +1,49 @@
+{
+  "id": "b998739adf02",
+  "slug": "how-meesho-lets-ai-clear-low-risk-pull-requests",
+  "forras_id": "openai",
+  "forras_nev": "OpenAI",
+  "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+  "publikalva": "2026-12-15T08:00:00+00:00",
+  "cim": "How Meesho lets AI clear low-risk pull requests",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 36 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://images.ctfassets.net/kftzwdyauwt9/1ZxLeBjivfDXeYCjecRiM5/97480570d4b4c9a6afa77ecb7b76e762/meesho-vellum-seo-layout-proof.png?w=1600&h=900&fit=fill"
+  },
+  "cim_eredeti": "How Meesho lets AI clear low-risk pull requests",
+  "szoveg_eredeti": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.\n\nMeesho⁠(opens in a new window) is an Indian e-commerce marketplace. Many of its customers live outside major cities and are buying online for the first time. “They are new to this entire experience of buying or selling online,” says Vibin Reddy, principal engineer at Meesho.\n\nAs AI writes more code across the industry, a change can look safe in one service and still affect the services that depend on it. Meesho built mReview with GPT‑6.1 Sol⁠ and the Codex SDK⁠(opens in a new window) to catch those problems while developers are still working on a change. Meesho tracks the share of bugs mReview catches on its own and the share of its comments developers resolve.\n\nFor Vibin, that second measure is the clearest sign of whether engineers trust mReview.\n\nThe bugs that are hardest to catch in review often sit outside the lines an engineer changed, so mReview’s agents read the code around a change, not just the change itself. One agent looks for errors in how the code works, another for security issues, and another for changes that could slow down an application. The agents flag possible issues even when they’re unsure. At this stage, missing a bug costs more than a false alarm.\n\nThen, a separate agent checks each finding. It traces the change through the code that calls it and the services it interacts with. If it can’t point to code that supports the finding, mReview leaves it out of the comments on the pull request. Another agent combines duplicate findings and selects the most important issues to post; only blockers and warnings reach the pull request.\n\nFor Vibin, the appeal of GPT‑6.1 Sol is that Meesho can afford to have the model reason through problems that span large amounts of code. “You can throw very hard problems and also lots of data at it, which previously used to be very costly and just wouldn’t scale,” he says.\n\nIn one example from Vibin, a pull request added product prices to an analytics report, along with a test meant to check that each price stayed lined up with the right item on the page. But the test gave every item the same price.\n\nAs mReview pointed out in a comment it marked as a blocker, swapping two items wouldn’t change the result. The test would pass even if the order was wrong, and it never checked which item each price belonged to. The engineer gave each item its own price, added the missing check and pushed the fix within a few seconds, before the change merged.\n\nA test that can’t fail is easy to miss in review because nothing breaks, and catching one matters more as coding agents write more of the tests.\n\nmReview also assesses the risk of each pull request. When it’s uncertain, it assigns a higher risk level so an engineer can take a closer look. mReview approves a pull request automatically only when it's rated low risk and every comment on it has been resolved.\n\nLow-risk changes move faster, while reviewers focus their time on changes that could affect other services.\n\nProduct updates, practical guides, upcoming events, and more.\n\nBy subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy⁠.",
+  "begyujtve": "2026-12-15T17:34:17.828802+00:00",
+  "prioritas": {
+    "pont": 36,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 30,
+      "egyediseg": 70,
+      "hitelesseg": 85,
+      "aktualitas": 72,
+      "kozossegi": 29
+    },
+    "elofeszures": 87,
+    "tanult": 42,
+    "indok": "OpenAI ügyféltörténet, PR jellegű tartalom kevés újdonsággal. Forrás-tapasztalat: -6.",
+    "tema": "openai customer stories codex",
+    "cim_hu": "A Meesho AI-ra bízza az alacsony kockázatú kódmódosítások jóváhagyását",
+    "lead_hu": "Az indiai Meesho a GPT-6.1 Sol és a Codex SDK segítségével épített kódellenőrző rendszert, amely a kockázatosabb változtatásokat emberi ellenőrzésre jelöli.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-15T17:47:36+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-15T17:48:19+00:00"
+}
