@@ -1,0 +1,50 @@
+{
+  "id": "91942f39c854",
+  "slug": "a-comparison-of-meta-s-muse-ember-1-1-and-claude-haiku-5-5-ember-is",
+  "forras_id": "techmeme",
+  "forras_nev": "The New Stack",
+  "url": "https://thenewstack.io/muse-ember-claude-haiku/",
+  "publikalva": "2026-12-15T09:05:03+00:00",
+  "cim": "A comparison of Meta's Muse Ember 1.1 and Claude Haiku 5.5: Ember is not smarter than Haiku, but greater patience makes it more thorough at 20% of the cost (Jessica Wachtel/The New Stack)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 48 pont, tendencia 20%, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn.thenewstack.io/media/2026/12/4bf05cae-ricardo-gomez-angel-0anqmpn-mpm-unsplash-scaled.jpg"
+  },
+  "cim_eredeti": "A comparison of Meta's Muse Ember 1.1 and Claude Haiku 5.5: Ember is not smarter than Haiku, but greater patience makes it more thorough at 20% of the cost (Jessica Wachtel/The New Stack)",
+  "szoveg_eredeti": "We’re so glad you’re here. You can expect all the best TNS content to arrive Monday through Friday to keep you on top of the news and at the top of your game.\n\nCheck your inbox for a confirmation email where you can adjust your preferences and even join additional groups.\n\nFollow TNS on your favorite social media networks.\n\nCheck out the latest featured and trending stories while you wait for your first TNS newsletter.\n\nMeta’s Muse Ember 1.1 isn’t smarter than Claude Haiku 5.5, but it’s more patient. Since Meta doesn’t charge extra for long requests, that patience makes it a more thorough and cheaper alternative to Haiku.\n\nMeta released the second iteration of Muse Ember, Muse Ember 1.1, earlier this week. Ember is Meta’s low-cost AI model that competes with Claude Haiku. Meta says the new version beats Claude Haiku 5.5 on most of the benchmarks it ran. One of those is Terminal-Bench, where Meta reports that Muse Ember 1.1 scored 54, while Claude Haiku 5.5 scored 33.3. Terminal-Bench measures whether an AI model can finish real software engineering and systems jobs on its own, working only through a computer terminal.\n\nMeta’s results weren’t all in its favor, though. On FrontierCode, which grades whether a model’s code meets the standards of a real production codebase, Claude Haiku 5.5 scored 34.9, while Muse Ember 1.1 scored 29.7.\n\nIn addition to improving Ember, Meta cut the model’s price by 30%, seemingly to gain more users. Muse Ember 1.1 costs $0.07 per million input tokens and $0.35 per million output tokens, and it’s free through December 15 for anyone looking to try it. For comparison, Haiku’s list price is $0.10 and $0.50 per million tokens for prompts up to 100,000 tokens, and five times that for longer ones.\n\nWith the fresh buzz and free API access, I put it to the test. Is Ember a worthy competitor to Haiku? I ran both models head-to-head on three tests to find out.\n\nI ran Muse Ember 1.1 through OpenRouter and Claude Haiku 5.5 through Anthropic’s API. I left each model at its default reasoning effort, which is medium for Claude Haiku 5.5 and max for Muse Ember 1.1. OpenAI’s GPT-5 took each test too, so I could see how hard it was. Its scores are next to each test.\n\nI tracked accuracy, speed, token use, and cost. Since Muse Ember 1.1 is free this week, the costs I list for it are what the same tokens would cost at Meta’s list price, including its discounted rate for cached input.\n\nEmber won by a tiny margin on this first test. Similar to most of the models tested on this already, neither Ember nor Haiku did particularly well. Ember scored 30, and Claude Haiku 5.5 scored 29.\n\nEach one fully fixed 2 of the 13 bugs. On most of the others, they did what the Qwen models did on this test last week. They fixed the example in the bug report and missed the other cases the same bug touches. Muse Ember got at least partway on every bug, while Claude Haiku got nowhere on two of them. On the other hand, Muse Ember broke one of SQLGlot’s existing tests, and Claude Haiku broke none.\n\nThe scores were nearly the same, but the two models didn’t work the same way. Muse Ember took its time. It read much more of the code before changing anything, and it made progress on all 13 bugs. Claude Haiku rushed by comparison.\n\nClaude Haiku 5.5 was more honest about its work, though. It warned me that two of its fixes might not be right, and it was right to worry about both. Muse Ember told me it had fixed all 13 bugs when it only fully fixed 2.\n\nAnthropic charges five times as much for Claude Haiku 5.5 on any request over 100,000 tokens, so Ember was much cheaper on this one, but it was slower.\n\nBoth models got a perfect 57. Meta showed a big lead over Haiku on Terminal-Bench, 54 to 33.3, and I built this test to find that lead.\n\nI made this test nasty on purpose. Under the obvious problems, someone had changed 158 rows of the database by hand and left behind a trigger that kept corrupting new data. Both models noticed the data was wrong, worked out why, and rebuilt the database from the original files. Both also fixed all five bugs in the code.\n\nThe only real difference was pace. Haiku took about three minutes, and Ember took about eight. Haiku’s price matched Ember’s estimate, making Haiku the leader on this test.\n\nThis test separated them. Ember scored 55.5, and Haiku scored 44. Ember proved 56 of the 60 regressions, and Haiku proved 45. For reference, GPT-5 found one.\n\nThe score gap came from how long each model kept going. Haiku read through the change and reported after about 9 minutes. Ember went through it file by file, testing as it went, and kept at it for about 23 minutes. That patience didn’t help much on the bug test, but it found 11 more regressions here.\n\nThese results are not what Meta’s chart suggests. Haiku won FrontierCode, the benchmark about code quality, but Ember was the better reviewer here, and it would have cost 9 cents to Haiku’s 61.\n\nMuse Ember tied Claude Haiku on one test and beat it on the other two, and at list price it would have cost about a fifth as much. Claude Haiku’s advantage is speed.\n\nUnless you’re in a hurry, I’d use Ember over Haiku. It’s close, though, because both models produced similar scores whenever the work came down to figuring something out. Where Ember pulls ahead is with its patience. It keeps reading and testing long after Haiku has called it done. That’s what catches more on common jobs like code review. Normally that kind of patience is expensive, but Meta doesn’t charge extra for long requests, so Ember can afford to be slow.",
+  "begyujtve": "2026-12-15T09:06:41.612734+00:00",
+  "prioritas": {
+    "pont": 48,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 40,
+      "egyediseg": 85,
+      "hitelesseg": 74,
+      "aktualitas": 95,
+      "kozossegi": 60
+    },
+    "elofeszures": 96,
+    "tanult": 91,
+    "indok": "Szakmai modell összehasonlítás, nem új bejelentés, de gyakorlati költségelőny miatt érdekes lehet fejlesztőknek. Forrás-tapasztalat: -4. A forrás P3-as híreiből eddig kb. 20%-ot fogadtál el.",
+    "tema": "muse ember vs haiku",
+    "cim_hu": "A Meta olcsó AI-modellje alaposabb a Claude Haikunál, de kevésbé őszinte",
+    "lead_hu": "A The New Stack tesztjében a Muse Ember 1.1 több kódot olvasott el javítás előtt, a Claude Haiku 5.5 viszont őszintébben számolt be a munkájáról.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-15T09:19:13+00:00",
+    "copy_editor": true
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-15T09:19:52+00:00"
+}
