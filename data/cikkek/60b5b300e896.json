@@ -1,0 +1,49 @@
+{
+  "id": "60b5b300e896",
+  "slug": "az-nvidia-kiadta-a-nyilt-sulyozasu-nemotron-3-5-decision-modellt",
+  "forras_id": "perplexity-tech",
+  "forras_nev": "Perplexity Discover",
+  "url": "https://www.perplexity.ai/discover/tech/nvidia-releases-open-weight-ne-xE3aMypAQ6qLaeIsxgWRfA",
+  "publikalva": "2026-12-15T17:41:01.654943+00:00",
+  "cim": "Az Nvidia kiadta a nyílt súlyozású Nemotron 3.5 Decision modellt",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 64 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://pplx-res.cloudinary.com/image/upload/t_limit/v1797356424/getty_uploads/2307755436_xxjcne.jpg"
+  },
+  "cim_eredeti": "Az Nvidia kiadta a nyílt súlyozású Nemotron 3.5 Decision modellt",
+  "szoveg_eredeti": "Az Nvidia kedden, december 15-én kiadta a Nemotron 3.5 Decision modellt. Ez a cég első nyílt súlyozású modellje, amelyet kifejezetten arra terveztek, hogy a mesterségesintelligencia-ügynökökön belül meghatározott keretek közötti döntéseket hozzon, szöveggenerálás helyett. A 8 milliárd paraméteres modell bemenetként szöveges vagy JSON-formátumú állapotleírást, egy kérdést és a fejlesztő által megadott lehetőséglistát fogad. Egyetlen előreterjesztési lépésben (forward pass) minden választási lehetőséghez valószínűséget ad vissza.\n\nAhelyett, hogy egy nagy nyelvi modellnek kellene megírnia egy választ, amelyet aztán szoftvernek kell feldolgoznia, a Nemotron 3.5 Decision közvetlenül pontozza a lehetséges opciókat, és olvasásonként legfeljebb 131 072 bemeneti tokent támogat. A fejlesztők választhatnak egy pontossági mód, amely a bizonyítékokat minden kérdés mellett végigolvassa, és egy áteresztőképességi mód között, amely az állapotot csak egyszer dolgozza fel, így több kérdésre is egyszerre válaszol.\n\nAz Nvidia a modellt a Nemotron-Labs-Diffusion-8B alap-ellenőrzőpontból finomhangolta. Ez egy Ministral 3 sűrű Transformer architektúrára épül, kétirányú figyelemmel (bidirectional attention). A finomhangoláshoz használható teljes BF16 súlyok, valamint a Blackwell GPU-kon történő kiszolgáláshoz készült kvantált NVFP4 súlyok egyaránt elérhetők a Hugging Face-en az OpenMDW 1.1 licenc alatt, amely engedélyezi a kereskedelmi felhasználást.\n\nEgy független tesztben az Artificial Analysis 66 pontot adott a Nemotron 3.5 Decisionnek a Decision Indexén. Ezzel holtversenyben az első helyen áll a Base Labs Elephant 9B modelljével a vizsgált, 10 milliárd paraméter alatti, nyílt súlyozású döntéshozó modellek között. Egyenlő a Google () Gemini Decision 1 modelljével, az OpenAI GPT-6 Luna modelljét pedig megelőzi. A méréshez egy kiadás előtti DeepInfra-végpontot használtak, amely NVFP4 súlyokat szolgál ki. A modell feladatonként átlagosan 98 ezredmásodperc alatt dolgozott. Ez kevesebb mint fele a tesztelt döntéshozó modellek 206 ezredmásodperces mediánjának.\n\nAz Nvidia külön mérésben körülbelül 18 ezredmásodperces mediánkésleltetésről számolt be döntésenként egyetlen RTX PRO 6000 GPU-n, a Hugging Face Decision Indexen. A Lambda szintetikus terhelési tesztjei azonban egyetlen Blackwell GPU-n azt mutatták, hogy a hosszú, 32 768 tokenes promptoknál a sorban állás miatt a mediánválaszidő két párhuzamos kérésnél mért 1,22 másodpercről 256 párhuzamos kérésnél nagyjából 159 másodpercre nőtt.\n\nA kiadás abban az időszakban érkezik, amikor a döntési modellek az Nvidia szerint 2026 szeptemberének közepe és októberének vége között az összes OpenRouter-forgalom több mint 20%-át tették ki. A korai vállalati felhasználók eszközválasztásra (tool routing), kiberbiztonsági eseményosztályozásra és dokumentumalapú munkafolyamatokra tesztelik a modellt. A CrowdStrike a észlelések osztályozásánál 15%-os relatív pontosságjavulásról számolt be, nagyjából ötödannyi számítási kapacitással. A SAP pedig 98,7%-os pontosságot jelentett 4062 számlától a fizetésig (invoice-to-pay) folyamatba tartozó döntésnél.",
+  "begyujtve": "2026-12-15T18:35:40.757090+00:00",
+  "prioritas": {
+    "pont": 64,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 65,
+      "egyediseg": 90,
+      "hitelesseg": 68,
+      "aktualitas": 95,
+      "kozossegi": 51
+    },
+    "elofeszures": 80,
+    "tanult": 59,
+    "indok": "Új nyílt Nvidia modell ügynöki döntéshozatalra, szakmailag érdekes, de szűk réteg. Forrás-tapasztalat: -2.",
+    "tema": "nvidia nemotron decision model",
+    "cim_hu": "Az Nvidia nyílt súlyú modellt adott ki, amely AI-ügynökök döntéseit segíti",
+    "lead_hu": "Az Nvidia kiadta a 8 milliárd paraméteres Nemotron 3.5 Decision modellt, amely szöveggenerálás helyett megadott lehetőségek közül választ AI-ügynökökön belül.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-15T18:52:30+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-15T18:52:52+00:00"
+}
