@@ -2095,7 +2095,25 @@ html.os-android .app-banner .ab-asztal { display: none; }
 .app-banner-gomb { border-radius: 7px; }
 /* ANDROID APP címke: fekete háttér, narancs felirat (Heni 2026-11-15) */
 .app-banner-cimke { background: #111 !important; color: var(--kiemelo) !important; }
-.napok-heti .esti { margin-bottom: 12px; }
+/* Napok oldal: a heti összefoglalók egyetlen sorban, kis lejátszógombokként (Heni 2026-12-15); ha nem fér ki, oldalra húzható */
+.napok-heti { display: flex; align-items: center; gap: 8px 12px; margin-top: 16px; }
+.napok-heti h2 { flex: none; margin: 0; font: inherit; font-weight: 600; }
+.heti-sor { display: flex; gap: 8px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--keret) transparent; padding: 4px 0; }
+.heti-gomb { position: relative; flex: none; display: flex; align-items: center; gap: 8px; height: 44px; box-sizing: border-box; padding: 0 16px 0 6px; border: 1px solid var(--keret); border-radius: 999px; background: var(--bg-3); overflow: hidden; white-space: nowrap; transition: border-color 200ms var(--gorbe); }
+.heti-gomb:hover, .heti-gomb.szol, .heti-gomb:focus-within { border-color: var(--kiemelo); }
+.heti-gomb .esti-gomb { width: 32px; height: 32px; }
+.heti-gomb .esti-gomb:active { transform: none; }
+.heti-gomb .esti-gomb svg { width: 14px; height: 14px; }
+.heti-gomb .esti-gomb::after { content: ""; position: absolute; inset: 0; }
+.heti-het { font-size: 15px; line-height: 20px; font-weight: 700; color: var(--szoveg); }
+.heti-ido { font-size: 13px; line-height: 20px; color: var(--szoveg-2); font-variant-numeric: tabular-nums; }
+.heti-gomb .esti-eq { position: absolute; left: 46px; right: 18px; bottom: 0; height: 12px; display: none; }
+.heti-gomb.szol .esti-eq, .heti-gomb.teker .esti-eq { display: block; }
+.heti-gomb .esti-eq::before, .heti-gomb .esti-eq::after, .heti-gomb.teker .esti-eq::after { bottom: 3px; height: 3px; }
+@media (max-width: 760px) {
+  .napok-heti { flex-direction: column; align-items: stretch; }
+  .heti-sor { scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+}
 /* BOO-vadászat nyertesének bannere (2026-11-16 - 2026-12-16) */
 .nyertes-banner { margin-top: 12px; }
 .nyertes-jel { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--szoveg-3); margin-bottom: 6px; }
