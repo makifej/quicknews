@@ -1,0 +1,50 @@
+{
+  "id": "b4afb40e879c",
+  "slug": "a-meta-nyilt-forraskodu-mi-eszkozoket-adott-ki-a-kod-biztonsaganak",
+  "forras_id": "perplexity-tech",
+  "forras_nev": "Perplexity Discover",
+  "url": "https://www.perplexity.ai/discover/tech/meta-releases-open-source-ai-t-WseLzkrHTp.IsHdj77r7Mw",
+  "publikalva": "2026-12-14T23:52:38.658963+00:00",
+  "cim": "A Meta nyílt forráskódú MI-eszközöket adott ki a kód biztonságának bizonyítására",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "duplikátum: eba6f6b4a7bd",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://pplx-res.cloudinary.com/image/fetch/s--ZNDo7Pug--/t_limit/https://imgproxy.divecdn.com/-HRBb72JiVF4TOQwwXDrYRApzu1bSGfclSvxnOajoBA/g:nowe:1:170/c:2582:1459/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9NZXRhLmpwZw%3D%3D.webp"
+  },
+  "cim_eredeti": "A Meta nyílt forráskódú MI-eszközöket adott ki a kód biztonságának bizonyítására",
+  "szoveg_eredeti": "A Meta hétfőn nyílt forráskódú verifikációs eszközöket adott ki. Ezekkel az MI-ügynökök matematikai bizonyításokat készíthetnek a kód biztonságáról, és a Lean 4 bizonyítássegéd automatikusan ellenőrzi őket. A kiadással együtt megjelent a Leanified Hoare Logic is, amely C. A. R. Hoare 1969-es programverifikációs keretrendszerét ágyazza be a Leanbe, három nyílt forráskódú tárház (repository) kíséretében.\n\nA hagyományos tesztelés kiválasztott bemeneteket ellenőriz. A formális bizonyítások ezzel szemben azt is megállapíthatják, hogy egy adott biztonsági tulajdonság a modellen belül minden bemenetre teljesül. A Meta Superintelligence Labs kutatói szerint ugyanazok az MI-következtetési fejlesztések, amelyek segítenek a támadóknak sebezhetőségeket találni, a védőknek is segíthetnek abban, hogy kizárjanak egész hibaosztályokat.\n\nA kiadás három részből áll: a Leanified Hoare Logicból, a szekvenciális C-kódhoz készült ProofCert verifikátorból, valamint a code-proof nevű ágensalapú képességből (agentic skill). Ez utóbbi három verifikációs módot csomagol össze, ezek a Cert, a Flight és a Breeze. A Cert a ProofCertre és a CompCert formális C-szemantikájának Lean 4-es portjára támaszkodik. Segítségükkel bizonyítja, hogy a C-függvények megfelelnek a specifikációnak, és nem okoznak nem definiált viselkedést.\n\nAzoknál a nyelveknél, amelyekhez nincs teljes formális szemantika, a Flight egy MI-modellel menet közben, az adott programhoz generál Lean-szemantikát. Ezt a fordítók vagy interpreterek megfelelőségi tesztjeivel ellenőrzi 15 bootstrappelt nyelven, köztük C++-on, Pythonon és Rust-on. A Breeze közvetlenül a Leanified Hoare Logicba képezi le a kódot, hogy gyorsabban lehessen hibákra vadászni. A muta-assist nevű kísérőeszköz mutációs teszteléssel jelzi, ha a generált modellek eltérnek a valódi futtatókörnyezetektől.\n\nA Meta a ProofCert és a Muse Code rendszer segítségével igazolta, hogy az Apache HTTP Server 2.4.51-es verziójának második javítása, amely egy 2021-es útvonal-bejárási (path traversal) hibát orvosol, blokkolja az egyezést mutató alias-útvonalakban a pont és a dupla pont szegmenseket. Emellett a fastLZ tömörítőkönyvtár egyes rutinjait is ellenőrizte. A kutatók belső környezetben a Flightot egy infrastruktúra-szolgáltatás nagyjából 62 000 sornyi C++ kódján futtatták. Ezzel súlyos hibákat tártak fel, és bizonyították, hogy a rendszer a törlés előtt átmásolja az adattartományokat az új tulajdonoshoz. A Breeze egy másik belső projektben már az első futtatáskor több száz hibát talált.\n\nA Meta hangsúlyozta, hogy a bizonyítások nem egész rendszereket, hanem csak bizonyos meghatározott tulajdonságokat igazolnak, és csak annyiban érvényesek, amennyiben a specifikációk és a modellek megfelelnek a valóságnak. Az Apache javításánál a tétel az előállított elérésiút-karakterláncra vonatkozott, a fájlrendszer működését, például a szimbolikus linkeket viszont nem modellezte. A Meta olyan példákat is közzétett, amikor a Breeze igazolt egy tulajdonságot, a Flight mégis talált hibát.\n\nAz eszközök az Anthropic, a Google DeepMind () és az Amazon () párhuzamos, mesterséges intelligenciával támogatott formális verifikációs törekvései mellé sorakoznak fel. „A bizonyítás légmentesen zár, de csak a saját világán belül” – írták a Meta kutatói.",
+  "begyujtve": "2026-12-15T07:44:35.210355+00:00",
+  "prioritas": {
+    "pont": 62,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 65,
+      "egyediseg": 85,
+      "hitelesseg": 72,
+      "aktualitas": 86,
+      "kozossegi": 48
+    },
+    "elofeszures": 80,
+    "tanult": 68,
+    "indok": "Duplikátum: eba6f6b4a7bd",
+    "tema": "meta lean code verification",
+    "cim_hu": "A Meta nyílt forráskódú eszközökkel bizonyíttatja MI-ügynökökkel a kód biztonságát",
+    "lead_hu": "A Meta nyílt verifikációs eszközöket adott ki, amelyekkel MI-ügynökök matematikai bizonyítást készítenek a kód biztonságáról, ezeket a Lean 4 ellenőrzi.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-15T07:53:50+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-15T07:55:12+00:00",
+  "dupla_of": "eba6f6b4a7bd"
+}
