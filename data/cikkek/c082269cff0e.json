@@ -1,0 +1,49 @@
+{
+  "id": "c082269cff0e",
+  "slug": "how-gemini-4-is-helping-scientists-accelerate-their-research",
+  "forras_id": "deepmind",
+  "forras_nev": "Google DeepMind",
+  "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+  "publikalva": "2026-12-15T17:53:30+00:00",
+  "cim": "How Gemini 4 is helping scientists accelerate their research",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 60 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/accelerating-science__header__16x9.width-1300.png"
+  },
+  "cim_eredeti": "How Gemini 4 is helping scientists accelerate their research",
+  "szoveg_eredeti": "From a formally verified quantum proof and faster open-source simulators to complex protein structures and wet-lab enzyme design, see how Gemini 4 and Google Antigravity are helping scientists make discoveries more quickly.\n\nWe're sharing new case studies showing how scientists use Gemini models in Google Antigravity across quantum physics, enzyme engineering, and simulation software. These agentic workflows help researchers verify mathematical proofs, increase the accuracy of protein structures, and speed up open-source scientific tools. You can apply to join our free access pilot waitlist or explore scientific workflows in Google Antigravity.\n\nWe're expanding access to our Gemini models in Google Antigravity so scientists can speed up their daily research. Researchers are already using our AI tools to solve physics proofs, predict protein shapes, and update scientific software. These updates help labs finish massive computer simulations in days instead of weeks. By handling complex technical steps, we're helping researchers find new medicines, improve crop yields, and solve global challenges faster.\n\nScientific progress has long depended on tools researchers have at hand. Our goal is simple: empower scientists through Gemini models in Google Antigravity, our AI agent platform, to tackle the world’s most important scientific challenges and benefit humanity.\n\nThe first researchers to leverage agentic workflows came from computational fields, where coding agents write analysis scripts and run simulations. Today, researchers across domains like biology, chemistry, and materials science are also partnering with agents to accelerate discoveries.\n\nWe’re sharing new case studies of scientists using Gemini models in Antigravity spanning quantum computing, open-source simulation software, and protein structure prediction, engineering, and design, plus how researchers around the world — including more than 10,000 in our free-of-charge access pilot — are putting these tools to use.\n\nScientific trust depends on verifiable evidence, and agentic AI does not change that. We’ve worked alongside domain experts and open-source maintainers, and grounded results in formal proofs, merged upstream code, benchmarks, and crucially, validation at the wet-lab bench.\n\nConventional hard drives protect data passively: Trillions of neighboring atoms lock together magnetically so files stay intact for years without power. Quantum bits (qubits) are far more fragile, which is why today's quantum computers are designed around active error correction.\n\nSince the 1990s, physicists have proved that passive quantum memory is mathematically possible in four dimensions, but not in the three-dimensional space in which we live. Earlier this year, researchers designed a 3D model that resists thermal noise — the random jostling of heat — below a critical temperature. But to be physically real, a passive memory must also survive small imperfections. Working with Gemini in Antigravity, Stanford physicist and visiting Google DeepMind researcher Professor Patrick Hayden established that an explicit family of 3D local quantum models that withstand both, and formally verified the proof in Lean 4. This result, shared as a preprint ahead of peer review, showed for the first time that passive 3D quantum memory is mathematically possible.\n\nAlphaFold transformed 3D protein structure prediction, yet many cases remain difficult to predict accurately. The hardest cases are often rare or fast-evolving proteins with few known evolutionary relatives, or large assemblies built from many proteins joined together.\n\nCASP17 is the 2026 edition of the protein structure prediction competition. Before results and ground-truth structures were released at the end of November, we ran an autonomous swarm of Gemini agents on challenging CASP17 targets. AlphaFold models require evolutionarily related sequences as an input, and Gemini took a custom approach to generate these for each target. For example, it mined unannotated datasets for distant evolutionary relatives, filtered out unrelated sequences, and used evolutionary reasoning to pair co-evolving sequences from neighboring genes in the same genome.\n\nAcross 15 CASP17 targets with newly released experimental structures, Gemini lifted average 3D accuracy (TM-score) when using AlphaFold 3 from 0.66 to 0.84, doubling the number of targets with near-experimental predictions (TM-score ≥ 0.90) from 5 to 10. Separately, on a 17-subunit ring that baseline AlphaFold 3 left distorted and open, Gemini orchestrated AlphaFold 3 to fold a high-confidence 4-subunit segment and used its geometry to assemble a closed, clash-free ring that has much higher prediction confidence.\n\nThis agentic workflow is suitable for specific, challenging cases, and we are sharing more details so that researchers can reproduce and expand on it.\n\nH2423 — Epidemic C. difficile R20291 Surface Coat\n\nEnzymes are proteins that act as molecular catalysts, enabling the chemical processes essential for life. They are also widely used in industrial settings, for example in the manufacture of medicines and food production. Designing or improving enzymes remains one of biology's toughest tests. The most abundant enzyme on Earth is Rubisco, the enzyme in plants that turns carbon dioxide in the air into nearly all biomass on Earth. Because Rubisco evolved in an ancient atmosphere with almost no oxygen, it struggles in today's oxygen-rich air, working slowly and confusing oxygen and carbon dioxide, which limits the amount of food that crops can produce.\n\nWe worked with Gemini models in Antigravity to design and experimentally test more than 800 enzymes across three increasingly complex reactions. We tried a diverse range of approaches: asking Gemini to suggest localized edits for existing enzymes using biochemical reasoning, having it use protein sequence-based tools for larger-scale changes, or providing generative protein design models to make entirely new proteins.\n\nNavigating enzyme sequence–structure space with Gemini. A, Three enzyme design approaches: climbing nearby peaks via local edits (green), leaping across sequence space with a protein language model (orange), generating de novo folds (blue). B, Partnering with Gemini across all three approaches. C, We worked on three target enzymes of increasing size and complexity: a model esterase (25 kDa), a toxic-pollutant-degrading DEHP esterase (34 kDa), and bacterial Rubisco (103 kDa). Colored dots indicate approaches used for each target.\n\nWorking alongside maintainers, we used Gemini models in Antigravity to speed up 9 of the 10 most-cited open-source simulation engines. This software is the quiet, shared foundation of modern computational science, used for everything from testing new drugs and materials to modeling weather, climate, and water systems. Cited in over 37,000 papers a year, simulators like these use an estimated tens of billions of supercomputer CPU core-hours annually. Yet most of them are maintained over decades by small teams of scientists on top of their own research, leaving little time to tune them for speed.\n\nTo make our contributions easy for those teams to adopt, we packaged every speedup as a compact patch built to pass full regression suites and merge upstream. So far, 63 pull requests have been merged across eight package families (CP2K, xTB/tblite, APBS/PDB2PQR, AutoDock Vina, LAMMPS, GROMACS, SWAT+, and CESM®), with more (including patches for WRF®) in review. Across representative workflows, runs take up to 54% less time on average, and individual cases take up to 96% less time. If all this work is merged and adopted, we estimate it would add the equivalent of a mid-sized national supercomputer running full-time — billions of CPU core-hours of extra research capacity every year.\n\nFaster tools do not just save compute; they expand what questions a lab can ask. With standard xTB workflows taking 44% less time on average, turning a two",
+  "begyujtve": "2026-12-15T18:04:52.217794+00:00",
+  "prioritas": {
+    "pont": 60,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 55,
+      "egyediseg": 35,
+      "hitelesseg": 88,
+      "aktualitas": 90,
+      "kozossegi": 57
+    },
+    "elofeszures": 97,
+    "tanult": 60,
+    "indok": "Esettanulmányok a Gemini 4 tudományos használatáról, érdekes, de nem új termékbejelentés. Hasonló hír már van: 4655025a1918. Forrás-tapasztalat: +3.",
+    "tema": "gemini 4 science research",
+    "cim_hu": "A Gemini 4 és a Google Antigravity felgyorsítja a tudományos kutatást",
+    "lead_hu": "A Google DeepMind esettanulmányokat tett közzé arról, hogyan segítik a Gemini modellek a kvantumfizikai bizonyítások ellenőrzését, a fehérjeszerkezetek pontosítását és az enzimtervezést.",
+    "klaszter": "4655025a1918",
+    "ai": true,
+    "ido": "2026-12-15T18:08:38+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-15T18:09:21+00:00"
+}
