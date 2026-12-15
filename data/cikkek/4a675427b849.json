@@ -1,0 +1,49 @@
+{
+  "id": "4a675427b849",
+  "slug": "don-t-let-infrastructure-slow-down-your-agent-build",
+  "forras_id": "dailydev",
+  "forras_nev": "Claude (daily.dev)",
+  "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+  "publikalva": "2026-12-14T00:00:00+00:00",
+  "cim": "Don't let infrastructure slow down your agent build",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 34 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/6216c0b3d278021c8e503a8ac34245da?_a=AQAEuop"
+  },
+  "cim_eredeti": "Don't let infrastructure slow down your agent build",
+  "szoveg_eredeti": "In our Notes from the Field series, Anthropic forward deployed engineers and technical deployment leads share best practices from real customer deployments.\n\nAn agent is production-ready when it reaches systems through one governed route, records a transcript of every run, and has quality eval results on realistic business data.\n\nIn our experience, the agent itself is rarely what slows a project down. The delays come from the infrastructure around it, which usually belongs to several different teams. We learned this the hard way: when we started building agents, we ran into the same coordination problems and didn't know what to ask for either. It's still the pattern we see most often.\n\nWhen we asked 15 of our forward deployed engineers about their recent deployments, 14 said the infrastructure the agent needed wasn't in place when work began. On one project, data access took about five months; on another, production MCP servers took about two.\n\nYou can see this issue reflected in the types of agents that get built as well. Earlier this year we analyzed nearly a million tool calls made by agents on our public API. Almost half were for software engineering. Finance, sales, and customer service were each only a few percent.\n\nWe think part of the reason is that software teams already have what an agent needs: code it can read, a place to run, and tests that show whether the work is right. Most teams in an enterprise don't start with these.\n\nFigure 1. Requesting dependencies early accelerates the development life cycle.\n\nThe challenge is that often each requirement (expert knowledge, production data, access to internal systems, etc.) depends on another team, which creates organizational delays. This creates cumulative delays, ultimately adding months to the overall time to bring an agent to production.\n\nIn this post, we describe the main pieces of infrastructure an enterprise needs and how teams can gather them so they don't discover what's missing on the first eval run.\n\nThroughout this post we follow a hypothetical agent helping the accounts payable team at a manufacturer. It investigates invoice exceptions, which are supplier invoices that don't match the purchase order or the goods receipt behind them.\n\nFor each exception, it reads all three documents, looks up the supplier's contract terms, decides on a cause (a missing receipt, a freight charge, a duplicate invoice), and proposes a resolution.\n\nFigure 2. A single call can be tested by comparing its output with an expected one. A workflow follows a path set in code, so each step can be tested the same way. An agent acts on systems over many steps, so a test needs tools to call, data behind those tools, and a way to check what changed.\n\nA production-ready agent (and your evals) depends on the following pieces of infrastructure.\n\nSecurity, governance, and compliance requirements also apply. We don't cover them in depth in this article, because most enterprises settle them when they first adopt Claude, not when they build a particular agent.\n\nFigure 3. The production-ready stack. Closed cases from the frozen copy load into the test case schema beside the ones experts wrote (1). The evaluation harness takes the test cases and an agent config (2) and starts trials in the runtime (3). The agent's tool calls go through the gateway to the frozen copy (4). Transcripts are stored in the observability platform (5), experts review them there (6), and their new test cases and rule fixes go into the next run (7). Backend access and capacity apply to the live systems on the production route.\n\nWithout API access to a system, the agent has no tool to call in a production environment. Exposing that access is the system owner's work, and it can take months depending on the organization.\n\nIn our experience, capacity is a frequently overlooked issue. This is because most internal systems are built for humans and haven't been exposed via APIs. The servers are rate limited, so a human clicking is usually fine, but the limit isn't set to support multiple concurrent agent tool calls.\n\nBefore any production launch, you need to evaluate the agent. You gain confidence in it by running evals on realistic data, through the same gateway and runtime it will use in production. Evals also give you a set of target outcomes and a bar to build against as you iterate on your agent's specification in a process known as \"hillclimbing.\"\n\nWe cover many of the best practices and mechanics of agent evals in Demystifying evals for AI agents, so here we will focus on the main dependency, which in this case is expert judgment.\n\nA common challenge here is that experts can rarely put years of career judgment into words on request. In our example, if we ask the accounts payable team to immediately document all of their accounts payable knowledge, they would definitely struggle. What a team like this can do, though, is look at a specific exception, read what the agent concluded, and say \"that's wrong, a small overage from this supplier is always the freight surcharge.\"\n\nWhen AI applications were simpler, test cases were easy to write. Demystifying evals for AI agents says that 20 to 50 simple tasks drawn from real failures is a great start. That still holds.\n\nBut as models have improved, production agents have become more complex, and so have their test cases. An expert can't write a strong test case without realistic data to base it on, and that data is often unavailable. A representative sample of the process is hard to assemble, and your operations team has to label cases by hand. That work competes with running the business, so it gets postponed, and the agent you built waits to be evaluated.\n\nWhen collecting data, you need to agree on a schema with your experts. A schema improvised for the first five test cases often has to be redone later. Then give the team an approved channel to submit test cases in that format. Make sure the tests from historical data and handwritten expert test cases conform to one coherent test set.\n\nThis often means discovering the process the business already uses to record its inputs and outputs. For example, in accounts payable, an exception arrives, a person investigates it, and the resolution they choose is saved in the same system. Every closed case is a worked example, so the test set grows from a few handwritten test cases to a representative sample without a redesign.\n\nThis can be hard in practice, especially with large data volumes and PII. We recommend starting with only the tables your process reads and writes and agreeing with data owners on how often to copy them and who can see them.\n\nOften, you must work with engineering teams to set up staging or UAT environments that automatically create time-stamped replicas of backend data needed for eval creation. On one FDE engagement, the eval data held customer PII, so we agreed to only work with it inside the customer's network.\n\nThe data is then labeled and transformed into eval examples according to the pre-defined schemas, often with input and feedback from subject matter experts. When you run the agent on these examples, hide each case's resolution and anything recorded after it, so the agent can't look up the answer.\n\nFigure 4. Every closed case already holds an input and a human decision. A frozen copy captures both, so ground truth exists before the agent does. Without one, the operations team has to recreate it by hand.\n\nAn agent reaches your systems through MCP servers. Without an MCP gateway, every system is a separate integration with a separate approval. This can slow processes down as agents scale. You also have no single place to control which data the agent can reach, so moving it from historical data in evals to live data in production means reconfiguring each connection separately.\n\nIn the worked example, our invoice agent needs to call three MCP servers:\n\nConnected directly, each one needs its own credential, its own security review, and its ow",
+  "begyujtve": "2026-12-15T15:21:28.881930+00:00",
+  "prioritas": {
+    "pont": 34,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 20,
+      "hirertek": 20,
+      "egyediseg": 70,
+      "hitelesseg": 65,
+      "aktualitas": 43,
+      "kozossegi": 29
+    },
+    "elofeszures": 74,
+    "tanult": 42,
+    "indok": "Az Anthropic gyakorlati tanácsai ügynökök bevezetéséhez, hasznos, de nem hír.",
+    "tema": "anthropic agent deployment tips",
+    "cim_hu": "Az Anthropic szerint nem az AI-ügynök, hanem az infrastruktúra lassítja a projekteket",
+    "lead_hu": "Az Anthropic mérnökei szerint egy ügynök akkor éles üzemre kész, ha egységes úton éri el a rendszereket, minden futását naplózza, és valós adatokon értékelték.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-15T15:26:44+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-15T15:26:56+00:00"
+}

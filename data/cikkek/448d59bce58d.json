@@ -1,0 +1,49 @@
+{
+  "id": "448d59bce58d",
+  "slug": "principles-of-loop-engineering",
+  "forras_id": "dailydev",
+  "forras_nev": "Hacker News (daily.dev)",
+  "url": "https://jonathannen.com/principles-of-loop-engineering",
+  "publikalva": "2026-12-14T00:00:00+00:00",
+  "cim": "Principles of Loop Engineering",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 31 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.daily.dev/image/upload/f_auto,q_auto/v1/posts/1b4b9b5969fcb1e6d3cec82085867534?_a=AQAEuqN"
+  },
+  "cim_eredeti": "Principles of Loop Engineering",
+  "szoveg_eredeti": "Loop Engineering aims to design loops that allow AI to work autonomously, evaluate results, and provide corrections. Repeatedly.\n\nFor this to work you need one thing first: (1) a strong understanding of what you are iterating towards. That is, the goal, and one that is (ideally) directly or indirectly measurable or observable.\n\nHowever, the aim can't be a slow march towards perfection. Software is complex, users are capricious, and the world changes. In this context, it is more important that the system is adaptable than strictly correct at a moment in time. Equally you do not want a system that sits happily in a local maximum. The goal isn't absolute, it's meta-stability.\n\nThe solution is (2) tolerance for a level of regression. You understand the consequence and you can measure it. Plus you have the ability to test, control, and revert changes (either forward-only correction or literal reverts).\n\nBut how does this look in practice? To deliver on this model I've got some principles that I apply when building and testing loops.\n\nThere is no point producing another PR if the inbox/queue already has 500 piled up. In fact, over a certain backlog depth you're just inviting conflicts and a potential logjam (backlogjam?).\n\nBackpressure is the slow end of a system telling the fast end to wait. Here the slow end is me, reviewing and merging.\n\nThe easiest method is simply stopping at a limit L of open PRs for that loop. If the number of open PRs reaches that limit that loop is paused[1].\n\nEvery loop has an L of its own. The automations I run for bugfixes, patching, monitoring, and FIXMEs would each fill the queue by lunchtime if I let them, so each one has a cap on its open PRs. How often a loop hits its limit comes down to how fast its PRs clear.\n\nAutomerge is my goal, but it's not absolute. Not everything should automerge. My goal is to continue to review a number of PRs a day, but still increase throughput. Throughput is a simple formula of the capacity an engineer can review in a period (C) and the automerge ratio (A):\n\nThe day I merged 100 PRs, 23 of them automerged and I merged the other 77 by hand. That's 77 / (1 − 0.23) = 100. When I lifted to 200 it wasn't by reviewing more, but improving the automerge process[2]. In fact, I was reviewing less[3].\n\nThe good news is that at 100, 200 isn't far away:\n\nAs A approaches 100% review capacity stops being the limit. Other bottlenecks dominate, like CI/CD speed and the ability for users to absorb the changes.\n\nIf A is high enough, you have a lot of \"flex\" in the system. Or to put it another way, you can usually produce a significant number of PRs before risking hitting the limit. This number is important as you don't want to be shackled to the system 24/7.\n\nEach loop should have an output it owns in particular. Ideally. If two agents own the same asset, you have the chance of oscillation. Agent A changes X, agent B changes it back, and then they loop.\n\nThis is bad. Not only is your system unstable, you're burning tokens for no gain.\n\nA feedback loop is cyclic by nature. The cycles to avoid are the ones between loops, in write ownership and dependencies.\n\nThink of your agentic loops as a directed acyclic graph (DAG). Loop outputs should flow to another agent and (again ideally) not backwards. This prevents many of the sources of oscillation.\n\nFor certain agents this is easy - for example, I have a loop that does keyword research. It's the only one that writes to the keyword data. Other agents consume this and produce downstream works. Standalone \"research\" assets like these are a good start for loops.\n\nFor coding agents it's harder. You can have lanes, but guaranteeing ownership is harder. Most software just isn't structured that conveniently. In this case I keep track of merge conflicts as a proxy. If they hit a threshold, the loop pauses.\n\nA feature that ships and never gets feedback is an open loop. A system can carry a surprising number of those. However, past a certain point they collapse on themselves. And unfortunately that point is usually a cliff rather than a gradual decline.\n\nMany engineers adopting loops have built one half. It comes from an obsession with shipping. The loop ships new features and nobody sees how they land in production.\n\nThe ultimate dream is tying the loop to \"value\", or simply revenue. However, that's a long bow to draw for the vast majority of cases, so I start simple. Pick measures you trust, like usage and bugs, and anchor on those. Once that feedback flows you can layer in more.\n\nAt Pyn an agent has access to PostHog session recordings. It finds problems in the recordings and fixes them. It saw one user click in, change something, go back and find stale data. It saw another struggle to log in because the error message didn't appear. It diagnosed both and fixed them, with help from the review bot.\n\nGive each loop a single, measurable purpose. That's what makes the AI successful.\n\nResist the temptation to have \"mega loops\". For example, find, build, document, and measure the feature. You end up tacking extra things to the end of the loop and it becomes unwieldy. Worse the goal of the loop becomes more and more obscure.\n\nAgents have tunnel vision. The feature they're working on is the most important thing in the world. If the change and the support documentation are produced together the agent will tend to make that feature have undue focus. You may have seen this where the agent will add verbose comments for what is really a minor change. If that was your whole reason for being of course you'd want to write a thesis in the comments on it.\n\nInstead, have the support documentation as a separate loop. The aim of this loop is comprehensive documentation overall, not adding a specific feature. This gives the agent a more singular purpose that is aligned with your intended outcome.\n\nMy docs loop is a runner on a schedule. It picks up a small batch of recent changes and looks at the whole feature before it touches the document. It never saw the tasks that made those changes, so it has no stake in any of them. Its one purpose is the whole support site.\n\nSome loops may be temporary (or intermittent). It could be distracting to focus on performance for every change. In fact, on a narrow focus performance issues might not be visible (or again, find local maxima or minima). Whilst an individual change might have performance boundaries, overall performance may be better as its own loop.\n\nPut the \"harness\" in the codebase and you get compounding interest. That is, the harness improves as the codebase does. It should grow and align with the aims and goals of the codebase itself.\n\nBy harness I don't necessarily mean the coding interface itself. I use existing tools, but have built systems and processes that support end to end development. Take for example, the automerge process. An evaluator sorts each PR by how many eyes it needs, and a separate agent grades how far the PR description can be relied on.\n\nA codebase can only improve itself if it understands itself. So at Pyn the harness is in the codebase. The bots that work on the code come with markdown files, databases and MCPs of their own, and all of it sits in one monorepo with the product. Code review is in there too. An agent that changes the product can change the harness the same way.\n\nThe session recordings agent from principle 3 is the example again. Bugs like those turn up when you watch someone use the product. The codebase can do that watching, and act on it.\n\nThe fix to the product is the first half. After a fix, the agents check whether it worked, and the instructions change to suit. The instructions live in the repo, next to the code. They can be changed to go looking for similar issues and to keep them out of new code.\n\nThe second change is the one that matters. A bug fix fixes one bug. A change to the instructions applies to every change after it, so each one improves the ones that follow. It's a tiny increment and a power",
+  "begyujtve": "2026-12-15T15:21:28.881631+00:00",
+  "prioritas": {
+    "pont": 31,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 15,
+      "hirertek": 20,
+      "egyediseg": 70,
+      "hitelesseg": 50,
+      "aktualitas": 43,
+      "kozossegi": 32
+    },
+    "elofeszures": 69,
+    "tanult": 51,
+    "indok": "Fejlesztői véleménycikk az autonóm AI-hurkok tervezéséről, hírértéke csekély.",
+    "tema": "loop engineering principles",
+    "cim_hu": "A loop engineering alapelvei: így dolgozhat az AI önállóan és javíthatja önmagát",
+    "lead_hu": "A cikk szerint az AI önálló munkájához olyan hurkokat kell tervezni, amelyek értékelik az eredményt és korrigálnak, ehhez pedig világos, mérhető cél kell.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-15T15:26:44+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-15T15:26:56+00:00"
+}

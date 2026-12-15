@@ -1,0 +1,49 @@
+{
+  "id": "7b1a45eb0a6a",
+  "slug": "building-robust-and-domain-adapted-tabular-foundation-models",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+  "publikalva": "2026-12-15T15:13:08+00:00",
+  "cim": "Building Robust and Domain-Adapted Tabular Foundation Models",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 38 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/WKT9yxLwroriz9-1ZiCtM.gif"
+  },
+  "cim_eredeti": "Building Robust and Domain-Adapted Tabular Foundation Models",
+  "szoveg_eredeti": "Identifying and addressing systematic model weaknesses through adaptive synthetic data generation\n\nTabular foundation models are transforming predictive machine learning, offering the potential to replace hundreds of individually trained models with a single, general-purpose foundation model. Across domains such as healthcare, finance, and engineering, TFMs offer the promise of both stronger predictive performance and substantially reduced model development and management overhead. This makes powerful predictive capabilities easier to integrate into existing workflows, even for teams without dedicated data scientists or ML engineers. But even the strongest foundation models have weaknesses and blind spots. This led us to ask: what if we could systematically uncover these blind spots, address them through targeted training, and tailor these models to the unique demands of different industries?\n\nIn our NeurIPS 2026 work, we introduce RAD-TFM, a novel framework that unlocks the full potential of synthetic data by intelligently adapting the training distribution to both the capabilities of the model and the characteristics of real-world applications. We outperform leading predictive models by up to 10.8 percentage points in normalized AUC using less than 0.1% of the original pretraining data volume, and demonstrate how targeted synthetic training can increase a frontier model's win rate from 12% to 92% on previously challenging prediction tasks. Extending our approach to NVIDIA's frontier tabular foundation model, Kumo, we uncover a surprisingly nuanced weakness in its ability to interpret the information encoded in patterns of missing data. Through targeted synthetic training, we turn this weakness into a relative strength without compromising general-purpose performance.\n\nWe have validated the real-world impact of this approach across applications in healthcare and enterprise use cases in financial services. Our findings point toward a new paradigm for foundation model development: building more capable, reliable, and specialized foundation models not simply by training on more data, but by deliberately designing the data on which they learn.\n\nCheck out our NeurIPS 2026 Paper: arXiv paper · NeurIPS 2026 poster + talk\n\nOver the past few years, research in tabular classification and regression has undergone a paradigm shift, mirroring developments in other areas of machine learning. A field long dominated by linear models, decision trees, gradient boosting, and task-specific feature engineering is increasingly turning its attention to transformer-based foundation models that can make predictions on previously unseen tabular datasets through in-context learning.\n\nHowever, the story of tabular foundation models (TFMs) diverges in an important way from that of foundation models in other domains. Whereas language models can be pretrained on enormous quantities of text collected from the internet, the breakthrough demonstrated by TabPFN in 2022 relied on large-scale generation of synthetic tabular datasets. This approach opens the door to a degree of control over foundation model training that is difficult to achieve in other domains.\n\nIn traditional supervised machine learning, every new prediction task requires fitting a model. In-context learning offers a different approach: a single pretrained model receives the labeled training samples (the context) and the unlabeled test samples together, and directly predicts the unknown targets without updating its weights. Modern TFMs can often match or outperform strong conventional methods without task-specific training or extensive hyperparameter optimization.\n\nFigure 1. Traditional supervised learning requires task-specific fitting (left); ICL uses a single pretrained model (right, from Hollmann et al., Nature, 2025).\n\nHow can we train a single model to infer the relationships between features and targets across such a diverse collection of prediction problems?\n\nA TFM is pretrained on potentially millions of distinct learning tasks rather than on observations from one dataset. Each task is split into context and query samples, and the model learns to predict the withheld query targets from the labeled context. Architectures such as TabPFN V2 and TabICL implement this process using different mechanisms for representing tables and attending across observations. Despite their architectural differences, they share a central idea: train a model to learn from examples, rather than to solve one particular prediction problem.\n\nOne of the most successful approaches to generating these learning tasks uses structural causal models (SCMs), which describe the relationships between variables. Consider a randomly initialized multilayer perceptron, in which each neuron represents a variable. We select some of the variables as observed features and another as the prediction target. Repeatedly sampling inputs and propagating them through the network produces the rows of a synthetic dataset. By varying the configuration of the generator, we can control characteristics such as the complexity of feature-target relationships, the amount of noise, the types of features, and the presence of missing values.\n\nFigure 2. From SCM configuration to a synthetic dataset and the in-context learning objective. SCM illustration adapted from the research presentation.\n\nTraditionally, the distribution over these configurations is designed before training and held fixed. But even a carefully constructed and highly diverse training distribution may not adequately represent the learning tasks that a model will encounter in practice. A TFM trained for general-purpose prediction may, for example, encounter very different challenges in healthcare than in genomics or financial services. Furthermore, two models exposed to similar training tasks may develop different strengths and weaknesses.\n\nRather than relying exclusively on a fixed prior, can we adapt the synthetic training distribution to the capabilities of the model and the characteristics of the real-world tasks we care about?\n\nIn our NeurIPS 2026 work, RAD-TFM: Robust and Domain-Adapted Tabular Foundation Models, we introduce a framework that treats the distribution of synthetic training data as an optimization problem. The idea is to introduce an adversary that searches for learning tasks where the foundation model has the greatest room for improvement, while constraining the search to remain relevant to real-world datasets.\n\nOne natural way to identify challenging datasets would be to search for synthetic generators that maximize the TFM's prediction loss. However, consider a dataset where the target is independent of the input features. A TFM may perform poorly, but so will any other predictive model. More training on such datasets may provide little benefit.\n\nWhat we want instead are datasets that are particularly difficult for our model, relative to how learnable the underlying prediction problem is. We call this difference the optimality gap: the excess loss of the TFM relative to the Bayes-optimal predictor.\n\nSince the optimal loss is generally difficult to compute, we estimate a lower bound by comparing the TFM with a collection of strong baseline learning algorithms on the same synthetic datasets. If another model can make substantially better predictions, we have identified a demonstrable opportunity for improvement. The baselines can be conventional methods, such as XGBoost, or other foundation models with different inductive biases.\n\nFigure 3. The empirical optimality gap distinguishes hard tasks from opportunities for improvement. Hypothetical values for illustration.\n\nSimply training on the most challenging generator configuration is not necessarily desirable either. It could over-specialize the foundation model or produce learning tasks that have little relevance to the intended application. We therefore formulate the adversarial training problem using distributionally robust optimi",
+  "begyujtve": "2026-12-15T15:19:49.722267+00:00",
+  "prioritas": {
+    "pont": 38,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 30,
+      "egyediseg": 70,
+      "hitelesseg": 78,
+      "aktualitas": 80,
+      "kozossegi": 27
+    },
+    "elofeszures": 88,
+    "tanult": 46,
+    "indok": "Technikai blogposzt táblázatos alapmodellekről, szűk szakmai érdeklődésre számot tartó téma. Forrás-tapasztalat: -4.",
+    "tema": "tabular foundation models",
+    "cim_hu": "Robusztusabb táblázatos alapmodellek adaptív szintetikus adatokkal",
+    "lead_hu": "A Hugging Face blogbejegyzése bemutatja, hogyan azonosíthatók és javíthatók a táblázatos alapmodellek rendszerszintű gyengeségei adaptív szintetikus adatgenerálással.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-15T15:26:44+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-15T15:26:57+00:00"
+}
