@@ -1,0 +1,49 @@
+{
+  "id": "45a35627bc7a",
+  "slug": "nvidia-releases-nemotron-3-5-decision-an-open-8b-model-for-ai-agents",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/16/nvidia-nemotron-3-5-decision-open-8b-model/",
+  "publikalva": "2026-12-16T11:04:07+00:00",
+  "cim": "NVIDIA Releases Nemotron 3.5 Decision, an Open 8B Model for AI Agents",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 55 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1908-4-scaled.png"
+  },
+  "cim_eredeti": "NVIDIA Releases Nemotron 3.5 Decision, an Open 8B Model for AI Agents",
+  "szoveg_eredeti": "NVIDIA has released Nemotron 3.5 Decision , an open 8B decision model for AI agents. It reads evidence, a question and your list of options. It returns a probability for each option and writes no text. Agents constantly decide which tool to call, whether an action is safe and when to escalate.\n\n TL;DR \n\n Size: 8.49B parameters , dense, with up to 131,072 input tokens per read.\n\n Runs on: 1 NVIDIA GPU. NVFP4 needs Blackwell and about 7.09 GB for weights . BF16 needs Ampere or newer and about 17 GB .\n\n Performance: 66 on the Artificial Analysis Decision Index , tied for #1 among open-weights decision models under 10B.\n\n Best score: 95 on When2Call , the index’s tool-calling test.\n\n Worst score: 48 on HLE-MultiChoice , with 0% accuracy.\n\n Best thing: Open weights with fast, bounded decisions on your own GPU.\n\n What is Nemotron 3.5 Decision? \n\n Nemotron 3.5 Decision is a decision model from NVIDIA that scores options you define. It is NVIDIA’s first model of this type . It supports 3 question types: a choice, a yes/no and a score on an ordered rubric. Each question takes up to 256 options , and each request takes up to 512 questions.\n\n NVIDIA groups the use cases as secure, route and triage . Examples include prompt-injection checks, model selection and ticket sorting.\n\n How does Nemotron 3.5 Decision work? \n\n The model fills every answer slot in 1 forward pass, under a custom attention mask . It starts from Nemotron-Labs-Diffusion-8B , NVIDIA’s diffusion language model, which builds on Ministral 3. NVIDIA then trained it on more than 19 million decision rows .\n\n Developers pick between 2 read modes : \n\n Accurate mode (default): The model reads the evidence again for each question. Evidence and question attend to each other.\n\n Fast mode: The model reads the evidence once for all questions. The evidence cannot see the questions, so accuracy can drop.\n\n The model card calls these accuracy mode and throughput mode.\n\n How does it score on benchmarks? \n\n Nemotron 3.5 Decision scores 66 on the Artificial Analysis index, level with Elephant 9B and Jev 1.14. It beats Perplexity’s Decider Flash v1.3, at 64. It averaged 98 ms per task, against a median of 206 ms. Elephant 9B at 70 ms and Jev 1.14 at 92 ms were faster .\n\n The Hugging Face Decision Index is less kind. Nemotron’s Full score is 56.53 on edition 0.4.1. Jev 1.14 has 60.24 on the same edition . Elephant 9B reports 62.65 on edition 0.4 .\n\n NVIDIA also cites a median of about 18 ms per decision on 1 RTX PRO 6000. It calls that the fastest result among 5B to 10B models on that board. The 98 ms figure times a hosted endpoint, so the numbers are not comparable.\n\n Both leaderboards tested NVFP4 in throughput mode . The model card gives no index score for the default accurate mode.\n\n Nemotron 3.5 Decision vs Elephant 9B, Decider Flash and Jev \n\n Metrics Nemotron 3.5 Decision Elephant 9B Decider Flash v1.3 Jev 1.14 Developer NVIDIA Base Labs (Baseten) Perplexity TypeSafe AI Size 8.49B 9B 4B class (Qwen3.5-4B base) Not disclosed Context 131,072 per read 16,384 32,768 default 64K per request, 32K per question Input Text, JSON Text, images Text, images Text, images License OpenMDW 1.1 MIT and Apache 2.0 Apache 2.0 Proprietary Weights in memory About 7.09 GB NVFP4 , about 17 GB BF16 Not disclosed (1 CUDA GPU) About 8.5 GiB BF16 Not disclosed AA Decision Index v2.1 66 66 64 66 AA time per task 98 ms 70 ms Not disclosed 92 ms HF Decision Index, Full 56.53 (0.4.1) 62.65 (0.4) Not disclosed 60.24 (0.4.1) Price per 1M input tokens $0.042 (DeepInfra) $0.035 (Baseten) $0.01 $0.042 \n\n ‘Not disclosed’ means the developer’s own page, or the index page we checked, gives no figure. AA = Artificial Analysis. Checked December 16, 2026. \n\n How can developers run it? \n\n Weights are on Hugging Face under OpenMDW 1.1, and commercial use is allowed. The model runs on vLLM, SGLang, llama.cpp and NVIDIA NIM . This vLLM command comes from the model card:\n\n Copy Code Copied Use a different Browser \n\n docker run --rm --gpus all --shm-size=1g -p 127.0.0.1:8000:8000 \\\n vllm/vllm-openai:nemotron-3.5-decision-8b \\\n nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 \\\n --host 0.0.0.0 --port 8000 \\\n --max-model-len 32768 --max-num-batched-tokens 32768 \n\n DeepInfra hosts it at $0.042 per 1M input tokens . NVIDIA lists a free endpoint on its API catalog.\n\n Fine-tuning starts from the BF16 weights. NVIDIA’s LoRA recipe peaks at about 18 GiB on 1 GPU. Docusign reports document-classification F1 rising from about 66% to 82% after a short LoRA run. \n\n Key Takeaways \n\n 1 forward pass, a probability per option, 0 generated text.\n\n Ties for #1 under 10B on Artificial Analysis, with a score of 66.\n\n Trails Jev 1.14 on the Hugging Face Decision Index, 56.53 to 60.24.\n\n NVFP4 weights take about 7.09 GB but need a Blackwell GPU.\n\n Test both read modes and set your own thresholds before routing on confidence.\n\n Check out the technical blog , NVFP4 model card , BF16 model card , cookbooks and fine-tuning recipes . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post NVIDIA Releases Nemotron 3.5 Decision, an Open 8B Model for AI Agents appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-16T11:21:26.540586+00:00",
+  "prioritas": {
+    "pont": 55,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 60,
+      "egyediseg": 85,
+      "hitelesseg": 74,
+      "aktualitas": 95,
+      "kozossegi": 45
+    },
+    "elofeszures": 88,
+    "tanult": 60,
+    "indok": "Szakmai, nyílt kis modell ügynököknek az NVIDIA-tól, fejlesztőknek érdekes, a széles közönségnek kevésbé. Forrás-tapasztalat: -6.",
+    "tema": "nvidia nemotron decision model",
+    "cim_hu": "Nyílt, 8 milliárd paraméteres döntési modellt adott ki az NVIDIA AI-ügynököknek",
+    "lead_hu": "Az NVIDIA Nemotron 3.5 Decision modellje szöveg helyett valószínűséget ad az opciókra, így segít az ügynököknek eszközt választani vagy eszkalálni. Egyetlen GPU-n is fut.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-16T11:26:34+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-16T11:26:53+00:00"
+}
