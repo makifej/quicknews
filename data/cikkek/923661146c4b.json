@@ -1,0 +1,91 @@
+{
+  "id": "923661146c4b",
+  "slug": "futas-kozben-irta-at-a-tamadokodot-az-openai-modellje-egy",
+  "forras_id": "x-openai",
+  "forras_nev": "OpenAI (X)",
+  "url": "https://x.com/OpenAI/status/2132963443158511930",
+  "szerzo": "OpenAI (@OpenAI)",
+  "publikalva": "2026-12-15T22:18:08+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://pbs.twimg.com/media/HZnMP2wXUAA4cVe.jpg?name=orig",
+    "x_url": "https://x.com/OpenAI/status/2132963443158511930"
+  },
+  "cim_eredeti": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran.",
+  "forrasok": [],
+  "szoveg_eredeti": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions.\n\nWe describe a new exploitation technique called dynamic weird machine programming, where a model customizes an exploit for a live target as it assesses its runtime state. This means an attacker may no longer need to create a single exploit that works across every configuration.\n\nKnowing how reliably a bug can be exploited across real deployments helps defenders decide what to patch first. We use a rough equation to estimate impact: how reliably the exploit works × how many systems are exposed × how important those systems are.\n\nIf AI makes exploits faster to adapt, attackers may be able to reach more systems sooner. Defenders can use the same capabilities to test which of their systems are exposed and prioritize fixes.\n\nWe outline what the NGINX test taught us about assessing real-world risk and how we helped address the vulnerability: https://openai.com/index/dynamic-weird-machine-programming/",
+  "modell": "claude-opus-5-5",
+  "cim": "Futás közben írta át a támadókódot az OpenAI modellje egy tesztszerveren",
+  "lead": "Az OpenAI szerint a GPT-6 Cyber menet közben igazította a támadókódot, így ott is kódot futtatott egy tesztszerveren, ahol az eredeti elbukott.",
+  "osszefoglalo": "Az OpenAI szerint a **GPT-6 Cyber nagy terhelés alatt is megbízhatóan kódfuttatást ért el egy NGINX-tesztszerveren**, mert futás közben alakította a támadókódot (exploitot). Ugyanilyen körülmények között az eredeti szkript nem működött. A cég közölte azt is, hogy segített a sebezhetőség kezelésében.\n\nA technika neve [dynamic weird machine programming](https://openai.com/index/dynamic-weird-machine-programming/): a modell felméri az élő célpont futás közbeni állapotát, és ehhez szabja a támadókódot. Az OpenAI szerint így **a támadónak lehet, hogy már nem kell egyetlen, minden beállításon működő exploitot írnia**.\n\nA kockázatot a cég egy közelítő képlettel becsüli: a támadás megbízhatósága × a kitett rendszerek száma × a rendszerek fontossága. Ha az AI gyorsítja a támadókódok átalakítását, a támadók hamarabb érhetnek el több rendszert, a védekezők viszont **ugyanezzel a képességgel felmérhetik, mely rendszereik sebezhetők**, és eldönthetik, mit javítsanak először.",
+  "miert_szamit": "Aki saját weboldalt vagy webshopot üzemeltet, annak **a biztonsági frissítések gyors telepítése még fontosabb lehet**, mert az OpenAI szerint ha az AI gyorsítja a támadókódok átalakítását, a támadások gyorsabban igazíthatók egy adott rendszerhez.",
+  "cimkek": [
+    "GPT-6 Cyber",
+    "OpenAI",
+    "kiberbiztonság",
+    "NGINX"
+  ],
+  "kategoria": "kutatás",
+  "forras_tipus": "kutatas",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "dynamic weird machine programming",
+    "NGINX"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 76,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 75,
+      "hirertek": 78,
+      "egyediseg": 85,
+      "hitelesseg": 90,
+      "aktualitas": 90,
+      "kozossegi": 69
+    },
+    "elofeszures": 96,
+    "tanult": 79,
+    "indok": "Hivatalos OpenAI-kutatás új, élő célpontra alkalmazkodó támadási technikáról, komoly biztonsági jelentőséggel. Forrás-tapasztalat: -3.",
+    "tema": "openai gpt-6 cyber exploit",
+    "cim_hu": "A GPT-6 Cyber futás közben igazította az exploitot, és így feltört egy terhelt NGINX-szervert",
+    "lead_hu": "Az OpenAI szerint a GPT-6 Cyber megbízhatóan kódfuttatást ért el egy erősen terhelt NGINX tesztszerveren. A módszert dinamikus weird machine programozásnak nevezték el.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-16T07:19:03+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-16T07:22:36+00:00",
+  "megjelent": "2026-12-16T07:22:36+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-16T07:39:03+00:00",
+    "esemeny": "Az OpenAI az X-en és a hivatalos blogján közölte, hogy a GPT-6 Cyber modellje nagy terhelés alatt is megbízhatóan kódfuttatást ért el egy NGINX-tesztszerveren, mert futás közben igazította az exploitot. Ugyanilyen körülmények között az eredeti szkript nem működött. A cég a technikát dynamic weird machine programmingnak nevezte, és azt írta, hogy segített a sebezhetőség kezelésében.",
+    "forrasok": [
+      "https://x.com/OpenAI/status/2132963443158511930",
+      "https://openai.com/index/dynamic-weird-machine-programming/"
+    ],
+    "hibak": [
+      "Az összefoglaló erősebb állítást tesz az eredetinél: a forrás szerint a támadónak »may no longer need«, vagyis lehet, hogy már nem kell egyetlen univerzális exploitot írnia. A hír ezt biztos tényként közli.",
+      "A »miért számít« rész a forrás feltételes állítását (»If AI makes exploits faster to adapt«) tényként adja vissza, és határozott jövőbeli következtetést von le belőle (»még fontosabb lesz«)."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Futás közben írta át a támadókódot az OpenAI modellje egy tesztszerveren",
+      "lead": "Az OpenAI szerint a GPT-6 Cyber menet közben igazította a támadókódot, így ott is kódot futtatott egy tesztszerveren, ahol az eredeti elbukott.",
+      "osszefoglalo": "Az OpenAI szerint a **GPT-6 Cyber nagy terhelés alatt is megbízhatóan kódfuttatást ért el egy NGINX-tesztszerveren**, mert futás közben alakította a támadókódot (exploitot). Ugyanilyen körülmények között az eredeti szkript nem működött. A cég közölte azt is, hogy segített a sebezhetőség kezelésében.\n\nA technika neve [dynamic weird machine programming](https://openai.com/index/dynamic-weird-machine-programming/): a modell felméri az élő célpont futás közbeni állapotát, és ehhez szabja a támadókódot. Az OpenAI szerint így **a támadónak már nem kell egyetlen, minden beállításon működő exploitot írnia**.\n\nA kockázatot a cég egy közelítő képlettel becsüli: a támadás megbízhatósága × a kitett rendszerek száma × a rendszerek fontossága. Ha az AI gyorsítja a támadókódok átalakítását, a támadók hamarabb érhetnek el több rendszert, a védekezők viszont **ugyanezzel a képességgel felmérhetik, mely rendszereik sebezhetők**, és eldönthetik, mit javítsanak először.",
+      "miert_szamit": "Aki saját weboldalt vagy webshopot üzemeltet, annak **a biztonsági frissítések gyors telepítése még fontosabb lesz**, mert az OpenAI szerint az AI-jal a támadások gyorsabban igazíthatók egy adott rendszerhez."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "e1db670b7d457172"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "linkek_ellenorizve": true
+}

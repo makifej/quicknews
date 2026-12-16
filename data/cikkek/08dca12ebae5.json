@@ -1,0 +1,49 @@
+{
+  "id": "08dca12ebae5",
+  "slug": "base-labs-releases-nibbling-inkling-2-small-with-35-fewer-output",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/15/base-labs-nibbling-inkling-2-small-post-trained-model/",
+  "publikalva": "2026-12-16T02:12:42+00:00",
+  "cim": "Base Labs Releases Nibbling: Inkling 2 Small With 35% Fewer Output Tokens",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 45 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1908-1-1-scaled.png"
+  },
+  "cim_eredeti": "Base Labs Releases Nibbling: Inkling 2 Small With 35% Fewer Output Tokens",
+  "szoveg_eredeti": "Base Labs, the research arm of Baseten, has released Nibbling . The model is a post-trained version of Thinking Machines’ Inkling 2 Small . The goal is efficiency, not a new accuracy record. On 15 public benchmarks it never trained on, Nibbling scores 44.5 against 45.0 for its base model. It does so with 65% of the output tokens. \n\n TL;DR \n\n Size: 594B total, 17B active . Trained at up to 262,144 tokens of context.\n\n Runs on: No minimum listed. The base model needs 500GB+ of VRAM , such as 4 H200 GPUs.\n\n Performance: 44.5 against 45.0 for its base on 15 unseen benchmarks, using 65% of the output tokens.\n\n Best: BrokenArXiv, up 5.3 points to 64.1 .\n\n Worst: SWE-Atlas RF, down 5.4 points to 44.6 .\n\n What is Nibbling? \n\n Nibbling is a multimodal reasoning model from Base Labs that gives Inkling 2 Small shorter outputs. The base is a 594B-parameter mixture-of-experts model with 17B active parameters. Developers choose low, medium, high or xhigh reasoning effort per request.\n\n How does Nibbling work? \n\n Training ran in 2 stages, both described in the technical report . \n\n Stage 1: This has 3 teachers. Base Labs trained 3 copies of Inkling 2 Small with GRPO, a reinforcement learning method. One learned software engineering, one knowledge work, and one scientific and visual reasoning. A linear length penalty made long outputs cost reward.\n\n Stage 2: This has 1 student. Multi-teacher on-policy distillation (MOPD) merged them. The student writes its own attempt, and the matching teacher scores each token. Tokens the teacher finds more likely than the student does receive a positive advantage. The teacher only supplies log-probabilities for the student’s own tokens.\n\n The student came out within 1 point of its teachers at high effort, 74.0 against 74.7. Each run used up to 400 B200 chips .\n\n Why did Base Labs reject 89% of its coding tasks? \n\n Most open coding tasks failed the audit. Base Labs reviewed 13,698 software tasks and kept 1,568 , or 11.4%. Its audit findings include LLM judges open to prompt injection and graders that accepted “ok” as an answer.\n\n The team also built 6 environments, including causal graph discovery, parametric CAD and block counting. Difficulty was tuned so the base model succeeds 20% to 50% of the time .\n\n How does Nibbling perform on benchmarks? \n\n Efficiency transferred to new tasks, but accuracy gains mostly did not. All numbers are self-reported, with 1 attempt per task .\n\n On held-out tasks from its training environments, Nibbling scores 74.0 against 62.0 at high effort. It averages 18.5K output tokens against 30.7K. At low effort it reaches 69.3 with 8.0K tokens. Inkling 2 Small at xhigh gets 61.3 with 43.4K.\n\n On the 15 unseen benchmarks, the lead disappears. Nibbling improves on 5 and drops on 10 at high effort, per Table 3 :\n\n Gains: BrokenArXiv rises from 58.8 to 64.1, and GDP.pdf v2 from 17.0 to 21.0.\n\n Near ties: SWE-bench Pro slips from 60.1 to 59.0, using 34K tokens instead of 53K.\n\n Losses: SWE-Atlas RF falls from 50.0 to 44.6, and ZeroBench from 41.0 to 38.2.\n\n How does Nibbling compare with other open models? \n\n Metrics Nibbling Inkling 2 Small DeepSeek-V4.1-Flash MiniMax-M3.1-Flash Total parameters 594B 594B 552B backbone About 428B Active parameters 17B (base model) 17B 8B prefill, 16B decode 23B Context Trained up to 262,144 tokens Up to 1M Up to 1M Up to 1M Input Text, image Text, image Text, image Text, image, video License Baseten Non-Commercial Research Apache 2.0 MIT MiniMax Community Hardware listed on card Not disclosed 500GB+ VRAM (NVFP4) Not disclosed Not disclosed Terminal-Bench 4.0 18.2, high effort 16.7, high effort, Base Labs run 31.2, max effort 38.1, Codex harness \n\n Key Takeaways \n\n Nibbling scores 44.5 against 45.0 on 15 unseen benchmarks, with 35% fewer output tokens.\n\n 3 specialist teachers were distilled into 1 student with MOPD.\n\n Only 11.4% of audited software tasks were good enough to keep.\n\n Coding accuracy slipped, with SWE-Atlas RF down 5.4 points.\n\n Weights are gated and non-commercial, while Inkling 2 Small stays Apache 2.0.\n\n Check out the technical report , the model card and the environments dataset . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Base Labs Releases Nibbling: Inkling 2 Small With 35% Fewer Output Tokens appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-16T07:06:56.895962+00:00",
+  "prioritas": {
+    "pont": 45,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 50,
+      "egyediseg": 85,
+      "hitelesseg": 68,
+      "aktualitas": 92,
+      "kozossegi": 33
+    },
+    "elofeszures": 88,
+    "tanult": 53,
+    "indok": "Szűk technikai kiadás, hatékonysági finomhangolás, a magyar közönségnek kevésbé érdekes. Forrás-tapasztalat: -6.",
+    "tema": "base labs nibbling model",
+    "cim_hu": "A Base Labs Nibbling modellje 35 százalékkal kevesebb kimeneti tokennel dolgozik",
+    "lead_hu": "A Baseten kutatási részlege kiadta a Nibblinget, a Thinking Machines Inkling 2 Small utótanított változatát. Közel azonos pontszámot ér el a kimeneti tokenek 65 százalékával.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-16T07:19:03+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-16T07:31:40+00:00"
+}
