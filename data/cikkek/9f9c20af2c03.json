@@ -1,0 +1,49 @@
+{
+  "id": "9f9c20af2c03",
+  "slug": "osszehozza-egy-kis-ai-ra-az-amd-es-az-nvidia-gyorsitokat-a-vramshare",
+  "forras_id": "hu-prohardver",
+  "forras_nev": "PROHARDVER!",
+  "url": "https://prohardver.hu/hir/vramshare_osszehozza_ai_amd_nvidia_gyorsito.html",
+  "publikalva": "2026-12-16T15:06:00+00:00",
+  "cim": "Összehozza egy kis AI-ra az AMD és az NVIDIA gyorsítókat a VRAMShare",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 50 pont, magyar forrás, nem fért be",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn.rios.hu/dl/cnt/2026-12/365202i1280x720.png"
+  },
+  "cim_eredeti": "Összehozza egy kis AI-ra az AMD és az NVIDIA gyorsítókat a VRAMShare",
+  "szoveg_eredeti": "A nyílt forráskódú programmal a már meglévő hardverek használhatók fel hatékonyabban.\n\nEgy érdekes fejlesztés jelent meg az alábbi GitHub oldalon, VRAMShare néven, amely egy nagyon érdekes problémára kínál megoldást. Nevezetesen arról van szó, hogy az AMD és az NVIDIA gyorsítóit általában nem szokás egy gépben használni, mert a legtöbbször nem lehet olyan feladatot találni nekik, amelyekben közösen tudnak dolgozni. Ilyenek az AI munkafolyamatok is. Persze elméletben mindkét hardver alkalmas ezekre, de leginkább külön-külön.\n\nHa valaki mégis úgy dönt, hogy mindkét gyártótól beszerel egy-egy gyorsítót, akkor két különálló rendszerként jól használhatók AI-ra, de közösen már nem feltétlenül. Pedig ez nem lehetetlen, elvégre léteznek megoldások arra, hogy két külön PC-t a hálózaton keresztül összekötve együtt dolgozhasson az AMD és az NVIDIA gyorsítója.\n\nA VRAMShare most ezt megoldja egy PC-n belül is. A fejlesztésért felelős Kamil Skowron egy GeForce RTX 3080 és egy Radeon RX 6800 XT párosával demonstrálta a megoldását, amelyek nemcsak közösen futtatnak és tréningelnek neuronhálókat, hanem közvetlenül egymás videomemóriájába is képesek adatokat másolni. Utóbbi kulcstényező, mert az NVIDIA és az AMD szoftverkörnyezete az alapokat tekintve eltérő, így csak akkor képesek együtt dolgozni, ha egymás VRAM-jába is másolhatnak, méghozzá úgy, hogy ehhez megkerüli a rendszermemóriát, vagyis az egész művelet közvetlenül zajlik.\n\nA fejlesztő több különböző AI munkafolyamattal tesztelte a rendszert. A PyTorch alatt futtatott elosztott tréningnél a DDP 20%-os, az FSDP2 pedig 14%-os gyorsulást mutatott a rendszermemórián keresztül történő adatmozgatáshoz képest. A llama.cpp esetében egyetlen modellt osztottak szét a két gyorsító között, és a prompt feldolgozásánál 21%-s előnyt hozott a GPU-k közötti közvetlen adatátvitellel. A modellgenerálás sebessége viszont mindössze 2%-kal javult, tehát azért nem mindenhol várható jelentős előny. A vLLM szintén működött a két gyártó hardverével, méghozzá tensor parallel és pipeline parallel módban is.\n\nA háttérben egy viszonylag egyszerű, nagyjából száz soros kernelmodul, a VRAMShare-fél NVIDIA Direct Rendering Manager alrendszer, illetve egy olyan szoftverkönyvtár dolgozik, amely mindkét gyártó GPU-it képes az NCCL interfészén keresztül kezelni. A PyTorch használatához sem kellett módosítani az eredeti keretrendszert, a stabilitást pedig két különböző gépen is sikerült ellenőrizni, konkrétan három órányi folyamatos tesztelés során 456 tesztkör futott le hiba nélkül.\n\nA teljes projekt nyílt forráskódú, a fejlesztő pedig a mérések módszertanát is közzétette. A megoldás leginkább azok számára lehet érdekes, akik a már meglévő gyorsítóikból szeretnének nagyobb teljesítményt kihozni az összekapcsolásuk által.\n\nHasonló technikákkal már gyári szinten is rendelkeznek az AMD és az NVIDIA meghajtói.\n\nAI ügynökökre alapozva teremtene új PC-s kategóriát az AMD.\n\nA VGA-piac helyzete miatt a VGA-gyártók új irányba kezdenek mozgolódni, és erről az AMD, Intel, NVIDIA trió is tehet.\n\nA Kria AI SOM elképesztően erős determinisztikus vezérlési idővel bír.",
+  "begyujtve": "2026-12-16T15:21:52.630346+00:00",
+  "prioritas": {
+    "pont": 50,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 45,
+      "egyediseg": 85,
+      "hitelesseg": 67,
+      "aktualitas": 80,
+      "kozossegi": 56
+    },
+    "elofeszures": 89,
+    "tanult": 88,
+    "indok": "Ötletes nyílt forráskódú eszköz, de kis projekt, szűk technikai közönségnek szól.",
+    "tema": "vramshare amd nvidia",
+    "cim_hu": "A VRAMShare-rel egyszerre dolgozhatnak AI-feladatokon az AMD és az NVIDIA gyorsítók",
+    "lead_hu": "Megjelent a GitHubon a nyílt forráskódú VRAMShare, amellyel egy gépben lévő AMD és NVIDIA gyorsítók együtt használhatók AI-munkafolyamatokhoz.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-16T15:28:06+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-16T15:29:51+00:00"
+}
