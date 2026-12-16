@@ -2284,5 +2284,7 @@ a.utm-kep { text-decoration: none; }
   .gyu-lepesek { padding: 16px; font-size: 16px; line-height: 26px; }
   .gyu-lepesek h2 { font-size: 21px; line-height: 28px; }
   .gyu-tabla table { font-size: 14px; line-height: 20px; }
-  .gyu-tabla th, .gyu-tabla td { padding: 8px 6px; }
+  .gyu-tabla th, .gyu-tabla td { padding: 8px 4px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+  .gyu-tabla th:first-child, .gyu-tabla td:first-child { padding-left: 0; overflow-wrap: normal; }
+  .gyu-kartya[data-utm="freefall"] .gyu-video { object-fit: contain; }
 }
