@@ -681,6 +681,12 @@ module.exports = async (req, res) => {
         return json(res, 200, { ok: true });
       }
       if (mi === "elofizetok_gep") return json(res, 200, await elofizetokAdat());
+      // Heni 2026-12-16: adott oldalak olvasottsága a mérés kezdete óta (a „latogatok” csak a 25 legolvasottabbat adja); csak darabszám
+      if (mi === "olvasottsag_gep") {
+        const utak = String(url.searchParams.get("utak") || "").split(",").filter(u => /^\/[a-z0-9\/-]{1,200}$/.test(u)).slice(0, 20);
+        const ab = { startAt: Date.parse("2026-11-01"), endAt: Date.now() };
+        return json(res, 200, await Promise.all(utak.map(async ut => ({ ut, ...umamiKpi(await umami("/stats", { ...ab, path: ut })) }))));
+      }
       if (mi === "latogatok_gep") return json(res, 200, await latogatokAdat(String(url.searchParams.get("i") || "7d"), String(url.searchParams.get("p") || ""), String(url.searchParams.get("e") || "")));
       if (mi === "vasarlasok_gep") return json(res, 200, await vasarlasokAdat());
       // Heni 2026-12-07: a Scoop Chat „Sikeres vásárlás” számláló lekérése és javítása a Stripe valódi fizetései szerint
