@@ -1,0 +1,52 @@
+{
+  "id": "fcacf91b17e0",
+  "slug": "vulcanbench-on-muse-ember-1-1",
+  "forras_id": "x-alexandr_wang",
+  "forras_nev": "Alexandr Wang (X)",
+  "url": "https://x.com/alexandr_wang/status/2133235673201262995",
+  "publikalva": "2026-12-16T16:19:52+00:00",
+  "cim": "VulcanBench on Muse Ember 1.1",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 41 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://pbs.twimg.com/media/HZmBoXDaIAAqG03.jpg?name=orig",
+    "x_url": "https://x.com/alexandr_wang/status/2133235673201262995",
+    "eredeti_keszito": "VulcanBench (@VulcanBench)",
+    "eredeti_url": "https://x.com/VulcanBench/status/2133224032623526011"
+  },
+  "cim_eredeti": "VulcanBench on Muse Ember 1.1",
+  "szoveg_eredeti": "VulcanBench on Muse Ember 1.1\n\n[IDÉZETT POSZT, amelyet Alexandr Wang megosztott. Eredeti szerzője: VulcanBench (@VulcanBench); megjelent: 2026-12-16T15:33:37+00:00; link: https://x.com/VulcanBench/status/2133224032623526011; média: 2 kép]\nMy Muse Ember 1.1 benchmark is now complete, and I'm actually very impressed.\n\nAs I've said, but I always like to say it again, any score between 80-90 on my Frontier v4 eval suite is what I consider more than good enough for routine daily engineering tasks.\n\nMuse Ember 1.1 at High effort is only about ~2 points lower than GPT-6.2 Sol, but the cost is so low you almost can't even see the blue bar in the cost-per-task chart.\n\nThat being said, I was surprised at how well Low effort did, and that it actually did better than Medium. As for why that happened, I looked through the traces and found the reason:\n\nAt Medium the model found 7 of the 9 hidden rules, but its fix broke one behaviour that already worked. A regression like that scores the run's functional result as 0. At Low it solved the task fully.\n\nI am surprised that with increased reasoning, the model put in a fix that actually broke already working behavior, and at low, it didn't do this.\n\nYou can see more details on this benchmark run on the VulcanBench site here:\nhttps://vulcanbench.com/benchmarks/swe-v4-muse-ember11-v336.html\n\nAnd the traces for anyone who really wants to do a deep dive:\nhttps://github.com/morganlinton/vulcanbench-muse-ember11-traces\n\nI see traces as a key way to analyze benchmarks like VulcanBench, and understand where signal might be the strongest for you and your team. You can point your agent at the traces repo, ask questions, and learn more from these.\n\nYou can see in the second screenshot here everything included in these traces. \n\nLive long and benchmark 🖖",
+  "begyujtve": "2026-12-16T16:32:57.899637+00:00",
+  "prioritas": {
+    "pont": 41,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 30,
+      "egyediseg": 80,
+      "hitelesseg": 56,
+      "aktualitas": 94,
+      "kozossegi": 44
+    },
+    "elofeszures": 89,
+    "tanult": 73,
+    "indok": "Független benchmarkfiók eredménye, amelyet a Meta vezetője oszt meg; nem hivatalos, gyenge hír. Forrás-tapasztalat: -4.",
+    "tema": "meta muse ember benchmark",
+    "cim_hu": "Jól teljesített a Meta Muse Ember 1.1 modellje a VulcanBench tesztjén",
+    "lead_hu": "A VulcanBench független tesztelője szerint a Muse Ember 1.1 meggyőző eredményt ért el a Frontier v4 tesztcsomagon. Az értékelést Alexandr Wang osztotta meg.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-16T16:35:06+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-16T16:35:30+00:00"
+}
