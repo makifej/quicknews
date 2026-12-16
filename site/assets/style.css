@@ -2263,28 +2263,5 @@ html.os-android .app-banner .ab-asztal { display: none; }
 @media (max-width: 640px) { .scoop-adatsav { margin: 12px 0 16px; padding: 10px 14px; } .scoop-adatsav p { font-size: 14px; } .scoop-adatsav b { display: block; } }
 .scoop .lenyilo-lista { text-align: left; }
 
-/* Útmutató teljes szövege a saját oldalán, és e-mail nélküli letöltés (Freefall, 2026-12-16) */
-.utm-gomb-link { display: flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; }
-a.utm-kep { text-decoration: none; }
-.gyu-lepesek { padding: 24px 32px 32px; background: var(--gyu-kartya); border: 1px solid var(--gyu-keret); border-radius: var(--sugar); color: var(--szoveg); font-size: 17px; line-height: 28px; }
-.gyu-lepesek > * { max-width: 760px; }
-.gyu-lepesek h2 { margin: 32px 0 8px; font-size: 24px; line-height: 32px; font-weight: 800; }
-.gyu-lepesek p, .gyu-lepesek ul { margin: 0 0 16px; }
-.gyu-lepesek ul { padding-left: 24px; list-style: disc; }
-.gyu-lepesek li { margin-bottom: 8px; }
-.gyu-lepesek li::marker { color: var(--gyu-akcent); }
-.gyu-lepesek code { font-family: Menlo, Consolas, monospace; font-size: .88em; overflow-wrap: anywhere; }
-.gyu-lepesek p code, .gyu-lepesek li code { padding: 2px 6px; border-radius: 6px; background: var(--gyu-keret); }
-.gyu-lepesek pre { margin: 0 0 16px; padding: 16px; border-radius: 12px; background: #0e0e0e; color: #ffb224; white-space: pre-wrap; box-sizing: border-box; }
-.gyu-tabla { margin: 0 0 16px; overflow-x: auto; }
-.gyu-tabla table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 24px; }
-.gyu-tabla th, .gyu-tabla td { padding: 10px 12px; border-bottom: 1px solid var(--gyu-keret); text-align: left; vertical-align: top; }
-.gyu-tabla th { color: var(--gyu-akcent); font-weight: 800; }
-@media (max-width: 640px) {
-  .gyu-lepesek { padding: 16px; font-size: 16px; line-height: 26px; }
-  .gyu-lepesek h2 { font-size: 21px; line-height: 28px; }
-  .gyu-tabla table { font-size: 14px; line-height: 20px; }
-  .gyu-tabla th, .gyu-tabla td { padding: 8px 4px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
-  .gyu-tabla th:first-child, .gyu-tabla td:first-child { padding-left: 0; overflow-wrap: normal; }
-  .gyu-kartya[data-utm="freefall"] .gyu-video { object-fit: contain; }
-}
+/* Freefall: a fekete borító telefonon levágás nélkül (2026-12-16) */
+@media (max-width: 640px) { .gyu-kartya[data-utm="freefall"] .gyu-video { object-fit: contain; } }
