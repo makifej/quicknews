@@ -1,0 +1,49 @@
+{
+  "id": "68b223ca4c39",
+  "slug": "introducing-embeddinggemma-for-biomedicine",
+  "forras_id": "google-ai",
+  "forras_nev": "Google AI",
+  "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+  "publikalva": "2026-12-16T17:00:00+00:00",
+  "cim": "Introducing EmbeddingGemma for Biomedicine",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P2: 69 pont, napi P2-keret (10) betelt",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/FINAL__2_-__A__BLOG-IMG__Embedd.max-600x600.format-webp.webp"
+  },
+  "cim_eredeti": "Introducing EmbeddingGemma for Biomedicine",
+  "szoveg_eredeti": "EmbeddingGemma for Biomedicine is our open embedding model for health AI developers and researchers. It unifies medical images, clinical text, and single-cell data to power private, offline search, classification, and agentic applications.\n\nResearch Product Manager, Google DeepMind\n\nToday, we're releasing EmbeddingGemma for Biomedicine, an open, lightweight multimodal embedding model specialized for health AI developers. It brings the compact, on-device multimodal architecture of EmbeddingGemma 2 to biomedicine, mapping medical images, clinical text, and single-cell gene expression profiles into a shared embedding space to help developers build private, local search, classification, clustering, and agentic applications across their data. Paired with open models like MedGemma 2, it also enables on-premises retrieval-augmented generation (RAG) and agentic RAG workflows, grounding downstream reasoning in local multimodal data without sensitive records leaving an organization's environment.\n\nHealthcare generates vast amounts of multimodal data. It ranges from whole-organ imaging like chest X-rays and mammograms down to microscopic pathology slides and single-cell gene expression profiles, along with corresponding clinical notes, laboratory data, and imaging reports.\n\nGeneral-purpose embedding models are trained mostly on web text and everyday photos, so they often don't capture important aspects of medical imaging or clinical notes, including medical terminology and clinical abbreviations. At the same time, strict privacy requirements mean sensitive patient data often needs to stay inside a hospital firewall or on a local device, creating a need for private, on-premises alternatives alongside cloud-hosted models.\n\nEmbeddingGemma for Biomedicine was trained on a wide variety of modalities to support downstream tasks including search, retrieval, classification, clustering, and RAG.\n\nWe designed EmbeddingGemma for Biomedicine so developers can connect across these private data stores, with the model running on local workstations, hospital servers, or completely offline, as well as in the cloud. Built on the Gemma 4 architecture, it maps medical images, clinical text, and single-cell profiles into a shared embedding space, so developers can keep patient data inside their own infrastructure while running search and retrieval.\n\nAcross radiology, dermatology, ophthalmology, histopathology, clinical notes, and transcriptomics, EmbeddingGemma for Biomedicine outperforms baselines on 32 of 33 primary biomedical benchmarks in the model card, surpassing MedSigLIP (nearly twice its active image-and-text size) on 26 of 27 imaging and clinical text tasks, and leading across all six single-cell linear-probe benchmarks over specialized single-cell models like scFoundation and Geneformer.\n\nUsing Matryoshka Representation Learning, developers can also truncate embeddings from 768 down to 512 or 256 dimensions, cutting vector index storage by up to 3x with minimal quality loss.\n\nFind full evaluation metrics and protocols in the EmbeddingGemma for Biomedicine model card.\n\nA retrieval model is only as valuable as the clinical workflows it supports. When paired with MedGemma 2, EmbeddingGemma for Biomedicine acts as a verifiable retrieval layer. Every retrieved chart entry, guideline, or prior study stays traceable to its source document.\n\nAcross all 10 clinical and multimodal RAG benchmarks in the model card, retrieving with EmbeddingGemma for Biomedicine improved MedGemma 2 26B A4B over no retrieval. On our synthetic longitudinal health-record question-answering benchmark, MedGemma 2 reached 95.0% accuracy using only the top five records retrieved by EmbeddingGemma for Biomedicine, approaching the 97.4% upper bound achieved when providing all relevant records directly. It also boosted performance across medical imaging tasks, including ophthalmology and dermatology.\n\nEcosystem developers, like Crane AI Labs in Uganda, are building with EmbeddingGemma for Biomedicine to power offline, on-device retrieval, helping frontline health workers search national clinical guidelines, referral notes, and clinical imagery without an internet connection.\n\nIllustrative chest X-ray classification demo built with EmbeddingGemma for Biomedicine, matching images to text prompts with real-time threshold tuning.\n\nTo see how local search, retrieval, and classification work in practice, you can explore four interactive demos:\n\nNote: Demonstrations are for illustrative purposes only and do not represent finished or approved products.",
+  "begyujtve": "2026-12-17T17:19:33.244515+00:00",
+  "prioritas": {
+    "pont": 69,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 65,
+      "egyediseg": 90,
+      "hitelesseg": 91,
+      "aktualitas": 69,
+      "kozossegi": 60
+    },
+    "elofeszures": 97,
+    "tanult": 90,
+    "indok": "Hivatalos nyílt orvosi embedding modell, szakmailag érdekes, de szűk fejlesztői közönségnek szól. Forrás-tapasztalat: +1.",
+    "tema": "google embeddinggemma biomedicine",
+    "cim_hu": "Nyílt orvosi embedding modellt adott ki a Google EmbeddingGemma for Biomedicine néven",
+    "lead_hu": "A Google DeepMind kiadta az EmbeddingGemma for Biomedicine modellt, amely orvosi képeket, klinikai szöveget és egysejtes adatokat egyesít offline, eszközön futó keresésre és osztályozásra.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-17T17:30:28+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-17T17:31:54+00:00"
+}
