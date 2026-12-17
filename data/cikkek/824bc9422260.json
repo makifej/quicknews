@@ -1,0 +1,49 @@
+{
+  "id": "824bc9422260",
+  "slug": "smolswarm-learning-to-collaborate-through-self-distillation",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/smolswarm",
+  "publikalva": "2026-12-17T00:00:00+00:00",
+  "cim": "SmolSwarm: learning to collaborate through self-distillation",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 53 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://huggingface.co/blog/assets/smolswarm/thumbnail.png"
+  },
+  "cim_eredeti": "SmolSwarm: learning to collaborate through self-distillation",
+  "szoveg_eredeti": "We show how a simple training recipe can turn open models into effective teammates, matching the performance of larger swarms with a fraction of the tokens.\n\nIn an agent swarm, multiple agents work towards a common goal in parallel, exploring different approaches and building on each other's findings. While this allows swarms to tackle complex problems faster, the number of tokens consumed can quickly add up. For example, it took 1,000 agents nearly half a trillion tokens to build PyBot, a pure Python chatbot that rivaled SmolLM-360M on everyday conversations. That's a lot of tokens! At this scale, token efficiency becomes a critical question. How much of what we achieve by scaling the number of agents could we achieve by training them to collaborate more effectively?\n\nTo investigate this question, we developed SmolSwarm, a simple, open recipe for training agents to collaborate via a message board. We fine-tuned Qwen3.5-9B on examples of its own successful collaborations, a simple form of self-distillation, and evaluated the resulting model in swarms of up to 16 agents on two math benchmarks.\n\nTo make it easy for others to train their own swarms, we're open-sourcing the full recipe behind SmolSwarm, including:\n\nAlthough we tested this recipe on mathematics, there's nothing inherently mathematical about it. In principle, it applies to any task where agents can collaborate and their solutions can be verified. So how do you train a swarm of your own?\n\nWhen faced with a difficult problem, there are several ways to spend additional inference compute. We can let a single agent think for longer, sample multiple independent solutions and take a majority vote, or allow multiple agents to work together and share their findings.\n\nThe latter approach is particularly appealing because agents can benefit from each other's discoveries while working in parallel. It also introduces a new challenge: agents need to decide what to communicate, when to communicate it, and how to incorporate information from their teammates.\n\nTo see what this looks like in practice, let's follow a team of four Qwen3.5-9B agents as they tackle a math problem. We run our swarms using Legion, the same open-source framework we developed for PyBot. Each agent receives the same problem, its own sandboxed Python environment and access to a shared message board. There is no hierarchy or predefined division of labour. Agents decide for themselves how to approach the problem, what to share with their teammates and whether to revise their answers based on what they learn.\n\nBut today's open models are predominantly trained as solo agents. How often does this kind of collaboration emerge out of the box? And how do we know whether it's a better use of inference compute than letting a single agent think for longer? Recent work such as Avalon-M1 and s³ has shown that agents can learn to coordinate through reinforcement learning with collective rewards. We were curious how far we could get with a much simpler approach: learning from the model's own successful collaborations.\n\nBefore diving into the training recipe, let's first establish how to measure whether collaboration actually pays off.\n\nThe challenge in evaluating a swarm is disentangling the benefits of collaboration from those of simply spending more inference compute. After all, four agents working independently get four chances to solve a problem, even if they never exchange a single message.\n\nFollowing Recursive Collective Intelligence and Avalon-M1, we compare three strategies for spending an inference budget (extended reasoning, independent sampling and collaborative reasoning) along three dimensions: accuracy, token efficiency and latency.\n\nOur primary metric is Team@k, the average accuracy of the individual agents in a team of size k. Each agent submits its own final answer, with no majority vote or external selector. This allows us to measure whether agents become better problem-solvers through interaction with their teammates.\n\nTwo strategies can consume the same number of tokens but take very different amounts of time to arrive at an answer. For example, four agents generating 10,000 tokens each in parallel could, in principle, finish four times faster than a single agent generating 40,000 tokens sequentially.\n\nAs the example above illustrates, the speedup from parallelism depends on how much of the work can be performed independently. An agent that needs to wait for a teammate's result introduces a sequential dependency, reducing the potential speedup. We therefore track two complementary measures of inference efficiency:\n\nTotal output tokens. We sum the tokens generated by all agents over the course of a task, including those used for communication. For our token-matched baselines, we allocate the same aggregate output token budget to a single agent or multiple independent agents.\n\nDerived latency. Following Avalon-M1, we replay each swarm's execution at fixed inference speeds of 15,000 prefill and 50 decode tokens per second, retaining the measured execution time of tool calls. Each agent has its own clock, which advances independently until it receives a message from a teammate. The swarm's latency is given by the longest chain of dependent work across all agents.\n\nThis allows us to compare inference strategies independently of fluctuations in serving load and request queuing.\n\nAccuracy alone tells us little about how agents work together. A swarm might arrive at the correct answer because its members build on each other's discoveries, or because they independently solve the same problem in silence.\n\nTo better understand how collaboration emerges and evolves during training, we track several behaviours on the shared message board:\n\nThese metrics give us a way to study how prompting and training change the behaviour of a swarm, even when its overall accuracy remains similar.\n\nWe focus on competition mathematics, where problems are challenging, answers are readily verifiable, and the cost of generating training trajectories is relatively low. We evaluate on two benchmarks:\n\nOur first attempt at building a swarm was rather anticlimactic. We gave four copies of Qwen3.5-9B a shared message board, asked them to solve a problem together, and waited. In over half of the runs, no agent posted a single message.\n\nMuch like the early days of language models before instruction tuning, we suspected that careful prompting could go a long way towards eliciting the behaviours we wanted. So before embarking on training, we set out to answer a simpler question: how far can we get with prompting alone?\n\nWe started by framing the swarm as a study group, encouraging agents to share intermediate results, cross-check each other's work and resolve disagreements before submitting their answers.\n\nThis simple change substantially increased communication and pushed team accuracy well ahead of independent majority voting. However, roughly half of the agents still remained silent, while others were all too willing to agree with their teammates without independently verifying their claims.\n\nTo address these failure modes, we refined two components of the agent's instructions: the shared team prompt (team.md) and the wake-up prompt (loop.prompt) that agents receive when they pause before finishing a task.\n\nThe evolution of our team prompts is shown below.\n\nOver the course of these two iterations, the proportion of silent agents fell from 84% to 37%, while the fraction of mentions receiving a reply tripled. Team@4 accuracy on AoPS Bench improved by 12.6 percentage points, surpassing both independent majority voting and token-matched serial reasoning.\n\nWe use this final prompt for all subsequent swarm experiments, including those with the base model.\n\nPrompt engineering gave us something particularly useful: a way to generate examples of successful collaboration using the very model we wanted to improve. Could we distil these behaviours back into the model itself?",
+  "begyujtve": "2026-12-17T15:34:45.469445+00:00",
+  "prioritas": {
+    "pont": 53,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 40,
+      "hirertek": 55,
+      "egyediseg": 90,
+      "hitelesseg": 85,
+      "aktualitas": 72,
+      "kozossegi": 31
+    },
+    "elofeszures": 89,
+    "tanult": 40,
+    "indok": "Érdekes ügynökraj kutatás a Hugging Face-től, de technikai és kis közönségű. Forrás-tapasztalat: -4.",
+    "tema": "huggingface smolswarm agents",
+    "cim_hu": "SmolSwarm: így tanulnak meg együttműködni a nyílt modellek a Hugging Face módszerével",
+    "lead_hu": "A Hugging Face önlepárláson alapuló tanítási receptet mutatott be, amellyel a nyílt modellek ügynökrajban hatékonyan dolgoznak együtt. A módszer jóval kevesebb tokennel éri el a nagyobb rajok teljesítményét.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-17T15:49:01+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-17T15:49:24+00:00"
+}
