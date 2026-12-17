@@ -8,7 +8,7 @@
   "publikalva": "2026-12-17T12:53:19+00:00",
   "cim": "Laptopon 6 perc alatt elkészült a Föld 15 napos időjárás-előrejelzése",
   "lead": "Tóth András újságíró MacBook Prón futtatja az európai meteorológiai központ AI-modelljét. A telepítést egy másik AI, az OpenAI Astra modellje végezte.",
-  "osszefoglalo": "A Középtávú Időjárás-előrejelzések Európai Központja (ECMWF) 2025 februárja óta készít hivatalos előrejelzéseket az AIFS nevű AI-modellel, idén májusban pedig a 2.0-s változatot állította üzembe. Tóth András újságíró az AIFS 2.0 Single modellt telepítette egy M5 Pro chipes, 48 GB memóriás MacBook Próra, ahol **az egész Föld 15 napos előrejelzése 6 perc alatt elkészül**. A modellt az OpenAI GPT-6.3 Astra modellje töltötte le a Hugging Face-ről és állította be, egy szkript pedig minden reggel 9-kor automatikusan lefuttatja.\n\nAz AIFS nem a semmiből jósol: a légkör kiinduló állapotát az ECMWF hagyományos modellje állítja elő, ezt az adatot a gép az ECMWF szervereiről tölti le. A modell 6 órás lépésekben és 31 kilométeres felbontásban dolgozik (a hagyományos IFS modell 9 kilométeres), ezért gyengébb a záporoknál, a zivataroknál és a hegyvidéken: Hintertuxra az osztrák előrejelzés 6 fokot, az AIFS 2,8 fokot adott. Ennek ellenére **a legtöbb időjárási változónál 5-15 százalékkal kisebb a hibája** a hagyományos modellénél.\n\nAz Astra segítségével Tóth 3-4 óra alatt elkészítette a WeatherLab nevű kísérleti dashboardot, amely földgömbön és térképen jeleníti meg az adatokat, és több mint 3000 városra ad előrejelzést. Az ECMWF közben **novembertől teszteli az AIFS-DOP modellt**, amely közvetlenül a megfigyelésekből számol, és idővel félóránkénti új előrejelzést tehet lehetővé.",
+  "osszefoglalo": "A Középtávú Időjárás-előrejelzések Európai Központja (ECMWF) 2025 februárja óta készít hivatalos előrejelzéseket az AIFS nevű AI-modellel, idén májusban pedig a 2.0-s változatot állította üzembe. Tóth András újságíró az AIFS 2.0 Single modellt telepítette egy M5 Pro chipes, 48 GB memóriás MacBook Próra, ahol **az egész Föld 15 napos előrejelzése 6 perc alatt elkészül**. A modellt az OpenAI GPT-6.3 Astra modellje töltötte le a Hugging Face-ről és állította be, egy szkript pedig minden reggel 9-kor automatikusan lefuttatja.\n\nAz AIFS nem a semmiből jósol: a légkör kiinduló állapotát az ECMWF hagyományos modellje állítja elő, ezt az adatot a gép az ECMWF szervereiről tölti le. A modell 6 órás lépésekben és 31 kilométeres felbontásban dolgozik (a hagyományos IFS modell 9 kilométeres), ezért gyengébb a záporoknál, a zivataroknál és a hegyvidéken: Hintertuxra az osztrák előrejelzés 6 fokot, az AIFS 2,8 fokot adott. Ennek ellenére **a legtöbb időjárási változónál 5-15 százalékkal kisebb a hibája** a hagyományos modellénél.\n\nAz Astra segítségével Tóth 3-4 óra alatt elkészítette a [WeatherLab](https://tothur.github.io/Weather-Lab/) nevű kísérleti dashboardot, amely földgömbön és térképen jeleníti meg az adatokat, és több mint 3000 városra ad előrejelzést. Az ECMWF közben **novembertől teszteli az [AIFS](https://www.ecmwf.int/en/newsletter/187/news/implementation-aifs-v2)-DOP modellt**, amely közvetlenül a megfigyelésekből számol, és idővel félóránkénti új előrejelzést tehet lehetővé.",
   "miert_szamit": "Egy általános AI-asszisztens segítségével **egy letölthető szakmai modell telepítése és a köré épített, automatikusan frissülő dashboard néhány órás munka**. Szabadtéri rendezvény vagy forgatás tervezésénél viszont **továbbra is a meteorológusok által ellenőrzött előrejelzés és a HungaroMet riasztásai a mérvadók**.",
   "cimkek": [
     "ECMWF",
@@ -75,5 +75,9 @@
     "korok": 1,
     "allapot": "rendben",
     "szoveg_hash": "1892ab1e53fa6cd2"
-  }
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-17T13:45:17+00:00",
+  "linkek_ellenorizve": true
 }
