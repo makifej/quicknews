@@ -1,0 +1,50 @@
+{
+  "id": "3a470a77fb91",
+  "slug": "google-releases-gemini-decision-2-a-multimodal-model-scoring-79-on-aa",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/16/google-gemini-decision-2-multimodal-decision-model/",
+  "publikalva": "2026-12-17T01:08:19+00:00",
+  "cim": "Google Releases Gemini Decision 2, a Multimodal Model Scoring 79 on AA",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "duplikátum: ff2380d1c077",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1908-2-1-scaled.png"
+  },
+  "cim_eredeti": "Google Releases Gemini Decision 2, a Multimodal Model Scoring 79 on AA",
+  "szoveg_eredeti": "Google has released Gemini Decision 2 , a decision model that scores fixed options instead of writing text. It natively reads text, images, audio, video and PDFs . Each answer comes back as a probability your code can branch on. For developers, that means routing, grading and policy checks with no output-token bill.\n\n TL;DR \n\n Size: Context is 262,144 tokens .\n\n Runs on: Google-hosted API only. \n\n Performance: 79 on the Artificial Analysis Decision Index , against a median of 68.\n\n Best: 79 on AA-Omniscience-Decision, 13 points above the next model in Google’s table .\n\n Worst: 42.3% on MMSI-Bench, its lowest accuracy score, although it still leads that row.\n\n Bottom line, best: Broad native multimodal input at 123 ms per benchmark task.\n\n Bottom line, worst: $341 per 1M benchmark tasks , against a $137 median.\n\n What is Gemini Decision 2? \n\n Gemini Decision 2 is a multimodal decision model from Google that returns calibrated probabilities for predefined answers. \n\n Google team states that the API has already scored more than 30 billion decisions . YouTube uses it to judge content quality signals. Google Shopping uses it to select offers.\n\n How does the Gemini Decisions API work? \n\n You send 1 shared input plus typed questions. The model scores every option in a single pass and generates 0 output tokens. The docs define 3 question types: \n\n noul: a yes/no question that returns the probability of yes.\n\n choice: picks from 2 to 255 options, with probabilities that sum to 1.\n\n score: grades against an ordered rubric. Google recommends 2 to 10 levels.\n\n A request can carry up to 1,000 questions, and they never attend to each other. Shared input is billed once per request . Each question adds tokens for its own instructions.\n\n Copy Code Copied Use a different Browser \n\n from google import genai\n\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\nr = client.decisions.create(\n model=\"gemini-decision-2\",\n input=\"Checkout fails with error 502 since this morning.\",\n questions={\n \"urgent\": {\"type\": \"noul\", \"instructions\": \"Is this ticket urgent?\"},\n },\n)\nprint(r.answers[\"urgent\"].noul) \n\n How does Gemini Decision 2 perform on benchmarks? \n\n It leads 9 of 12 rows in Google’s own table . Those figures are self-reported, apart from the Artificial Analysis rows.\n\n Multimodal: 70.9% on MMMU-Pro, against 61.8% for Liquid d1.3-ultra.\n\n Long context: 64.0% on LongBench v2, against 61.0% for Perplexity Decider v1.3.\n\n Video: 84.0% on Video-MME, with no rival scores listed.\n\n It loses 3 rows. Liquid wins RewardBench 2 (85.5% to 84.0%) and When2Call (92.9% to 91.8%). Perplexity wins Amazon ESCI (62.8% to 61.6%).\n\n How does it compare with other decision models? \n\n Feature Gemini Decision 2 GLiDE v1.3 Liquid d1.3-ultra Perplexity Decider v1.3 TypeSafe Jev 1.14 Access Hosted API Hosted API Hosted API API and open weights Hosted API Context 262,144 66K 65,536 per question 256K 64K, opt-in 262K Inputs Text, image, audio, video, PDF Text, image Text, image, audio Text, image Text, image Decision Index 79 79 76 70 66 Time per task 123 ms 351 ms 191 ms 289 ms 92 ms Cost per 1M tasks $341 $142 $133 $68 $156 Input price per 1M $0.10 $0.04 $0.042 $0.02 $0.042 \n\n TypeSafe shipped Jev 1.16 on December 16, 1 day after Google’s launch. It is not in either comparison.\n\n How much does Gemini Decision 2 cost, and where can you use it? \n\n Gemini Decision 2 costs $0.10 per 1M input tokens and $0 for output , the same as Decision 1. A free tier covers prototyping, but Google may use that data to improve its products .\n\n It is live in Google AI Studio through the v1beta Decisions API. Google Cloud serves it in Preview .\n\n Key Takeaways \n\n Gemini Decision 2 scores 79 on the Decision Index, up 13 points.\n\n It takes text, images, audio, video and PDFs in 1 request.\n\n Pricing holds at $0.10 per 1M input tokens, with $0 output.\n\n GLiDE v1.3 matches the index score at 42% of the task cost.\n\n Retune Decision 1 thresholds before you switch the model code.\n\n Check out the launch post , the model page and the Decisions API docs . For background, see our earlier coverage of Lyria 3 . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Google Releases Gemini Decision 2, a Multimodal Model Scoring 79 on AA appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-17T07:06:27.823536+00:00",
+  "prioritas": {
+    "pont": 56,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 65,
+      "egyediseg": 75,
+      "hitelesseg": 68,
+      "aktualitas": 87,
+      "kozossegi": 52
+    },
+    "elofeszures": 94,
+    "tanult": 77,
+    "indok": "Duplikátum: ff2380d1c077",
+    "tema": "google gemini decision 2",
+    "cim_hu": "Kiadta a Google a multimodális Gemini Decision 2 döntési modellt",
+    "lead_hu": "A Gemini Decision 2 szöveg helyett rögzített válaszlehetőségeket pontoz, szöveget, képet, hangot, videót és PDF-et is olvas, és 79 pontot ért el az Artificial Analysis döntési indexén.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-17T07:12:50+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-17T07:22:13+00:00",
+  "dupla_of": "ff2380d1c077"
+}
