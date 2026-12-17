@@ -1,0 +1,49 @@
+{
+  "id": "826ff95d406e",
+  "slug": "adding-segmentation-and-text-free-pointing-to-vllm-for-molmo-3",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+  "publikalva": "2026-12-17T19:24:18+00:00",
+  "cim": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 39 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u2YP8FnS0RgYVvNUfoFPG.png"
+  },
+  "cim_eredeti": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+  "szoveg_eredeti": "📄 Tech Report | 🤗 Models and data | 💻 vLLM plugin\n\nA few weeks ago we released Molmo 3, an update to the Molmo 2 vision-language model (VLM) that supports many new 3D and grounding tasks. Molmo 3 features a new architectural approach to grounding where the model uses attention-based pointing and segmentation heads to build points and masks.\n\nI will leave the details of Molmo 3 to the original post and the tech report. Here, I am going to describe my adventure porting Molmo 3 into vLLM, a codebase for optimized LLM and VLM inference. vLLM is a great open-source tool, but it is not set up to accommodate these kinds of modeling changes, so this involved a number of hacks to sneak the components Molmo 3 needs into its model pipeline. I will also discuss my experience coding the project and the more general issue of how code infrastructure affects AI model design.\n\nFirst, a quick overview of Molmo 3 and how the pointing and segmentation heads work.\n\nA flow schematic using Molmo 2 as an example.\n\nMolmo 3 follows a pretty standard VLM approach that combines a language model, a vision transformer (ViT), and a connector, as shown above.\n\nTypical VLMs point by outputting image coordinates in literal text (e.g., generating “x=64.2, y=45.2”). In MolmoPoint we argued that this is an inherently clunky and inefficient approach, and found that using an attention-based pointing head improved performance and learning efficiency. Molmo 3 uses this approach and extends it to support segmentation. The way it works is:\n\nThere are many additional details, including RoPE embeddings for the query and key vectors to mark relative distance from the last point generated, and special handling for determining when the model should stop or continue pointing, which I will leave to the tech report.\n\nThat’s Molmo 3; now let’s look at the vLLM framework we need to fit it into. vLLM handles a request with this pipeline:\n\nThis is fine for most VLMs, but the pointing and segmentation heads, while only adding a few extra parameters, significantly complicate the picture because they add more dependencies between steps. For Molmo 3 the diagram needs to look like this:\n\nThat is a lot of extra arrows. From top to bottom:\n\nIn a plain PyTorch Module it’s not too hard to accommodate these pieces, since forward builds the logits end-to-end, but vLLM’s more regimented structure makes things more complicated.\n\nTo handle this we are going to use various side channels and hacks to get the information where it needs to go. This will become a bit of a mess, so bear with me.\n\nInput grounding tokens need input location IDs to use for their embeddings, so requests need a way to include them and they need to be sent to the embedding stage. We handle this by sneaking the location IDs into the token sequence itself. The trick is to add some fake tokens to the tokenizer that are never used by the model, but can be used to piggyback extra information into the token sequence. In particular, we add tokens like <|PATCH_591|>, which represents a <|PATCH|> token with a location ID of 591. pre_process adds these tokens to the tokenizer, rewrites the query to use this extended token format, and then lets vLLM pass these extended token IDs into embed_input_ids as normal which can then convert those IDs back into “regular” token IDs and location IDs.\n\nThe location mapping also needs to get passed through to forward. To do this we start by passing it forward to embed_multimodal which, this one time, is easy, since it takes arbitrary keyword arguments from pre_process. We pass the image size the same way, and embed_multimodal keeps forwarding both.\n\nTo send points or masks as input, we allow the client to either (1) send text in the extended token format, which is convenient for continuing a conversation with the model since we can have vLLM return tokens in that format or (2) send a JSON object containing points, or other grounding objects, in JSON, in which case the pre-processor will detect them, tokenize them into tokens and location IDs, and use that as input.\n\nThis function runs the ViT and connector to get the image embeddings. It also needs to pass the location mapping and image size from pre_process, and the ViT features, along to forward. vLLM caches the output of this function for each image so it is not recomputed, so we have to be careful that nothing breaks when the cached output is used instead of calling this function.\n\nTo do this we use another hack: vLLM expects this function to return a tensor matching the model’s embedding width. However, the width is never actually checked, and the tensor only ever gets passed to our own embed_input_ids, so we can sneak out a wider tensor and no one will know. Our strategy is therefore to pack everything into our own extended output tensor. Each row holds:\n\nSince the tensor is bf16, which can only represent integers exactly up to 256, we split each integer into several base-256 digits, each stored as its own bf16 value.\n\nThis approach plays nicely with the caching mechanism, since vLLM will happily store this extended tensor and re-use it when an image is used in multiple requests.\n\nThis function gets the extended image embeddings that we are using to side-channel the ViT features, and the extended token IDs that we are using to side-channel the location IDs. It unpacks both to recover the original token IDs and image embeddings, and embeds them into one sequence. The location IDs are not embedded into the sequence yet; they require some bits of state-tracking (e.g., you need to know what the <|PATCH|> token selected to correctly embed a <|SUBPATCH|> token), which makes it easier to do this embedding in forward where this state is tracked anyway.\n\nThis function also needs to pass the side-channeled data on to forward. At this point we are out of hacks: the output embedding needs to be the correct size, since it gets written into a block of memory vLLM pre-reserves for input embeddings, so we can’t repeat our trick of returning an extended tensor.\n\nLuckily, we can get away with a simple approach here. We add a field to the model, stuff the extra data in there, and then pick it up again when forward is called. This works because, on every step, vLLM calls embed_input_ids and then forward right after it.\n\nforward runs the LLM as usual, which means it runs both prefilling and individual decoding steps. It also has three jobs vLLM knows nothing about: giving grounding tokens the right input embeddings, running the pointing and segmentation heads, and tracking the state those need across decoding steps.\n\nFirst, the embedding of each token that follows a grounding token is updated using the location IDs and the ViT features. These embeddings are built using lightweight encoders on the image embeddings or ViT features of the location each grounding token selected.\n\nFor any image tokens, the image keys are built using their final hidden state and the ViT features.\n\nThen the image keys need to be cached (so they can be used by the pointing and segmentation heads), and the ViT features also need to be cached (to embed future grounding tokens). Additionally, forward needs to track some state about the previous grounding tokens it generated, which is needed for the RoPE embeddings and for enforcing that the grounding tokens are generated in a valid order. Together, these make up the grounding state.\n\nThis is tricky: forward processes many requests at once, some prefilling and some decoding. Their order isn’t guaranteed and changes between steps as requests finish, and vLLM can also preempt a request to free memory and restart it later.\n\nvLLM-Omni comes to our rescue here. vLLM-Omni is an extension of vLLM primarily built for multi-stage models that generate images or audio, but critically for us its model runner gives the model a dictionary per request in which to track arbitrary state. Switching our implementation to vLLM-Omni instead of base vLLM means we use this to store th",
+  "begyujtve": "2026-12-17T19:34:30.727651+00:00",
+  "prioritas": {
+    "pont": 39,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 20,
+      "hirertek": 35,
+      "egyediseg": 70,
+      "hitelesseg": 85,
+      "aktualitas": 75,
+      "kozossegi": 42
+    },
+    "elofeszures": 100,
+    "tanult": 89,
+    "indok": "Szűk szakmai blogposzt a Molmo 3 vLLM-be portolásáról, a modell maga hetekkel korábbi. Forrás-tapasztalat: -4.",
+    "tema": "molmo 3 vllm",
+    "cim_hu": "Szegmentálás és szöveg nélküli rámutatás került a vLLM-be a Molmo 3 modellhez",
+    "lead_hu": "Fejlesztői beszámoló arról, hogyan portolták a Molmo 3 vizuális nyelvi modell szegmentáló és rámutató képességeit a vLLM keretrendszerbe.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-17T19:56:16+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-17T19:56:52+00:00"
+}
