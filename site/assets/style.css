@@ -2265,3 +2265,7 @@ html.os-android .app-banner .ab-asztal { display: none; }
 
 /* Freefall: a fekete borító telefonon levágás nélkül (2026-12-16) */
 @media (max-width: 640px) { .gyu-kartya[data-utm="freefall"] .gyu-video { object-fit: contain; } }
+
+/* Főoldal: a hírösszefoglaló közelebb az app-sávhoz (2026-12-17) */
+.cimlap > .esti--fo:first-child { margin-top: -14px; }
+@media (max-width: 767px) { .cimlap > .esti--fo:first-child { margin-top: 0; } }
