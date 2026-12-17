@@ -1,0 +1,49 @@
+{
+  "id": "f4110be563fa",
+  "slug": "granite-switch-4-1-2-augmenting-frontier-models-with-granite-switch",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+  "publikalva": "2026-12-17T17:52:43+00:00",
+  "cim": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 44 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/662836b742709fe826510597/NJ8ktkGyLA3eZ5bAJjnkQ.png"
+  },
+  "cim_eredeti": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+  "szoveg_eredeti": "The Granite Switch project enables a modular approach to model development. In October, we released Granite Switch 4.1.0 and Granite Switch 4.1.1, showing how decision, guardian, and speech capabilities can be combined and updated without retraining the base model. Our Granite Switch 4.1.2 release focuses on our improved Decision adapter's performance and how a small Switch model and closed frontier models can work together. This update features:\n\nFor Granite Switch 4.1.2, we retrained our Decision adapter for Granite 4.1 8B and 30B with a new training objective. It rewards ranking the right option first and giving probabilities that match the model's actual confidence. The result is large gains in every category of the Jev Decision Index. The 30B LoRA improves from 53.8 to 67.6 overall and the 8B LoRA from 48.2 to 64.4, with similar gains for the aLoRA versions.\n\nThis latest version of Granite Switch can now leverage vLLM’s newly supported /v1/systemone endpoint: send a state and a few labelled questions, and get back a calibrated probability for every option, with no prompt engineering and no custom readout code. One request can ask several questions at once, all answered by the same model.\n\nAlternatively, you can also leverage the Decision aLoRA, and its cache-reuse features, directly in a live chat. It switches on at the user turn that carries the question, and the conversation before that turn can share a prompt cache with the main model. This makes the updated Decision adapter a natural fit for routing tasks.\n\nAskIBM is an enterprise AI agent that helps IBMers navigate internal knowledge, services, and workflows. It handles about 20,000 chats a day and is available to more than 250,000 employees. On every turn, it decides whether to run a quick action, such as opening an IT ticket or looking up a manager, answer directly from IBM's internal search results, or hand off to one or more specialist agents.\n\nToday, that routing is done by Claude Sonnet 5. The call takes 8.5 seconds at the median and is the highest fixed cost in every chat. The AskIBM team tested whether Granite Switch 4.1 8B could make the same decisions faster. The team composed three Switch adapters into a single Granite Switch model that runs on one GPU:\n\nBoth the quick-action adapter and the router adapter were custom adapters, fine-tuned from an early version of our Decision adapter using their own data, and then collectively composed into a Switch model. The quick-action and router adapters share one prompt cache, so the conversation is processed once instead of separately for each.\n\nAdding these adapters grew the model footprint by only about 3.5%. And in a lab test, a full turn with all three adapters took 3.65 seconds at the median. That's more than twice as fast as the 8.5 seconds the Claude model's routing call takes on its own. On 1,000 real turns it hadn't seen in training, the router adapter made the same answer-or-route call as Claude 85% of the time. For quick actions, our previous Decision adapter function got 69% right out of the box and 87% after fine-tuning on AskIBM data, on par with the dedicated classifier AskIBM uses in production today.\n\nRegardless of domain, there are many standard functions that agents should be able to perform, including checking their sources, asking for clarifications, double-checking their work for hallucinations, and citing sources. Granite Switch 4.1.2 now comes pre-loaded with adapters specifically designed to execute these agentic functions. When exposed as an MCP server, any model (not just Granite) can use its own native tool-calling capabilities to ask Granite Switch to run these functions on its behalf during an agentic loop - similar in concept to \"phoning a friend\" to ask for help.\n\nFor example, in this demonstration, an agent built on Claude Opus makes tool calls to Granite Switch during its agentic loop to get its help on query clarification, answerability checks, hallucination detection, and citation generation.\n\nWe tested this pattern on MT-RAG-UN, a benchmark of 507 multi-turn conversations built around the hard cases: ambiguous questions or questions that the documents can't answer.\n\nWith Granite Switch, the agent improved on all three measures, with the largest gain on ambiguous questions: it asked a clarifying question in 67 of the 78 ambiguous conversations, compared with 31 on its own.\n\nGranite Switch was built so you could add new skills to a model without retraining it. With 4.1.2, those skills aren't limited to Granite. Any agent with tool calling can hand off focused tasks like routing, clarification, or fact-checking to Granite Switch while the frontier model handles the rest. Give it a try today:",
+  "begyujtve": "2026-12-17T18:04:56.629676+00:00",
+  "prioritas": {
+    "pont": 44,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 40,
+      "egyediseg": 85,
+      "hitelesseg": 88,
+      "aktualitas": 91,
+      "kozossegi": 27
+    },
+    "elofeszures": 95,
+    "tanult": 49,
+    "indok": "Apró verziófrissítés egy szűk fejlesztői projektben. Forrás-tapasztalat: -4.",
+    "tema": "ibm granite switch update",
+    "cim_hu": "Granite Switch 4.1.2: kis modell segíti a zárt csúcsmodelleket",
+    "lead_hu": "Megjelent a Granite Switch 4.1.2, amely a továbbfejlesztett Decision adapterre és arra fókuszál, hogyan működhet együtt egy kis Switch modell a zárt csúcsmodellekkel.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-17T18:13:18+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-17T18:14:55+00:00"
+}
