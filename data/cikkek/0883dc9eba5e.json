@@ -1,0 +1,49 @@
+{
+  "id": "0883dc9eba5e",
+  "slug": "typesafe-ai-releases-jev-1-16-decision-model-with-24-month-support",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/17/typesafe-ai-jev-1-16-decision-model-long-term-support/",
+  "publikalva": "2026-12-17T09:25:17+00:00",
+  "cim": "TypeSafe AI Releases Jev 1.16 Decision Model With 24-Month Support",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 42 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1908-1-3-scaled.png"
+  },
+  "cim_eredeti": "TypeSafe AI Releases Jev 1.16 Decision Model With 24-Month Support",
+  "szoveg_eredeti": "TypeSafe AI just released the Jev 1.16 decision model . Jev 1.16 is a decision model from TypeSafe AI that returns typed answers with probabilities, not generated text. It is the company’s 1st long-term support release, guaranteed for 24 months. \n\n TL;DR \n\n Size: Context is 64K tokens per request by default, 262K opt-in .\n\n Runs on: TypeSafe’s hosted API, so no local GPU is needed. \n\n Performance: 4th of 6 decision models on accuracy, and the fastest , in 1 small independent test.\n\n Best score: 96.4% on 280 held-out support tickets , up from 94.6% on Jev 1.14.\n\n Worst score: 69% on a conflicting-memo test at about 171K tokens .\n\n What is Jev 1.16 and how does it work? \n\n Jev reads a state, answers fixed questions about it, and returns probabilities your code can act on. The state can be text, JSON or PNG and JPEG images . TypeSafe calls this class of model System One .\n\n Developers define the answer space with 4 question types : \n\n Choice: picks 1 option from a set.\n\n Score: returns a value on a scale.\n\n Noul: returns a yes/no probability.\n\n Box: returns a bounding box in an image.\n\n Jev does not write replies or explain its reasoning. Your code compares the probability with a threshold, then acts or escalates.\n\n What does LTSafe long-term support guarantee? \n\n LTSafe models get at least 12 months’ notice before retirement. Jev 1.16 adds a guaranteed 24-month lifespan on top.\n\n Aliases behave differently. jev-latest still points to Jev 1.14, while jev-preview points to 1.16 . Pin the versioned ID to get the guarantee.\n\n TypeSafe expects to issue deprecation notices for 1.13 and 1.14 within a month . Its changelog states that neither is deprecated with this release .\n\n How does Jev 1.16 compare with Gemini Decision 2, Decider v1.3 and d1.3-ultra? \n\n Jev 1.16 trades some accuracy for latency and a published support window. Decider v1.3 is the only open-weight option here.\n\n Feature Jev 1.16 Gemini Decision 2 Perplexity Decider v1.3 Liquid d1.3-ultra Released Dec 16, 2026 Dec 15, 2026 Nov 12, 2026 Nov 27, 2026 Parameters Not disclosed Not disclosed 26.1B Not disclosed Weights and license Closed API Hosted API Open, Apache 2.0 Closed Max context 64K default, 262K opt-in 256K 262K 65.5K Inputs Text, images Text, images, audio, video, PDF Text, images Text, images Input price per 1M tokens $0.021 until Dec 31, then $0.042 $0.10 $0.02 $0.042 Sulat test: correct of 264 223 234 230 227 Sulat test: median latency 107 ms 184 ms 116 ms 160 ms \n\n How can developers deploy Jev 1.16? \n\n Jev 1.16 is available through TypeSafe’s API, Vercel AI Gateway and OpenRouter . Output tokens are free.\n\n Copy Code Copied Use a different Browser \n\n import { experimental_decide as decide } from 'ai';\n\nconst { answers } = await decide({\n model: 'typesafe-ai/jev-1.16.0',\n state: 'I was billed twice. Please reverse the extra charge.',\n questions: {\n refund: { type: 'boolean', instructions: 'Is the customer asking for a refund?' },\n },\n}); \n\n The release also adds production controls : \n\n Workspaces: up to 100 per organization, each with its own rate and spend limits.\n\n Compliance: HIPAA support, with BAAs and SSO on enterprise plans.\n\n US-only endpoint: api.us.typesafe.ai , at a 10% token premium.\n\n Key Takeaways \n\n Jev 1.16 is guaranteed through at least December 16, 2028.\n\n It was the fastest of 6 decision models tested, but ranked 4th on accuracy.\n\n Long-context conflict handling improved sharply over Jev 1.14.\n\n Retune confidence thresholds before migrating from 1.13 or 1.14.\n\n The $0.021 input price doubles to $0.042 on January 1, 2027.\n\n Check out the launch post , model docs and changelog . For background, see our earlier coverage of Lyria 3 . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post TypeSafe AI Releases Jev 1.16 Decision Model With 24-Month Support appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-17T09:36:01.850973+00:00",
+  "prioritas": {
+    "pont": 42,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 45,
+      "egyediseg": 80,
+      "hitelesseg": 64,
+      "aktualitas": 90,
+      "kozossegi": 29
+    },
+    "elofeszures": 85,
+    "tanult": 49,
+    "indok": "Kis cég rétegmodellje, egyetlen kis független teszt alapján közepes teljesítmény, a magyar közönséget alig érinti. Forrás-tapasztalat: -6.",
+    "tema": "typesafe jev decision model",
+    "cim_hu": "A TypeSafe AI kiadta a Jev 1.16 döntési modellt, két év garantált támogatással",
+    "lead_hu": "A Jev 1.16 szöveg helyett típusos válaszokat ad valószínűségekkel, és a cég első hosszú távú támogatású kiadása 24 hónapos garanciával.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-17T09:45:31+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-17T09:45:48+00:00"
+}
