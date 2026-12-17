@@ -1,0 +1,49 @@
+{
+  "id": "67fa0ea4e1d3",
+  "slug": "citizen-lab-says-a-now-patched-zero-click-exploit-targeted-wechat-and",
+  "forras_id": "techmeme",
+  "forras_nev": "Wired",
+  "url": "https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/",
+  "publikalva": "2026-12-17T12:30:00+00:00",
+  "cim": "Citizen Lab says a now-patched zero-click exploit targeted WeChat and Weixin's Android apps via friend requests, linking it to Israeli spyware company Candiru (Wired)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.wired.com/photos/6b22f484fd22d297b5a17116/191:100/w_1280,c_limit/Security_A%20Malicious%20Friend%20Request%20Could%20Hack%20WeChat%20Accounts%20With%20Zero%20Clicks_v1.jpg"
+  },
+  "cim_eredeti": "Citizen Lab says a now-patched zero-click exploit targeted WeChat and Weixin's Android apps via friend requests, linking it to Israeli spyware company Candiru (Wired)",
+  "szoveg_eredeti": "Hundreds of millions of users of the ubiquitous Chinese communication app WeChat and its counterpart in mainland China, Weixin, were vulnerable to targeting by weaponized friend requests that hackers could deploy to remotely access the Android apps, according to new findings today by researchers from The Citizen Lab at University of Toronto. Given that WhatsApp and Weixin have a combined 1.4 billion-plus monthly active users overall, according to developer Tencent, the scale of the potential Android app exploitation was significant.\n\nEarlier this year, when Citizen Lab researchers uncovered the “nightmare scenario” of spyware from Israeli developer Candiru being deployed via targeted advertising networks, they also stumbled upon a publicly exposed server that they linked to the company. This server included an interface, which the researchers say appeared to have been vibe coded using AI tools, that allowed its operators to compromise targets’ Android WeChat apps by exploiting a chain of vulnerabilities for a so-called zero-click attack—one that requires no interaction from the target. The bugs have all been patched.\n\nThe researchers say that the server appears to have been used by Candiru itself for testing the exploits or perhaps demonstrating them to potential customers. Mercenary spyware firms have long described their business as simply selling products to customers who then run their own deployments and decide how to use the tools. According to the researchers, the logs on the exposed server indicated that the instance had been used to target a very small number of devices with phone numbers in Israel, Finland, China, and Yemen.\n\n“We have high confidence that the server and IP address are linked to Candiru. It was linked to the infection servers in our Adfection report when we were mapping out the servers that Candiru was using,” says Bill Marczak, a senior researcher at Citizen Lab who led the investigation.\n\nIntegrity Partners is believed to own Candiru’s assets following 2021 sanctions by the US government. WIRED contacted Integrity Partners about the findings, but it did not respond to requests for comment.\n\nTencent tells WIRED in a statement: “We are aware of the Citizen Lab report. The impact was limited, and a full fix has been implemented. Users do not need to take any action and can continue using WeChat as normal.”\n\nThe Citizen Lab researchers say that after corresponding with Tencent at the beginning of October, the company rolled out a server-side fix within a week to protect users from exploitation and then released full patches for its Android apps.\n\nThe hacking tool exploited a series of seemingly minor flaws in WeChat—common errors known as semantic and logic bugs that can cause software to behave in unintended ways. Exploiting the chain allows an attacker to essentially move through the layers of a victim app to remotely execute malicious code simply by manipulating the URL of the attacker’s public account avatar, sending a friend request to the victim, and then gaining access to bore deeper when the victim opens or “foregrounds” WeChat. The victim does not need to accept the friend request or interact in any way for the hack to proceed other than opening WeChat at some point.\n\nThe researchers cannot definitively say that developers used AI tools to build the hacking interface, uncover the vulnerability chain, or figure out how to exploit it, but they saw signs of AI’s role in how the interface was built as well as in the slow burn of the vulnerability chain.\n\n“One of the things that struck me as a researcher is the fact that attackers were able to build this chain purely from semantic bugs or logic bugs,” Citizen Lab’s Marczak says. “WeChat and Weixin have more than a billion monthly active users. But more broadly, if WeChat is any indication, there’s no shortage of these semantic and logic bugs to exploit in other widely used third-party apps.”\n\nAs AI vulnerability discovery explodes, defenders have emphasized that software developers need to focus on building software using protections that stamp out entire classes of vulnerabilities, such as memory safety bugs. But logic and semantic bugs are a diverse set of errors that can’t necessarily be resolved in one fell swoop.\n\nMore broadly, The Citizen Lab’s finding points to potential future evolution—and possible fragmentation—in the mercenary spyware industry. AI capabilities could make it easier for customers to develop hacking tools themselves or build their own implants and only purchase exploits themselves.\n\n“It speaks to the fact that there’s probably a window of time where mercenary spyware companies are experimenting with AI tools and haven’t entirely figured out how to use them yet, just like everybody else,” says Citizen Lab senior researcher John Scott-Railton.\n\nThis gives defenders an opportunity, the researchers say, to focus on using AI-aided vulnerability hunting to find and fix bugs that could be exploited for spyware before attackers do. But the WeChat findings show that as spyware vendors and attackers broadly are more able to find and weaponize flaws in third-party software—not just a core set of apps like iMessage and WhatsApp where they have expertise—it could become harder to detect spyware activity.\n\n“It’s going to be more challenging for us as researchers to find some of this stuff. A lot of what we have benefited from are notifications like those from Apple that they started in 2021,” Scott-Railton says. “If this activity is passing across random apps that don’t have that degree of vigilance and monitoring going on but are still widely used, we will have less visibility.”",
+  "begyujtve": "2026-12-17T12:36:47.001465+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 55,
+      "egyediseg": 80,
+      "hitelesseg": 84,
+      "aktualitas": 88,
+      "kozossegi": 45
+    },
+    "elofeszures": 89,
+    "tanult": 68,
+    "indok": "Jelentős kiberbiztonsági felfedezés, de nincs köze az AI-hoz, így nem illik a portál profiljába.",
+    "tema": "wechat zero-click exploit",
+    "cim_hu": "A Citizen Lab szerint barátkérésekkel törték fel a WeChat androidos alkalmazását",
+    "lead_hu": "A Citizen Lab kutatói szerint egy azóta javított, kattintás nélküli sebezhetőség barátkéréseken keresztül tette támadhatóvá a WeChat és a Weixin androidos appját. A támadást az izraeli Candiru kémprogramcéghez kötik.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-17T12:43:38+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-17T12:43:44+00:00"
+}
