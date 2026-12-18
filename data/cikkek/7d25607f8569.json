@@ -1,0 +1,49 @@
+{
+  "id": "7d25607f8569",
+  "slug": "kozel-ket-evtizeddel-kesobb-sikerult-felgyorsitani-a-physx-et",
+  "forras_id": "hu-prohardver",
+  "forras_nev": "PROHARDVER!",
+  "url": "https://prohardver.hu/hir/nvidia_physx_unhobblex_megjavit_gyorsit.html",
+  "publikalva": "2026-12-18T07:38:00+00:00",
+  "cim": "Közel két évtizeddel később sikerült felgyorsítani a PhysX-et",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn.rios.hu/dl/cnt/2026-12/365246i1280x720.png"
+  },
+  "cim_eredeti": "Közel két évtizeddel később sikerült felgyorsítani a PhysX-et",
+  "szoveg_eredeti": "Az UnhobbleX végre lehetővé teszi az NVIDIA middleware-jének hatékony futtatását.\n\nA PhysX ma már nem számít különösebben fontosnak a játékok szempontjából, mivel az NVIDIA pár éve nem igazán fókuszál az eljárás játékokra hangolására, helyette a professzionális területre fejlesztik inkább. Emiatt a fejlesztők alternatív, vagy éppen saját megoldások felé fordultak, ugyanakkor volt idő, amikor a PhysX nagyon elterjedt volt. Erre sokan még emlékezhetnek, hiszen számos fizikai szimulációt oldottak meg a rendszer segítségével, és amiről még híres volt a szóban forgó middleware, az az hírhedten szörnyű optimalizációja, ami egészen lassúvá tette a programok futtatását.\n\nA PhysX döbbenetesen lassú feldolgozási sebessége hozzájárult ahhoz, hogy végül a fejlesztők lecserélték. Persze az NVIDIA a változást megneszelve igyekezett visszanyerni a partnerek bizalmát, még a 3.0-s verzióval meg is oldotta számukra a többszálósággal kapcsolatos gondokat, de mire ezzel kijöttek, addigra már késő volt, a stúdiók elindították az elszakadást, és nem különösebben szerettek volna visszatérni.\n\nA fejlesztőknek jó okuk volt arra, hogy ne nézzenek vissza, ugyanis akkoriban az NVIDIA-t nagyon sok vád érte. Másfél évtizede be is számoltunk egy elemzésről, ami arra jutott, hogy a PhysX nem csupán egy feldolgozási szálra korlátozta a munkavégzést, hanem még emellé x87-es utasításokat és mikrooperációkat használt, ami akkoriban is nagyon ritkának számított, mivel az SSE utasításkészlet gyorsabb feldolgozási sebességet biztosított. Lényegében senki sem mondta ki, de mindenki pontosan tudta, hogy az NVIDIA a CPU-s PhysX-et szándékosan lassítja, hogy a saját GPU-s PhysX megoldásuk gyorsabb maradhasson. Utóbbi ugye nem számított volna gyorsításnak, ha a CPU-s kód megveri sebességben.\n\nPersze végül ennek nem lett jelentősége, miután a PhysX a teljesen értelmetlen fejlesztési korlátozások miatt számottevően visszaszorult, a helyét pedig átvették a játékokban a nagy teljesítményű, jóval hatékonyabban működő fizikai motorok.\n\nEgy programozó azonban ezt nem hagyta annyiban, és mostanra elkészítette az UnhobbleX segédprogramot, ami lényegében kiműti a rendszerből az NVIDIA mesterséges lassítását, így a kód jó sebességgel fog futni. Az egész fejlesztés nagyon egyszerű dolgot csinál, többszálú környezethez igazítja a kapcsolódó munkafolyamatokat, így a régebbi, 3.0-s PhysX kiadás előtti verziót alkalmazó játékok optimálisan működhetnek.\n\nItt kifejezetten azokról a címekről van szó, amelyek GPU-s PhysX-et is támogatnak. Persze felmerülhet a kérdés, hogy ha már van GPU-s PhysX, akkor minek CPU-s? Nos, egyszerűen azért mert körülményektől függően tempósabb lehet a feldolgozás. A GPU-s PhysX esetenként azért volt a gyakorlatban gyorsabb, mert az NVIDIA nem engedte a CPU-s kódot több szálon, azaz maximális teljesítménnyel futni. Az UnhobbleX-szel viszont ez a korlátozás megszűnik, így a játékos mostantól használhatja a célfeladatra gyorsabb hardverelemét, vagyis a processzorát a GeForce GPU-ja helyett.\n\nEz kicsit furán hangozhat, hiszen az NVIDIA nagyon sokáig azt reklámozta, hogy a GPU jobb erre a feladatra, de ez általánosan nem igaz. Lehetnek olyan szimulációk, ahol a GPU gyorsabb, de sokkal több olyan terhelés van, ahol a CPU az erősebb. Utóbbi a vezető oka annak, hogy a GPU-s fizikai szimuláció manapság nem általános, egyszerűen nem illeszkedik tipikusan a feladat jellege a GPU felépítéséhez, főleg nem olyan formában, hogy a grafikus vezérlőnek különálló memóriája van.\n\nA fejlesztő egy videót is közölt a projektról, ahol látható, hogy mekkora sebességelőnyt jelent, ha a CPU-s PhysX nem a mesterséges korlátokkal fut. Ehhez egy AMD Ryzen 7 3700X processzort és egy NVIDIA GeForce RTX 3090 VGA-t használt a tesztgépen, és bizony bemutatta azt is, hogy a szóban forgó Ryzen még a GPU-s PhysX-nél is gyorsabban számol. Ennek egyébként részben az az oka, hogy innentől kezdve a GPU a képszámításra fókuszál, vagyis nem kapja meg azokat a jelentős sebességbüntetéseket, amelyeket a GPU-s PhysX-szel benyelt a kötelező állapotváltások által.\n\nA szoftver a Borderlands 2, a Metro 2033, a Metro: Last Light, a Batman: Arkham Asylum, a Batman: Arkham City, a Mafia 2 és a Mirror's Edge című játékokat támogatja jelenleg, illetve a Cryostasis technikai demonstrációját. Emellett minden esetben jelentős, 200-1400%-os sebességnövekedésre lehet számítani, függően a programtól. Az egyelőre fejlesztés alatt álló UnhobbleX előzetes verziója az alábbi GitHub oldalon szerezhető be.\n\nHasonló technikákkal már gyári szinten is rendelkeznek az AMD és az NVIDIA meghajtói.\n\nA 32 bites futtatási környezethez már el is készült a pre-alpha szintű támogatás.\n\nEz nagymértékben segítheti a robotika piacát, ahova az új PhysX verziók fókuszálnak.\n\nNem csak a GeForce RTX 50-es sorozat működne, hanem az AMD GPU-kat is támogatná a rendszer.",
+  "begyujtve": "2026-12-18T07:51:31.371483+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 15,
+      "hirertek": 35,
+      "egyediseg": 85,
+      "hitelesseg": 72,
+      "aktualitas": 80,
+      "kozossegi": 29
+    },
+    "elofeszures": 83,
+    "tanult": 50,
+    "indok": "Játékfizikai middleware gyorsításáról szól, nem AI-hír.",
+    "tema": "nvidia physx unhobblex",
+    "cim_hu": "Közel két évtized után gyorsult fel a PhysX az UnhobbleX segítségével",
+    "lead_hu": "Az UnhobbleX lehetővé teszi az NVIDIA PhysX middleware hatékony futtatását, amely régen sok játék fizikai szimulációját biztosította.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-18T07:54:34+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-18T07:54:45+00:00"
+}
