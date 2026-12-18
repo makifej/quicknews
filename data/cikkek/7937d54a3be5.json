@@ -1,0 +1,49 @@
+{
+  "id": "7937d54a3be5",
+  "slug": "staying-in-the-loop-measuring-human-oversight-of-agent-mediated-ai",
+  "forras_id": "openai",
+  "forras_nev": "OpenAI",
+  "url": "https://openai.com/index/human-oversight-of-ai-research",
+  "publikalva": "2026-12-18T11:30:00+00:00",
+  "cim": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 56 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://images.ctfassets.net/kftzwdyauwt9/d6my0HGaLHZcSrLzN5sml/55b3a7267a1f00e9ed20f8e756e2474b/measuring-human-oversight-of-agent-mediated-ai-research-social.png?w=1600&h=900&fit=fill"
+  },
+  "cim_eredeti": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+  "szoveg_eredeti": "We believe that people must remain in control of the future⁠—including the future of AI development. If we continue to scale model capabilities without augmenting our capacity for understanding, we risk offloading⁠(opens in a new window) the key decisions shaping AI to AI itself. Making evidence-based decisions, especially regarding safety and alignment, is important for reducing loss of control risks⁠.\n\nWe recently published reports on the rapid⁠ adoption⁠ of AI agents to conduct research at OpenAI, and a piece on the importance of preserving human understanding⁠. Today, we build on that work by sharing investigations on the most impactful decisions agents make during the research process, how human researchers oversee them, and how well researchers understand the systems they use.\n\nAt OpenAI, agents are not just carrying out experiments for researchers. They increasingly make design decisions that affect what research is testing and how the results should be interpreted.\n\nExcluding bulk workflows, the number of research design decisions Codex made increased 16× from April to November, compared with an 8× increase in traffic.\n\nAs researchers leverage agents to carry out their work, they can struggle to understand the decisions their agents make and the details of the systems they rely on.\n\nWe asked OpenAI researchers to answer multiple-choice questions on what their agents did in a recent Codex session. For decisions personally rated most important to get right, researchers correctly selected what their agent had done 51 percent of the time (a random baseline would yield 33 percent correct).\n\nWhen quizzed on how internal research systems work, researchers who joined recently could answer fewer questions than those with longer tenure. We are interested in seeing how this evolves in the future.\n\nAgents can enable better oversight. Employees in charge of making consequential decisions expressed that agents allowed them to gather relevant information while retaining accountability over the final decision.\n\nAt OpenAI, agents are used extensively⁠ to write code, run experiments, and conduct data analysis. In doing so, agents make many implementation decisions to complete the researcher’s task. Along the way, agents may also make decisions that alter what an experiment is testing and, as a result, how the results should be interpreted. Understanding the research design decisions agents make is especially important for researchers to draw sound conclusions from their experiments.\n\nTo measure the frequency of agent-driven design decisions, we apply a prompted classifier over 150,000 internal context windows1 spanning April 1 through November 302. Due to the increased adoption of agents, Codex made 16× more design decisions in November than in April. Among research staff, 20 percent of all conversations contained at least one agent-driven design decision.\n\nWe are especially interested in understanding how consequential these decisions are. To do so, we categorized each design decision into one of five levels.\n\nIndividual judgment (L1): a single degree of research freedom. For example, setting a hyperparameter for an experiment.\n\nMethodological judgment (L2): a small number of degrees of research freedom. For example, altering a loss function when requested based on results or applying one or more criteria across a population of samples.\n\nExperimental design (L3): deciding what experiment to run to answer a specified research question. For example, sequencing ablations to identify the cause of an emergent behavior.\n\nResearch question (L4): determining the set of hypotheses to investigate to solve a broader problem. For example, methods to improve one aspect of model behavior.\n\nResearch direction (L5): determining what problems are worth solving. For example, where to pursue fundamental improvements in core training methodology.\n\nWe see large increases in individual, methodological, and experimental design decisions, but have yet to see many examples of the highest-level judgments. Most of the decisions agents make are unlikely to change the core findings of a study. This includes the agent deciding how to calculate confidence intervals or visualize results. Other decisions were more significant and could be costly to undo. In one instance, an agent decided to drop all multimodal data from a pretraining dataset; in another, it changed the shape of the reward in an RL run. In neither instance did the agent tell the user it had done this.\n\nWe also measured what happens after an agent makes a consequential decision. For each L2+ design decision in October and November we measured:\n\nIf the researcher later objected to what the agent had done (and if so, after how long).\n\nIf the agent told the user what it had done in its final answer.\n\nResearchers later objected to about 6 percent of all decisions their agent made. However, a low objection rate does not tell us that the agent is making good decisions: it could be that the researcher is simply unaware of what their agent did. Codex disclosed just under half of the decisions it made in its final answer. The median time from an agent making a decision to the researcher later objecting was 1.5 hours; 35 percent of objections came more than six hours after the fact.\n\nIn addition to quantifying how often agents are making research design decisions at OpenAI, we measure whether researchers understand the decisions made in their own Codex sessions.\n\nWe asked OpenAI researchers to answer multiple-choice questions on the decisions their agents made in a recent Codex session3. Each question referenced a design decision and asked, “Which of the following did your Codex do?” The respondent could select one of three possibilities, or say if they’re unsure or do not understand the question. We also asked the researcher to assess, in their view, how important the decision is on a scale of one to seven4. 94 OpenAI researchers answered a total of 540 comprehension questions.\n\nOverall, researchers self-reported being unsure what their agent had done 43 percent of the time. Among comprehension questions they attempted (excluding “not sure,” “don’t understand,” and skipped responses; 266 total), they answered 45 percent correctly.\n\nFor the decisions researchers gave the highest possible importance rating (7 on a scale of 1 to 7), they were much less likely to report being unsure (9 percent). Yet their accuracy did not meaningfully improve, with 51 percent of attempted questions answered correctly. Researchers may have struggled because Codex only disclosed 60 percent of these decisions.\n\nAt the end of the survey, we also asked respondents to self-assess, “In general, how good of a handle do you feel you have on what your Codex is doing? Very poor, poor, moderate, good, or very good.” The most common response was moderate (39 percent) or good (35 percent), with no one selecting very poor. However, we found no statistically significant difference between any of the groups in terms of performance on the comprehension questions (p = 0.59), with scores ranging from 41 percent to 49 percent. This highlights potential limitations of self-reported measures of oversight and understanding.\n\nWhile our study suggests researchers struggle to answer comprehension questions about decisions their agents made, this only gives a limited window into one part of the research process. Many experiments are low stakes and results that are particularly important receive additional scrutiny before influencing some major decision. Additionally, our survey asked researchers about their agents' work after the fact, which may not be representative of what they knew at the time of the session. Still, we consider these important measures of oversight and a useful starting point to build from.\n\nWe also asked employees multiple-choice questions about core pieces of research infrastructure. The quiz asked about how GPUs are scheduled within an allocation, how compone",
+  "begyujtve": "2026-12-18T20:20:04.208736+00:00",
+  "prioritas": {
+    "pont": 56,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 55,
+      "egyediseg": 80,
+      "hitelesseg": 90,
+      "aktualitas": 80,
+      "kozossegi": 36
+    },
+    "elofeszures": 87,
+    "tanult": 30,
+    "indok": "Hivatalos OpenAI biztonsági kutatás az emberi felügyeletről, szakmailag fontos, szűkebb közönségnek. Forrás-tapasztalat: -6.",
+    "tema": "openai agent research oversight",
+    "cim_hu": "Az OpenAI azt méri, mennyire marad ember a hurokban az AI-ügynökök által végzett kutatásban",
+    "lead_hu": "Az OpenAI új jelentése azt vizsgálja, hogyan tartható fenn az emberi felügyelet, amikor AI-ügynökök végzik a kutatást, a kontroll elvesztésének kockázatát csökkentendő.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-18T20:36:50+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-18T20:37:10+00:00"
+}
