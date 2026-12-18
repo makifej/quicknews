@@ -1,0 +1,49 @@
+{
+  "id": "1aebd744c296",
+  "slug": "the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+  "forras_id": "claude-blog",
+  "forras_nev": "Claude (blog)",
+  "url": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+  "publikalva": "2026-12-17T00:00:00+00:00",
+  "cim": "The path to an AI-native SDLC: where and how to start",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 33 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start/opengraph-image/og"
+  },
+  "cim_eredeti": "The path to an AI-native SDLC: where and how to start",
+  "szoveg_eredeti": "The most popular article on Claude.com, the AI-native SDLC playbook, lays out a comprehensive and practical blueprint for what an enterprise software development lifecycle looks like when each stage (plan, design, build, test, deploy, maintain) is fully enabled by AI. The goal is to ensure acceleration at one stage isn't bottlenecked by another.\n\nSpeeding up one stage isn't enough. AI-assisted coding gets more work moving, but it backs up at code review and release evidence.\n\nIt was written based on our experience at Anthropic, which moves fast, as well as our work with large, regulated enterprises undergoing ambitious transformations. Governance and auditability were essential components within each step.\n\nSince its publication two things have prompted us to expand on its guidance:\n\nThe original article and free Claude Academy course remain the best place to understand the final state—this article will go deeper into the question we've heard most frequently from technical and business leaders on this topic, \"how do we get started?\"\n\nWe'll cover the pre-requisites for this evolution and the three steps you can take to determine where to start so you can show meaningful progress (and continue to build on that progress).\n\nYou don't have to change everything at once. Find the stage where work waits the longest, fix it with one team, then move to the next one. Let's start with the prerequisites.\n\nYou are ready for Step 1 when these statements are true for at least one team:\n\n1. The team uses Claude Code on real work every week. In other words the build phase starts first. If you are rolling Claude Code out for the first time, make setup easy. Stripe deployed Claude Code to 1,370 engineers with a zero-configuration setup that worked immediately on every developer's machine.\n\n2. Agents can read and check your codebase and ticket systems. Start with a repo where it's easier for Claude to act with full context. For example, one with a corrected and merged repo map and a short, shared CLAUDE.md. Make sure you can track all sessions there so you can produce evals to iterate downstream. Claude should also be able to connect to the tools your coding team uses whether internal tools or third-party plugins.\n\nYou'll also want to review how different features work with your stack. For example, Code Review is part of Claude Ship, which needs GitHub repositories and a Claude Team or Enterprise plan. Claude Ship isn't available with Zero Data Retention, the HIPAA configuration or customer-managed encryption keys. Find out if your teams use Claude directly or through a cloud provider. Identify what must stay in your network. Some features depend on the provider, so decide this before you choose tools.\n\n3. Claude Code sessions export telemetry to a system you already monitor. You can see usage, cost and tool failures for each team. This data helps you identify bottlenecks, build the business case, and quickly catch technical issues.\n\n4. Set limits on what agents can reach before you give them more autonomy. Claude Code's sandbox limits where shell commands can write and which sites they can reach. In our internal use, the sandbox cut permission prompts by 84%. Anthropic's engineers code on remote virtual machines (VMs), where agents can reach only an approved list of destinations. The enterprise guide to securing coding agents provides detailed best practice guidance.\n\n5. You are set up technically for success. Tests and the build run with one command, so Claude can check its own work. If you repeat a code check by hand, make it a verification skill. Claude can query at least one internal system through a tool your team designed, such as an MCP server. This gives Claude the internal knowledge of your stack, company, and domain.\n\n6. A directly responsible individual (DRI) or a specific team owns the rollout and a senior leader has agreed to serve as champion of the overall initiative.\n\nEngineering, security, product and release must be aligned on the same targets and desired outcomes or teams can start working at cross purposes. While you can also have stage specific goals, overall targets help focus efforts and scope.\n\nPick one number for speed and one for quality. The first identifies the bottleneck and the second ensures additional speed doesn't come from reducing the integrity of the final output.\n\nThe target for the Claude Code team was for most PRs to merge with at most one person involved (inclusive of the author) without an increase in reverts or incidents.\n\nFrom June to September, merged PRs to the Claude Code codebase more than doubled while the share we had to revert fell by more than 40%.\n\nIntercom used slightly different speed and quality metrics: averaged PRs merged for everyone in R&D and downtime from breaking code changes.\n\nEach organization will have different approaches to measuring and tolerating risk. This is an essential step because, like a quality target, it creates a necessary constraint on what bottlenecks you can remove.\n\nAsk a senior engineer and your control owner to sort recent changes into three lists with rationale: exploration, routine, and critical. These ideally should be decisions driven from a review of industry regulations and the scope of the impact as well as from data on past incidents, issues, reverts, and fix forwards.\n\nAt the risk of stating the obvious, if the team doesn't work to move more changes toward requiring fewer human approvals then the bottlenecks will remain. This should be the stated goal. The common misconception, however, is that this means having the enterprise take on more risk.\n\nIf every change gets the same level of review, the bottleneck will remain. The goal is to focus reviewers on the changes that carry the most risk, and to lighten review on lower-risk changes as your data supports it.\n\nGetting there starts with stronger safeguards. Put guardrails in place to monitor changes, and use AI to reduce the burden on reviewers (e.g. with code review) before you reduce approvals.\n\nAs described in Our PRs doubled every 45 days. Here's how code review kept up, the Claude Code team used a classifier to identify risky changes based on their description of the product and risks (you can use Claude Approvals for this currently in beta). They also made design choices like starting to reduce the Claude Code CLI's startup path to isolate risk in smaller components.\n\nEvals are test cases that define correct results for your team. Look for them in your repos. We built our reviewer's eval set from past PRs that caused incidents, with their reverts and fix-forwards. Engineers who knew the code confirmed each bug. /eval-builder (beta) can help you build one from your own PRs. Start with:\n\nIf you save session transcripts, point Claude at them and ask how engineers actually used the skill or workflow you want to evaluate. It can pull out the tasks people gave it, where they corrected it, and which models, settings, and costs were involved. The corrections make good test cases.\n\nUse a small sample as your first eval set. Test Claude's work against your own code and reviewers. Keep this step short.\n\nAt the end of this step, you should have identified one bottleneck with an owner and a baseline.\n\nIdentify the path from idea to production for the work produced by the team. Gather data from the last month to three months at each stage.\n\nIdentify the stage with the longest wait. Make sure it has a willing owner with time reserved each week.\n\nThen determine what maturity stage you are at currently and your desired end state. Generally:\n\nThe implementation details of each stage and solution can be found in the AI-native SDLC playbook, but at a high level:\n\nApply the solution you chose to one real change using your own code and controls. At the end of this step, the change is in production and you can compare results to your baseline.\n\nOne option is a workshop where your team builds a feature together. Start these items early, because",
+  "begyujtve": "2026-12-18T12:58:50.964441+00:00",
+  "prioritas": {
+    "pont": 33,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 20,
+      "hirertek": 15,
+      "egyediseg": 60,
+      "hitelesseg": 80,
+      "aktualitas": 52,
+      "kozossegi": 32
+    },
+    "elofeszures": 81,
+    "tanult": 51,
+    "indok": "Céges blog útmutató, PR-töltelék valódi újdonság nélkül",
+    "tema": "ai-native sdlc guide",
+    "cim_hu": "Így kezdjék a cégek az AI-alapú szoftverfejlesztési folyamat kiépítését",
+    "lead_hu": "Az Anthropic blogja gyakorlati útmutatót ad arról, hogyan támogathatja az AI a szoftverfejlesztés minden szakaszát, hogy az egyik lépés gyorsulása ne akadjon el a következőn.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-18T13:15:27+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-18T13:16:43+00:00"
+}
