@@ -1,0 +1,49 @@
+{
+  "id": "f9d3c054037b",
+  "slug": "seven-security-projects-for-defenders-to-start-now",
+  "forras_id": "claude-blog",
+  "forras_nev": "Claude (blog)",
+  "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now",
+  "publikalva": "2026-12-18T00:00:00+00:00",
+  "cim": "Seven security projects for defenders to start now",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 44 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://assets.claude.com/33ca8eb9d7ffd361248245df8bc037e85461a0ed.png?w=1200&h=630&fit=crop"
+  },
+  "cim_eredeti": "Seven security projects for defenders to start now",
+  "szoveg_eredeti": "In the first post (opens in new tab) in our series Giving defenders the advantage, we covered six steps defenders can take right away to find and close security gaps. Most of them are within a security team's reach in days or weeks. Now we’re sharing the work that requires more investment.\n\nThese projects take time and budget, and many need buy-in from teams beyond security. None of them are new ideas, but what has changed is how much time defenders have when something goes wrong. In our September threat intelligence report (opens in new tab), we described a compromise that went from one stolen developer token to full administrative control of a cloud environment in roughly three hours.\n\nWe know most security teams are already deep in fixing vulnerabilities, and a list of multi-quarter projects may feel daunting. In our experience, AI can now take on much of the work that used to stall projects like these, and we point out where in the sections below. Each project has a first step you can take now, and each makes the routine work easier once it's in place.\n\nThe first step: Pick the 10 questions you would need answered in the first hour of an incident, and time how long each takes today.\n\nWhat did this identity touch in the last 30 days? Which hosts talked to this address? Who owns this service, and what breaks if we turn it off?\n\nIn our previous post (opens in new tab), we recommended collecting logs centrally, keeping them well beyond 90 days, and giving agents read-only access. The longer project is making that data complete and accessible.\n\nMandiant reports that attackers deliberately target (opens in new tab) edge and core network devices such as VPNs and routers, which typically lack endpoint detection and response (EDR) telemetry. Bring logs from those devices, along with hypervisors, SaaS applications, build systems, and your own AI agents, into the same pipeline.\n\nThen make the data easy to understand and analyze. When possible, normalize events to a common schema such as OCSF (opens in new tab), synchronize clocks and record events in UTC, and use consistent identifiers for users, hosts, and workloads. Document what each field means. An agent, like a new analyst, may draw the wrong conclusion from an undocumented field.\n\nLogs say what happened, but not whether it matters. Give agents read access to the context analysts carry in their heads: source code, asset inventory, service ownership, network topology, change records, and past incident reports. That combined access would be valuable to an attacker, so give each agent its own identity, limit it to the sources it needs, and treat what it reads in logs as untrusted input. At Anthropic, human analysts can query all security-critical logs (opens in new tab) in natural language, and each investigation can be audited for exactly what Claude examined.\n\nRemember that logs themselves can be compromised or altered. Protect your observability infrastructure at least as strongly as your most critical systems, and have backup plans for what happens if it’s compromised or becomes untrustworthy.\n\nThe first step: Pick 10 hosts, services, or cloud accounts from last week's alerts and look each one up in your asset inventory. Count how many are listed, have a current owner, describe the asset’s function, and show what they connect to.\n\nMany asset inventories are incomplete, out of date, or not easily accessible by an agent. That costs time during an attack, when responders have to work out what a compromised system is and what it can reach before they can act. Responders who already have those answers can act much faster.\n\nTo have those answers ready, build a complete, current map of your assets. Include anything an attacker could target, use to get in, or use to move laterally within your organization. Make sure to include network and operational technology (OT) devices as well as servers and workstations. For each asset, record what it is, who owns it, what it does, what data it holds, and how it connects to everything else. For OT, the asset inventory guidance (opens in new tab) from CISA and its partners is a good place to start.\n\nKeep the map evergreen by having agents maintain it, so that it stays accurate as your environment changes. They can reconcile data from cloud accounts, identity providers, EDR, network scans, and code repositories, and update the map with what is learned during investigations.\n\nYou don’t need to build or buy a complex system. An agent can create the map and store it on infrastructure you already have, such as a cloud object store, a git repository, or a database. If you already have an inventory system, make sure it covers every asset type in enough detail and is accessible to agents. Keep a versioned backup copy of the map in a place outside your core infrastructure. Secure the map and limit who and what can read it, because it could show an attacker where to go next.\n\nThe first step: Choose one critical service and find out how long it takes to rebuild from scratch, without using your production identity provider or any credential an intruder could hold.\n\nSome attacks will get through, so the goal is to limit how far an intruder can go and how long it takes you to recover.\n\nAttackers understand this, too. Mandiant found ransomware operators actively targeting (opens in new tab) backup infrastructure, identity services, and virtualization management planes. Keep immutable backups in a separate administrative domain, with credentials that don't depend on your production directory, and test full restores on a schedule.\n\nTo limit the blast radius, we recommend (opens in new tab) that teams authenticate and authorize every request between services as if it came from the internet. Isolate services by workload identity, with network segmentation as a backstop, and deny egress by default so that a compromised host has few places to send data. Hold the agents you deploy to the same standard, with their own identities, narrow permissions, and a sandbox.\n\nFlexibility matters as much as hardening. If your infrastructure is defined in code and built from known-good images, you can replace a suspect host instead of cleaning it, once you’ve captured the evidence you need to investigate. If credentials are short-lived and rotation is automated, you can rotate quickly. Plan separately for signing keys, CA roots, and secrets held by third parties. Build and test the switches you would want in an emergency, such as cutting off a vendor's access, disabling a feature, or running a service in a degraded mode.\n\nFor legacy systems that can't be rebuilt, isolate them, monitor them closely, and put a date on their replacement. Migrations that were once too expensive to justify are worth considering again (opens in new tab), because models are increasingly efficient at reading old code, documenting it, writing the tests it lacks, and ensuring a migration or rewrite passes the tests.\n\nThe first step: Take your last 20 critical vulnerabilities and map where the time went between disclosure and a verified fix in production. Separate the hours spent working from the days spent waiting for an owner, an approval, a test environment, or a maintenance window.\n\nIn Verizon's latest Data Breach Investigations Report (opens in new tab), organizations fully remediated only 26% of the CISA Known Exploited Vulnerabilities found in their environments in 2025, down from 38% the year before. The median time to full resolution rose from 32 days to 43. We observed the same pressure in Project Glasswing (opens in new tab), where progress was limited by how quickly vulnerabilities could be verified, disclosed, and patched.\n\nAs of December 5, 2026, Claude models had surfaced 60,727 candidate vulnerabilities in open-source software. Anthropic had reported 5,279 of them to maintainers, and 1,424 had been patched. Source (opens in new tab).\n\nWe recommend patching critical flaws in internet-facing systems within 24 hours of",
+  "begyujtve": "2026-12-18T18:19:29.704217+00:00",
+  "prioritas": {
+    "pont": 44,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 30,
+      "hirertek": 30,
+      "egyediseg": 80,
+      "hitelesseg": 82,
+      "aktualitas": 65,
+      "kozossegi": 22
+    },
+    "elofeszures": 82,
+    "tanult": 26,
+    "indok": "Anthropic tanácsadó blogposzt biztonsági csapatoknak, nem hír, inkább útmutató.",
+    "tema": "anthropic security defenders guide",
+    "cim_hu": "Hét biztonsági projekt, amelyet az Anthropic szerint a védekezőknek most kell elkezdeniük",
+    "lead_hu": "Az Anthropic sorozatának második részében hosszabb távú, költségesebb biztonsági projekteket javasol, amelyekhez a biztonsági csapaton túli támogatás is kell.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-18T18:32:44+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-18T18:33:06+00:00"
+}
