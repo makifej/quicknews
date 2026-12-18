@@ -1,0 +1,92 @@
+{
+  "id": "0e93a504389b",
+  "slug": "az-nvidia-val-kozosen-tanitott-ket-nyilt-modellt-adott-ki-a-mistral-ai",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/",
+  "szerzo": "Asif Razzaq",
+  "publikalva": "2026-12-18T08:24:50+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1908-1-4-scaled.png"
+  },
+  "cim_eredeti": "Mistral AI Releases Mistral 5 Flash and Nano Open-Weight MoE Models",
+  "forrasok": [],
+  "szoveg_eredeti": "Mistral AI released Mistral 5 Flash and Mistral 5 Nano as open-weight previews . Both are Mixture-of-Experts (MoE) models with a 1M-token context window. Mistral nicknames them the “NemoChonks.” NVIDIA co-pretrained both through the Nemotron Coalition. For developers, the message is strong agentic scores at low active parameter counts and low prices. Nano activates 6.7B parameters per token and runs on a single H100 or H200.\n\n TL;DR \n\n Size: Flash 422.1B total, 24.1B active. Nano 95.2B total, 6.7B active. Both have 1M-token context.\n\n Runs on: Nano fits 1x H100 or 1x H200 (MXFP4 weights). Flash needs 8x H100, 4x H200, 2x B200 or 2x B300.\n\n Performance: Flash scores 40 and Nano 36 on the independent Artificial Analysis Intelligence Index.\n\n Best: Flash tops open-weight models on the AA Cyber Index with 65.\n\n Worst: Flash scores 44.4 on Terminal-Bench 4.1, versus 53.0 for DeepSeek V4.1 Flash 1214.\n\n What are Mistral 5 Flash and Mistral 5 Nano? \n\n Mistral 5 Flash is a 422.1B-parameter open-weight MoE model from Mistral AI that activates 24.1B parameters per token. Mistral 5 Nano is the smaller sibling, with 95.2B total and 6.7B active parameters. Both take text and image input and return text. Both support tool calling and 3 reasoning effort levels: low, high (default) and max. The model cards list 49 supported languages.\n\n These are the first Mistral models jointly pretrained with NVIDIA through the Nemotron Coalition. Pretraining ran on NVIDIA’s DSX AI Factory Platform. Mistral handled post-training.\n\n How does the NemoChonk architecture work? \n\n Both models use 512 routed experts with top-10 routing plus 1 shared expert. Flash has 92 sublayers and Nano has 72. Mistral describes a “shortcut MoE” design with a GDP linear-attention hybrid. Multi-token prediction (MTP) was trained from scratch. Serving uses 3-token MTP speculative decoding.\n\n The Flash model card gives training details. Flash saw 30T tokens in 2 phases: 21T, then 9T. Sequence length was 8,192 tokens. Training used the Muon optimizer in MXFP8 precision. The data mix was about 91.31% Mistral and 8.69% NVIDIA. Neither model starts from an earlier base checkpoint.\n\n How do Mistral 5 Flash and Nano score on benchmarks? \n\n Artificial Analysis scores Flash (max) at 40 and Nano (max) at 36. That places them 3rd and 5th among open-weight models. Flash is the highest-scoring open-weight model built outside China. DeepSeek V4.1 Flash 1214 scores 41 and Kimi K3.1 Pro scores 47.\n\n Mistral’s own card reports Flash at 40.4 against 40.6 for DeepSeek V4.1 Flash 1214 . Flash leads on CritPt v2 Hard (53.5 vs 42.0) and GDP.pdf (27.0 vs 22.8). Nano posts 35.7, ahead of Inkling 2 Small (30.7) and Qwen4 35B A3B (24.7).\n\n Security work is the standout. Flash scores 65 on the AA Cyber Index and Nano scores 64. Kimi K3.1 Pro also scores 64.\n\n Cost per task is low. AA measured $0.48 per Intelligence Index task for Nano and $0.83 for Flash. DeepSeek V4.1 Flash 1214 costs $0.86.\n\n Where does Mistral 5 fall short? \n\n Agentic coding is the clearest gap. Flash scores 44.4 on Terminal-Bench 4.1 against DeepSeek’s 53.0. On FrontierCode 2.0-AA, Flash scores 24.9 against DeepSeek’s 28.4. AA’s Coding Agent Index puts Flash at 43 and DeepSeek at 49.\n\n Flash is also token-hungry. AA counted 17.4M tokens per coding task, versus 9.4M for Mistral Large 4.\n\n Knowledge recall is weaker on Nano. It scores 19.7 on AA-Omniscience accuracy, versus 33.8 for Inkling 2 Small. Flash’s non-hallucination rate is 54.9, versus 77.4 for Amazon Ergo.\n\n How can developers run Mistral 5 Nano and Flash? \n\n The API names are mistral-5-flash and mistral-5-nano . Flash costs $0.21 input, $0.025 cached input and $0.60 output per 1M tokens. Nano costs half: $0.105, $0.0125 and $0.30. Both are on OpenRouter and in Mistral Vibe for paid users.\n\n Weights are on Hugging Face. Mistral recommends its own vLLM fork for serving. The vllm serve command uses Mistral’s tokenizer, reasoning and tool-call parsers, with --max-model-len 1048576 . It exposes an OpenAI-compatible API on port 8000. Recommended sampling is temperature 1.0, top_p 1.0 and min_p 0.005.\n\n Nano ships MXFP4 weights and runs on 1x H100 or 1x H200. Flash needs 8x H100, 4x H200, 2x B200 or 2x B300. Blackwell users should build from source for the SM100 FlashMLA kernels.\n\n What does the Mistral 5 license allow? \n\n The weights use the Mistral 5 Ecosystem Open-Weight License, a modified MIT license. Commercial and non-commercial use are allowed. Model-as-a-Service operators need a separate agreement. So do organizations with more than $1B in annual revenue. DeepSeek V4.1 Flash and GLM-5.3-Flash use plain MIT.\n\n Mistral 5 vs closest open-weight competitors \n\n Feature Mistral 5 Flash Mistral 5 Nano DeepSeek V4.1 Flash 1214 GLM-5.3-Flash Total params 422.1B 95.2B 552B 320B Active params 24.1B 6.7B 16B 18B Context 1M 1M 1M Not stated on card License Mistral 5 Ecosystem (modified MIT) Mistral 5 Ecosystem (modified MIT) MIT MIT Input Text, image Text, image Text, image Text, image Hardware 8x H100, 4x H200, 2x B200 or 2x B300 1x H100 or 1x H200 Not disclosed Not disclosed AA Intelligence Index 40 36 41 Not disclosed Coding Agent Index v2.1 43 31 49 36.8 (Mistral card) AA Cyber Index 65 64 56.8, 1017 ckpt (Mistral card) 49.9 (Mistral card) Price in / out per 1M $0.21 / $0.60 $0.105 / $0.30 $0.30 / $1.20 Not disclosed on card \n\n Key Takeaways \n\n Flash: 422B total, 24B active, AA score 40.\n\n Nano: 95B total, 6.7B active, fits 1 H100.\n\n Top open-weight AA Cyber Index score: 65.\n\n Trails DeepSeek V4.1 Flash on Terminal-Bench 4.1: 44.4 vs 53.0.\n\n Modified MIT: MaaS and $1B+ firms need a deal.\n\n Check out the Mistral 5 announcement , the Flash model card , the Nano model card and the vLLM fork .. For background, see our earlier coverage of Lyria 3 . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Mistral AI Releases Mistral 5 Flash and Nano Open-Weight MoE Models appeared first on MarkTechPost .",
+  "modell": "claude-opus-5-5",
+  "cim": "Az NVIDIA-val közösen tanított két nyílt modellt adott ki a Mistral AI",
+  "lead": "A Mistral 5 Flash és Nano előzetes változata letölthető, de az 1 milliárd dollárnál nagyobb éves árbevételű cégeknek külön megállapodás kell.",
+  "osszefoglalo": "A Mistral AI nyílt súlyú előzetes változatként kiadta a [Mistral 5 Flash és a Mistral 5 Nano modellt](https://mistral.ai/news/mistral-5/), mindkettő **1 millió tokenes kontextusablakkal** dolgozik. Szöveget és képet fogadnak, szöveget adnak vissza, és 49 nyelvet támogatnak. Ezek az első Mistral-modellek, amelyeket az NVIDIA-val közösen tanítottak elő.\n\nA Flash 422,1 milliárd paraméteréből tokenenként 24,1 milliárdot használ, a Nano 95,2 milliárdból 6,7 milliárdot, így **a Nano 1 darab H100 vagy H200 kártyán is fut**. Az [Artificial Analysis](https://artificialanalysis.ai) független indexén a Flash 40, a Nano 36 pontot kapott, kiberbiztonsági feladatokban pedig a Flash a legjobb nyílt súlyú modell. Ágensalapú programozásban elmarad a DeepSeek V4.1 Flash modelltől, és feladatonként sok tokent használ el.\n\nAz API-ban a Flash 1 millió bemeneti tokenje **0,21 dollárba**, 1 millió kimeneti tokenje 0,60 dollárba kerül, a Nano ennek a fele. Mindkettő elérhető az OpenRouteren, a fizetős felhasználóknak a [Mistral Vibe](https://mistral.ai/products/vibe/)-ban is, a súlyok pedig a **Hugging Face-ről tölthetők le**. A módosított MIT-licenc engedi a kereskedelmi használatot, de az 1 milliárd dollárnál nagyobb éves árbevételű cégeknek és a modellt szolgáltatásként kínálóknak külön megállapodás kell.",
+  "miert_szamit": "Aki saját AI-eszközt vagy automatizálást építtet, **alacsony API-áron kap képes modellt**, ráadásul a Nano egyetlen szerveren, saját infrastruktúrán is futtatható.",
+  "cimkek": [
+    "Mistral",
+    "nyílt súlyú modell",
+    "NVIDIA",
+    "Hugging Face"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "elemzes",
+  "fontossag": 4,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "Mistral 5 Flash",
+    "Mistral 5 Nano",
+    "Mistral Vibe",
+    "OpenRouter"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 71,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 72,
+      "hirertek": 78,
+      "egyediseg": 90,
+      "hitelesseg": 68,
+      "aktualitas": 98,
+      "kozossegi": 67
+    },
+    "elofeszures": 95,
+    "tanult": 78,
+    "indok": "Európai labor új nyílt súlyú MoE modelljei 1M kontextussal és NVIDIA együttműködéssel, fejlesztőknek fontos kiadás Forrás-tapasztalat: -6.",
+    "tema": "mistral 5 flash nano",
+    "cim_hu": "Itt a Mistral 5 Flash és Nano: nyílt súlyú MoE modellek egymillió tokenes kontextussal",
+    "lead_hu": "A Mistral AI előzetesként kiadta a nyílt súlyú Mistral 5 Flash és Nano modelleket, amelyeket az NVIDIA-val közösen tanítottak. A Nano tokenenként 6,7 milliárd paramétert aktivál, és egyetlen H100-on is fut.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-18T08:46:45+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-18T08:47:47+00:00",
+  "megjelent": "2026-12-18T08:47:47+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-18T08:47:57+00:00",
+    "esemeny": "A Mistral AI nyílt súlyú előzetes változatként kiadta a Mistral 5 Flash és Mistral 5 Nano MoE modellt. Az előtanítást az NVIDIA-val közösen, a Nemotron Coalition keretében végezték, az utótanítás a Mistral munkája. A modellek 1 millió tokenes kontextussal dolgoznak, és a módosított MIT-licenc szerint a modellt szolgáltatásként kínálóknak és az 1 milliárd dollárnál nagyobb éves árbevételű cégeknek külön megállapodás kell.",
+    "forrasok": [
+      "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "https://mistral.ai/news/mistral-5/"
+    ],
+    "hibak": [
+      "A szövegből hiányzik az elsődleges forrás linkje: a Mistral hivatalos bejelentése és a Hugging Face-modellkártya."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Az NVIDIA-val közösen tanított két nyílt modellt adott ki a Mistral AI",
+      "lead": "A Mistral 5 Flash és Nano előzetes változata letölthető, de az 1 milliárd dollárnál nagyobb éves árbevételű cégeknek külön megállapodás kell.",
+      "osszefoglalo": "A Mistral AI nyílt súlyú előzetes változatként kiadta a Mistral 5 Flash és a Mistral 5 Nano modellt, mindkettő **1 millió tokenes kontextusablakkal** dolgozik. Szöveget és képet fogadnak, szöveget adnak vissza, és 49 nyelvet támogatnak. Ezek az első Mistral-modellek, amelyeket az NVIDIA-val közösen tanítottak elő.\n\nA Flash 422,1 milliárd paraméteréből tokenenként 24,1 milliárdot használ, a Nano 95,2 milliárdból 6,7 milliárdot, így **a Nano 1 darab H100 vagy H200 kártyán is fut**. Az Artificial Analysis független indexén a Flash 40, a Nano 36 pontot kapott, kiberbiztonsági feladatokban pedig a Flash a legjobb nyílt súlyú modell. Ágensalapú programozásban elmarad a DeepSeek V4.1 Flash modelltől, és feladatonként sok tokent használ el.\n\nAz API-ban a Flash 1 millió bemeneti tokenje **0,21 dollárba**, 1 millió kimeneti tokenje 0,60 dollárba kerül, a Nano ennek a fele. Mindkettő elérhető az OpenRouteren, a fizetős felhasználóknak a Mistral Vibe-ban is, a súlyok pedig a Hugging Face-ről tölthetők le. A módosított MIT-licenc engedi a kereskedelmi használatot, de az 1 milliárd dollárnál nagyobb éves árbevételű cégeknek és a modellt szolgáltatásként kínálóknak külön megállapodás kell.",
+      "miert_szamit": "Aki saját AI-eszközt vagy automatizálást építtet, **alacsony API-áron kap képes modellt**, ráadásul a Nano egyetlen szerveren, saját infrastruktúrán is futtatható."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "2e0baeebca6901bb"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-18T08:49:46+00:00",
+  "linkek_ellenorizve": true
+}
