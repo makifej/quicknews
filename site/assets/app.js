@@ -44,7 +44,7 @@
 function qnEsc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function qnSlug(s){ return typeof s === 'string' && /^[a-z0-9-]{1,200}$/.test(s); }
 // a feed.json eleme hír vagy elemzés (Heni 2026-11-19: az elemzés is a csengőbe és az „Új hír” kártyára): a cél csak saját út lehet
-function qnHirUrl(h){ return qnSlug(h.slug) ? '/hir/' + h.slug : (typeof h.u === 'string' && /^\/elemzes\/[a-z0-9-]{1,200}$/.test(h.u) ? h.u : ''); }
+function qnHirUrl(h){ return qnSlug(h.slug) ? '/hir/' + h.slug : (typeof h.u === 'string' && /^\/(elemzes|utmutato)\/[a-z0-9-]{1,200}$/.test(h.u) ? h.u : ''); }
 function qnKep(k){ return (typeof k === 'string' && (/^\/assets\/[\w.\/-]+$/.test(k) || /^https:\/\/[^\s"'<>]+$/.test(k))) ? k : ''; }
 // mobilon (Heni 2026-10-20) a „Kérdezz!” gomb görgetéskor kerek ikonná húzódik össze, és pár másodpercenként megnő; fent újra kinyílik
 (function(){
@@ -368,7 +368,7 @@ function qnKep(k){ return (typeof k === 'string' && (/^\/assets\/[\w.\/-]+$/.tes
       var cel = qnHirUrl(h); if (!cel) return;
       var a = document.createElement('a'); a.className = 'uj-kartya'; a.href = cel;
       var kep = qnKep(h.kep);
-      a.innerHTML = (kep ? '<img src="'+qnEsc(kep)+'" alt="">' : '') + '<div><span class="uj-cimke">Új hír · '+qnEsc(h.forras)+(h.ido?' · '+qnEsc(h.ido):'')+'</span><strong>'+qnEsc(h.cim)+'</strong></div><button type="button" class="uj-zar" aria-label="Bezárás">×</button>';
+      a.innerHTML = (kep ? '<img src="'+qnEsc(kep)+'" alt="">' : '') + '<div><span class="uj-cimke">'+(h.rov==='Útmutató'?'Új útmutató':'Új hír')+' · '+qnEsc(h.forras)+(h.ido?' · '+qnEsc(h.ido):'')+'</span><strong>'+qnEsc(h.cim)+'</strong></div><button type="button" class="uj-zar" aria-label="Bezárás">×</button>';
       a.querySelector('.uj-zar').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); a.remove(); });
       doboz.prepend(a);
       // Audit 2026-11-03: egyszerre legfeljebb 1 (mobil) vagy 2 (asztal) kártya lebeg, a régebbiek eltűnnek
