@@ -1,0 +1,49 @@
+{
+  "id": "733d74e0ac62",
+  "slug": "anthropic-releases-rattle-a-rust-like-language-with-built-in-formal",
+  "forras_id": "techmeme",
+  "forras_nev": "The New Stack",
+  "url": "https://thenewstack.io/anthropic-rattle-verified-language/",
+  "publikalva": "2026-12-19T17:55:00+00:00",
+  "cim": "Anthropic releases Rattle, a Rust-like language with built-in formal verification for AI-written code, as an unaudited research preview it will not maintain (Amanda Caswell/The New Stack)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 37 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn.thenewstack.io/media/2026/12/b74f5407-erwan-hesry-atpgq-1pdru-unsplash-scaled.jpg"
+  },
+  "cim_eredeti": "Anthropic releases Rattle, a Rust-like language with built-in formal verification for AI-written code, as an unaudited research preview it will not maintain (Amanda Caswell/The New Stack)",
+  "szoveg_eredeti": "We’re so glad you’re here. You can expect all the best TNS content to arrive Monday through Friday to keep you on top of the news and at the top of your game.\n\nCheck your inbox for a confirmation email where you can adjust your preferences and even join additional groups.\n\nFollow TNS on your favorite social media networks.\n\nCheck out the latest featured and trending stories while you wait for your first TNS newsletter.\n\nAnthropic has released Rattle, a Rust-like programming language that incorporates formal verification into the build process, potentially changing how engineering teams review and merge AI-generated code.\n\nThe company designed Rattle around the expectation that large language models will eventually write most software…\n\nThe company designed Rattle around the expectation that large language models will eventually write most software, generating mathematical proofs alongside their implementations to establish correctness down to executable machine code.\n\nIn preliminary benchmarks, Anthropic’s verified zlib implementation achieved approximately 1.5 times the whole-file decompression speed of libdeflate, the fastest unverified library in its comparison.\n\nFunction contracts written in AnTT, Anthropic’s proof assistant, become proof obligations over the compiler’s intermediate representation. Verified backends then preserve MIR semantics when generating x86 Linux executables.\n\nA vector accessor can omit runtime bounds checks because each verified caller must prove that its requested index is valid.\n\nFailed proofs block the build unless verification is disabled through Bazel or the --unproved flag. Anthropic includes two Agent Skills, rattle and antt, for generating implementations and their accompanying proofs.\n\nAnthropic’s zlib demonstration contains three implementations verified against a common, approximately 500-line specification, including one that incorporates verified inline AVX-512 assembly. Switching between implementations through Bazel leaves the proofs of dependent code unchanged.\n\nFor autonomous coding agents tasked with performance optimization, this could reduce the burden of reviewing algorithmic changes and establishing whether they introduce regressions in previously proven behavior. The benchmark ran on an AMD EPYC 9R45 Zen 5 processor using 42 held-out files, though the lack of streaming support and preset dictionaries limits comparisons with full-featured zlib libraries.\n\nThe company is targeting debug builds 10 times faster than Rust and incremental builds under 100 milliseconds.\n\nThe company is targeting debug builds 10 times faster than Rust and incremental builds under 100 milliseconds.\n\nRattle builds on research Anthropic published in October, in which it used Claude in collaboration with Theorem to establish assembly-level security properties across more than 100 open source libraries.\n\nIn repositories where agents can create and merge pull requests, weakening a contract could become an alternative to fixing a bug.\n\nAnthropic’s threat model acknowledges that the unverified compiler frontend can silently miscompile programs. Stale AnTT caches have allowed false statements to pass verification, although Anthropic reports no known instances under Bazel.\n\nStale AnTT caches have allowed false statements to pass verification, although Anthropic reports no known instances under Bazel.\n\nRattle currently verifies a single x86-64 Linux userspace process. Linking foreign code limits verification to MIR, and the proofs cannot rule out resource exhaustion or timing-based side channels.\n\nAnthropic has released Rattle as an unaudited research preview, advises against production use, and is neither maintaining the project nor accepting contributions.",
+  "begyujtve": "2026-12-19T18:05:58.799957+00:00",
+  "prioritas": {
+    "pont": 37,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 25,
+      "egyediseg": 20,
+      "hitelesseg": 78,
+      "aktualitas": 80,
+      "kozossegi": 39
+    },
+    "elofeszures": 95,
+    "tanult": 67,
+    "indok": "A Rattle témát a főszerkesztő már elutasította; szűk fejlesztői kutatási előzetes, nem karbantartott projekt, csekély közönségérdeklődés",
+    "tema": "anthropic rattle language",
+    "cim_hu": "Az Anthropic kiadta a Rattle nevű, Rusthoz hasonló nyelvet, amely formálisan ellenőrzi az AI által írt kódot",
+    "lead_hu": "Az Anthropic Rattle néven Rusthoz hasonló programozási nyelvet adott ki beépített formális ellenőrzéssel. Auditálatlan kutatási előzetesként jelent meg, a cég nem tervezi karbantartani.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-19T18:19:03+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-19T18:19:04+00:00"
+}
