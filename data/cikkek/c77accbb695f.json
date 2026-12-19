@@ -1,0 +1,88 @@
+{
+  "id": "c77accbb695f",
+  "slug": "az-openai-modelljei-28-ora-alatt-irtak-szoftvert-az-etched",
+  "forras_id": "techmeme",
+  "forras_nev": "OpenAI",
+  "url": "https://openai.com/index/faster-inference-with-etched/",
+  "szerzo": null,
+  "publikalva": "2026-12-19T01:35:01+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://images.ctfassets.net/kftzwdyauwt9/1ENI32BV0qrNfiSrp86w5o/74562cc0a8457d110162782679d30b6d/from-better-models-to-faster-inference-with-etched-social.png?w=1600&h=900&fit=fill"
+  },
+  "cim_eredeti": "OpenAI says its models can write inference software for unfamiliar chips, building a Kimi K3 kernel for Etched in 28 hours that neared its performance ceiling (OpenAI)",
+  "forrasok": [],
+  "szoveg_eredeti": "Developing and optimizing kernels for new silicon has traditionally required a deep understanding of the target hardware and painstaking kernel engineering.\n\nOpenAI and Etched collaborated to demonstrate how our models can dramatically accelerate this process, automatically developing and optimizing inference software for an architecture absent from the models’ training data in a matter of hours.\n\nGiven documentation for Etched’s programming model and architecture, our models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours.\n\nOpenAI models were also able to improve inference performance of already optimized models like Kimi-K3-2.8T and DeepSeek-V3.1 on Etched hardware, across both prefill and decode.\n\nThese early results demonstrate the potential of our models to generalize across heterogeneous compute platforms.\n\nOur models can develop software for newly supported models much faster than engineers can alone.\n\nGiven documentation for Etched’s programming model and architecture, our models created a numerically accurate Gated MLA kernel and optimized it to 97% of roofline in 28 hours. Roofline estimates the performance ceiling for a workload given the hardware’s compute and memory-bandwidth limits.\n\n97% of roofline on Kimi K3 MLA kernel for Etched, with >0.999 cosine similarity.\n\nThis demonstrates how our models can accelerate development on new hardware, achieving in hours and days what historically has taken teams weeks and months.\n\nEtched’s architecture and programming environment were not included in our models’ training data. Starting from a Kimi-K3 implementation already optimized by both expert kernel engineers and AI agents, our models increased prefill throughput per chip by 14.2% in 30 hours. Strong prefill performance is key for modern inference workloads, which process increasingly long context lengths and prompt sizes. The optimized version produced nearly identical outputs to the original, scoring above 0.999 on cosine similarity.\n\n14.21% increased prefill throughput for engineer-optimized Kimi K3 2.8T, with >0.999 cosine similarity.\n\nAfter prefill comes decode, the phase of inference where a model generates an output to return to the user. For DeepSeek-V3.1 671B, we improved decode performance across concurrencies C=1 (27%), C=16 (49%), and C=256 (116%).\n\nIncreased decode speed for DeepSeek-V3.1 on concurrencies 1, 16, and 256, with KL divergences of ≤ 0.015 each.\n\nThe approach generalized well to different classes of kernels within the model. For the Kimi KDA Decode kernel at concurrency 8, we saw a 21.25% improvement over the engineer-optimized baseline.\n\n21.25% improvement in Kimi KDA decode performance at concurrency 8, relative to the engineer baseline.\n\nThese results show the models applying optimization techniques to hardware outside their training data, using measured feedback to discover which changes work.\n\nModel capabilities continue to improve with generalization across heterogeneous compute platforms being an important new skill.\n\nWe’re excited to continue collaborating with Etched to unlock the best possible performance on their first-gen system as they scale into mass production.",
+  "modell": "claude-opus-5-5",
+  "cim": "Az OpenAI modelljei 28 óra alatt írtak szoftvert az Etched chipgyártónak",
+  "lead": "Az Etched chipjének felépítése nem szerepelt a tanítóadatban, a megírt programrész mégis az elméleti csúcsteljesítmény 97 százalékát érte el.",
+  "osszefoglalo": "Az OpenAI és az Etched [közösen mutatta be](https://openai.com/index/faster-inference-with-etched/), hogy az OpenAI modelljei ismeretlen chipre is képesek optimalizált futtatószoftvert készíteni. A modellek az Etched programozási modelljének és architektúrájának dokumentációja alapján **28 óra alatt** írtak egy numerikusan pontos Gated MLA kernelt (a modell futtatását végző alacsony szintű programrészt) a Kimi K3 modellhez. Ezt az elméleti teljesítményplafon 97 százalékáig optimalizálták.\n\nAz Etched architektúrája és programozási környezete nem szerepelt a modellek tanítóadatában, ezért a modellek mért visszajelzések alapján derítették ki, mely módosítások működnek. A mérnökök és AI-ügynökök által már optimalizált Kimi K3 2.8T esetében 30 óra alatt 14,2 százalékkal nőtt a bemenet feldolgozásának sebessége chipenként, a DeepSeek-V3.1 671B szöveggenerálása pedig a párhuzamos kérések számától függően **27, 49, illetve 116 százalékkal gyorsult**. A gyorsított változatok kimenete gyakorlatilag megegyezett az eredetiével.\n\nAz OpenAI ezeket korai eredményeknek nevezi. A cég az Etched első generációs rendszerén folytatja az együttműködést, miközben az Etched **a tömeggyártás felé lép**.",
+  "miert_szamit": "Egy marketingesnek ez nem új eszköz, hanem háttérfejlesztés: a futtatószoftver gyorsítása az a terület, amelytől **a hosszú promptok és dokumentumok gyorsabb feldolgozása** függ. Az OpenAI szerint az AI így órák és napok alatt végez el olyan munkát, amely korábban mérnökcsapatoknak heteket, hónapokat vett igénybe.",
+  "cimkek": [
+    "OpenAI",
+    "Etched",
+    "Kimi K3",
+    "AI-hardver"
+  ],
+  "kategoria": "kutatás",
+  "forras_tipus": "bejelentés",
+  "fontossag": 2,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "Kimi K3"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 68,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 70,
+      "hirertek": 72,
+      "egyediseg": 80,
+      "hitelesseg": 84,
+      "aktualitas": 92,
+      "kozossegi": 47
+    },
+    "elofeszures": 84,
+    "tanult": 36,
+    "indok": "Hivatalos OpenAI demó: a modellek ismeretlen chipre írtak inferencia kernelt órák alatt, iparági jelentőségű képesség Forrás-tapasztalat: -4.",
+    "tema": "openai etched kernel",
+    "cim_hu": "Az OpenAI modelljei 28 óra alatt írtak Kimi K3 kernelt az Etched ismeretlen chipjére",
+    "lead_hu": "Az OpenAI és az Etched közösen mutatta be, hogy a modellek a dokumentáció alapján, órák alatt fejlesztettek optimalizált inferencia szoftvert egy tanítóadatban nem szereplő architektúrára.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-19T07:15:28+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-19T07:20:55+00:00",
+  "megjelent": "2026-12-19T07:20:55+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-19T07:26:04+00:00",
+    "esemeny": "Az OpenAI a saját oldalán közölte, hogy az Etcheddel közösen bemutatták: az OpenAI modelljei a tanítóadatban nem szereplő Etched architektúra dokumentációja alapján 28 óra alatt megírtak és a roofline 97 százalékáig optimalizáltak egy Kimi K3 Gated MLA kernelt. Emellett a modellek gyorsították a már optimalizált Kimi K3 2.8T prefill és a DeepSeek-V3.1 decode teljesítményét az Etched hardverén.",
+    "forrasok": [
+      "https://openai.com/index/faster-inference-with-etched/"
+    ],
+    "hibak": [
+      "Hiányzik az elsődleges forrás linkje: az OpenAI bejelentése nincs belinkelve a szövegben."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Az OpenAI modelljei 28 óra alatt írtak szoftvert az Etched chipgyártónak",
+      "lead": "Az Etched chipjének felépítése nem szerepelt a tanítóadatban, a megírt programrész mégis az elméleti csúcsteljesítmény 97 százalékát érte el.",
+      "osszefoglalo": "Az OpenAI és az Etched közösen mutatta be, hogy az OpenAI modelljei ismeretlen chipre is képesek optimalizált futtatószoftvert készíteni. A modellek az Etched programozási modelljének és architektúrájának dokumentációja alapján **28 óra alatt** írtak egy numerikusan pontos Gated MLA kernelt (a modell futtatását végző alacsony szintű programrészt) a Kimi K3 modellhez. Ezt az elméleti teljesítményplafon 97 százalékáig optimalizálták.\n\nAz Etched architektúrája és programozási környezete nem szerepelt a modellek tanítóadatában, ezért a modellek mért visszajelzések alapján derítették ki, mely módosítások működnek. A mérnökök és AI-ügynökök által már optimalizált Kimi K3 2.8T esetében 30 óra alatt 14,2 százalékkal nőtt a bemenet feldolgozásának sebessége chipenként, a DeepSeek-V3.1 671B szöveggenerálása pedig a párhuzamos kérések számától függően **27, 49, illetve 116 százalékkal gyorsult**. A gyorsított változatok kimenete gyakorlatilag megegyezett az eredetiével.\n\nAz OpenAI ezeket korai eredményeknek nevezi. A cég az Etched első generációs rendszerén folytatja az együttműködést, miközben az Etched **a tömeggyártás felé lép**.",
+      "miert_szamit": "Egy marketingesnek ez nem új eszköz, hanem háttérfejlesztés: a futtatószoftver gyorsítása az a terület, amelytől **a hosszú promptok és dokumentumok gyorsabb feldolgozása** függ. Az OpenAI szerint az AI így órák és napok alatt végez el olyan munkát, amely korábban mérnökcsapatoknak heteket, hónapokat vett igénybe."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "b458a2803da6400a"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-19T07:27:33+00:00",
+  "linkek_ellenorizve": true
+}
