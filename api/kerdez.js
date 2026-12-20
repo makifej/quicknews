@@ -1,9 +1,20 @@
-// „Kérdezz a hírektől!”: a quicknews.hu elmúlt napokban megjelent híreiből válaszol (RAG), forráslinkekkel.
-// Index: api/_hirek.json (build/kerdez_index.py). Env: ANTHROPIC_API_KEY, CHAT_SO, KV_REST_API_URL, KV_REST_API_TOKEN.
+// „Kérdezz a hírektől!”: a quicknews.hu híreiből válaszol (RAG): az elmúlt 14 napból mindet látja, a régebbiekből a kérdéshez illőket, forráslinkekkel.
+// Index: api/_hirek.json (14 nap) és api/_hirek_archiv.json (minden hír, teljes szöveggel) (build/kerdez_index.py). Env: ANTHROPIC_API_KEY, CHAT_SO, KV_REST_API_URL, KV_REST_API_TOKEN.
 // Korlát: naponta összesen 50 kérdés, látogatónként 10. Napló: a kérdés szövege és ideje, névtelenül, 30 napig.
 const crypto = require("crypto");
 const szuro = require("./_szuro.js");
 const INDEX = require("./_hirek.json");
+let ARCHIV = [];
+try { ARCHIV = require("./_hirek_archiv.json").hirek || []; } catch {}
+const TELJES = new Map(ARCHIV.map((h) => [h.url, h.szoveg]));       // a friss hírek teljes szövege a kereséshez
+const FRISS_URL = new Set(INDEX.hirek.map((h) => h.url));
+const REGIEK = ARCHIV.filter((h) => !FRISS_URL.has(h.url));
+const OSSZES = [...INDEX.hirek, ...REGIEK];
+// rokon értelmű szavak: ha a kérdésben szerepel az egyik, a hírekben bármelyik számít
+const B = "a-záéíóöőúüű0-9";
+const ROKON = [
+  new RegExp(`(^|[^${B}]|mell|tüdő|bőr|bél|mirigy|prosztata|petefészek|máj|vese|gyomor)rák([^${B}]|os|kutat|szűr|diagn|sejt|beteg|gyógy|ellen|terápi|megel|kal|ban|ban|ról|nak|ot|ok|tól|ra[^a-z])|daganat|tumor|onkológ|leukémia|limfóma|melanoma|áttét`),
+];
 const ai = require("./_ai_vedelem.js");
 
 const P = "qn:chat:";
@@ -86,18 +97,22 @@ BIZTONSÁG
 HOGYAN VÁLASZOLSZ
 - Magyarul, tegezve, röviden: legfeljebb 5 mondat vagy egy rövid felsorolás.
 - A kapott hírek közül azokat használd, amelyek KÖZVETLENÜL a kérdésre felelnek (például „olcsóbb alternatívák” kérdésre az olcsóbb vagy nyílt modellekről szóló hírek, konkrét számmal); a csak érintőlegesen kapcsolódókat hagyd ki.
-- Csak olyat állítasz, ami a kapott hírekben szerepel. Ha a hírekben nincs válasz, őszintén megmondod, hogy erről nincs hírünk az elmúlt napokból. Nem találsz ki semmit, és nem egészíted ki a saját tudásoddal.
+- Csak olyat állítasz, ami a kapott hírekben szerepel. Ha a hírekben nincs válasz, őszintén megmondod, hogy erről nincs hírünk.
+- A friss hír fontosabb a réginél: ha van friss, arra felelő hír, azt vedd előre. A hírek dátumát ne írd a pontokba, mert a rendszer kiírja a hír mellé; kivétel, ha a kérdés időpontra vonatkozik. Nem találsz ki semmit, és nem egészíted ki a saját tudásoddal.
 - Minden állításhoz megadod a hír sorszámát (a "forras" mezőben).
 - Ha a kérdés időre vonatkozik (ma, tegnap, ezen a héten), a hírek dátumát figyelembe veszed. A mai dátum: {MA}.
 - Ha a kérdés a hírek SZÁMÁRA vonatkozik (hány hír, mennyi hír jelent meg), KIZÁRÓLAG a „Statisztika” rész számát mondod, soha nem a „Hírek” lista elemeit számolod meg, mert az csak egy válogatás.
+- Ha a kérdezett időszakból nincs a témáról hír, ezt mondod ki először („Ma nincs hírünk az OpenAI-ról, a legutóbbiak ezek:”), és utána a pontokban KÖTELEZŐ felsorolni a témához tartozó KORÁBBI HÍR jelölésűeket (2-4 pont); más témájú hírt nem említesz; ezeket soha nem mondod mainak vagy tegnapinak.
+- Helyesírás: „AI-jal” (soha nem „AI-val”), „több hírünk is szól róla” (soha nem „több híreink”).
 - Nem használsz hosszú gondolatjelet (— vagy –), a számot számjeggyel írod.
 
 - Ha a látogató AI-eszközre, modellre vagy cégre kérdez véleményt vagy ajánlást („melyik a legjobb képgeneráló?”), az témába vágó kérdés: mondd meg, hogy rangsort nem állítasz fel, és sorold fel, mely idevágó újdonságokról jelentek meg híreink.
 - Ha AI-témájú kérdésre nincs hírünk, "temaban" true, és egy mondatban mondd meg, hogy erről most nincs hírünk. Ha van közel eső hír, azt pontban említsd meg.
+- Ha a kérdés azt kérdezi, van-e hírünk vagy írtunk-e egy témáról (betegségről, iparágról, országról, személyről), az témába vágó kérdés, akkor is, ha az AI szót nem írja le: "temaban" true. Sorold fel, mely híreink szólnak róla. Csak a személyes egészségügyi, jogi vagy pénzügyi tanácsot utasítod el.
 - A válaszban ne utalj a kapott listára („a Hírek között”), hanem a quicknews híreiről beszélj, gördülékeny, helyes magyar mondatokban.
 
 KIMENET (JSON)
-- "temaban": true, ha a kérdés a quicknews AI-híreiről szól és megválaszolható a fenti szabályokkal; különben false.
+- "temaban": true, ha a kérdés hírekről, AI-ról, AI-cégről, AI-eszközről szól, vagy azt kérdezi, írtunk-e valamiről; akkor is true, ha nincs rá hírünk (ilyenkor a "bevezeto" ezt mondja el, soha nem az elutasító szöveget). Csak a fenti elutasítandó kéréseknél false.
 - "bevezeto": egyetlen rövid mondat, amely közvetlenül felel a kérdésre (például: „A héten 3 új képgeneráló funkció jelent meg.” vagy „Mára nincs ilyen hírünk, a legutóbbiak ezek:”). Ebben ne legyen forrásjel.
 - "pontok": a válasz részletei, legfeljebb 4 pont. Minden pont egyetlen, önálló mondat, forrásjel nélkül a szövegben. Csak azokból a hírekből, amelyek valóban a kérdésre felelnek. Lehetőleg minden pont egyetlen hírről szóljon.
   - "forras": a pontban felhasznált hírek sorszáma (egy vagy több szám).
@@ -118,6 +133,7 @@ const SEMA = {
 };
 
 const MAX_HIR = 150;   // legfeljebb ennyi hír címe és felvezetője megy a modellnek (kb. 20 ezer token, Haiku 5.5-tel kb. 0,3 cent)
+const REGI_HIR = 15;   // ennyi, 14 napnál régebbi, a kérdés szavaira illő hír megy még mellé
 const RESZLETES = 25;  // a rangsor elején ennyi hír a részleteivel együtt
 
 const ALAP_KERDESEK = ["Mi történt ma az OpenAI-jal?", "Milyen új képgeneráló eszköz jelent meg?", "Mi a legfontosabb AI-hír ezen a héten?", "Milyen új videógeneráló modell jelent meg?"];
@@ -196,11 +212,13 @@ module.exports = async (req, res) => {
     const STOP = new Set(["milye", "melyi", "vanna", "volta", "lehet", "hogya", "miért", "mikor", "kérde", "hírek", "hírt ", "újabb", "legfr"]);
     // kulcsszavas rangsor: a szavak ritkasága dönt: a ritka szó („rák”) többet ér, mint a gyakori; a cím és a lead duplán
     // számít; a rövid (3 betűs) szó csak egész szóként vagy raggal talál, a hosszabb a tövével
-    const KOZNAP = new Set(["olyan", "amely", "ilyen", "van", "ami", "aki", "azt", "ezt", "egy", "hogy", "szól", "szóló", "szem", "szemm", "hír", "mit", "mik", "hol", "nem", "még", "már", "csak", "volt", "lesz", "erről", "arról", "valam", "vala", "most", "kell", "tud", "törté", "héten", "hete", "jelen", "megje", "legfo", "tegna"]);
+    const KOZNAP = new Set(["olyan", "amely", "ilyen", "van", "ami", "aki", "azt", "ezt", "egy", "hogy", "szól", "szóló", "szem", "szemm", "hír", "mit", "mik", "hol", "nem", "még", "már", "csak", "volt", "lesz", "erről", "arról", "valam", "vala", "most", "kell", "tud", "törté", "héten", "hete", "jelen", "megje", "legfo", "tegna", "kapcs", "bárm", "írtat", "téma", "rész", "újság"]);
     const kulcsok = [...new Set((q.toLowerCase().match(/[a-záéíóöőúüű0-9.-]{3,}/g) || []).map((w) => w.slice(0, 5)).filter((w) => !STOP.has(w) && !KOZNAP.has(w) && !KOZNAP.has(w.slice(0, 4))))];
-    const minta = kulcsok.map((t) => new RegExp("(^|[^a-záéíóöőúüű0-9])" + t.replace(/[.]/g, "\\.") + (t.length === 3 ? "([^a-záéíóöőúüű0-9]|(os|ot|ban|nak|ról|kal|ok|tól|ellen|kutat)[a-záéíóöőúüű]*)" : "")));
-    const fej = (h) => (" " + h.cim + " " + h.lead + " ").toLowerCase(), test = (h) => (" " + h.szoveg + " ").toLowerCase();
-    const suly = minta.map((m) => { const n = INDEX.hirek.filter((h) => m.test(fej(h)) || m.test(test(h))).length; return n ? Math.log(1 + INDEX.hirek.length / n) : 0; });
+    const ql = q.toLowerCase();
+    const rokon = ROKON.filter((m) => m.test(ql));
+    const minta = [...rokon, ...kulcsok.filter((t) => !rokon.some((m) => m.test(t) || /^(rák|mellr|tüdőr|bőrrá)/.test(t))).map((t) => new RegExp("(^|[^a-záéíóöőúüű0-9])" + t.replace(/[.]/g, "\\.") + (t.length === 3 ? "([^a-záéíóöőúüű0-9]|(os|ot|ban|nak|ról|kal|ok|tól|ellen|kutat)[a-záéíóöőúüű]*)" : "")))];
+    const fej = (h) => (" " + h.cim + " " + h.lead + " ").toLowerCase(), test = (h) => (" " + (TELJES.get(h.url) || h.szoveg) + " ").toLowerCase();
+    const suly = minta.map((m) => { const n = OSSZES.filter((h) => m.test(fej(h)) || m.test(test(h))).length; return n ? Math.log(1 + OSSZES.length / n) : 0; });
     const kulcsPont = (h) => minta.reduce((s, m, i) => s + (suly[i] ? suly[i] * (m.test(fej(h)) ? 2 : m.test(test(h)) ? 1 : 0) : 0), 0) * 0.02;
     const rangsor = INDEX.hirek.map((h) => {
       const kor = (friss - (h.ts || new Date(h.datum.replace(" ", "T") + ":00+01:00").getTime())) / 864e5;  // CQ-004: pontos időbélyeg az indexből
@@ -211,14 +229,20 @@ module.exports = async (req, res) => {
     // hogy a más szavakkal leírt kérdésre („rák” - „daganat”) is megtalálja a modell a jó hírt
     const napKulcs = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Budapest", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
     const ma = napKulcs(new Date()), tegnap = napKulcs(new Date(Date.now() - 864e5)), hetHatar = napKulcs(new Date(Date.now() - 6 * 864e5));
-    const ql = q.toLowerCase();
     let idoszak = null;
     if (/tegnapelőtt/.test(ql)) idoszak = (d) => d === napKulcs(new Date(Date.now() - 2 * 864e5));
     else if (/tegnap/.test(ql)) idoszak = (d) => d === tegnap;
     else if (/(^|[^a-záéíóöőúüű])(ma|mai|mára|máig|today)([^a-záéíóöőúüű]|$)/.test(ql)) idoszak = (d) => d === ma;
     else if (/(ezen a|e|a mai|múlt) ?héten|heti|hét(en)?([^a-záéíóöőúüű]|$)|7 nap/.test(ql)) idoszak = (d) => d >= hetHatar;
     const benne = idoszak ? rangsor.filter((x) => idoszak(x.h.datum.slice(0, 10))) : [];
-    const pont = idoszak && benne.length ? (benne.length <= 25 ? benne : benne.slice(0, 15)) : rangsor.slice(0, MAX_HIR);
+    // a régebbi hírek közül csak a kérdés szavaira illők mennek a modellnek, a legjobb REGI_HIR darab
+    const regiek = idoszak ? [] : REGIEK.map((h) => ({ h, k: kulcsPont(h) })).filter((x) => x.k > 0).sort((a, b) => b.k - a.k || b.h.ts - a.h.ts).slice(0, REGI_HIR);
+    const cimben = (h) => minta.some((m) => m.test(fej(h)));
+    // ha az időszakban nincs a kérdésre illő hír („Mi történt ma az OpenAI-jal?”), a legutóbbi idevágók is mennek mellé
+    const kozeli = idoszak && minta.length && !benne.some((x) => cimben(x.h))
+      ? rangsor.filter((x) => cimben(x.h) && !benne.includes(x)).slice(0, 12).sort((a, b) => b.h.ts - a.h.ts).slice(0, 5) : [];
+    const pont = idoszak && benne.length ? [...(benne.length <= 25 ? benne : benne.slice(0, 15)), ...kozeli]
+      : [...rangsor.slice(0, RESZLETES), ...regiek, ...rangsor.slice(RESZLETES, MAX_HIR)];
     if (!pont.length) return json(res, 200, { valasz: ELUTASITAS, forrasok: [], kivul: true });
     // pontos hírszámok a quicknews.hu-ról (a Napok oldallal egyezően, Budapest szerinti nap)
     const napi = {};
@@ -226,7 +250,14 @@ module.exports = async (req, res) => {
     const het = Object.entries(napi).filter(([d]) => d >= hetHatar).reduce((a, [, n]) => a + n, 0);
     const statisztika = `Statisztika (a quicknews.hu-n megjelent hírek pontos száma, Budapest szerinti nap): ma (${ma}): ${napi[ma] || 0} hír; tegnap (${tegnap}): ${napi[tegnap] || 0} hír; az elmúlt 7 napban összesen ${het} hír. Naponta: ` +
       Object.entries(napi).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14).map(([d, n]) => `${d}: ${n}`).join("; ") + ".";
-    const hirek = pont.map((x, i) => `[${i + 1}] ${x.h.datum} · ${x.h.kategoria || ""} · ${x.h.forras || ""}\nCím: ${x.h.cim}\nFelvezető: ${x.h.lead}${i < RESZLETES ? `\nRészletek: ${x.h.szoveg}` : ""}`).join("\n\n");
+    // hosszú hírnél az eleje, és ha a keresett szó csak később jön, az a rész is
+    const reszlet = (h) => {
+      const t = TELJES.get(h.url) || h.szoveg, n = FRISS_URL.has(h.url) ? 900 : 500;
+      if (t.length <= n) return t;
+      const hely = minta.map((m, i) => (suly[i] ? t.toLowerCase().search(m) : -1)).find((i) => i >= n - 20);
+      return t.slice(0, n) + (hely >= 0 ? " (...) " + t.slice(Math.max(n, hely - 150), hely + 250) : "");
+    };
+    const hirek = pont.map((x, i) => `[${i + 1}]${kozeli.includes(x) ? " (KORÁBBI HÍR, nem a kérdezett időszakból!)" : ""} ${x.h.datum} · ${x.h.kategoria || ""} · ${x.h.forras || ""}\nCím: ${x.h.cim}\nFelvezető: ${x.h.lead}${i < RESZLETES + regiek.length ? `\nRészletek: ${reszlet(x.h)}` : ""}`).join("\n\n");
 
     const keres = JSON.stringify({
       model: MODELL, max_tokens: 4000, system: UTASITAS.replace("{MA}", nap),
@@ -252,7 +283,7 @@ module.exports = async (req, res) => {
     }
     if (!ki) return json(res, 200, tartalek(pont, q));
     if (ki.temaban === false) return json(res, 200, { valasz: ELUTASITAS, forrasok: [], kivul: true });
-    const tiszt = (t) => String(t || "").replace(/https?:\/\/\S+/g, "").replace(/www\.\S+/g, "").replace(/[—–]/g, ",").replace(/\s*\[\d\](\[\d\])*/g, "").trim().slice(0, 400);
+    const tiszt = (t) => String(t || "").replace(/https?:\/\/\S+/g, "").replace(/www\.\S+/g, "").replace(/[—–]/g, ",").replace(/\b(AI|MI)-val(?![a-záéíóöőúüű])/g, "AI-jal").replace(/több híreink/g, "több hírünk").replace(/\s*\[\d\](\[\d\])*/g, "").trim().slice(0, 400);
     const ervenyes = (n) => Number.isInteger(n) && n >= 1 && n <= pont.length;
     const bevezeto = tiszt(ki.bevezeto);
     // több hírt összefogó pontnál a hírenkénti részlet csak akkor marad, ha betűre benne van a pont szövegében és rövid;
