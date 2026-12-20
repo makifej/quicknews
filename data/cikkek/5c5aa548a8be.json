@@ -1,0 +1,50 @@
+{
+  "id": "5c5aa548a8be",
+  "slug": "backlash-to-anthropic-s-llm-pretraining-research-block-which-exempts",
+  "forras_id": "techmeme",
+  "forras_nev": "Tejas's Blog",
+  "url": "https://tej.as/blog/who-controls-ai",
+  "publikalva": "2026-12-20T21:05:01+00:00",
+  "cim": "Backlash to Anthropic's LLM pretraining research block, which exempts its own models: critics say it stifles competition, makes the world less safe, and more (Tejas Kumar/Tejas's Blog)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "duplikátum: ce0b716fbc14",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://tej.as/img/og/blog/who-controls-ai.png"
+  },
+  "cim_eredeti": "Backlash to Anthropic's LLM pretraining research block, which exempts its own models: critics say it stifles competition, makes the world less safe, and more (Tejas Kumar/Tejas's Blog)",
+  "szoveg_eredeti": "A handful of companies control AI today because they own the models, the chips that train them and (as of this month) the say over who gets help building the next one. On 18 December 2026, Anthropic announced that its next Claude Opus model will block work on how large language models (LLMs) are built, for everybody except Anthropic’s own researchers. I think that’s wrong and I don’t want it to become normal. This post is my case against it, with what 374 comments on X, Hacker News and Reddit said about it and what the European Organization for Nuclear Research (CERN) did with the web in 1993.\n\nIn 2001 I was 8 years old in Doha, Qatar and I couldn’t take more than a few steps without bleeding into an ankle (I was born with severe hemophilia). My brother was the healthy one so my parents sent him to a computer class. He came home from every class and taught me what he’d just been shown. One day it was this:\n\nStep 1: Open Notepad. We had Windows 98. Step 2: Type this exactly, in this order. You MUST start with <html>. Then a new line, press tab, and write <head>. Then <body>. Step 3: MOST IMPORTANT. You MUST always close your tags. IN ORDER. First </body>, then </head>, then </html>. Step 4: New lines are <br>.\n\nNobody asked my brother who he was before he was allowed to know that. Nobody checked whether a sick kid in Qatar might grow up to compete with the people who made HTML. It was free to know because 8 years earlier 2 directors at CERN had signed a 2 page statement that gave the web’s software away (I have the scan for you further down). I’ve been writing code for the 25 years since.\n\n2001 is also the year Stanley Kubrick and Arthur C. Clarke picked for HAL 9000, the computer that tells its crew “I’m sorry, Dave. I’m afraid I can’t do that.” My 2001 had a computer that did whatever an 8 year old typed into it. I want that for whoever is 8 right now and it’s why I believe we cannot let intelligence be gatekept by profit.\n\nWe cannot let intelligence be gatekept by profit.\n\nI’m writing this as a customer who likes the product. I pay $200 a month for Claude’s Ultra plan. 2 months ago I wrote a post called I Should Join Anthropic. So I’ll give Anthropic’s argument the strongest version I can before I say where I think it breaks.\n\nStarting with its next Opus model, Anthropic will block Claude from working on LLM pretraining: “pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes.” Pretraining is the first and most expensive stage of building a language model, where the model reads a huge pile of text and learns to predict what comes next (think: everything that happens before it becomes a chatbot). A tokenizer chops text into the pieces a model reads. The architecture is the layout of the network, the optimizer is the math that adjusts it while it trains, and scaling is how all of that behaves as you make it bigger.\n\nSam McCandlish, a co-founder of Anthropic and the officer in charge of its Responsible Scaling Policy, wrote the announcement and posted it on X:\n\nWe’re expanding our safeguards on the use of Claude for AI research. Starting with our next Opus model, we’ll block research on LLM pretraining. These blocks will be visible, and blocked work will fall back to an earlier Claude model automatically in our apps. API developers can opt in to that fallback. Since Fable 5.2, we’ve also made training changes that slow how quickly our publicly released models improve at LLM research.Both measures are designed to keep these models from advancing substantially beyond the capabilities of Opus 5.5 in this area.I don’t take this decision lightly, and I know it won’t be popular. Some legitimate research will be blocked, and sometimes unrelated work, too. We’re working hard to make these blocks more accurate over time and reduce false positives. …\n\nA block and a training change are both in there. You can see the block: ask the new model for help with a tokenizer and you get an older Claude instead. You can’t see the training change. Since Claude Fable 5.2 in November, Anthropic has trained its public models differently so that they improve more slowly at this work. The announcement says how: the changes “slow how quickly Claude improves in these areas by limiting what it knows.”\n\nMachine learning that isn’t about language models (“financial models, recommendation systems, or fraud prevention tools”) isn’t targeted. McCandlish also says “the blocks won’t be perfect and may flag some work we didn’t mean to block”.\n\nThe reason he gives is something he calls a compute multiplier: an improvement to the training algorithms that gets the same model out of fewer chips. He writes that “a medium-size compute multiplier might halve the number of chips needed to train a model” and that they stack (3 of them that each halve the chips divide the bill by 8). His worry is that Claude is getting good at finding them: “A multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours.”\n\nI think McCandlish believes what he wrote. Here’s the best version of it I can give.\n\nAI is already building AI. Anthropic said in November: “Over 90% of the changes merged into Anthropic’s core codebase are now written by Claude (with human guidance).” There’s a photo in my camera roll from Craft Conference in Budapest on 4 June of a slide saying the same thing in bigger letters:\n\nWhen a model helps find a better way to train models and the better model finds the next way faster, you get a loop. It’s called recursive self-improvement: an AI system improving the process that builds AI systems, round after round. The runaway version is what people mean by an intelligence explosion. METR, an independent evaluator that got to look at Anthropic’s internal data, guessed in November that “a majority (perhaps ≈80%)” of Anthropic’s recent speed-up “is due to AI”. McCandlish lists 3 risks if anybody can run that loop with Claude: dangerous models with no safeguards spread, progress outpaces human control and China catches up.\n\nHe doesn’t hide the cost. He wrote “Some legitimate research will be blocked, and sometimes unrelated work, too” and “We expect this approach to be unpopular”. The blocks are visible. Anthropic says it delayed its own next big pretraining run “by at least six weeks” and it’s “testing a 14-day waiting period” before it puts a new model to work on this research in-house.\n\nHe asks for a law that binds Anthropic too. “These steps are voluntary. We would prefer them not to be: we support laws that would apply to every frontier developer, including us”.\n\nAnd the public does want AI to slow down. Pew Research Center reported this month that “nearly three-quarters of U.S. adults now say that AI is advancing too quickly”. If you asked the public to choose between McCandlish and the people yelling at him on X, I’m not sure the public picks the people yelling.\n\nSo if you believe a machine that improves itself is close and dangerous, refusing to rent the improvement engine to every stranger with a credit card is a serious position. I just don’t think it survives its own announcement.\n\nThat’s a sentence from McCandlish’s post on X. Aella quoted it back at him with 3 words of her own (“come on dude”) and got 4,262 likes.\n\nAnthropic’s reason for the exemption is in the announcement: “When our models help us find a compute multiplier, we can guard it, test the models we build with it, and slow down if we need to. When a released model helps someone else find one, we can’t do any of that.” So a discovery is safe when Anthropic has it and dangerous when anybody else does. The post even says “the same risks apply to our own work”, which is wild… they named the hole in the argument themselves and kept going.\n\nA commenter called nilkn on Hacker News wrote the rule I’d rather they followed: “If an AI system is too dangerous to make available to the public, then it’s also too dangerous to use privately to develop",
+  "begyujtve": "2026-12-20T21:17:15.263430+00:00",
+  "prioritas": {
+    "pont": 54,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 40,
+      "egyediseg": 85,
+      "hitelesseg": 66,
+      "aktualitas": 92,
+      "kozossegi": 56
+    },
+    "elofeszures": 97,
+    "tanult": 57,
+    "indok": "Duplikátum: ce0b716fbc14",
+    "tema": "anthropic pretraining research block",
+    "cim_hu": "Felháborodást keltett, hogy az Anthropic új modellje csak a saját kutatóinak segít LLM-et építeni",
+    "lead_hu": "Az Anthropic december 18-án bejelentette, hogy a következő Claude Opus modell mindenki másnak letiltja az LLM-ek építésével kapcsolatos munkát. Egy blogger szerint ez fojtja a versenyt és csökkenti a biztonságot.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-20T21:18:05+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-20T21:18:13+00:00",
+  "dupla_of": "ce0b716fbc14"
+}
