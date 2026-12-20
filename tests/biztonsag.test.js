@@ -46,6 +46,7 @@ function kvParancs(c) {
   }
 }
 const vartGemini = { valasz: null };
+const vartClaude = {};
 global.fetch = async (url, opt = {}) => {
   url = String(url);
   if (url === "https://kv.teszt") return { json: async () => ({ result: kvParancs(JSON.parse(opt.body)) }) };
@@ -54,6 +55,10 @@ global.fetch = async (url, opt = {}) => {
     if (vartGemini.fv) return vartGemini.fv(url);
     if (vartGemini.valasz instanceof Error) throw vartGemini.valasz;
     return { ok: true, status: 200, json: async () => vartGemini.valasz || {} };
+  }
+  if (url === "https://api.anthropic.com/v1/messages") {
+    if (vartClaude.fv) return vartClaude.fv(url);
+    throw new Error("nincs hálózat a tesztben");
   }
   if (vartGemini.oldal && url.startsWith(vartGemini.oldal.url)) return vartGemini.oldal.valasz(url);
   throw new Error("nem engedett külső hívás a tesztben: " + url);
@@ -245,71 +250,61 @@ test("SEC-015: a chat felismeri az új formátumú admin-sütit (közös _suti.j
 });
 
 // ---- Audit 2026-11-03 (Gittus): a csevegő szabad kérdésre ne adjon 502-t ----
-function chatGemini({ beagyazas = true, modell }) {
-  const vektor = (() => { try { return require("../api/_hirek.json").hirek[0].v; } catch { return Array(768).fill(0.1); } })();
-  return (url) => {
-    if (url.includes("embedContent")) {
-      if (!beagyazas) throw new Error("beágyazás nem elérhető");
-      return { ok: true, status: 200, json: async () => ({ embedding: { values: vektor } }) };
-    }
-    return modell(url);
-  };
-}
+// 2026-12-20: a chat Claude-dal válaszol; a válasz gondolkodás-blokkal kezdődhet, a szöveg külön blokkban jön
+const claudeValasz = (szoveg, be = 10000, ki = 400) => ({ ok: true, status: 200, json: async () => ({
+  stop_reason: "end_turn", usage: { input_tokens: be, output_tokens: ki },
+  content: [{ type: "thinking", thinking: "" }, { type: "text", text: szoveg }] }) });
 
 test("CHAT: ha a modell kétszer is hibát ad, 200-as tartalék válasz jön hírekkel, nem 502", async () => {
   ujKv();
-  vartGemini.fv = chatGemini({ modell: () => ({ ok: false, status: 503, json: async () => ({ error: { message: "túlterhelt" } }) }) });
+  vartClaude.fv = () => ({ ok: false, status: 503, json: async () => ({ error: { message: "túlterhelt" } }) });
   const r = await keres("kerdez.js", { body: { kerdes: "Mi történt az OpenAI-jal a héten?" } });
-  vartGemini.fv = null;
+  vartClaude.fv = null;
   assert.strictEqual(r.kod, 200);
   assert.strictEqual(r.adat.tartalek, true);
   assert.ok(r.adat.forrasok.length >= 1 && r.adat.forrasok[0].url && r.adat.forrasok[0].datum, "a tartalékban dátumozott, linkelt hírek vannak");
-  assert.strictEqual(kulso.filter((k) => k.url.includes("generateContent")).length, 2, "egyszer újrapróbálja");
+  assert.strictEqual(kulso.filter((k) => k.url.includes("api.anthropic.com")).length, 2, "egyszer újrapróbálja");
   assert.ok((tar.get("qn:chat:hibak") || []).length >= 2, "a hiba naplózva");
 });
 
 test("CHAT: levágott, nem értelmezhető JSON után az újrapróbálás érvényes választ ad", async () => {
   ujKv(); let n = 0;
-  const jo = { candidates: [{ content: { parts: [{ text: JSON.stringify({ temaban: true, bevezeto: "A héten 1 hír jelent meg.", pontok: [{ szoveg: "Új modell jelent meg.", forras: [1], reszek: [] }] }) }] } }] };
-  vartGemini.fv = chatGemini({ modell: () => (++n === 1
-    ? { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: '{"temaban": true, "bevezeto": "A hé' }] } }] }) }
-    : { ok: true, status: 200, json: async () => jo }) });
+  const jo = JSON.stringify({ temaban: true, bevezeto: "A héten 1 hír jelent meg.", pontok: [{ szoveg: "Új modell jelent meg.", forras: [1], reszek: [] }] });
+  vartClaude.fv = () => claudeValasz(++n === 1 ? '{"temaban": true, "bevezeto": "A hé' : jo);
   const r = await keres("kerdez.js", { body: { kerdes: "Mi történt az OpenAI-jal a héten?" } });
-  vartGemini.fv = null;
+  vartClaude.fv = null;
   assert.strictEqual(r.kod, 200);
   assert.ok(!r.adat.tartalek);
   assert.strictEqual(r.adat.bevezeto, "A héten 1 hír jelent meg.");
 });
 
-test("CHAT: ha a beágyazás nem elérhető, a kérdés kulcsszavas rangsorral akkor is választ kap", async () => {
+test("CHAT: a modell minden hír címét megkapja, a visszautasítás (refusal) után nincs újrapróba", async () => {
   ujKv();
-  const jo = { candidates: [{ content: { parts: [{ text: JSON.stringify({ temaban: true, bevezeto: "Van ilyen hír.", pontok: [] }) }] } }] };
-  vartGemini.fv = chatGemini({ beagyazas: false, modell: () => ({ ok: true, status: 200, json: async () => jo }) });
-  const r = await keres("kerdez.js", { body: { kerdes: "Mi történt az OpenAI-jal a héten?" } });
-  vartGemini.fv = null;
-  assert.strictEqual(r.kod, 200);
-  assert.strictEqual(r.adat.bevezeto, "Van ilyen hír.");
+  vartClaude.fv = () => ({ ok: true, status: 200, json: async () => ({ stop_reason: "refusal", content: [] }) });
+  const r = await keres("kerdez.js", { body: { kerdes: "van olyan hír ami a rák gyógyításáról szól?" } });
+  vartClaude.fv = null;
+  assert.strictEqual(r.adat.tartalek, true);
+  assert.strictEqual(generalas(), 1);
+  assert.strictEqual(kulso.filter((k) => k.url.includes("generativelanguage")).length, 0, "a chat nem hívja a Geminit");
 });
 
 // ---- 2026-12-05 költségaudit: a nyilvános végpontok Gemini-hívásai a közös védelmen (api/_ai_vedelem.js) mennek ----
-const joValasz = (szoveg) => ({ ok: true, status: 200, json: async () => ({
-  candidates: [{ content: { parts: [{ text: JSON.stringify({ temaban: true, bevezeto: szoveg, pontok: [{ szoveg: "Új modell jelent meg.", forras: [1], reszek: [] }] }) }] } }],
-  usageMetadata: { promptTokenCount: 10000, candidatesTokenCount: 400 } }) });
-const generalas = () => kulso.filter((k) => k.url.includes("generateContent")).length;
+const joValasz = (szoveg) => claudeValasz(JSON.stringify({ temaban: true, bevezeto: szoveg, pontok: [{ szoveg: "Új modell jelent meg.", forras: [1], reszek: [] }] }));
+const generalas = () => kulso.filter((k) => k.url.includes("api.anthropic.com")).length;
 
-test("AI-VÉDELEM: 402-re nincs újrapróba, a zár nyit, és a következő kérdés már nem hívja a Geminit", async () => {
+test("AI-VÉDELEM: 402-re nincs újrapróba, a zár nyit, és a következő kérdés már nem hívja a Claude-ot", async () => {
   ujKv();
-  vartGemini.fv = chatGemini({ modell: () => ({ ok: false, status: 402, json: async () => ({ error: { message: "prepay depleted" } }) }) });
+  vartClaude.fv = () => ({ ok: false, status: 402, json: async () => ({ error: { message: "prepay depleted" } }) });
   const r1 = await keres("kerdez.js", { body: { kerdes: "Mi történt az OpenAI-jal a héten?" } });
   assert.strictEqual(r1.adat.tartalek, true, "a látogató tartalék hírlistát kap");
   assert.strictEqual(generalas(), 1, "402 után nincs második kör");
-  assert.strictEqual(tar.get("qn:ai:zar"), "fizetes");
+  assert.strictEqual(tar.get("qn:ai:zar:claude"), "fizetes");
+  assert.ok(!tar.has("qn:ai:zar"), "a Gemini zárja nem nyílik meg tőle");
   assert.ok((tar.get("qn:ai:riasztas") || []).some((x) => JSON.parse(x).tipus === "zar"));
   const r2 = await keres("kerdez.js", { body: { kerdes: "Milyen új videógeneráló modell jelent meg a héten?" }, headers: { "x-forwarded-for": "203.0.113.20" } });
   assert.strictEqual(r2.kod, 200);
   assert.strictEqual(generalas(), 1, "zárt áramkörnél nem megy ki hívás");
-  assert.strictEqual(kulso.filter((k) => k.url.includes("embedContent")).length, 1, "a beágyazás sem");
-  vartGemini.fv = null;
+  vartClaude.fv = null;
 });
 
 test("AI-VÉDELEM: zárt áramkörnél a beküldés kézi átnézésre kerül, Gemini-hívás nélkül", async () => {
@@ -326,18 +321,18 @@ test("AI-VÉDELEM: zárt áramkörnél a beküldés kézi átnézésre kerül, G
 
 test("AI-VÉDELEM: a sikeres hívás költsége naplózódik, az azonos kérdés 15 percig tárolt választ kap", async () => {
   ujKv();
-  vartGemini.fv = chatGemini({ modell: () => joValasz("A héten 1 hír jelent meg.") });
+  vartClaude.fv = () => joValasz("A héten 1 hír jelent meg.");
   const r1 = await keres("kerdez.js", { body: { kerdes: "Mi történt az OpenAI-jal a héten?" } });
   assert.strictEqual(r1.adat.bevezeto, "A héten 1 hír jelent meg.");
   const nap = require(path.join(API, "_ai_vedelem.js")).budapestNap();
   const k = tar.get("qn:ai:usd:" + nap);
-  assert.ok(Number(k.get("kerdez")) >= (10000 * 0.75 + 400 * 3.75) / 1e6, "a generálás költsége a napi összegben");
-  assert.strictEqual(tar.get("qn:ai:db:" + nap).get("kerdez"), "2", "beágyazás + generálás");
+  assert.ok(Number(k.get("kerdez")) >= (10000 * 0.1 + 400 * 0.5) / 1e6, "a generálás költsége a napi összegben");
+  assert.strictEqual(tar.get("qn:ai:db:" + nap).get("kerdez"), "1");
   const r2 = await keres("kerdez.js", { body: { kerdes: "mi történt az openai-jal a héten" }, headers: { "x-forwarded-for": "203.0.113.21" } });
   assert.strictEqual(r2.adat.tarolt, true);
   assert.strictEqual(r2.adat.bevezeto, "A héten 1 hír jelent meg.");
   assert.strictEqual(generalas(), 1, "az ismételt kérdés nem hívja újra a modellt");
-  vartGemini.fv = null;
+  vartClaude.fv = null;
 });
 
 test("AI-VÉDELEM: a napi figyelőküszöb átlépése egyszer riaszt, de nem tilt", async () => {
@@ -345,10 +340,10 @@ test("AI-VÉDELEM: a napi figyelőküszöb átlépése egyszer riaszt, de nem ti
   const v = require(path.join(API, "_ai_vedelem.js"));
   const nap = v.budapestNap();
   tar.set("qn:ai:usd:" + nap, new Map([["ossz", String(v.NAPI_FIGYELO_USD)]]));
-  vartGemini.fv = chatGemini({ modell: () => joValasz("Van ilyen hír.") });
+  vartClaude.fv = () => joValasz("Van ilyen hír.");
   await keres("kerdez.js", { body: { kerdes: "Mi történt az OpenAI-jal a héten?" } });
   await keres("kerdez.js", { body: { kerdes: "Milyen új képgeneráló eszköz jelent meg a héten?" } });
-  vartGemini.fv = null;
+  vartClaude.fv = null;
   assert.strictEqual(generalas(), 2, "figyelő mód: a küszöb felett is mennek a hívások");
   assert.strictEqual((tar.get("qn:ai:riasztas") || []).filter((x) => JSON.parse(x).tipus === "napi_kuszob").length, 1);
 });
