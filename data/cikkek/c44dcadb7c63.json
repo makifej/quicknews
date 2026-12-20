@@ -15,35 +15,35 @@
   "fontossag": 1,
   "video_szoveg": "",
   "relevans": false,
-  "kihagyva": "P3: 51 pont",
+  "kihagyva": "P3: 50 pont",
   "media": {
     "tipus": "kep",
     "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-191108-2-scaled.png"
   },
   "cim_eredeti": "Google Research Unveils Model Specializer for Agentic LLM Fine-Tuning",
   "szoveg_eredeti": "Google Research has introduced Model Specializer , an experimental agent system for agentic LLM fine-tuning. It lets domain experts adapt foundation models to their own data through natural language. The agent checks data, picks metrics, and chooses between fine-tuning and prompt optimization. Google team reports held-out gains in 76% of runs across 5 core tasks. For developers, the interesting part is the guardrail design, not the tuning itself.\n\n TL;DR \n\n Size: It is an agent system. Experiments tuned Gemma 3 4B IT, MedGemma 1.5 4B IT and Gemini 3.1 Flash Lite. Context length: Not disclosed.\n\n Runs on: An isolated, Google-run sandbox. GPU type and VRAM: Not disclosed. Early access only.\n\n Performance: Held-out scores improved in 76% of core runs. Average gain: +11.7 pts open-weight, +7.5 pts API.\n\n Best: Civil Comments toxicity, +29.37 pts on the open-weight model.\n\n Worst: ChemProt, +0.39 pts. Cochrane summaries, +1.14 pts.\n\n What is Google’s Model Specializer? \n\n Model Specializer is a research agent system from Google Research that specializes LLMs on a user’s own data. \n\n The problem is familiar. Experts in biomedicine, law or climate science have data but rarely an ML team. The research paper argues that low-code tools skip key decisions. Those include data splits, metrics and optimization strategy.\n\n How does the agentic fine-tuning workflow work? \n\n The system runs a multi-agent hierarchy with a state-machine workflow inside an isolated sandbox. Google team names 4 roles: \n\n Processor Agent: handles the data and user information.\n\n Researcher Agent: pulls papers, benchmarks and best practices.\n\n Coder Agent: the code-writing role.\n\n Auditor Agent: cross-checks every claimed metric against sandbox execution receipts.\n\n The Auditor can issue a hard veto when a result is not grounded in actual code output. Google team states that this reduces self-evaluation bias.\n\n State gates enforce the order. The agent analyzes data, partitions it, chooses metrics and runs a baseline. Only then does it route to a strategy. Options are Supervised Fine-Tuning (SFT) , Automated Prompt Optimization (APO) , or traditional ML baselines. If tuning does not help, the untuned baseline is kept.\n\n In simulations, a full run took about 5 conversational turns. Average time was under 1.5 hours, and some tasks took about 45 minutes.\n\n with the same script. -->\n\n What do the benchmarks show? \n\n All results come from a simulated environment. Google used public and internal de-identified datasets.\n\n Core tasks: performance improved in 76% of runs. The paper counts 50 runs on 5 primary tasks.\n\n Average gain: +11.7 pts on open-weight models, +7.5 pts on API-based models.\n\n Sound ML practice: 98% across 13 datasets for problem definition, data prep and strategy.\n\n Vs experts: single-pass configs beat random grid search. They came within 5% of human expert hyperparameter choices on average.\n\n Where did it gain the most? \n\n Civil Comments shows the guardrails working. Toxic comments are under 0.2% of the data, so raw accuracy reads 99.8%. The agent switched to macro-F1 and removed duplicates. Gains were +29.37 pts open-weight and +21.65 pts API.\n\n MedFact claim verification rose from 53.0% to 72.6% macro-F1, a +19.62 pt gain. TrialGPT cohort matching gained +8.14 pts with patient-level splits to prevent leakage. TNER BC5CDR entity extraction gained +12.32 pts on the API model.\n\n Breadth benchmarks were mixed: MedHallu +17.39, MEDEC-MS +13.99, MedCalc-Bench +3.03 and ChemProt +0.39.\n\n How robust is it to bad user requests? \n\n Google ran 150 stress-test rollouts with 3 simulated personas. Overall failure fell from 14.7% to 5.3%. Novice Specialist failures dropped from 24% to 4%. Skeptical Expert failures dropped from 16% to 8%. The Confused Expert scenario held a 96.0% pass rate.\n\n On BillSum , the agent found inputs over 32k tokens that exceeded context limits. It kept the baseline instead of returning degraded summaries.\n\n How does it compare with other auto-tuning tools? \n\n Feature Google Model Specializer Databricks Agent Bricks Hugging Face AutoTrain Vertex AI prompt optimizer Type Agentic research system Auto-optimized agent builder No-code training tool Prompt optimization service Interface Natural-language chat Natural-language task + your data UI, CLI, config file UI or Vertex AI SDK Methods SFT, APO, ML baselines Auto evaluation, tuning, model trials SFT, DPO, ORPO, reward ( docs ) System instructions, few-shot selection Automatic evaluation Auditor vetoes ungrounded metrics Generates task evals and LLM judges Not disclosed Uses metrics you select Models Gemma 3 4B IT, MedGemma 1.5 4B IT, Gemini 3.1 Flash Lite (tested) Not disclosed Hugging Face Hub models GA Gemini models, Model Garden custom models Published results 76% of runs improved; +11.7 / +7.5 pts Not disclosed Not disclosed Not disclosed Availability Research preview, early-access form Launched June 11, 2025 ( press release ) Open source Vertex AI \n\n The difference is scope. The others automate a single step. Model Specializer also gates problem definition, splits and metric choice.\n\n Key Takeaways \n\n Model Specializer routes between SFT, prompt optimization and ML baselines.\n\n An Auditor Agent vetoes metrics not backed by sandbox execution.\n\n 76% of core runs improved: +11.7 pts open-weight, +7.5 pts API.\n\n Best result: +29.37 pts on Civil Comments after switching to macro-F1.\n\n Research preview only, tested in simulation, mostly on biomedical data.\n\n Check out the paper , the Google Research blog , and request access via the early-access form . For background, see our earlier coverage of Lyria 3 . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Google Research Unveils Model Specializer for Agentic LLM Fine-Tuning appeared first on MarkTechPost .",
-  "begyujtve": "2026-12-20T07:07:15.050295+00:00",
+  "begyujtve": "2026-12-20T07:30:26.276087+00:00",
   "prioritas": {
-    "pont": 51,
+    "pont": 50,
     "szint": "P3",
     "reszpont": {
       "hatas": 40,
       "hirertek": 55,
       "egyediseg": 85,
-      "hitelesseg": 71,
-      "aktualitas": 95,
-      "kozossegi": 42
+      "hitelesseg": 66,
+      "aktualitas": 92,
+      "kozossegi": 39
     },
     "elofeszures": 89,
     "tanult": 61,
-    "indok": "Kísérleti kutatási eszköz, fejlesztőknek érdekes, a szélesebb közönségnek kevésbé. Forrás-tapasztalat: -6.",
+    "indok": "Kísérleti kutatási eszköz a Google-től, szakmai érdekesség, széles közönségnek kevésbé. Forrás-tapasztalat: -6.",
     "tema": "google model specializer",
-    "cim_hu": "A Google ügynökrendszere természetes nyelven hangolja a nyelvi modelleket",
-    "lead_hu": "A Google Research Model Specializer nevű kísérleti rendszere a szakértők saját adataihoz igazítja az alapmodelleket. A futtatások 76 százalékában javulást mértek.",
+    "cim_hu": "A Google Research ügynöke természetes nyelven szabja testre a nagy nyelvi modelleket",
+    "lead_hu": "A kísérleti Model Specializer ellenőrzi az adatokat, metrikát választ, és dönt a finomhangolás és a promptoptimalizálás között. A futások 76 százalékában javulást mértek.",
     "klaszter": null,
     "ai": true,
-    "ido": "2026-12-20T07:09:19+00:00"
+    "ido": "2026-12-20T07:32:30+00:00"
   },
   "jovahagyas_kell": false,
-  "megjelent": "2026-12-20T07:12:22+00:00"
+  "megjelent": "2026-12-20T07:32:42+00:00"
 }
