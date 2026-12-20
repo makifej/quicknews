@@ -1,0 +1,152 @@
+{
+  "id": "db1ecf7c77a0",
+  "slug": "egy-gpu-n-is-futo-nyilt-kodolomodellt-adott-ki-az-nvidia",
+  "forras_id": "perplexity-tech",
+  "forras_nev": "Perplexity Discover",
+  "url": "https://www.perplexity.ai/discover/tech/nvidia-releases-open-nemotron-ICqa1E6cSCagTTIHOVSdKA",
+  "szerzo": "Perplexity Discover",
+  "publikalva": "2026-12-19T23:40:00.654040+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://pplx-res.cloudinary.com/image/fetch/s--bXF3vJI4--/t_limit/https://mlq.ai/media/news_images/nvidia-releases-open-nemotron-cascade-3-a-3b-active-coding-agent-model.jpg"
+  },
+  "cim_eredeti": "Az Nvidia kiadta a nyílt Nemotron Cascade-3 kódolási modellt",
+  "forrasok": [
+    {
+      "nev": "Nvidia Nemotron-Labs Cascade-3: Open AI Coding Model",
+      "url": "https://shiftdelete.net/en/nvidia-nemotron-labs-cascade-3-open-coding-model",
+      "domain": null
+    },
+    {
+      "nev": "Nemotron-Labs Cascade-3",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "domain": null
+    },
+    {
+      "nev": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B · Hugging Face",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "domain": null
+    },
+    {
+      "nev": "Projects - NVIDIA Nemotron",
+      "url": "https://research.nvidia.com/labs/nemotron/projects/",
+      "domain": null
+    },
+    {
+      "nev": "Model Card | NVIDIA Nemotron 3.5 Decision 8B Model by NVIDIA",
+      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard",
+      "domain": null
+    },
+    {
+      "nev": "Nvidia releases open Nemotron Cascade-3, a 3B-active coding agent model",
+      "url": "https://mlq.ai/news/nvidia-releases-open-nemotron-cascade-3-a-3b-active-coding-agent-model/",
+      "domain": null
+    },
+    {
+      "nev": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B · Hugging Face",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B?library=transformers",
+      "domain": null
+    },
+    {
+      "nev": "NVIDIA releases Nemotron-Labs Cascade-3, an open 30B mixture-of-experts model with 3B active parameters aimed at agentic coding, trained on nearly 1 million environments and tasks",
+      "url": "https://aiexplorershub.com/news/2026-12-19-nvidia-releases-nemotron-labs-cascade-3-an-open-30b-mixture-of-experts-model-wit/",
+      "domain": null
+    },
+    {
+      "nev": "Nemotron-Cascade 3 - a nvidia Collection",
+      "url": "https://huggingface.co/collections/nvidia/nemotron-cascade-3",
+      "domain": null
+    },
+    {
+      "nev": "Nvidia’s Open Cascade-3 Coder Tops Rivals on 3 of 10 Tests",
+      "url": "https://fourweekmba.com/ai-nvidias-open-cascade-3-coder-tops-rivals-on-3-of-10-tests/",
+      "domain": null
+    },
+    {
+      "nev": "NVIDIA releases 30B Cascade-3 model for agentic coding",
+      "url": "https://ai.info/news/nvidia-nemotron-labs-cascade-3-30b-model",
+      "domain": null
+    },
+    {
+      "nev": "Nemotron-Labs Cascade-3: NVIDIA’s Text Model for Agentic Coding Under a Fully Open License",
+      "url": "https://neurohive.io/en/news/nemotron-labs-cascade-3-nvidia-open-coding-model/",
+      "domain": null
+    }
+  ],
+  "szoveg_eredeti": "Az Nvidia pénteken, december 18-án kiadta a Nemotron-Labs Cascade-3-at. Ez egy nyílt súlyozású modell, amelyet kifejezetten ágensalapú kódolási feladatokra, például repozitóriumok hibáinak javítására és terminálparancsok futtatására építettek. A modell Nemotron-Labs-Cascade-3-30B-A3B néven jelent meg a Hugging Face-en az OpenMDW 1.1 licenc alatt. Ez a szakértői keverék (mixture-of-experts) felépítésű modell nagyjából 31,6 milliárd paraméteres, tokenenként viszont csak körülbelül 3 milliárdot aktivál.\n\nA kiadás az Nvidia Nemotron-Cascade sorozatát bővíti. A sorozat korábban az érvelésre és a versenyszintű matematikára összpontosított: ilyen volt a Nemotron-Cascade 2 2026 márciusában. A Cascade-3 három nappal azután érkezett, hogy az Nvidia december 15-én piacra dobta a kompakt Nemotron 3.5 Decision modellt. Ez is azt mutatja, hogy a vállalat egyre inkább specializált nyílt modellekkel igyekszik kiszolgálni az automatizált szoftveres munkafolyamatokat.\n\nA Cascade-3 utótanítása ugyanabból a Nemotron 3 Nano 30B-A3B alap-checkpointból indul, mint a Cascade-2-é. Ehhez Cascade megerősítéses tanulást és többdomainű on-policy desztillációt alkalmaztak. A kódolási képességek kialakításához az Nvidia kutatói közel 1 millió tanítási környezetet és feladatot hoztak létre. Ezek a szoftverfejlesztést, a terminálhasználatot, a front-end kódolást, a kiberbiztonságot és a 3D-alkotást fedik le.\n\nA modell 52 rétegű hibrid architektúrája 23 Mamba-rétegből, 23 mixture-of-experts rétegből és 6 figyelemrétegből áll. Minden tokent a 128 szakértő közül 6-hoz irányít, emellett egy megosztott szakértőt is használ. A beállított kontextuskorlát 1 048 576 token. A modell egyetlen GPU-n is futtatható a vLLM-mel, és párosítható olyan ágens-keretrendszerekkel, mint a mini-swe-agent, a Claude Code, az OpenCode és az OpenHands. Az Nvidia a súlyokat Hopper H100 és H200 GPU-kon, valamint Blackwell GB200 rendszereken tesztelte.\n\nA cég saját méréseiben a Cascade-3 75,7 pontot ért el az SWE Verified teszten, 55,6-ot az NL2Repo-n és 74,5-öt a CyberGymen, a Terminal Bench 2.1-en pedig 85,3-at. Ezekkel az eredményekkel közel áll az Alibaba Qwen4 35B-A3B modelljéhez. Az utóbbi 85,7 pontot szerzett a Terminal Bench 2.1-en és 51,7-et az NL2Repo-n. A Cascade-3 viszont lemaradt a Qwen4 mögött a DeepSWE v1.1 teszten, az általános következtetési teszteken (például GPQA-Diamond és Humanity's Last Exam) pedig a Qwen3.8 27B-vel szemben is alulmaradt.\n\nAz összes közölt pontszám az Nvidia saját modellkártyájából származik, független értékelések pedig még nem jelentek meg. Az Nvidia közölte, hogy hamarosan kiad egy technikai jelentést, amely részletesen bemutatja az adatok összeállítását és a tanítást.",
+  "modell": "claude-opus-5-5",
+  "cim": "Egyetlen GPU-n is futó, nyílt kódíró modellt adott ki az Nvidia",
+  "lead": "A Nemotron-Labs Cascade-3 kódtárak hibáinak javítására készült, az Nvidia saját mérése szerint 75,7 pontot ért el az SWE Verified teszten.",
+  "osszefoglalo": "Az Nvidia december 18-án kiadta a [Nemotron-Labs Cascade-3](https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/) nevű nyílt súlyozású modellt, amelyet ágensalapú kódolási feladatokra építettek. A szakértői keverék (mixture-of-experts) felépítésű modell nagyjából 31,6 milliárd paraméteres, és Nemotron-Labs-Cascade-3-30B-A3B néven jelent meg a Hugging Face-en, az [OpenMDW 1.1](https://openmdw.ai/) licenc alatt.\n\nA kódolási képességekhez az Nvidia kutatói közel 1 millió tanítási környezetet és feladatot hoztak létre, a szoftverfejlesztéstől a terminálhasználaton és a kiberbiztonságon át a 3D-alkotásig. A modell **egyetlen GPU-n is futtatható a [vLLM](https://github.com/vllm-project/vllm)-mel**, a kontextuskorlátja 1 048 576 token, és olyan ágens-keretrendszerekkel párosítható, mint a Claude Code, az [OpenCode](https://opencode.ai/), az [OpenHands](https://github.com/All-Hands-AI/OpenHands) vagy a mini-swe-agent.\n\nAz Nvidia saját mérései szerint a modell **75,7 pontot ért el az SWE Verified teszten** és 85,3-at a Terminal Bench 2.1-en, ezzel közel áll az Alibaba Qwen4 35B-A3B modelljéhez. Az általános következtetési teszteken viszont alulmaradt a Qwen3.8 27B-vel szemben, független értékelés pedig még nem jelent meg. Az adatok összeállításáról és a tanításról az Nvidia technikai jelentést ígér.",
+  "miert_szamit": "Aki programozási feladatokat AI-ügynökkel automatizálna, **saját szerveren is futtathat egy nyílt kódolómodellt**, így a kódnak nem kell külső szolgáltatóhoz kerülnie. Az eredmények egyelőre csak az Nvidia saját méréseiből ismertek, ezért **érdemes saját feladatokon kipróbálni**, mielőtt éles munkára kerül.",
+  "cimkek": [
+    "Nvidia",
+    "Nemotron",
+    "kódolás",
+    "nyílt modell"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "elemzes",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "Nemotron-Labs Cascade-3",
+    "vLLM",
+    "Claude Code",
+    "OpenCode",
+    "OpenHands",
+    "mini-swe-agent",
+    "SWE Verified",
+    "Terminal Bench 2.1"
+  ],
+  "kiprobalhato": {
+    "nev": "Nemotron Cascade-3",
+    "url": "https://go.adverr.hu/KeQZ5E",
+    "eredeti": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+  },
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 71,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 66,
+      "hirertek": 75,
+      "egyediseg": 90,
+      "hitelesseg": 72,
+      "aktualitas": 92,
+      "kozossegi": 58
+    },
+    "elofeszures": 78,
+    "tanult": 53,
+    "indok": "Nagy labor nyílt súlyozású ágensalapú kódolási modellje, a korábban jóváhagyott Meta-modellhez hasonló, releváns kiadás. Forrás-tapasztalat: -2.",
+    "tema": "nvidia nemotron cascade-3 release",
+    "cim_hu": "Nyílt kódolási modellt adott ki az Nvidia: itt a Nemotron Cascade-3",
+    "lead_hu": "Az Nvidia Hugging Face-en tette közzé a Nemotron-Labs Cascade-3 nyílt súlyozású modellt ágensalapú kódolásra. A szakértői keverék modell kb. 31,6 milliárd paraméteres, tokenenként csak kb. 3 milliárd aktív.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-20T07:09:19+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-20T07:11:48+00:00",
+  "megjelent": "2026-12-20T07:11:48+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-20T07:14:49+00:00",
+    "esemeny": "Az Nvidia december 18-án kiadta a Nemotron-Labs Cascade-3 nyílt súlyozású, ágensalapú kódolásra szánt modellt Nemotron-Labs-Cascade-3-30B-A3B néven a Hugging Face-en, OpenMDW 1.1 licenc alatt. A közölt benchmarkeredmények az Nvidia saját modellkártyájából származnak, független értékelés még nincs.",
+    "forrasok": [
+      "https://www.perplexity.ai/discover/tech/nvidia-releases-open-nemotron-ICqa1E6cSCagTTIHOVSdKA"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false,
+    "korok": 1,
+    "allapot": "rendben",
+    "szoveg_hash": "bb7ba0fb7c83d0ef"
+  },
+  "copy_editor": true,
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-20T07:15:46+00:00",
+  "linkek_ellenorizve": true
+}
