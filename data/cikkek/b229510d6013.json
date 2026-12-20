@@ -1,0 +1,49 @@
+{
+  "id": "b229510d6013",
+  "slug": "anthropic-owned-open-source-javascript-runtime-bun-ships-v1-5-with-an",
+  "forras_id": "techmeme",
+  "forras_nev": "The New Stack",
+  "url": "https://thenewstack.io/bun-javascript-aot-compiler/",
+  "publikalva": "2026-12-20T18:55:01+00:00",
+  "cim": "Anthropic-owned open-source JavaScript runtime Bun ships v1.5 with an ahead-of-time compiler that it says cut Claude Code's memory and CPU use by 40% each (Paul Sawers/The New Stack)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 52 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn.thenewstack.io/media/2026/12/4cc797ae-bekeen-co-sfaxnu0hjz0-unsplash-scaled.png"
+  },
+  "cim_eredeti": "Anthropic-owned open-source JavaScript runtime Bun ships v1.5 with an ahead-of-time compiler that it says cut Claude Code's memory and CPU use by 40% each (Paul Sawers/The New Stack)",
+  "szoveg_eredeti": "We’re so glad you’re here. You can expect all the best TNS content to arrive Monday through Friday to keep you on top of the news and at the top of your game.\n\nCheck your inbox for a confirmation email where you can adjust your preferences and even join additional groups.\n\nFollow TNS on your favorite social media networks.\n\nCheck out the latest featured and trending stories while you wait for your first TNS newsletter.\n\nWe knew it was likely coming, but Bun, the JavaScript runtime acquired by Anthropic last year, has shipped the compiler that substantially reduced Claude Code’s memory and CPU usage.\n\nBun 1.5 is available now, bringing ahead-of-time (AOT) compilation to a stable release for the first time, alongside a slew of new developer tools. The long and short of all this is that developers can now compile their JavaScript and TypeScript applications directly into native machine code before they run, making them faster to start and less resource-intensive.\n\nThe release comes as Bun creator Jarred Sumner argues that the growing role of AI agents in software development will make resource efficiency increasingly important to JavaScript’s future on the server.\n\nBun emerged in 2022 as a faster alternative to Node.js for running JavaScript outside the browser. The open source project reached its first stable release in late 2023, combining a JavaScript runtime, package manager, bundler and test runner in a single toolkit, going on to find a home inside some of the biggest names in AI.\n\nAmong the companies that had already adopted Bun was Anthropic, which was using Bun to power Claude Code when it acquired the company behind the project last December. The acquisition would allow Anthropic to invest directly in the underlying infrastructure powering its coding agent, while keeping Bun open source. Not everyone has been enamored with developments since the acquisition, however — as The New Stack reported in May, some developers have raised concerns about memory leaks and a backlog of unresolved issues.\n\nMeanwhile, one of the recurring themes in developer tooling this year has been the migration of existing codebases to Rust — Bun itself underwent such a transformation, moving its codebase from Zig to Rust.\n\nAnthropic, however, has found a way to reap some of the performance benefits of native code without rewriting Claude Code. Sumner confirmed earlier this month that compiling Claude Code ahead of time had reduced its memory and CPU usage by 40% apiece, while improving startup times by 20% and shrinking the binary by 22%.\n\nAs The New Stack reported at the time, the new Claude Code binaries were only available as a preview, while the AOT compiler itself had yet to make its way into a stable Bun release. Sumner told The New Stack that Anthropic had no dates to share for either.\n\nLess than two weeks later, the arrival of Bun 1.5 brings that same compiler to the wider JavaScript developer community.\n\n“For JavaScript on the server to stay relevant when agents write all the code, it needs to use less memory, use less CPU, [and] share objects across threads.”\n\nTaking to X on Saturday, Sumner spelled out what he thinks JavaScript needs to remain competitive.\n\n“For JavaScript on the server to stay relevant when agents write all the code, it needs to use less memory, use less CPU, [and] share objects across threads,” Sumner writes.\n\nFor JavaScript on the server to stay relevant when agents write all the code, it needs to:1. Use less memory2. Use less CPU3. Share objects across threads Ahead of time compilation is 1 & 2. And 3 isn’t far away. https://t.co/T5d8oFQEpr\n\nWith Bun 1.5, Sumner is addressing the first two of those requirements, with work on the third apparently nearing completion. In a separate post on Reddit, Sumner indicates that support for multithreaded JavaScript with shared objects could arrive as early as next week, with further Node.js compatibility improvements also in the pipeline.\n\nBun 1.5 also makes its ambitions as an all-in-one JavaScript toolkit more apparent. With its new integrated type checker (Bun Check), linter (Bun Lint), and formatter (Bun Fmt), developers can perform more of their everyday development tasks without installing and maintaining separate tools. Bun’s test runner can also now execute tests written for Vitest, potentially removing another external dependency.\n\nWith the new bun compile command, developers can turn their existing JavaScript and TypeScript applications, including their npm dependencies, into standalone executables compiled to native machine code. Bun has supported standalone executables since 2023, though these have relied on its JIT compiler.\n\nIn a video marking the launch, Sumner calls Bun 1.5 a “huge release,” explaining why the way JavaScript has traditionally been executed in browsers makes less sense in server environments.\n\n“JavaScript was originally designed for browsers with short-lived and constantly changing scripts, running a just-in-time compiler alongside your code was the only option for browsers to have good performance,” Sumner says. “But for a server, this doesn’t really make sense because it’s just really expensive. The code that is about to be run is known ahead of time.”\n\nBy doing the compilation work in advance, developers can eliminate much of the computational overhead associated with running a just-in-time (JIT) compiler alongside their applications.\n\n“So what if we compile it ahead of time?” Sumner adds. “This is what languages like Go and Rust do, and today so does JavaScript.”\n\nMoving that work to build time is particularly beneficial for applications that are frequently started and stopped, such as command-line tools and serverless functions. And this is also pertinent to AI agents, which may invoke numerous tools and spin up short-lived execution environments in the course of completing a single task.\n\nThere are benefits for web servers, too. In Bun’s own tests, an application built with the Express web framework started 3.5 times faster than it did using Bun’s JIT compiler, while consuming 39% less memory under load. For companies running hundreds or thousands of JavaScript applications in the cloud, such resource savings could ultimately translate into lower infrastructure costs.\n\nSome developers have already been running their own benchmarks. Albert Gao, a lead engineer at Citi, put the new compiler through its paces using the Hono web framework, reporting that his application started 13.5 times faster than with Node.js 26 and consumed 83% less memory after loading.\n\nEven compared with Bun’s existing bytecode caching mechanism, the engineer reported a threefold improvement in startup speed and a 67% reduction in memory usage.\n\n“Your mileage will vary since benchmarks are highly workload-dependent. So definitely test it against your own code,” he writes on X.\n\n“We think ahead-of-time compilation is the future of server-side JavaScript.”\n\nThere are trade-offs, however. Bun’s own benchmarks show that once the JIT compiler has had time to warm up, the AOT-compiled Express server handles 11% fewer requests per second, while the equivalent figure for Fastify is 20%. There are also some compatibility limitations, including with OpenTelemetry’s automatic instrumentation.\n\nNonetheless, Sumner is betting that AOT compilation could change the calculus for developers weighing up which language to use on the server.\n\n“We think ahead-of-time compilation is the future of server-side JavaScript,” Sumner says.",
+  "begyujtve": "2026-12-20T19:06:29.130175+00:00",
+  "prioritas": {
+    "pont": 52,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 38,
+      "hirertek": 50,
+      "egyediseg": 85,
+      "hitelesseg": 78,
+      "aktualitas": 92,
+      "kozossegi": 48
+    },
+    "elofeszures": 100,
+    "tanult": 75,
+    "indok": "Fejlesztői eszköz frissítése érdekes Claude Code adattal, de szűk szakmai közönségnek szól, kis hatással. Forrás-tapasztalat: -4.",
+    "tema": "bun v1.5 claude code",
+    "cim_hu": "A Bun 1.5 előre fordító compilerrel érkezik, a Claude Code 40 százalékkal kevesebb memóriát és CPU-t használ",
+    "lead_hu": "Az Anthropic tulajdonában lévő nyílt forrású Bun JavaScript futtatókörnyezet 1.5-ös verziója előre fordító compilert kapott. A cég szerint ez a Claude Code memória- és CPU-használatát egyaránt 40 százalékkal csökkentette.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-20T20:08:38+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-20T20:08:54+00:00"
+}
