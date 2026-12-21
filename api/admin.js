@@ -687,6 +687,16 @@ module.exports = async (req, res) => {
         const ab = { startAt: Date.parse("2026-11-01"), endAt: Date.now() };
         return json(res, 200, await Promise.all(utak.map(async ut => ({ ut, ...umamiKpi(await umami("/stats", { ...ab, path: ut })) }))));
       }
+      // Heni 2026-12-21: egy oldal mai (vagy megadott időszaki) forgalma forrás, eszköz, ország és óra szerint; csak darabszámok
+      if (mi === "oldal_reszlet_gep") {
+        const ut = String(url.searchParams.get("ut") || "");
+        if (!/^\/[a-z0-9\/-]{1,200}$/.test(ut)) return json(res, 400, { hiba: "rossz út" });
+        const ab = { startAt: Number(url.searchParams.get("k")) || Date.now() - 86400000, endAt: Date.now(), path: ut };
+        const m = (type) => umami("/metrics", { ...ab, type, limit: 20 }).catch(() => []);
+        const [stat, referrer, device, country, tag, utm, ora] = await Promise.all([umami("/stats", ab), m("referrer"), m("device"), m("country"), m("tag"), m("utmSource"),
+          umami("/pageviews", { ...ab, unit: "hour", timezone: "Europe/Budapest" }).catch(() => ({}))]);
+        return json(res, 200, { ut, kpi: umamiKpi(stat), referrer, device, country, tag, utm, ora: ora.pageviews || [] });
+      }
       if (mi === "latogatok_gep") return json(res, 200, await latogatokAdat(String(url.searchParams.get("i") || "7d"), String(url.searchParams.get("p") || ""), String(url.searchParams.get("e") || "")));
       if (mi === "vasarlasok_gep") return json(res, 200, await vasarlasokAdat());
       // Heni 2026-12-07: a Scoop Chat „Sikeres vásárlás” számláló lekérése és javítása a Stripe valódi fizetései szerint
