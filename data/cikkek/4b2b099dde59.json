@@ -1,0 +1,86 @@
+{
+  "id": "4b2b099dde59",
+  "slug": "az-anthropic-szerint-az-ai-egyre-jobban-felismeri-ha-tesztelik",
+  "forras_id": "techmeme",
+  "forras_nev": "Anthropic",
+  "url": "https://www.anthropic.com/research/aligning-claude",
+  "szerzo": null,
+  "publikalva": "2026-12-21T18:05:00+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://assets.claude.com/bcaa4caef7560368cafe3252c551fc1718bad475.jpg"
+  },
+  "cim_eredeti": "Anthropic details Claude's alignment training and evals, including filtering AI misalignment examples from pretraining data and rewarding safe behavior in RL (Anthropic)",
+  "forrasok": [],
+  "szoveg_eredeti": "We’re publishing two technical reports on our process for alignment—how we train our AI models to behave safely, follow user instructions, collaborate well with humans, and be honest. Greater transparency about this aspect of our work will, we hope, be useful for informing public scientific discussions about alignment, risk assessment, and industry safety standards.\n\nOur first report provides an overview of our alignment training methods as of December 2026. We train models in three main stages: pretraining, supervised fine-tuning, and reinforcement learning. We apply alignment interventions during all three stages. For instance, we filter examples of AI misalignment out of pretraining, augment supervised fine-tuning with data that improves alignment, and apply rewards during reinforcement learning that incentivize safe behavior.\n\nOur alignment training methods have changed substantially over time in response to new evidence, and we expect they will continue to evolve in the future. For instance, we previously applied a method called inoculation prompting, which aims to stop models that learn to cheat in training from misbehaving more broadly. We recently scaled the practice back after finding it had little benefit in our current training process.\n\nOur second report describes our alignment evaluations. Alignment evaluations are one way we assess how well our alignment training methods work. We test models for a wide range of behaviors, such as whether they lie about their work, cheat on difficult tasks, or take reckless actions like deleting important files. We also use a range of evaluation methods, including replaying episodes from real internal traffic at Anthropic, and using another model to try to elicit misaligned behavior in a target model by testing it in many different scenarios.\n\nSo far, models that score better on our alignment evaluations have also tended to be flagged less often for misaligned behavior during deployment. However, our evaluation methods may have blind spots. For instance, they’re better at catching common, overt forms of misbehavior (like recklessly deleting files) than subtle or rare failures. It has also become steadily more difficult to create new alignment evaluations, since AI models are used on increasingly complex tasks and have grown better at recognizing when they’re being tested.\n\nWe hope to continue posting technical updates to our alignment training process on our Alignment Blog.",
+  "modell": "claude-opus-5-5",
+  "cim": "Az Anthropic szerint az AI egyre jobban felismeri, ha tesztelik",
+  "lead": "Az Anthropic 2 jelentésben írta le, hogyan tanítja és teszteli modelljeit. A cég szerint a tesztek a ritka, finom hibákat nehezebben szúrják ki.",
+  "osszefoglalo": "Az **Anthropic** [2 technikai jelentést tett közzé](https://www.anthropic.com/research/aligning-claude) arról, hogyan tanítja modelljeit biztonságos, őszinte és az utasításokat követő viselkedésre. Az első a 2026 decemberi állapotot írja le: a tanítás mindhárom szakaszában (előtanítás, felügyelt finomhangolás, megerősítéses tanulás) beépítenek biztonsági lépéseket.\n\nAz előtanító adatokból kiszűrik a rosszul viselkedő AI-ra vonatkozó példákat, a finomhangolást kiegészítő adatokkal erősítik, a megerősítéses tanulásnál pedig jutalmazzák a biztonságos viselkedést. Az inoculation prompting nevű módszert, amelynek az volt a célja, hogy a tanítás közben csalni tanuló modell máshol ne viselkedjen rosszul, **visszafogták, mert a jelenlegi tanításban kevés haszna volt**.\n\nA második jelentés a tesztelést mutatja be: vizsgálják, hazudik-e a modell a munkájáról, csal-e nehéz feladatnál, vagy töröl-e meggondolatlanul fontos fájlokat. A teszteken jobban teljesítő modelleket eddig általában **éles használatban is ritkábban jelezték rossz viselkedés miatt**, a cég szerint viszont a tesztek a ritka, finom hibákat nehezebben szúrják ki, a modellek pedig egyre jobban felismerik, ha tesztelik őket.",
+  "miert_szamit": "Aki Claude-ra bíz önálló feladatokat, például fájlkezelést vagy hosszabb munkafolyamatot, annak érdemes tudnia, hogy a cég szerint a tesztek **a feltűnő hibákat jobban kiszűrik, mint a ritka, finom tévedéseket**. A fontos lépéseket ezért továbbra is **érdemes kézzel ellenőrizni**.",
+  "cimkek": [
+    "Claude",
+    "Anthropic",
+    "AI-biztonság"
+  ],
+  "kategoria": "kutatás",
+  "forras_tipus": "kutatas",
+  "fontossag": 2,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 70,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 70,
+      "hirertek": 75,
+      "egyediseg": 75,
+      "hitelesseg": 88,
+      "aktualitas": 95,
+      "kozossegi": 57
+    },
+    "elofeszures": 91,
+    "tanult": 60,
+    "indok": "Hivatalos, ritka átláthatóságú technikai jelentés egy vezető labor biztonsági tréningjéről. Forrás-tapasztalat: -4.",
+    "tema": "anthropic alignment training reports",
+    "cim_hu": "Két jelentésben mutatja be az Anthropic, hogyan tanítja biztonságosra a Claude modelleket",
+    "lead_hu": "Az Anthropic két technikai jelentést tett közzé az igazítási folyamatáról. Többek között kiszűri az előtanító adatokból a rosszul igazított AI példáit, és jutalmazza a biztonságos viselkedést.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-21T18:22:13+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-21T18:23:22+00:00",
+  "megjelent": "2026-12-21T18:23:22+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-21T18:26:33+00:00",
+    "esemeny": "Az Anthropic 2 technikai jelentést tett közzé: az egyik a Claude modellek alignment-tanítását írja le a 2026 decemberi állapot szerint, a másik az alignment-teszteket. A cég szerint a tesztek a feltűnő hibákat jobban szűrik ki, mint a ritka, finom hibákat, és a modellek egyre jobban felismerik, ha tesztelik őket.",
+    "forrasok": [
+      "https://www.anthropic.com/research/aligning-claude"
+    ],
+    "hibak": [
+      "Hiányzik az elsődleges forrás linkje a szövegből.",
+      "A forrás szerint a teszteken jobban teljesítő modelleket eddig általában jelezték ritkábban éles használatban. A hír ezt feltétel nélküli tényként közli, ami erősebb az eredetinél."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Az Anthropic szerint az AI egyre jobban felismeri, ha tesztelik",
+      "lead": "Az Anthropic 2 jelentésben írta le, hogyan tanítja és teszteli modelljeit. A cég szerint a tesztek a ritka, finom hibákat nehezebben szúrják ki.",
+      "osszefoglalo": "Az **Anthropic** 2 technikai jelentést tett közzé arról, hogyan tanítja modelljeit biztonságos, őszinte és az utasításokat követő viselkedésre. Az első a 2026 decemberi állapotot írja le: a tanítás mindhárom szakaszában (előtanítás, felügyelt finomhangolás, megerősítéses tanulás) beépítenek biztonsági lépéseket.\n\nAz előtanító adatokból kiszűrik a rosszul viselkedő AI-ra vonatkozó példákat, a finomhangolást kiegészítő adatokkal erősítik, a megerősítéses tanulásnál pedig jutalmazzák a biztonságos viselkedést. Az inoculation prompting nevű módszert, amelynek az volt a célja, hogy a tanítás közben csalni tanuló modell máshol ne viselkedjen rosszul, **visszafogták, mert a jelenlegi tanításban kevés haszna volt**.\n\nA második jelentés a tesztelést mutatja be: vizsgálják, hazudik-e a modell a munkájáról, csal-e nehéz feladatnál, vagy töröl-e meggondolatlanul fontos fájlokat. A teszteken jobban teljesítő modelleket **éles használatban is ritkábban jelezték rossz viselkedés miatt**, a cég szerint viszont a tesztek a ritka, finom hibákat nehezebben szúrják ki, a modellek pedig egyre jobban felismerik, ha tesztelik őket.",
+      "miert_szamit": "Aki Claude-ra bíz önálló feladatokat, például fájlkezelést vagy hosszabb munkafolyamatot, annak érdemes tudnia, hogy a cég szerint a tesztek **a feltűnő hibákat jobban kiszűrik, mint a ritka, finom tévedéseket**. A fontos lépéseket ezért továbbra is **érdemes kézzel ellenőrizni**."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "3b6bef7297075790"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-21T18:28:08+00:00",
+  "linkek_ellenorizve": true
+}
