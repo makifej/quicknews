@@ -1,0 +1,49 @@
+{
+  "id": "79ba747c37d5",
+  "slug": "prime-intellect-releases-intellect-4-a-284b-open-weight-agent-model",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
+  "publikalva": "2026-12-21T04:24:45+00:00",
+  "cim": "Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 59 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-191108-4-scaled.png"
+  },
+  "cim_eredeti": "Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model",
+  "szoveg_eredeti": "Prime Intellect has released INTELLECT-4 , a 284B-parameter open-weight model for long-running agents. INTELLECT-4 is a Mixture-of-Experts model from Prime Intellect that activates 13B parameters per token. It was trained natively as a recursive language model (RLM), so it acts by writing Python. Weights ship under an MIT license . For developers, the training framework, environments library and agent harness are open too.\n\n TL;DR \n\n Size: 284B total, 13B active parameters , 1M-token context, text only.\n\n Runs on: 4x B200, B300, GB200 or H200, or 8x H100 . Weights take 296 GB in MXFP8. An unofficial NVFP4 build targets 2 GPUs.\n\n Performance: Ranks first on 7 of 14 suites among 6 open models, including 1 tie. Scores are self-reported.\n\n Best score: 64.3% on APEX-Agents 1.1 , which is 8.1 points ahead of second place.\n\n Worst score: 58.0% on DeepSWE 1.1 , which is 14.1 points behind Inkling 2 Small.\n\n Best thing: Strong knowledge-work agent scores at $0.10 input and $0.40 output per 1M tokens.\n\n Worst thing: Newer DeepSeek models are missing from the comparison, and they score higher on coding.\n\n How does INTELLECT-4 work as a recursive language model? \n\n INTELLECT-4 treats Python as its main interface. In Prime Agent , it sees only 2 native tools : ipython and wait . Every other tool is a Python function inside a persistent kernel.\n\n That design changes 3 things: \n\n Tool calls happen in code. The model can loop, filter and store results as variables.\n\n Sub-agents are delegated. All agents in a rollout share 4 slots for model calls.\n\n Context is compacted. Work continues past the context window, under a shared 10M-token budget.\n\n How was INTELLECT-4 trained? \n\n INTELLECT-4 was post-trained from DeepSeek-V4-Flash-Base . Prime Intellect did not pre-train a new base model.\n\n Supervised fine-tuning: 5.2M sequences generated in-house.\n\n Reinforcement learning: About 21,400 tasks and more than 5M rollouts.\n\n Compute: 1,130 RL steps over 9.5 days on 456 B200 GPUs.\n\n During RL, DeepSWE pass@1 rose from 38.0% to 56.6% at max effort. Low effort ended above the starting max score, using 33% fewer tokens.\n\n How does INTELLECT-4 perform on benchmarks? \n\n INTELLECT-4 is strongest on knowledge work and mixed on coding. It averages 62.0% on knowledge work and 43.2% on coding . Inkling 2 Small averages 45.8% on coding, and GLM-5.3 Flash averages 45.0%.\n\n Against DeepSeek-V4-Flash-0731 , which shares its base, it wins 13 of 14 suites. The exception is Terminal-Bench 2.1, at 81.0 versus 82.7.\n\n Prime Intellect also estimates theoretical inference cost per episode . INTELLECT-4 scores 0.84 overall, versus 1.62 for Inkling 2 Small. GLM-5.3 Flash is cheaper on knowledge work, at 0.36 versus 0.40. These figures use token counts and active parameters, not billed prices.\n\n How much does the harness matter? \n\n The harness matters a lot. Prime Intellect ran identical INTELLECT-4 weights in 3 harnesses on a Terminal-Bench subset:\n\n Prime Agent: 71.6% at $0.067 per episode.\n\n Claude Code: 66.7% at $0.192 per episode.\n\n Pi: 63.0% at $0.054 per episode.\n\n That test suggests lower scores outside Prime Agent, the harness it was trained in.\n\n INTELLECT-4 vs DeepSeek, GLM-5.3 Flash and Inkling 2 Small \n\n Feature INTELLECT-4 DeepSeek-V4-Flash-0731 DeepSeek-V4.1-Flash GLM-5.3-Flash Inkling 2 Small Total / active parameters 284B / 13B 284B / 13B 552B / 16B (8B in prefill) 320B / 18B 594B / 17B Context 1M 1M 1M 1M 1M Input Text Text Text, image Text, image, video, file Text, image License MIT MIT MIT MIT Apache 2.0 Example hardware 4x B200 or H200, or 8x H100 4x GB300 node Not disclosed on model card Not disclosed on model card 2x B300 or 4x H200 (NVFP4) DeepSWE 1.1 58.0 54.4 77.0 (1017) 63.4 (Z.ai) , 63.7 (Prime Intellect) 72.1 Terminal-Bench 2.1 81.0 82.7 90.6 84.3 81.3 (Prime Intellect) APEX-Agents 1.1 64.3 55.3 (Prime Intellect) Not disclosed 52.8 (Prime Intellect) 56.2 (Prime Intellect) API price per 1M tokens (in / out) $0.10 / $0.40 Retired on DeepSeek’s API $0.15 / $0.60 off-peak $0.15 / $0.50 From $0.15 / $0.50 \n\n How can developers run INTELLECT-4? \n\n There are 3 routes: \n\n Prime Agent: Free, but free-tier traces are collected to train INTELLECT-4.1. Avoid it for private code.\n\n API: Prime Inference or OpenRouter , which currently lists 1 provider.\n\n Self-hosting: vLLM nightly , until version 0.37.0 ships.\n\n Self-hosting needs the intellect4 tokenizer mode and parsers. The model has no Jinja chat template .\n\n Key Takeaways \n\n INTELLECT-4 is a 284B MIT-licensed MoE with 13B active parameters.\n\n It leads its 6-model table on APEX-Agents 1.1, at 64.3%.\n\n It trails Inkling 2 Small by 14.1 points on DeepSWE 1.1.\n\n The harness alone moves Terminal-Bench results by up to 8.6 points.\n\n Free usage in Prime Agent trades away your traces.\n\n FAQ \n\n Is INTELLECT-4 open source? The weights use an MIT license. The prime-rl, verifiers and Prime Agent code is also open.\n\n What hardware does INTELLECT-4 need? It needs 4 GPUs with at least 141 GB each, or 8 H100 GPUs.\n\n How much does INTELLECT-4 cost? OpenRouter lists $0.10 per 1M input tokens and $0.40 per 1M output tokens.\n\n Check out the technical report , the model card and the prime-rl repo . For background, see our earlier coverage of Lyria 3 . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-21T07:06:28.043202+00:00",
+  "prioritas": {
+    "pont": 59,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 65,
+      "egyediseg": 85,
+      "hitelesseg": 71,
+      "aktualitas": 92,
+      "kozossegi": 49
+    },
+    "elofeszures": 89,
+    "tanult": 62,
+    "indok": "Jelentős nyílt súlyú ügynökmodell MIT licenccel, de nem nagy labortól, és szűk réteget érdekel. Forrás-tapasztalat: -6.",
+    "tema": "prime intellect intellect-4",
+    "cim_hu": "Kiadta a Prime Intellect a 284 milliárd paraméteres, nyílt súlyú INTELLECT-4 ügynökmodellt",
+    "lead_hu": "A Prime Intellect MIT licenccel adta ki a 284B paraméteres INTELLECT-4 MoE modellt, amely tokenenként 13B paramétert aktivál és 1M tokenes kontextust kezel.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-21T07:23:28+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-21T07:25:59+00:00"
+}
