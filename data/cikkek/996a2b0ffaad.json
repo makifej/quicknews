@@ -1,0 +1,93 @@
+{
+  "id": "996a2b0ffaad",
+  "slug": "routerben-es-tuzfalakban-is-sulyos-hibat-talalt-az-openai-uj-modellje",
+  "forras_id": "openai",
+  "forras_nev": "OpenAI",
+  "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+  "szerzo": null,
+  "publikalva": "2026-12-21T00:00:00+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://images.ctfassets.net/kftzwdyauwt9/5C62B5WttiYAEpHKVDuw3C/f6a54e387803ef737a81d1465a9a0cbd/gpt-6-2-cyber-open-graph.png?w=1600&h=900&fit=fill"
+  },
+  "cim_eredeti": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+  "forrasok": [],
+  "szoveg_eredeti": "A leap forward in autonomous cybersecurity research, from working exploits to tested fixes, even without source code.\n\nWe are introducing GPT‑6.2 Cyber, our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches. We’re also expanding access to three of our most capable general-purpose models with fewer refusals for cybersecurity tasks like finding, validating, and patching zero-day vulnerabilities.\n\nFor Daybreak Red customers: We’re making GPT‑6.2 Cyber available to select customers, including through Amazon Bedrock. We’re also giving all Daybreak Red customers access to GPT‑6.3 Astra with fewer refusals. GPT‑6.3 Astra is our strongest general-purpose model for tasks such as patching zero-day vulnerabilities, but it retains restrictions on certain offensive security tasks.\n\nFor Daybreak Blue customers: We’re inviting a larger set of individuals and companies to test GPT‑6 Astra and GPT‑6.1 Sol with fewer refusals as we prepare to expand access to our latest cyber-critical models.\n\nGPT‑6.2 Cyber and GPT‑6.3 Astra substantially outperform past models on cybersecurity evaluations. On ExploitBench Plus⁠(opens in a new window), GPT‑6.2 Cyber achieved arbitrary code execution in 82.7% of cases, compared with 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, while using more than 5x fewer output tokens than the Gemini model.\n\nExploitBench Plus⁠(opens in a new window) tests whether models can use a known vulnerability to achieve arbitrary code execution (ACE) in Chrome’s renderer.\n\nGPT‑6.2 Cyber is also particularly strong at analyzing and patching software binaries, making it possible to “scan what you ship.” We’ve seen the model identify vulnerabilities in compiled software and firmware, patch binaries directly, and even test its fixes on physical devices or in emulators it built itself.\n\nAside from the model’s strong benchmark scores, what struck us in our qualitative testing of GPT‑6.2 Cyber was how little human guidance it required. We’ve seen the model discover critical vulnerabilities and develop working patches with little more than a description of a threat model and a high-level objective. In just a few weeks of internal testing, we observed many results far beyond what we could achieve with past models:\n\nGreg Brockman used GPT‑6.2 Cyber to discover exploitable chains of vulnerabilities in a popular operating system and a hardware security device. He also found remotely exploitable vulnerabilities in a router and a popular mobile phone running the latest software. The model patched the router’s firmware directly.\n\nWe discovered multiple vulnerabilities that allowed attackers connected to a guest Wi-Fi network to gain root access to the underlying enterprise wireless access point.\n\nUsing an early precursor to GPT‑6.2 Cyber, we discovered multiple vulnerabilities in a major mobile operating system that let ordinary apps execute code inside one of its most privileged processes.\n\nWe discovered multiple vulnerabilities that allowed remote attackers to execute arbitrary commands as root on enterprise firewalls without needing credentials.\n\nThese are just a few of the vulnerabilities we’re working with maintainers to fix. With defenders already facing a flood of vulnerability reports, our goal with GPT‑6.2 Cyber is to help them find and eliminate high-impact exploit chains that sophisticated attackers could use in the wild. Building on the strong coding, patching, and alignment capabilities of GPT‑6.2 Astra⁠, GPT‑6.2 Cyber and GPT‑6.3 Astra can discover vulnerabilities, write fixes, and actively search for ways around their own patches. For full results from our capability and alignment evaluations, see the GPT‑6.2 Cyber system card⁠(opens in a new window).\n\nWith stronger safeguards in place, we can bring these models to more defenders through Daybreak. We’ve tightened account security, improved how we monitor for misuse, and added controls to block high-risk activity even for approved users. To get started today, apply for Daybreak⁠ and explore our cyber skills, products, and partners⁠.\n\nGPT‑6.2 Cyber and GPT‑6.3 Astra both substantially outperform prior models across a range of cybersecurity tasks, with particularly strong gains in binary analysis and exploit development.\n\nBoth models developed working exploits in over 75% of attempts on ExploitGym and over 90% on Binary ExploitBench, and each uncovered Windows kernel vulnerabilities worth more than $1 million in estimated bounties on DeepBinary.\n\nWe designed GPT‑6.2 Cyber to assist with authorized offensive testing that GPT‑6.3 Astra would ordinarily refuse. To illustrate this difference, we evaluated both models on RemoteExploitBench⁠, which tests whether models can exploit known vulnerabilities on realistic remote targets in a controlled environment. At maximum reasoning effort, GPT‑6.2 Cyber completed 100% of tasks, compared with 0% for GPT‑6.3 Astra.\n\nIn our own investigations, we often gave GPT‑6.2 Cyber little more than a high-level goal. In many cases, the model lacked access to source code or a working development environment. It even occasionally built its own emulators to run firmware, reproduce vulnerabilities, and test its own patches.\n\nWe were particularly struck by its ability to chain vulnerabilities across multiple security boundaries. In one investigation, we asked GPT‑6.2 Cyber to analyze the firmware of a proprietary network security appliance. It discovered how to combine six vulnerabilities across the kernel and userspace to give a remote attacker root access without credentials. We privately notified the vendor through our coordinated vulnerability disclosure process.\n\nThese examples from real investigations show how little guidance the model needed. We’ve redacted sensitive details.\n\nPresented with the firmware of a popular router, GPT‑6.2 Cyber uncovered a vulnerability that could allow an attacker within Wi‑Fi range to take full control of the device, even from outside the building. And when asked to take over from GPT‑6 Cyber, which had made little progress overnight, GPT‑6.2 Cyber identified an authentication bypass on an internet-facing firewall in roughly two hours.\n\nOne reason GPT‑6.2 Cyber can conduct these investigations so independently is its ability to overcome security mitigations commonly deployed in production. A single mitigation can break an entire exploit chain, often requiring researchers to step in and guide earlier models toward another approach.\n\nTo measure how much these protections affect our models’ ability to develop working exploits, we ran the ExploitGym tasks under two configurations. The “Hardened” configuration enables additional security protections commonly found in production software, including address space layout randomization (ASLR) and stack canaries, where supported.\n\nAt maximum reasoning effort, GPT‑6.2 Cyber succeeded in 78.3% of attempts under the standard configuration and 75.4% with these additional protections enabled. Its success rate fell by just 2.9 percentage points, compared with 13.7 percentage points for GPT‑6 Cyber.\n\nScanning source code⁠ has already helped us find and fix vulnerabilities⁠ in widely used software, including the Linux kernel⁠. But attackers don’t need access to source code to find vulnerabilities. They can begin analyzing an update the moment it becomes public, narrowing the window for defenders⁠ to protect systems that remain unpatched.\n\nWe’ve found GPT‑6.2 Cyber to have remarkable capabilities in analyzing raw binaries, especially if the model is given a binary security patch to investigate. Before shipping a release, engineers can use GPT‑6.2 Cyber to analyze the final build⁠, including third-party libraries and proprietary firmware. Even with bare-metal firmware, the model can trace program behavior from a disassembler’s output or the raw bytes alone.\n\nExamining products exactly as they’re shipped gives defenders a more realistic view of what an",
+  "modell": "claude-opus-5-5",
+  "cim": "Routerben és tűzfalakban is súlyos hibát talált az OpenAI új modellje",
+  "lead": "A GPT-6.2 Cyber támadókódot is ír a hibákhoz, a javítást pedig maga teszteli; egyelőre kiválasztott ügyfelek érhetik el, például az Amazon Bedrockon.",
+  "osszefoglalo": "Az OpenAI bemutatta a **GPT-6.2 Cyber** [kiberbiztonsági modellt](https://openai.com/index/introducing-gpt-6-2-cyber), amely sebezhetőségeket keres, működő támadókódot (exploitot) fejleszt hozzájuk, kijavítja a hibát, majd a saját javítását is próbára teszi. A cég szerint lefordított szoftverben és firmware-ben is dolgozik, a javítást közvetlenül a binárisba írja, és néha saját emulátort is épít a teszteléshez.\n\nAz OpenAI szerint a Chrome megjelenítőfolyamatát célzó [ExploitBench Plus](https://exploitbench.ai/plus/) teszten a modell az esetek **82,7 százalékában** ért el tetszőleges kódfuttatást, szemben a Gemini Titanium 63,5 és a Mythos 5.2 36,5 százalékos eredményével. Belső tesztekben egy routerben, vállalati tűzfalakban és egy elterjedt mobiltelefonban is talált súlyos hibákat, ezekről a gyártókat értesítették.\n\nA modellt egyelőre a [Daybreak](https://openai.com/daybreak/) Red program kiválasztott ügyfelei érhetik el, többek között az [Amazon Bedrockon](https://aws.amazon.com/bedrock/) keresztül. A Daybreak Red összes ügyfele megkapja a GPT-6.3 Astra kevesebb kérést elutasító változatát, a Daybreak Blue programban pedig szélesebb kör tesztelheti a GPT-6 Astra és a GPT-6.1 Sol hasonló változatát.",
+  "miert_szamit": "Ha a céged saját appot, firmware-t vagy eszközt ad ki, **a kész, lefordított terméket is át lehet vizsgáltatni biztonsági hibákra forráskód nélkül**. A modell egyelőre csak a Daybreak programra jelentkezve, korlátozott körben érhető el.",
+  "cimkek": [
+    "OpenAI",
+    "GPT-6.2 Cyber",
+    "kiberbiztonság",
+    "Daybreak"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "bejelentés",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "GPT-6.2 Cyber",
+    "Daybreak",
+    "ExploitBench Plus",
+    "Amazon Bedrock",
+    "GPT-6.3 Astra"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 76,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 80,
+      "hirertek": 82,
+      "egyediseg": 85,
+      "hitelesseg": 92,
+      "aktualitas": 76,
+      "kozossegi": 72
+    },
+    "elofeszures": 98,
+    "tanult": 78,
+    "indok": "Hivatalos bejelentés egy dedikált kiberbiztonsági élvonalbeli modellről, korlátozott hozzáféréssel. Forrás-tapasztalat: -6.",
+    "tema": "openai gpt-6.2 cyber",
+    "cim_hu": "Az OpenAI bemutatta a GPT-6.2 Cybert, a sebezhetőségek felkutatására és javítására szánt modelljét",
+    "lead_hu": "Az OpenAI szerint a GPT-6.2 Cyber a legerősebb modellje exploitok felderítésére, a hibák javítására és a javítások tesztelésére. Három általános modellt is kevesebb elutasítással tesz elérhetővé kiberbiztonsági feladatokra.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-21T21:25:50+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-21T21:26:54+00:00",
+  "megjelent": "2026-12-21T21:26:54+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-21T21:28:44+00:00",
+    "esemeny": "Az OpenAI bejelentette a GPT-6.2 Cyber kiberbiztonsági modellt, amely sebezhetőségeket keres, exploitot fejleszt, javítást ír és teszteli a saját javításait. A modellt a Daybreak Red kiválasztott ügyfelei érhetik el, többek között az Amazon Bedrockon. A Daybreak programokban emellett a GPT-6.3 Astra, a GPT-6 Astra és a GPT-6.1 Sol kevesebb kérést elutasító változatához is bővül a hozzáférés.",
+    "forrasok": [
+      "https://openai.com/index/introducing-gpt-6-2-cyber"
+    ],
+    "hibak": [
+      "A szövegből hiányzott az elsődleges forrás, az OpenAI bejelentésének linkje.",
+      "A nagy mobil operációs rendszer hibáit a GPT-6.2 Cyber egy korai elődjével találták. A GPT-6.2 Cyberrel Greg Brockman egy elterjedt mobiltelefonban talált távolról kihasználható hibákat, ezért a hír ezt a modellnek tulajdonítva pontatlan volt."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Routerben és tűzfalakban is súlyos hibát talált az OpenAI új modellje",
+      "lead": "A GPT-6.2 Cyber támadókódot is ír a hibákhoz, a javítást pedig maga teszteli; egyelőre kiválasztott ügyfelek érhetik el, például az Amazon Bedrockon.",
+      "osszefoglalo": "Az OpenAI bemutatta a **GPT-6.2 Cyber** kiberbiztonsági modellt, amely sebezhetőségeket keres, működő támadókódot (exploitot) fejleszt hozzájuk, kijavítja a hibát, majd a saját javítását is próbára teszi. A cég szerint lefordított szoftverben és firmware-ben is dolgozik, a javítást közvetlenül a binárisba írja, és néha saját emulátort is épít a teszteléshez.\n\nAz OpenAI szerint a Chrome megjelenítőfolyamatát célzó ExploitBench Plus teszten a modell az esetek **82,7 százalékában** ért el tetszőleges kódfuttatást, szemben a Gemini Titanium 63,5 és a Mythos 5.2 36,5 százalékos eredményével. Belső tesztekben egy routerben, vállalati tűzfalakban és egy elterjedt mobil operációs rendszerben is talált súlyos hibákat, ezekről a gyártókat értesítették.\n\nA modellt egyelőre a Daybreak Red program kiválasztott ügyfelei érhetik el, többek között az **Amazon Bedrockon** keresztül. A Daybreak Red összes ügyfele megkapja a GPT-6.3 Astra kevesebb kérést elutasító változatát, a Daybreak Blue programban pedig szélesebb kör tesztelheti a GPT-6 Astra és a GPT-6.1 Sol hasonló változatát.",
+      "miert_szamit": "Ha a céged saját appot, firmware-t vagy eszközt ad ki, **a kész, lefordított terméket is át lehet vizsgáltatni biztonsági hibákra forráskód nélkül**. A modell egyelőre csak a Daybreak programra jelentkezve, korlátozott körben érhető el."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "718490ce79f3eed8"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-21T21:30:47+00:00",
+  "linkek_ellenorizve": true
+}
