@@ -1,0 +1,82 @@
+{
+  "id": "0675f996b63d",
+  "slug": "google-munkatarsak-is-kimondtak-hogy-az-ai-miatt-kevesebben",
+  "forras_id": "the-decoder",
+  "forras_nev": "The Decoder",
+  "url": "https://the-decoder.com/google-admits-in-deleted-post-that-ai-answers-are-breaking-the-webs-25-year-search-contract/",
+  "szerzo": "Matthias Bastian",
+  "publikalva": "2026-12-21T10:52:47+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://the-decoder.com/wp-content/uploads/2026/12/google_gemini_agent.png"
+  },
+  "cim_eredeti": "Google admits in deleted post that AI answers are breaking the web's 25-year search contract",
+  "forrasok": [],
+  "szoveg_eredeti": "For years, Google has insisted that AI search is an opportunity for the open web—or at least no threat to it. Now, two Google Cloud employees have undercut that argument in a post that's already been taken down.\n\nNumerous studies have shown that Google's AI answer engine, Gemini, drastically reduces clicks through to websites. Google, however, has maintained that even in the age of AI, the web will still have a role beyond simply supplying data.\n\nIn a since-deleted post (PDF), two Google Cloud employees spelled out what's happening. For 25 years, they wrote, websites and search engines operated under a simple contract: A bot crawls a page's HTML and indexes it, then people get ten blue links to click. \"That contract is breaking.\"\n\nAI answer engines no longer just collect links, the authors wrote. They pull content directly from websites, summarize it, and deliver a single answer. Far fewer people click through to the source. If an AI bot can't read a page, that page simply won't appear in the answer. And unlike a drop in search rankings, there's no visible signal to alert the site owner.\n\nIt's not the first time we've heard such blunt talk from inside Google. The company's lawyers previously spoke of the \"rapid decline\" of the open web. Google walked back the comment, saying the lawyers were referring only to display advertising on the open web. That may well be true: Google's display-ad revenue has been steadily declining. But the distinction itself may say more than anything about how Google sees the web, the very thing that made the company what it is today. The two declines are also hard to separate.\n\nThe question of who bears responsibility for AI-generated content—Google or the creators whose work is quoted, potentially without their consent—also remains unresolved. A Munich court held Google squarely liable in one such case. Google settled with the publisher before the dispute could reach a higher court, avoiding a binding precedent that could have exposed the company to far broader liability.\n\nBeyond its dramatic opening, the post was meant to help website owners prepare their sites for AI agents. Google is reportedly planning to give its Gemini agent an even more prominent role as an everyday assistant next year. The search giant must navigate a shift from traditional web search, which still dominates, to a future in which people may rely on agents to search for them.\n\nMost websites weren't built for that reality, according to the deleted post. Sites that rely on JavaScript to assemble content in the browser look empty to many AI bots. On more conventional sites, AI companies' content-extraction tools use their own rules to strip out design elements and navigation. In the process, they can lose tables or misread prices and product details.\n\nEvery bot request also costs the site owner money in bandwidth and, for pages rendered on the server, computing power. As AI traffic grows, so does the bill. At the same time, AI answers send far fewer people to the source.\n\nThe authors' proposed fix is to give machines a lightweight, text-only version of the site. They recommend generating a Markdown version of each page in advance. Markdown is a plain-text format that preserves headings, lists, and tables without the styling and programming code. In the authors' example, a product page with extensive template markup weighs about 150 kilobytes as uncompressed HTML, compared with about 2 kilobytes as Markdown.\n\nThe authors also recommend a machine-readable table of contents called llms.txt, designed to guide AI bots to a site's most important pages, much like a sitemap. That's notable because Google's own Search team previously dismissed the benefits of llms.txt as a \"myth\". The Search team may have had conventional search engine optimization in mind, but it was also discussing AI search.\n\nEven the Google Cloud authors caution that these measures mainly give site owners more control over how their content appears and lower the cost of bot traffic. \"Adoption is still early, and there’s little public evidence yet that it changes how AI systems treat a site, but it costs almost nothing to publish,\" they write.\n\nGoogle's Search guidelines still recommend serving regular HTML to conventional search crawlers like Googlebot. The company's AI features, including AI Overviews, rely on the same content Googlebot fetches, and Google-Extended is just a directive in the robots.txt file. There's no separate Google AI bot to redirect.\n\nThe authors describe the web as serving two fundamentally different audiences. Give both the same data, they suggest, and you risk losing the audience that never shows up in your web analytics: \"the audience that rarely clicks through and may not mention you at all.\" They point to an open-source tool called AI Content Optimizer, which identifies AI bots at the network edge and serves them compact text files from a cache. Human visitors get the same website they always have.\n\nPrices are in USD before tax. You may be charged in your local currency.",
+  "modell": "claude-opus-5-5",
+  "cim": "Google-munkatársak is kimondták, hogy az AI miatt kevesebben kattintanak",
+  "lead": "A Google hivatalosan tagadja, hogy az AI-keresés ártana a webnek, 2 munkatársa egy azóta törölt írásban mégis erre jutott.",
+  "osszefoglalo": "A **Google Cloud** 2 munkatársa egy azóta törölt írásban kimondta, hogy **megbomlóban van a weboldalak és a keresők 25 éves megállapodása**. Eddig a robot feltérképezte az oldal HTML-kódját, az emberek pedig 10 kék linket kaptak, amelyekre kattinthattak. Az AI-válaszmotorok viszont közvetlenül kiveszik és összefoglalják a tartalmat, így jóval kevesebben jutnak el a forráshoz, miközben a Google hivatalosan azt hangsúlyozza, hogy az AI-keresés nem fenyegeti a nyílt webet.\n\nA szerzők szerint **a JavaScripttel összerakott oldalak sok AI-robot számára üresnek látszanak**, más oldalakról pedig a tartalomkinyerő eszközök elhagyhatnak táblázatokat, vagy félreolvashatják az árakat és a termékadatokat. Ezért azt javasolják, hogy minden oldalnak előre készüljön egy könnyű Markdown-változata: példájukban egy termékoldal tömörítetlen HTML-ként nagyjából 150 kilobájt, Markdownként nagyjából 2 kilobájt. Ajánlják az llms.txt nevű, gépek számára olvasható tartalomjegyzéket is, amelynek hasznát a Google keresési csapata korábban mítosznak nevezte.\n\nA szerzők maguk is elismerik, hogy **egyelőre kevés nyilvános bizonyíték van arra, hogy ezek a lépések megváltoztatják, hogyan kezelik az AI-rendszerek az oldalt**, ugyanakkor szinte semmibe sem kerülnek. A Google keresési irányelvei továbbra is hagyományos HTML-t javasolnak a Googlebotnak, az [AI Overviews](https://support.google.com/websearch/answer/14901683) pedig ugyanarra a tartalomra épül, amit a Googlebot letölt. Megoldásként a nyílt forráskódú AI Content Optimizert említik, amely felismeri az AI-robotokat, és tömör szöveges fájlokat ad nekik, a látogatók pedig a megszokott oldalt látják.",
+  "miert_szamit": "Ha egy webshop vagy céges oldal JavaScripttel tölti be a tartalmat, **az AI-válaszokból figyelmeztető jel nélkül kimaradhat**. Egy Markdown-változat és egy llms.txt fájl közzététele **olcsó próbálkozás**, de a hatása még nem bizonyított.",
+  "cimkek": [
+    "Google",
+    "AI-keresés",
+    "llms.txt",
+    "SEO"
+  ],
+  "kategoria": "üzlet",
+  "forras_tipus": "elemzes",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "llms.txt",
+    "AI Content Optimizer",
+    "AI Overviews"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 72,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 68,
+      "hirertek": 74,
+      "egyediseg": 85,
+      "hitelesseg": 75,
+      "aktualitas": 96,
+      "kozossegi": 66
+    },
+    "elofeszures": 92,
+    "tanult": 67,
+    "indok": "Belső beismerés a Google-től az AI-keresés webes hatásáról, de csak egy törölt munkatársi poszt, nem hivatalos álláspont Forrás-tapasztalat: -2.",
+    "tema": "google ai search web traffic",
+    "cim_hu": "Egy törölt posztban a Google munkatársai elismerték, hogy az AI-válaszok felrúgják a keresés régi alkuját",
+    "lead_hu": "Két Google Cloud munkatárs azóta törölt posztja aláássa a cég állítását, hogy az AI-keresés nem fenyegeti a nyílt webet. Tanulmányok szerint a Gemini válaszai drasztikusan csökkentik a kattintásokat.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-21T11:20:31+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-21T11:21:46+00:00",
+  "megjelent": "2026-12-21T11:21:46+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-21T11:22:12+00:00",
+    "esemeny": "A Google Cloud 2 munkatársa egy azóta törölt írásban arról írt, hogy az AI-válaszmotorok miatt megbomlik a weboldalak és a keresők 25 éves megállapodása, mert jóval kevesebben kattintanak át a forráshoz. Azt javasolták, hogy az oldaltulajdonosok Markdown-változatot és llms.txt fájlt kínáljanak az AI-robotoknak, és megemlítették a nyílt forráskódú AI Content Optimizer eszközt.",
+    "forrasok": [
+      "https://the-decoder.com/google-admits-in-deleted-post-that-ai-answers-are-breaking-the-webs-25-year-search-contract/"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false,
+    "korok": 1,
+    "allapot": "rendben",
+    "szoveg_hash": "b624a58b964fc952"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-21T11:22:50+00:00",
+  "linkek_ellenorizve": true
+}
