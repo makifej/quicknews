@@ -1,0 +1,51 @@
+{
+  "id": "145061d677cb",
+  "slug": "uploaded-a-dataset-of-1-210-054-public-domain-photographs-extracted",
+  "forras_id": "linkedin",
+  "forras_nev": "Hugging Face (LinkedIn)",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540775705790312448/",
+  "publikalva": "2026-12-21T13:50:29.098000+00:00",
+  "cim": "Uploaded a dataset of 1,210,054 public-domain photographs extracted from historical European and US newspapers (1890–196",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 42 pont",
+  "media": {
+    "tipus": "mp4",
+    "url": "https://dms.licdn.com/playlist/vid/v2/D4E05AQFMBOYK-7uSuw/mp4-640p-30fp-crf28/B4EaKAD1h0IoB4-/0/1797444821727?e=2147483647&v=beta&t=kvAmMwZvSSlAESIjtft0b4RlaPacQS-d1bogbqsDnqI",
+    "kep": "https://media.licdn.com/dms/image/v2/D4E05AQFMBOYK-7uSuw/videocover-high/B4EaKAD1h0IoBM-/0/1797444820963?e=2147483647&v=beta&t=oiWepwDZ35apFl4M5BshxxJhoh87-Mg3oxVmyPSSmzU",
+    "linkedin_embed": "https://www.linkedin.com/embed/feed/update/urn:li:activity:7540775705790312448"
+  },
+  "cim_eredeti": "Uploaded a dataset of 1,210,054 public-domain photographs extracted from historical European and US newspapers (1890–196",
+  "szoveg_eredeti": "Uploaded a dataset of 1,210,054 public-domain photographs extracted from historical European and US newspapers (1890–1969) and built a Space so you (or your agent) can search them visually and put any photo back on its original newspaper page.\n\nLast week I shared 99,086 photographs from European newspapers. I’ve since expanded Europeana (218,952 photos, Public Domain Mark) and added 991,102 CC0 photographs from Massachusetts newspapers via Digital Commonwealth ( Boston Public Library )\n\nHow it was built on Hugging Face Jobs & Storage Buckets (with help from coding agents):\n→ Detection: Extracted with our open Apache-2.0 RF-DETR newspaper photo detector (decoupled CPU prep → GPU detect → CPU crop).\n→ Embeddings: Embedded all 1,210,054 crops with Google’s EmbeddingGemma-2 on Jobs for $26.44.\n→ Serving: Packed into a 2.73 GB LanceDB IVF-RQ index in a Hugging Face Storage Bucket. \n\nThe free 2-vCPU Space downloads it on boot, fetches thumbnails on demand via HTTP Range requests, and served repeated text searches in a median of 126 ms in my tests.\n\nIn the video I search for “Christmas tree”, jump into a 1964 Christmas Eve edition of the Clinton Daily Item, put the photograph back on the original broadsheet, and find visually similar trees across the archive.\n\nA couple of caveats: around 82% of the photographs come from Massachusetts newspapers, 70% are from the 1920s and 1930s, and automatic detection still picks up the occasional advert or illustration.\n\nYou can stream the full 1.21M Parquet dataset or grab just the 92 MiB of metadata to query with DuckDB.\n\nPress Cuttings (Space)\n https://lnkd.in/e6jBty_n \nDataset\n https://lnkd.in/ebpDhsTF",
+  "begyujtve": "2026-12-21T14:07:00.918274+00:00",
+  "prioritas": {
+    "pont": 42,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 20,
+      "hirertek": 40,
+      "egyediseg": 85,
+      "hitelesseg": 82,
+      "aktualitas": 90,
+      "kozossegi": 23
+    },
+    "elofeszures": 86,
+    "tanult": 19,
+    "indok": "Érdekes, de szűk közönségnek szóló adathalmaz feltöltés, csekély hírértékkel. Forrás-tapasztalat: -4.",
+    "tema": "historical newspaper photo dataset",
+    "cim_hu": "Több mint egymillió közkincs fotó kereshető régi európai és amerikai újságokból a Hugging Face-en",
+    "lead_hu": "Egy fejlesztő 1 210 054 közkincs fotót töltött fel 1890 és 1969 közötti újságokból, és felületet épített a vizuális kereséshez és az eredeti oldal visszakereséséhez.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-21T14:19:17+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-21T14:19:51+00:00"
+}
