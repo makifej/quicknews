@@ -1,0 +1,49 @@
+{
+  "id": "d7185ea5b9e1",
+  "slug": "from-prompt-to-action-agentic-control-of-microduck-in-isaac-sim-and",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+  "publikalva": "2026-12-21T17:08:49+00:00",
+  "cim": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 44 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/7fdlWO5mq3dQ8OxnoVmNu.png"
+  },
+  "cim_eredeti": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+  "szoveg_eredeti": "NVIDIA Isaac Sim now supports Microduck’s native APIs, letting you build and test robot applications in simulation. Add scene understanding, navigation, and scene Q&A with a Hermes agent using NVIDIA Cosmos and Nemotron 3.5 Bolt on Jetson Orin Nano, using the same application interface as the physical robot.\n\nYou can now develop applications for Microduck in NVIDIA Isaac Sim using the robot’s native APIs. Developers can use the same interface to send motion commands and receive camera images, sensor readings, and robot state from either a simulated or physical Microduck. This tutorial uses that integration to build an agent application that interprets text requests and camera observations to control the robot.\n\nNVIDIA Jetson Orin Nano runs the agent application and Pollen’s robot controller, while a GPU workstation runs Isaac Sim with Newton Physics Engine to simulate Microduck and its environment. This hardware-in-the-loop (HIL) setup lets developers evaluate the application on its target Jetson hardware and repeat tasks under controlled conditions.\n\nFigure 1 summarizes the hardware-in-the-loop workflow.\n\nFigure 1. Skills trained with Isaac Lab and Newton become agent tools; Jetson controls Microduck in Isaac Sim and receives camera and state feedback.\n\nPrepare a Linux GPU workstation to run NVIDIA Isaac Sim 6.2 and a Jetson Orin Nano to run the agent application and Pollen’s robot control software. Clone the Microduck repository and use the same release on both computers.\n\nUse a Linux GPU workstation with Docker and NVIDIA GPU support. Review the Isaac Sim license, then pull the simulator image.\n\nThen clone the repository and run the workstation setup:\n\nThe script prepares the Python environment, pulls Isaac Sim 6.2.0, checks GPU access, downloads and verifies the robot model and policies, and prepares the bundled office café scene.\n\nStart with an NVIDIA Jetson Orin Nano Super Developer Kit and install the latest supported NVIDIA JetPack SDK. Follow the official getting-started guide for storage preparation, firmware updates, and first-time setup.\n\nConnect Jetson to your network and confirm that the workstation can reach it over SSH. Then clone the same repository revision used on the workstation into your preferred directory and run the Jetson setup script:\n\nThe setup script prepares the application, Hermes agent, Pollen services, WebRTC camera support, and local model runtimes. The application uses NVIDIA Nemotron 3.5 Bolt E2B 2GB for language understanding, tool selection, and Microduck responses. NVIDIA Cosmos 3 Edge serves as the vision-language model (VLM), analyzing video from Microduck’s camera to identify objects and providing visual context to Bolt E2B 2GB. Both models run locally on Jetson.\n\nOnce setup is complete, confirm that the workstation browser can reach Jetson’s WebRTC media connection. You are ready to launch Microduck in Isaac Sim and connect the Jetson application.\n\nIn our hardware-in-the-loop setup, Isaac Sim takes the place of the physical Microduck. We built a scene with a simulated duck, furniture, and other objects for the robot to interact with. We use Newton to simulate the duck’s body, modeling the movement of its joints and the contact between its feet and the floor. A virtual camera is mounted on its head so the view changes as the duck turns or looks down. A simulated time-of-flight sensor measures the scene geometry in an 8×8 grid, giving the policy a way to estimate how close the duck is to an object.\n\nWhen we ask Microduck to walk forward for one second, Pollen’s controller called robotd activates on the Jetson Orin Nano. It runs a walking policy and sends joint targets to Isaac Sim. From robotd's perspective, this is identical to controlling a real robot or a simulated one. Isaac Sim steps the simulation and sends back updated joint positions and IMU readings. The controller then uses the feedback to compute the next set of targets. This loop is what lets the policy balance and move the virtual duck in response to the scene. Figure 2 shows how the app connects to Pollen’s controller over WebRTC, while Pollen’s services exchange commands and sensor data with Isaac Sim over TCP.\n\nFigure 2. One application API connects to Isaac Sim, MuJoCo, or real Microduck.\n\nWe can watch the same run from two views, as shown in Figure 3, where the Isaac Sim viewport is on the left and the Microduck’s head camera is on the right. The dashboard shows the duck’s own camera and distance readings, which are the same inputs the Jetson app uses to find the blue ball and judge when to stop. The dashboard is identical between the real robot and the simulated one. By using simulation, we have the ability to reset the scene and repeat various scenarios over and over again. This allows us to gauge performance while changing the environment and conditions.\n\nFigure 3. Microduck approaches the blue ball, seen from the Isaac Sim viewport (left) and its head camera (right).\n\nIn simulation, the app connects to Pollen’s services on Jetson, with Isaac Sim supplying the robot body/actuators and its sensors. For the planned physical deployment, the same app will connect to Microduck’s network address and onboard services through the shared WebRTC interface, motion commands, and sensor messages.\n\nFigure 2 shows one application interface for both the physical and simulated Microduck. A simple way to try that interface is to take the controls yourself. Pollen’s stock console lets you drive the duck from a browser while Isaac Sim shows it moving through the café. Both run on the RTX workstation.\n\nOnce you’ve completed workstation setup in Section 1, you can launch Pollen’s console directly. Open a terminal on the workstation desktop and run this command from the repository root:\n\nThe first time you run this command, it builds Pollen’s robot controller and browser console in Docker on the workstation. Later sessions reuse that image.\n\nFor a browser-only session, remove the --gui flag. Isaac Sim will run in the background, and you can still drive the duck from Pollen’s console.\n\nWith --gui, Isaac Sim opens with the duck on the café floor. When the terminal prints the console address, open it in a browser and click Connect. Place the two windows side by side and try the Turn pad. As you drag it to the right, you can watch the duck take the small steps that turn its body. In the console, the blue ball slides out of the head-camera view and the red cone comes into sight.\n\nVideo 1. Microduck turns in the office café. The left panel is an RTX path-traced replay of the recorded motion. The right panel is Pollen’s console captured during that same turn.\n\nIn the next section, we give the controls to the agent on Jetson. The duck still moves through the same café, but this time the instruction comes from a person asking it to walk to the blue ball.\n\nYou’ve driven Microduck with Pollen’s console. Now give it a command through chat. Press Ctrl+C to end the console session, then run this from the repository root on the workstation:\n\nReplace jetson@orin-nano with the SSH address from Section 1: your Jetson username followed by @ and its hostname or IP address.\n\nThe launcher starts Isaac Sim on the workstation and uses SSH to start Pollen’s robot controller, the AI models, and the dashboard on Jetson. Keep the terminal open.\n\nOpen the dashboard on the workstation. When the sim duck shows a live camera feed, ask “Sit down.” Watch the duck sit, then expand Tool activity to see the result.\n\nFigure 4. MicroDuck in the default Isaac Sim office café, with the chess pawn on its pad, the red tray, and three colored targets.\n\nWe used the dashboard to guide Microduck around the Isaac Sim office. For each request, Nemotron Bolt ran on Jetson and chose the tool that would carry it out.\n\nWe started with “Sit down.” Once Microduck was seated, the next prompt “Stand up.” was sent, the duck rose to its feet, and we could follow both posture changes in the dashboard.\n\nWith the duck sta",
+  "begyujtve": "2026-12-21T17:20:01.407183+00:00",
+  "prioritas": {
+    "pont": 44,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 40,
+      "egyediseg": 80,
+      "hitelesseg": 88,
+      "aktualitas": 88,
+      "kozossegi": 31
+    },
+    "elofeszures": 92,
+    "tanult": 55,
+    "indok": "Fejlesztői blogposzt egy robot szimulációs támogatásáról, szűk szakmai téma. Forrás-tapasztalat: -4.",
+    "tema": "nvidia isaac sim microduck",
+    "cim_hu": "Az NVIDIA Isaac Sim már támogatja a Microduck robot natív API-jait",
+    "lead_hu": "A Microduck robotra szimulációban is lehet alkalmazást fejleszteni, Hermes ágenssel, NVIDIA Cosmos és Nemotron 3.5 Bolt modellekkel Jetson Orin Nanón.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-21T17:39:12+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-21T17:39:46+00:00"
+}
