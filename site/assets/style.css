@@ -2298,3 +2298,42 @@ html.os-android .app-banner .ab-asztal { display: none; }
 :root[data-theme="light"] .pb-pakli-be .pb-test h4::before { color: var(--kiemelo-szin); }
 /* az Elemzések oldal kétsoros címe mobilon egymásba lógott (mindkét témában) */
 .elz-lista-fej h1 { line-height: 1.15; margin-bottom: 8px; }
+
+/* ===== Világos téma 2. kör (Heni 2026-12-22, jóváhagyva): semleges fehér, sötét fejléc, a sárga csak jelzésre. A piros appsáv marad. ===== */
+:root[data-theme="light"] {
+  --bg:#ffffff; --bg-2:#f3f4f6; --bg-3:#e7e9ec; --vonal:#dfe1e5; --szoveg:#16181c; --szoveg-2:#4b4f57; --szoveg-3:#626771;
+  --keret:#d5d8dd; --keret-eros:#aeb3bb; --arnyek:rgba(20,24,32,.14); --kiemelo-szin:#8a4300;
+}
+:root[data-theme="light"] .fejlec {
+  --bg:#121212; --bg-2:#1e1e1e; --bg-3:#2b2b2b; --vonal:#2e2e2e; --keret:#3c3c3c; --keret-eros:#666; --szoveg:#f2f2f2; --szoveg-2:#b8b8b8; --szoveg-3:#a0a0a0;
+  --kiemelo-szin:#ffb224; --piros:#ff6a5e; --szavazas:#b9a2ff; --fejlec-bg:#121212; --bg-fokusz:#1e1e1e; color-scheme:dark;
+  background:#121212; color:#f2f2f2; border-color:#121212;
+}
+:root[data-theme="light"] .fejlec nav.rovatsor a:not([aria-current="page"]) { color:#f2f2f2; border-bottom-color:transparent; }
+:root[data-theme="light"] .fejlec nav.rovatsor a.piros[aria-current="page"] { color:#fff; --piros:#cf2317; }
+:root[data-theme="light"] .esti { box-shadow:none; }
+:root[data-theme="light"] :is(.hmeta .kat, .meta .kat, .cikk-fej .kat, .temak-sav .ts-cim, .cimlap-elv a) { color:var(--szoveg-2); }
+:root[data-theme="light"] .kiemelt-sav .ks-cim { background:none; color:var(--szoveg); padding:0; text-transform:none; }
+:root[data-theme="light"] .kiemelt-sav { border-left:4px solid var(--kiemelo); padding-left:14px; }
+:root[data-theme="light"] .kiemelt-sav:hover .ks-cim { background:none; color:var(--kiemelo-szin); }
+:root[data-theme="light"] :is(.rovat-fej h2, .gyujto-fej h1) { border-bottom-color:var(--szoveg); }
+:root[data-theme="light"] :is(.rovat-osszes, .pb-mind) { background:var(--bg-3); color:var(--szoveg); box-shadow:none; }
+:root[data-theme="light"] .app-banner { box-shadow:none; }
+/* a cikkoldal keskeny jobb hasábjában az appsáv szövege összenyomódott (mindkét témában): ott a szöveg kapja az első sort */
+@media (min-width: 641px) {
+  :is(aside, .cikk-oldalsav) .app-banner { flex-wrap: wrap; }
+  :is(aside, .cikk-oldalsav) .app-banner-szoveg { order: -1; flex: 1 0 100%; }
+  :is(aside, .cikk-oldalsav) .app-banner-gomb { margin-left: auto; }
+}
+/* Heni 2026-12-22: a címlapi útmutató-kártyák gépen túl hosszúak voltak. Kisebb videó, háromsoros leírás; a teljes tartalomlista az útmutató saját oldalán van. */
+@media (min-width: 641px) {
+  .gyu:not(.gyu-egy) { padding: 20px; gap: 16px; }
+  .gyu:not(.gyu-egy) .gyu-cimke { font-size: 22px; line-height: 28px; padding: 6px 20px 6px 14px; }
+  .gyu:not(.gyu-egy) .gyu-kartya { grid-template-columns: 180px minmax(0, 1fr); gap: 20px; padding: 12px; }
+  .gyu:not(.gyu-egy) :is(.gyu-video, .gyu-kep) { width: 180px; height: 320px; align-self: start; object-fit: cover; }
+  .gyu:not(.gyu-egy) .gyu-kep img { height: 100%; aspect-ratio: auto; }
+  .gyu:not(.gyu-egy) .gyu-tartalom { display: none; }
+  .gyu:not(.gyu-egy) .gyu-test h3 { font-size: 22px; line-height: 28px; }
+  .gyu:not(.gyu-egy) .gyu-test > p:not(.gyu-fizet) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .gyu:not(.gyu-egy) .gyu-test .gyu-fizet { font-size: 13px; line-height: 18px; margin-bottom: 4px; padding-top: 0; }
+}
