@@ -1,4 +1,5 @@
-// APK letöltés-számláló (Heni kérte 2026-11-14): a /api/apk átírányít a legfrissebb quicknews APK-ra
+// App-letöltés számláló (Heni kérte 2026-11-14). Heni 2026-12-22 óta a /api/apk a Google Play áruházba irányít át,
+// APK-t csak a ?frissites=1 ad: a korábban a weboldalról telepített app más aláírású, a Playről nem frissíthető.
 // és megszámolja a letöltéseket. Tárolás a Upstash-tárolóban: qn:apk_letoltes (összesen) és
 // qn:apk_letoltes_nap (naponként, Europe/Budapest szerint). A pult az /api/admin?mi=apk_letoltes-en
 // látja; a GA4-be a /alkalmazas oldalról az app.js küld apk_letoltes eseményt.
@@ -85,18 +86,20 @@ module.exports = async (req, res) => {
   if (req.method === "POST" && /[?&]mi=aktiv\b/.test(req.url || "")) {
     try { return await aktiv(req, res); } catch (e) { res.statusCode = 500; res.end('{"ok":false}'); return; }
   }
-  const cel = "/alkalmazas/quicknews.apk";
+  const frissites = /[?&]frissites=1\b/.test(req.url || "");
+  const forras = /[?&]forras=banner\b/.test(req.url || "") ? "banner" : "web";
+  const cel = frissites ? "/alkalmazas/quicknews.apk"
+    : "https://play.google.com/store/apps/details?id=hu.quicknews.app&hl=hu&referrer=" + encodeURIComponent(`utm_source=quicknews.hu&utm_medium=${forras}`);
+  const robot = /bot|crawl|spider|preview|facebookexternalhit|slurp|curl|wget|python/i.test(String(req.headers["user-agent"] || ""));
   try {
-    if (req.method === "GET") {
+    if (req.method === "GET" && !robot) {
       const nap = budapestNap();
       // Heni 2026-11-23: a frissítés nem új letöltés. Az app frissítés-értesítése ?frissites=1-gyel jön
       // (build/app_kiadas.py), ezt külön számoljuk (qn:apk_frissites), az új letöltések közé nem kerül.
-      const frissites = /[?&]frissites=1\b/.test(req.url || "");
       const kulcs = frissites ? "qn:apk_frissites" : "qn:apk_letoltes";
       await kv("INCR", kulcs);
       await kv("HINCRBY", kulcs + "_nap", nap, 1);
       // APK-letöltés forrás szerint: web (alap) vagy banner (az oldalsáv/cikk-banner ?forras=banner linkje)
-      const forras = /[?&]forras=banner\b/.test(req.url || "") ? "banner" : "web";
       if (!frissites) {
         await kv("INCR", "qn:apk_forras:" + forras);
         await kv("HINCRBY", "qn:apk_forras_nap:" + nap, forras, 1);
@@ -114,7 +117,7 @@ module.exports = async (req, res) => {
           });
         } catch (e) { /* GA-hiba ne akadályozza a letöltést */ }
       }
-    } else if (req.method !== "HEAD") {
+    } else if (req.method !== "HEAD" && req.method !== "GET") {
       res.statusCode = 405;
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       res.end(JSON.stringify({ hiba: "csak GET" }));
