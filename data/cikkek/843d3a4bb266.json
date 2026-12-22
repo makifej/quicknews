@@ -1,0 +1,83 @@
+{
+  "id": "843d3a4bb266",
+  "slug": "sajat-adataikkal-tanithatjak-tovabb-a-cegek-a-reflection-ai-modelljet",
+  "forras_id": "techmeme",
+  "forras_nev": "VentureBeat",
+  "url": "https://venturebeat.com/technology/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models",
+  "szerzo": null,
+  "publikalva": "2026-12-22T05:55:01+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://images.ctfassets.net/jdtwqhzvc2n1/3juoMN7JpnnEdbRpGOkLnS/9f0449d88b72f80aa1ebadcd1e77f9d8/Code-Lit_Manhattan_in_a_Rain_Puddle.png?w=800&q=75"
+  },
+  "cim_eredeti": "Reflection releases Beam 2.0 Base, an 839B-parameter MoE model, making its weights available only through its Trusted Access Program, citing safety risks (Carl Franzen/VentureBeat)",
+  "forrasok": [],
+  "szoveg_eredeti": "Credit: VentureBeat made with OpenAI ChatGPT-Images-2.6\n\nReflection AI, the New York City-headquartered startup that's so-far made a name for itself training and releasing open source AI language models optimized for token efficiency (reduced verbosity, and therefore, reduced cost to complete tasks), today is back with a new release designed for enterprises and developers seeking to further customize their own models and own them outright.\n\nToday, the firm released Beam 2.0 Base, an 839-billion-parameter, sparse, mixture-of-experts (MoE), pre-trained foundation model that activates 39 billion parameters per token. It delivers twice the pretraining compute efficiency of Beam 1.0 Base and speeds up reinforcement learning (RL) and inference rollouts by 30% to 50% through multi-token prediction.\n\nHowever, the model weights (internal settings necessary for it to operate) are available not under Apache 2.0 as with Beam 1.0, but under a proprietary license only through Reflection's Trusted Access Program (TAP), due to what Reflection says are risks inherent in releasing an unaligned, pre-trained model — which isn't great at following instructions yet — openly. The company still plans to release the finished, post-trained Beam 2.0 model under a permissive license such as Apache 2.0 early next year.\n\nAs Reflection's Pretraining Research Lead Alex Polozov told VentureBeat in an exclusive video call interview ahead of the release: \"The [Beam 2.0] base model, among the base models that we have evaluated, is the best that we have seen on the entire market.\"\n\nYet, enterprises looking to leverage it will have to take it and further post-train/fine-tune it on their own data or third-party data to get it to perform well at the tasks they require. As Polozov explained, \"By the nature of the base model, every one of those must be post-trained in order to be able to drop into workflows.\"\n\nStill, Reflection's intent by releasing the base is to give sophisticated enterprise AI teams a clean foundation for dedicated midtraining on proprietary, domain-specific data—such as financial or pharmaceutical records—a deep customization step that is difficult to pull off once a model has already been post-trained. And once they do, the company says they will own the resulting model weights outright — an excellent path for those seeking to build up more in-house, custom AI capabilities that could differentiate them from rivals.\n\nAlongside the base model program, the lab is launching Laser Investigate, an on-premises, multi-agent cybersecurity incident investigation harness powered by its earlier Beam 1.0 model.\n\nThe dual release arrives on the heels of major commercial momentum. Earlier Monday, Reflection disclosed that it has closed hundreds of millions of dollars in bookings, adding Accenture Federal Services and Britain’s National Health Service (NHS) to a customer roster that spans Fortune 500 enterprises, startups, and U.S. government agencies. The lab expects to double its total contracts by the end of Q1 2027.\n\nBy offering raw, unaligned base weights to vetted enterprises while simultaneously shipping a production defensive cyber harness, Reflection is signaling a maturation of the U.S. open-weight ecosystem.\n\nTo understand why sophisticated enterprise AI teams covet a base model—and why Reflection is treating its distribution with unusual caution—it helps to look under the hood.\n\nBeam 2.0 represents a substantial architectural leap over Beam 1.0, which Reflection released in October 2026 under an Apache 2.0 license with 501 billion total parameters and 23 billion active parameters. According to Reflection’s pretraining technical disclosures earlier this month, Beam 2.0 Base scales up to 839 billion total parameters and 39 billion active parameters per token, trained on 30.7 trillion tokens at a 32K context length across Reflection’s Nvidia GB300 cluster.\n\nThe architecture incorporates several structural upgrades designed to squeeze more intelligence out of every training flop:\n\nSparse MoE with interleaved attention: The model spans 60 layers that interleave local and global attention, routing each token through 8 of 256 experts per MoE layer.\n\nFour-stream residual design: Replacing Beam 1.0’s single residual stream with four residual streams using pinned per-token L2 norms yields a 20% to 25% compute-efficiency gain across Reflection’s scaling ladder while adding less than 0.1% in extra parameters.\n\nGLAD-MTP head: A multi-token prediction head trained alongside the base weights accelerates speculative decoding and speeds up RL rollout generation by 30% to 50%.\n\nOptimizer and cluster stability: Swapping the AdamC optimizer for MuonH allowed Reflection to raise its global batch size from 50 million to 134 million tokens, eliminating loss spikes in scaling tests and pushing GB300 cluster goodput from 76.9% on Beam 1.0 to 92.4% on Beam 2.0.\n\nIn Reflection’s tokenizer-agnostic pretraining evaluations—measured in bits per byte across held-out private code repositories, post-November 2026 arXiv papers, and recent web essays—Beam 2.0 Base achieved a validation loss of 0.3823 bits per byte, down from 0.3990 for Beam 1.0 Base, translating to a 2.03x compute-efficiency improvement. Reflection also rebalanced its training corpus with project-level code dependency graphs, pull requests, and developer edits, reporting up to 140% multilingual compute-efficiency gains over Beam 1.0 Base on curated per-language validation sets.\n\nPretraining is complete, the model has passed through midtraining, and Reflection’s researchers are now executing full post-training and reinforcement learning. Even before the main RL run finishes, the team is seeing strong signals in coding, enterprise knowledge work, agentic tool use, multilingual tasks, and cybersecurity.\n\n\"We are also seeing, even though the model hasn't finished training or gone through the big RL run yet, we are already seeing signs that it has strong performance in cybersecurity tasks as well,\" Vijay Patnaik, Reflection’s Chief Product Officer, told VentureBeat in the same pre-release interview.\n\nFor technical leaders accustomed to dropping an open-weight checkpoint into vLLM or SGLang and immediately wiring up an agent, a base model requires a different mental model. A pretrained base model is not an instruction-following assistant; it is a raw statistical engine that predicts text continuations.\n\n\"Pre-training is the one that prepares the model for having the knowledge through the work, and post-training shapes it into following instructions, conversing, performing agentic tasks, and using the tools around it to interact with the world and align it for doing this responsibly,\" Polozov, explained in the interview.\n\nThat intermediate stage—between pretraining and final RL alignment—is precisely where high-value verticalization happens. In industries like quantitative finance, pharmaceuticals, or defense contracting, organizations possess massive troves of proprietary, confidential data that no public web crawl will ever contain.\n\nInjecting deep domain knowledge typically happens during midtraining directly on top of base weights, a process that degrades performance or proves prohibitively difficult when attempted on a model that has already been heavily post-trained.\n\nBy licensing Beam 2.0 Base, enterprises with in-house ML research teams skip the tens of millions of dollars and multi-month cluster orchestration required to pretrain an 839B frontier model from scratch, while retaining total control over midtraining, post-training, and evaluation metrics.\n\nThe decision to gate Beam 2.0 Base behind the Trusted Access Program immediately raises a question that has dogged open-weight labs throughout 2026: Is Reflection retreating from open source?\n\nExecutives draw a sharp line between the raw base checkpoint and the finished product. Because a base model has undergone zero safety alignment, releasing an 839B frontier checkpoint publicly carries",
+  "modell": "claude-opus-5-5",
+  "cim": "Saját adataikkal taníthatják tovább a cégek a Reflection AI modelljét",
+  "lead": "A New York-i cég 839 milliárd paraméteres modelljét a vállalatok saját adataikkal taníthatják tovább, és a kész változat az ő tulajdonuk lesz.",
+  "osszefoglalo": "A New York-i **Reflection AI** kiadta a [Beam 2.0 Base](https://reflection.ai/blog/beam2-base-access) nevű előtanított alapmodellt. Ez egy 839 milliárd paraméteres, mixture-of-experts (MoE) felépítésű modell, amely tokenenként 39 milliárd paramétert használ. A súlyokat nem nyílt licenccel adja ki, hanem saját licenccel, kizárólag a Trusted Access Program keretében. A cég szerint a biztonsági hangolás nélküli alapmodell nyílt kiadása kockázatos.\n\nAz alapmodell önmagában még nem követi jól az utasításokat. A cégeknek saját vagy külső adatokon kell tovább tanítaniuk, mielőtt munkafolyamatba illeszthetik. Így pénzügyi vagy gyógyszeripari adatokból mélyebb szakterületi tudást építhetnek bele, és **a kész származtatott modell súlyai a vállalat tulajdonában maradnak**. A Reflection szerint az előtanítás számítási hatékonysága a Beam 1.0 Base kétszerese.\n\nA kész, utótanított Beam 2.0-t a cég jövő év elején tervezi kiadni megengedő licenccel, például [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) alatt. Emellett elindította a [Laser Investigate](https://developers.reflection.ai/laser-overview) rendszert, amely helyben futó, több ügynökből álló kiberbiztonsági incidensvizsgáló eszköz, és a korábbi Beam 1.0 modellre épül.",
+  "miert_szamit": "Ezt a modellt marketingesként vagy kisvállalkozóként **nem tudod kipróbálni**, mert saját gépi tanulási csapattal rendelkező, jóváhagyott nagyvállalatoknak szól. A jövő év elejére ígért, **megengedő licencű Beam 2.0** lesz az a változat, amelyet fejlesztők és szolgáltatók szabadon beépíthetnek az eszközeikbe.",
+  "cimkek": [
+    "Reflection AI",
+    "Beam 2.0",
+    "nyílt súlyú modell",
+    "kiberbiztonság"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "elemzes",
+  "fontossag": 2,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "Beam 2.0 Base",
+    "Trusted Access Program",
+    "Laser Investigate",
+    "Beam 1.0"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 66,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 62,
+      "hirertek": 70,
+      "egyediseg": 85,
+      "hitelesseg": 81,
+      "aktualitas": 95,
+      "kozossegi": 53
+    },
+    "elofeszures": 97,
+    "tanult": 65,
+    "indok": "Nagy, 839 milliárd paraméteres alapmodell, a súlyokhoz biztonsági okból korlátozott a hozzáférés, ami szokatlan lépés. Forrás-tapasztalat: -4.",
+    "tema": "reflection beam 2.0 base",
+    "cim_hu": "839 milliárd paraméteres alapmodellt adott ki a Reflection, de a súlyait csak ellenőrzött partnerek kapják meg",
+    "lead_hu": "A Reflection AI kiadta a Beam 2.0 Base MoE-modellt. A súlyok biztonsági kockázatokra hivatkozva csak a Trusted Access Programon keresztül érhetők el.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-22T07:28:02+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-22T07:29:25+00:00",
+  "megjelent": "2026-12-22T07:29:25+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-22T07:31:35+00:00",
+    "esemeny": "A New York-i Reflection AI kiadta a 839 milliárd paraméteres, tokenenként 39 milliárd aktív paramétert használó Beam 2.0 Base előtanított MoE alapmodellt. A súlyok saját licenccel, kizárólag a Trusted Access Programon keresztül érhetők el jóváhagyott vállalatoknak, akik a továbbtanított modell súlyait birtokolhatják. A cég emellett elindította a Beam 1.0-ra épülő Laser Investigate kiberbiztonsági eszközt, és a kész Beam 2.0-t jövő év elején tervezi megengedő licenccel kiadni.",
+    "forrasok": [
+      "https://venturebeat.com/technology/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false,
+    "korok": 1,
+    "allapot": "rendben",
+    "szoveg_hash": "78a7d287481a721b"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-22T07:32:31+00:00",
+  "linkek_ellenorizve": true
+}
