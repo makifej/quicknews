@@ -81,7 +81,8 @@ async function apkAdat() {
   const forras_napok = {};
   forrasNapok.forEach((o, i) => { forras_napok[pestiNap(i)] = { web: o.web || 0, banner: o.banner || 0 }; });
   // Google Play-kattintások (Heni 2026-12-22): a gomb már az áruházba visz, ezt az api/apk.js külön is számolja
-  const play = { kezdet: "2026-12-22", web: 0, banner: 0, napok: {}, telepites_napok: await hashSzam("qn:play_telepites_nap") };
+  const play = { kezdet: "2026-12-22", web: 0, banner: 0, napok: {}, telepites_napok: await hashSzam("qn:play_telepites_nap"),
+    google_napok: await hashSzam("qn:play_google_nap"), google_ido: (await kv("GET", "qn:play_google_ido")) || null };
   for (const [m, db] of Object.entries(await hashSzam("qn:play_katt_nap"))) {
     const [n, f] = m.split(":");
     if (f !== "web" && f !== "banner") continue;
@@ -753,6 +754,14 @@ module.exports = async (req, res) => {
       if (mi === "kep_feltolt" && req.method === "POST") {
         const { id, b64 } = await torzs(req);
         return json(res, 200, await kepFeltolt(id, b64));
+      }
+      // Heni 2026-12-22: a Play Console napi telepítésszáma, a build/play_google.py küldi; ugyanaz a nap felülíródik
+      if (mi === "play_google_gep" && req.method === "POST") {
+        const napok = Object.entries((await torzs(req)).napok || {});
+        if (!napok.length || napok.length > 60 || napok.some(([n, db]) => !/^\d{4}-\d\d-\d\d$/.test(n) || !Number.isInteger(db) || db < 0)) return json(res, 400, { hiba: "rossz adat" });
+        await kv("HSET", "qn:play_google_nap", ...napok.flat());
+        await kv("SET", "qn:play_google_ido", new Date().toISOString());
+        return json(res, 200, { ok: true, db: napok.length });
       }
       if (mi === "apk_letoltes_gep") return json(res, 200, await apkAdat());
       if (mi === "hirlevel_gep") return json(res, 200, await hirlevelAdat());
