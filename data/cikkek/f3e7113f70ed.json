@@ -1,0 +1,90 @@
+{
+  "id": "f3e7113f70ed",
+  "slug": "kockazatos-lepes-elott-megallnak-es-engedelyt-kernek-a-google-ai",
+  "forras_id": "deepmind",
+  "forras_nev": "Google DeepMind",
+  "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+  "szerzo": null,
+  "publikalva": "2026-12-22T14:02:46+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://antigravity.google/og/index.jpg?v=692e696dc5",
+    "kep_kicsi": "https://lh3.googleusercontent.com/ZhM8IQLqznSEvNgPz5cIS2Y8XdnM8v8VvXVpNyuyVQPm0uEnw4t1nJL6CN2Z2lkL4lRbnvCu7PaHQ789CKLIU87IINwXApI9c25vTQCgracm9nPIrw=w528-h297-n-nu-rw-lo"
+  },
+  "cim_eredeti": "Bringing real-time security oversight to AI agents",
+  "forrasok": [],
+  "szoveg_eredeti": "Securing agent actions by combining AI reasoning, classic security rules, and Google security ecosystem tools\n\nUnlike traditional chatbots, autonomous AI agents take real actions—running commands, reading external content, and accessing files across multi-step workflows. That creates a new attack surface: adversaries can hide malicious instructions inside ordinary content an agent encounters, such as a web page, document, or code repository, tricking it into misusing its own permissions to exfiltrate data or run unauthorized code.\n\nBecause static security rules struggle with open-ended tasks and standalone AI monitors can themselves be fooled, defending agents calls for a hybrid approach—pairing rule-based code and security tools with selective AI reasoning.\n\nThat’s why today we’re sharing an early assessment of Google DeepMind’s built-in security oversight agent, along with a technical white paper that describes how it defends against prompt injection attacks.\n\nWorking alongside Google DeepMind’s existing model-level and system-level safeguards, our security oversight agent is an active defense that governs what an autonomous agent does before it acts—inspecting real actions across multi-step workflows rather than just checking prompts and outputs.\n\nRoutine work passes silently, detected threats are designed to be blocked automatically, and high-stakes moves—like sending data to an unfamiliar site or deleting unsaved work—are designed to pause for approval or stop outright.\n\nIt already protects tens of millions of live internal developer actions at Google, and we’ve begun an initial rollout for individuals in Google Antigravity’s Auto mode—starting with key actions like running commands and accessing web links—as well as for code execution in the Gemini app.\n\nAcross live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving:\n\nEven before introducing this security oversight agent, Google had already built a range of defense-in-depth protections for AI agents, guided by our AI Control Roadmap. Across our agentic systems, those layers include model-level safeguards, AI-based monitoring across multiple layers, isolation and sandboxing, data loss prevention policies, and identity and access controls—tailored to each product's architecture.\n\nThis work advances one specific layer of that stack. As the results above show, it strengthens our ability to help detect and block risky agent actions while reducing unnecessary interruptions—bringing us closer to autonomous agents people can rely on safely while keeping humans in control.\n\nFixed security rules handle well-defined risks clearly but struggle with open-ended actions; standalone AI monitors reason more flexibly, yet can still make mistakes, lose context on long tasks, or get misled by hidden instructions.\n\nThe key advance behind our security oversight agent is to invoke AI selectively. Rather than delegating end-to-end security decisions to a single, monolithic AI monitor, it invokes AI for targeted tasks when needed and makes the majority of decisions in code—making those decisions more reliable and harder to evade.\n\nAs needed, our security oversight agent also calls out to constantly updated Google tools like Open Source Insights to help block known malicious code before it runs. It can also track where files and data come from within a session to help catch multi-step attacks—and helps guard against everyday mistakes like accidentally deleting project files or running a hard-to-reverse command.\n\nTogether, these checks make up the broader security oversight agent—evaluated end to end in our testing, and rolling out gradually across select internal and external products.\n\nNo single safeguard stops every attack, and strengthening these defenses remains an active area of research. We’ll continue expanding security oversight gradually across Google Antigravity and the Gemini app—stay tuned for more to come. Read the full architecture, benchmark results, and open research questions in our white paper.\n\nThis work was co-led by Laurent Simon, Krishnamurthy (Dj) Dvijotham, and Kamalika Chaudhuri. We acknowledge the core security oversight agent team—Niklas Lauffer, Shuo Li, Julien Piet, Mayank Rathee, Francesco Pinto, Pramod Kaushik Mudrakarta, and Ruben Brunk—and thank Jen Ozmen, Lesly Miculicich, Long T Le, and Patrick Kon for their key contributions. We are also grateful to our product and engineering partners Michael Li, Rahul Sridhar, Nihal Balani, and Youssef Khalil for their collaboration. This project was sponsored and advised by Pushmeet Kohli, Raluca Ada Popa, and Four Flynn.",
+  "modell": "claude-opus-5-5",
+  "cim": "Kockázatos lépés előtt megállnak és engedélyt kérnek a Google AI-ügynökei",
+  "lead": "A Google DeepMind fejlesztése a weboldalba vagy dokumentumba rejtett utasítások ellen véd, és a cégnél már több tízmillió fejlesztői műveletet felügyel.",
+  "osszefoglalo": "A **Google DeepMind** közzétette [biztonsági felügyeleti ügynökének első értékelését](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/) és egy technikai tanulmányt arról, hogyan védekezik a prompt injection támadások ellen. Ilyenkor a támadó egy weboldalba, dokumentumba vagy kódtárba rejt utasítást, amellyel ráveheti az ügynököt adatok kiszivárogtatására vagy jogosulatlan kód futtatására.\n\nA rendszer a döntések többségét kódba írt szabályokkal hozza meg, és **csak célzott feladatokra vet be AI-t**, így nehezebb kijátszani. A rutinmunka akadás nélkül halad, a felismert fenyegetéseket automatikusan blokkolja, a kockázatos lépéseknél (például adat küldése ismeretlen oldalra vagy mentetlen munka törlése) jóváhagyást kér vagy leállítja a műveletet. Az Open Source Insights segítségével kiszűri az ismert kártékony kódot, és a véletlen fájltörlés ellen is véd.\n\nA Google-nél már **több tízmillió belső fejlesztői műveletet** felügyel. Magánfelhasználóknak a [Google Antigravity](https://antigravity.google/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=) Auto módjában indult el fokozatosan, egyelőre a parancsfuttatásnál és a webes linkek megnyitásánál, valamint a Gemini app kódfuttatásánál. A cég szerint egyetlen védelem sem állít meg minden támadást.",
+  "miert_szamit": "Aki a Google Antigravityben vagy a Gemini appban ügynökre bízza a munkát, annál **egy weboldalba rejtett utasítás kisebb eséllyel vezet adatszivárgáshoz**. A kockázatos lépéseknél viszont **jóváhagyási kérésekre kell számítani**.",
+  "cimkek": [
+    "Google DeepMind",
+    "AI-biztonság",
+    "Google Antigravity",
+    "prompt injection"
+  ],
+  "kategoria": "ügynök",
+  "forras_tipus": "bejelentés",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "Google Antigravity",
+    "Open Source Insights"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 70,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 60,
+      "egyediseg": 85,
+      "hitelesseg": 90,
+      "aktualitas": 90,
+      "kozossegi": 40
+    },
+    "elofeszures": 88,
+    "tanult": 32,
+    "indok": "Hivatalos DeepMind megoldás az AI-ügynökök valós idejű védelmére, időszerű téma, de inkább szakmai közönségnek szól. Forrás-tapasztalat: +5.",
+    "tema": "deepmind agent security oversight",
+    "cim_hu": "A Google DeepMind valós idejű biztonsági felügyeletet hoz az AI-ügynökökhöz",
+    "lead_hu": "A Google DeepMind AI-alapú érveléssel, klasszikus biztonsági szabályokkal és a Google biztonsági eszközeivel védené az ügynököket a tartalomba rejtett rosszindulatú utasításoktól.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-22T14:20:14+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-22T14:21:25+00:00",
+  "megjelent": "2026-12-22T14:21:25+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-22T14:22:38+00:00",
+    "esemeny": "A Google DeepMind a blogján közzétette a beépített biztonsági felügyeleti ügynökének első értékelését és egy technikai tanulmányt arról, hogyan véd a prompt injection támadások ellen. A rendszer a Google-nél már több tízmillió belső fejlesztői műveletet felügyel, és elkezdték fokozatosan bevezetni a Google Antigravity Auto módjában, valamint a Gemini app kódfuttatásánál.",
+    "forrasok": [
+      "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+    ],
+    "hibak": [
+      "Hiányzik az elsődleges forrás linkje: a Google DeepMind bejelentése nincs belinkelve a szövegben."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Kockázatos lépés előtt megállnak és engedélyt kérnek a Google AI-ügynökei",
+      "lead": "A Google DeepMind fejlesztése a weboldalba vagy dokumentumba rejtett utasítások ellen véd, és a cégnél már több tízmillió fejlesztői műveletet felügyel.",
+      "osszefoglalo": "A **Google DeepMind** közzétette biztonsági felügyeleti ügynökének első értékelését és egy technikai tanulmányt arról, hogyan védekezik a prompt injection támadások ellen. Ilyenkor a támadó egy weboldalba, dokumentumba vagy kódtárba rejt utasítást, amellyel ráveheti az ügynököt adatok kiszivárogtatására vagy jogosulatlan kód futtatására.\n\nA rendszer a döntések többségét kódba írt szabályokkal hozza meg, és **csak célzott feladatokra vet be AI-t**, így nehezebb kijátszani. A rutinmunka akadás nélkül halad, a felismert fenyegetéseket automatikusan blokkolja, a kockázatos lépéseknél (például adat küldése ismeretlen oldalra vagy mentetlen munka törlése) jóváhagyást kér vagy leállítja a műveletet. Az Open Source Insights segítségével kiszűri az ismert kártékony kódot, és a véletlen fájltörlés ellen is véd.\n\nA Google-nél már **több tízmillió belső fejlesztői műveletet** felügyel. Magánfelhasználóknak a Google Antigravity Auto módjában indult el fokozatosan, egyelőre a parancsfuttatásnál és a webes linkek megnyitásánál, valamint a Gemini app kódfuttatásánál. A cég szerint egyetlen védelem sem állít meg minden támadást.",
+      "miert_szamit": "Aki a Google Antigravityben vagy a Gemini appban ügynökre bízza a munkát, annál **egy weboldalba rejtett utasítás kisebb eséllyel vezet adatszivárgáshoz**. A kockázatos lépéseknél viszont **jóváhagyási kérésekre kell számítani**."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "78a2fef7afebdde9"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-22T14:23:44+00:00",
+  "linkek_ellenorizve": true
+}
