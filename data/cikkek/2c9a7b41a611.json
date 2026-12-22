@@ -1,0 +1,91 @@
+{
+  "id": "2c9a7b41a611",
+  "slug": "az-anthropicnal-szinte-minden-uj-kodot-mar-belso-ai-ugynokok-irnak",
+  "forras_id": "techmeme",
+  "forras_nev": "Anthropic",
+  "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+  "szerzo": null,
+  "publikalva": "2026-12-22T11:10:00+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://assets.claude.com/ba3484a342c5c7b649db12deb1a14743866e1007.jpg"
+  },
+  "cim_eredeti": "Anthropic says ~50% of its AI R&D work hit Automation Level 4, where humans supervise while agents execute most tasks, in November, up from under 1% in February (Anthropic)",
+  "forrasok": [],
+  "szoveg_eredeti": "We’re sharing an update on how AI is changing AI research at Anthropic. It builds on some of the metrics we’ve reported in our previous posts about recursive self-improvement and the pace of AI development, and includes new data that offers a more complete picture of our work.\n\nAs AI plays an increasing role in its own development, it’s critical for the public and for policymakers to understand how AI research is changing. We were glad to see OpenAI share similar reports recently of its internal AI usage, and we encourage more public reporting from other developers.\n\nIn all, our data suggests that AI is speeding up our research. As models improve, automation could accelerate it faster still, even with humans still directing much of the work. This is one of the reasons we’re taking steps to pace the development of our own models, as we described in our recent AI R&D Risk Update. This includes delaying our next major pretraining run2, which we’re doing primarily to strengthen model-weight security and make progress on alignment, as well as shifting more staff to safety and security work. Most of our analysis of humans’ work ends in October, so it only partly reflects this shift. Ultimately, our aim is to keep AI from improving itself faster than humans can understand and control it.\n\nFigure 1 shows AI agent usage for the median and 90th-percentile researcher on our Research, Safety, and Inference teams, measured at API list prices rather than our own cost. Usage spans Claude Code, Cowork, and our internal agents, and is averaged over the previous 28 calendar days.\n\nSince January, the median researcher’s spend has grown about 100 times (Figure 1). Some of our internal models don’t have a list price, so we make simple assumptions like using the price of the closest public models. Depending on those assumptions, growth ranged from about 60 times to 350 times, and dollar amounts moved by a factor of two or more (Appendix E). Spend has fluctuated with the price and popularity of different models, but underlying use rose steadily for most of the year.\n\nAmong researchers, agent spend is increasingly concentrated in a small group of “power users.” In the first half of the year, the 90th-percentile researcher spent about four to five times as much as the median researcher. The gap began to widen in early August, reaching 11 times the median by late November (Figure 2).\n\nThe Anthropic R&D Automation Index, first introduced in Measurements for understanding the pace of AI development inside frontier labs, sorts AI R&D into 542 workstreams. It rates each on six levels defined by Epoch AI, from no AI involvement (AL0) to fully automated (AL5). At AL3, AI collaborates with humans under close direction. At AL4, humans act as managers while AIs drive the task to completion. While we’ve previously referred to this level as “AI leads,” we find this shortening glosses over the role of human oversight that is present in the full definition by Epoch:\n\nBy contrast, AL5 is defined as “Autonomous, end-to-end with little or no human involvement.”\n\nBy late November, the share of AI R&D work at AL4 had risen to about half, up from under 1% in February and 26% in August (Figure 3), with humans increasingly acting as managers.\n\nOur use of coding agents is a good illustration of what work at AL4 looks like. We previously reported that in May 2026, Claude was authoring more than 80% of the code merged into our codebase. At the time, this often happened via turn-by-turn collaboration with humans. Today, most of our code is written by our internal agents, with humans acting more like managers, often directing several agents at once. This matches the move from AL3 to AL4. Almost all merged changes are now authored by these agents.\n\nNo workstream has yet reached AL5. The Automation Index counts a workstream as AL5 only when fully autonomous work is the norm there. For example, if humans set up a standing job for an agent but still step in regularly to review work or revisit its goals, the work isn’t fully autonomous, since humans are still needed. Whether a workstream counts as fully autonomous partly reflects how finely we divide the work: the Automation Index’s workstreams are broad, so an automated system designed by humans may cover only part of a workstream, or it may lie across multiple workstreams where humans still hold authority. At the level of individual tasks, we do see some work at AL5, which we discuss later in this post.\n\nTo see which kinds of work AI is taking on, we created a new, expanded dataset that builds on the methodology of our Automation Index and covers the whole company. Both draw on “work traces,” which are the records that humans and agents leave in internal communication channels and documents. Where transcripts show what agents work on, work traces also capture the work that happens outside AI tools, such as discussion among humans, where a piece of work came from, and what it affected.\n\nThe dataset is built in stages: we sample staff work each week, group it into workstreams, gather evidence on how each one gets done, and rate it against fixed criteria for each automation level (Appendix D). We rely on Claude agents and classifiers to carry out the data collection and rating. For the Automation Index, which used broadly the same methodology, Claude agreed with staff ratings about as often as staff agreed with each other. We haven’t yet calibrated the numbers in this analysis, and our estimates should be treated as approximate. We believe the dataset covers most of our AI R&D work, though it misses some private channels. For this post, we leave out teams such as sales, policy, finance, and legal.3\n\nWe sampled about 200 employees each week. We sorted what they worked on into 5,597 workstreams, then rated how automated each workstream was at four time points: January, April, July, and October 2026. We also closely followed a sample of each workstream’s individual units of work from start to finish, noting, for example, what work was done by agents and where humans stepped in. We weighted workstreams by the total time humans spent on them from January to October, held fixed across months. Automation levels in this dataset aren’t directly comparable with Figure 3, which covered an overlapping but differently defined scope of work.\n\nUnless stated otherwise, we report specifically on AI R&D work, including training models, building tools and infrastructure, serving models, and safety research and evaluation. This spans about 2,200 workstreams. For full definitions on how we defined scope, see Appendix B.\n\nTo see which parts of research are most automated, we broke AI R&D work down by type using a taxonomy from Epoch AI’s O*NET for AI R&D, which lists 62 tasks in six types: deciding, designing, building, running, analyzing, and communicating. Per their taxonomy, a task is one step within our units of work, such as launching a run or reviewing code. For each traced unit of work, we identified what tasks it includes and rated the level of automation.4\n\nAutomation varied widely across task types. In October, 78% of Analyze tasks were at AL4 or above, followed by Build (74%), Communicate (70%), Run (64%), Design (32%), and Decide (14%). Individual tasks can reach higher levels of automation earlier than whole workstreams, since a workstream includes many tasks, some slower to automate than others.\n\nOur task-level analysis also reveals some individual tasks being done at AL5, or without a person involved. These tend to be routine steps within a larger unit of work, such as monitoring runs, fixing common failures, and posting status updates.\n\nTasks don’t need to be fully automated, however, for AI to speed up research. For example, most of our work on writing kernels (the low-level code that runs on AI chips) is now at AL4. Agents propose and test speedups, while humans still ultimately decide what ships. In one case, an internal model sped up one of our most heavily",
+  "modell": "claude-opus-5-5",
+  "cim": "Az Anthropicnál szinte minden új kódot már belső AI-ügynökök írnak",
+  "lead": "Novemberre a fejlesztési munka felét ügynökök viszik végig, augusztusban ez még 26 százalék volt. Ember nélkül csak rutinlépések futnak.",
+  "osszefoglalo": "Az **Anthropic** [frissített adatokat tett közzé arról, hogyan alakítja át az AI a saját kutatómunkáját](https://www.anthropic.com/research/ai-changing-ai-research). A cég 542 munkafolyamatot vizsgáló indexe szerint november végére az AI-fejlesztési munka nagyjából fele elérte a 4. automatizálási szintet, ahol az ügynökök viszik végig a feladatot, az emberek pedig vezetőként felügyelik őket. Augusztusban ez az arány még 26 százalék volt.\n\nA kódírásban a legjobban látható a váltás: májusban a Claude gyakran emberrel lépésről lépésre együttműködve írta a beolvasztott kód több mint 80 százalékát, ma viszont **szinte minden beolvasztott módosítást belső ügynökök írnak**, gyakran úgy, hogy egy ember egyszerre több ügynököt irányít. Teljesen önálló, 5. szintű munkafolyamat még nincs, ember nélkül csak egyes rutinlépések zajlanak, például futások figyelése, gyakori hibák javítása és státuszjelentések küldése. Októberben az elemzési feladatok 78, a döntési feladatok viszont csak 14 százaléka volt legalább 4. szinten.\n\nA kutatók ügynökhasználata is megugrott: a medián kutató költése listaáron számolva **január óta nagyjából 100-szorosára nőtt**. Az Anthropic közben lassít, elhalasztja következő nagy előtanítási futtatását, főként a modellsúlyok védelme és az alignment kutatás miatt, és több munkatársat helyez át biztonsági területre. A cég célja, hogy az AI ne fejlessze magát gyorsabban, mint ahogy az emberek megérteni és irányítani tudják.",
+  "miert_szamit": "Egy AI-cég belső adatai mutatják, merre tart az ügynökökkel végzett munka: **az ember egyre inkább feladatot kioszt és ellenőriz, nem maga hajtja végre**. Aki Claude Code-ot vagy [Cowork](https://claude.com/product/cowork)ot használ, ezt a munkamódot már most átveheti, de **a döntési és tervezési feladatok egyelőre jóval kevésbé automatizáltak**.",
+  "cimkek": [
+    "Anthropic",
+    "AI-ügynökök",
+    "automatizálás",
+    "Claude Code"
+  ],
+  "kategoria": "kutatás",
+  "forras_tipus": "kutatas",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "Claude Code",
+    "Cowork"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 80,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 82,
+      "hirertek": 85,
+      "egyediseg": 85,
+      "hitelesseg": 87,
+      "aktualitas": 98,
+      "kozossegi": 71
+    },
+    "elofeszures": 90,
+    "tanult": 61,
+    "indok": "Hivatalos Anthropic adat az AI kutatás automatizálásáról, drámai ugrással; friss és erős szakmai hír. Forrás-tapasztalat: -4.",
+    "tema": "anthropic ai rnd automation",
+    "cim_hu": "Anthropic: novemberre a kutatás-fejlesztés fele már ügynökök kezében volt, februárban még 1 százalék sem",
+    "lead_hu": "Az Anthropic szerint AI kutatás-fejlesztési munkájának mintegy fele novemberben elérte a 4. automatizálási szintet, ahol az ügynökök végzik a feladatok többségét, az emberek pedig felügyelnek.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-22T11:36:09+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-22T11:37:18+00:00",
+  "megjelent": "2026-12-22T11:37:18+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-22T11:39:00+00:00",
+    "esemeny": "Az Anthropic a saját blogján közzétett jelentésben számolt be arról, hogyan változtatja meg az AI a cég belső kutatómunkáját. Eszerint november végére az AI-fejlesztési munka nagyjából fele elérte a 4. automatizálási szintet (februárban 1% alatt, augusztusban 26% volt), a beolvasztott kódmódosítások szinte mindegyikét belső ügynökök írják, a cég pedig a biztonság érdekében elhalasztja következő nagy előtanítási futtatását.",
+    "forrasok": [
+      "https://www.anthropic.com/research/ai-changing-ai-research"
+    ],
+    "hibak": [
+      "Az elsődleges forrás, az Anthropic jelentése nincs belinkelve a szövegben.",
+      "A májusi kódírásról a forrás azt írja, hogy ez gyakran (often) zajlott lépésről lépésre emberrel együttműködve, a hír szerint többnyire, ami erősebb állítás.",
+      "A „miért számít” rész szerint a döntés és a tervezés továbbra is emberi feladat marad. A forrás csak annyit mutat, hogy októberben a tervezési feladatok 32, a döntési feladatok 14 százaléka volt legalább 4. szinten, vagyis ezek kevésbé automatizáltak, de nem kizárólag emberiek, és jövőbeli állítást sem tesz."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Az Anthropicnál szinte minden új kódot már belső AI-ügynökök írnak",
+      "lead": "Novemberre a fejlesztési munka felét ügynökök viszik végig, augusztusban ez még 26 százalék volt. Ember nélkül csak rutinlépések futnak.",
+      "osszefoglalo": "Az **Anthropic** frissített adatokat tett közzé arról, hogyan alakítja át az AI a saját kutatómunkáját. A cég 542 munkafolyamatot vizsgáló indexe szerint november végére az AI-fejlesztési munka nagyjából fele elérte a 4. automatizálási szintet, ahol az ügynökök viszik végig a feladatot, az emberek pedig vezetőként felügyelik őket. Augusztusban ez az arány még 26 százalék volt.\n\nA kódírásban a legjobban látható a váltás: májusban a Claude többnyire emberrel lépésről lépésre együttműködve írta a beolvasztott kód több mint 80 százalékát, ma viszont **szinte minden beolvasztott módosítást belső ügynökök írnak**, gyakran úgy, hogy egy ember egyszerre több ügynököt irányít. Teljesen önálló, 5. szintű munkafolyamat még nincs, ember nélkül csak egyes rutinlépések zajlanak, például futások figyelése, gyakori hibák javítása és státuszjelentések küldése. Októberben az elemzési feladatok 78, a döntési feladatok viszont csak 14 százaléka volt legalább 4. szinten.\n\nA kutatók ügynökhasználata is megugrott: a medián kutató költése listaáron számolva **január óta nagyjából 100-szorosára nőtt**. Az Anthropic közben lassít, elhalasztja következő nagy előtanítási futtatását, főként a modellsúlyok védelme és az alignment kutatás miatt, és több munkatársat helyez át biztonsági területre. A cég célja, hogy az AI ne fejlessze magát gyorsabban, mint ahogy az emberek megérteni és irányítani tudják.",
+      "miert_szamit": "Egy AI-cég belső adatai mutatják, merre tart az ügynökökkel végzett munka: **az ember egyre inkább feladatot kioszt és ellenőriz, nem maga hajtja végre**. Aki Claude Code-ot vagy Coworkot használ, ezt a munkamódot már most átveheti, de **a döntés és a tervezés továbbra is emberi feladat marad**."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "c7789b1dbb3e780e"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-22T11:40:26+00:00",
+  "linkek_ellenorizve": true
+}
