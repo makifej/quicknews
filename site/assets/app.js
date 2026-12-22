@@ -529,7 +529,7 @@ function qnKep(k){ return (typeof k === 'string' && (/^\/assets\/[\w.\/-]+$/.tes
     var g=document.querySelector('[data-tema]'); if(!g) return;
     var meta=document.querySelector('meta[name="theme-color"]');
     function alkalmaz(t){ if(t==='light') document.documentElement.setAttribute('data-theme','light'); else document.documentElement.removeAttribute('data-theme');
-      g.setAttribute('aria-label', t==='light'?'Sötét téma bekapcsolása':'Világos téma bekapcsolása'); if(meta) meta.setAttribute('content', t==='light'?'#fbfaf7':'#181818'); }
+      g.setAttribute('aria-label', t==='light'?'Sötét téma bekapcsolása':'Világos téma bekapcsolása'); if(meta) meta.setAttribute('content', t==='light'?'#121212':'#181818'); }
     alkalmaz(document.documentElement.getAttribute('data-theme')==='light'?'light':'dark');
     // Heni 2026-12-22: minden megnyitásnál a sötét az alap, a világos választás csak az adott lapon, bezárásig él
     g.addEventListener('click', function(){ var uj=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light'; alkalmaz(uj); try{ sessionStorage.setItem('qn-tema', uj); }catch(e){} });
