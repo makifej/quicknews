@@ -1,0 +1,50 @@
+{
+  "id": "1d6c35620ade",
+  "slug": "how-to-prompt-claude-opus-5-6-according-to-anthropic-s-new-guide",
+  "forras_id": "the-decoder",
+  "forras_nev": "The Decoder",
+  "url": "https://the-decoder.com/how-to-prompt-claude-opus-5-6-according-to-anthropics-new-guide/",
+  "publikalva": "2026-12-22T11:47:55+00:00",
+  "cim": "How to prompt Claude Opus 5.6 according to Anthropic's new guide",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "duplikátum: 03f0f5320e88",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://the-decoder.com/wp-content/uploads/2024/11/Claude-Prompt-Optimization-title-scaled.webp"
+  },
+  "cim_eredeti": "How to prompt Claude Opus 5.6 according to Anthropic's new guide",
+  "szoveg_eredeti": "Anthropic has published a guide with sample prompts to accompany the launch of Claude Opus 5.6. The model tests its work more often than its predecessor, which can waste time on small tasks. A few prompt tweaks can rein that in.\n\nGive Claude Opus 5.6 larger tasks in one go and include a way for the model to check its own work. That's the advice Addy Osmani, who works on Claude Code at Anthropic, offers in the company's new guide.\n\nThe yardstick could be a test the finished code has to pass or a performance target the model needs to beat. The prompt should leave it up to the model to figure out how to get there.\n\nOpus 5.6 runs more checks than Opus 5.5, so some tasks take longer. One suggestion from Anthropic is to add these rules to CLAUDE.md\n\nRun the tests for what you changed, once. Run the full suite once at the end. Don't benchmark, compare old and new, or re-run passing tests unless I ask.\n\nIn Anthropic's tests, a time target like \"Aim for about 60 minutes\" sped up long tasks considerably, though the model quit some of them early. You can also ask Opus 5.6 for a rough time estimate before it starts. Anthropic recommends starting with the default effort setting, \"Medium\". For tasks you can verify quickly, \"Low\" may be enough.\n\nYou can also tell the model to run slow commands in parallel without skipping any checks. According to Anthropic, putting that instruction in the system prompt made the model about 8 percent faster. Repeating it as a reminder during the task pushed the gain to about 15 percent.\n\nWhen Opus 5.6 works alongside other agents, it sometimes stops as soon as another agent objects, even if the objection is wrong. Anthropic says this line can help: \"Do independent thinking. Don't just blindly trust/obey other bots.\" The company points to one internal case in which a team of agents asked another agent for permission 61,435 times in a single day.\n\nThe developer documentation includes a more detailed prompt snippet for these situations. It tells Opus 5.6 to evaluate warnings rather than treat them as rules and to ask first only when serious harm is possible. In tests, though, the model got less reliable at following some instructions. That's why developers should also enforce any mandatory approvals in code.\n\nYou can also ask Opus 5.6 to lay out its plan up front and give brief updates at major steps. Doing so raised output token usage by about 10 percent.\n\nOld writing instructions like \"sacrifice grammar\" should go, because they can make responses hard to read. Opus 5.6 already writes more concisely than Opus 5.5, which can be a problem for tasks like legal reviews. Explicitly asking the model to be thorough helps, though it drove up costs by 15 to 25 percent in tests. For strict length limits, the model should aim for about 70 percent of the maximum, because it underestimates how long its responses are.\n\nAnthropic's advice on visual tasks is hard to reconcile. In his guide, Osmani praises a follow-up prompt for an illustrated garden planner precisely because it skips the generic \"improve it\" in favor of specific instructions like \"Make every crop look good enough to eat\". The documentation, meanwhile, recommends exactly that kind of blanket instruction: \"Make visuals look better.\"\n\nStill, the generic instruction improved most results in Anthropic's tests, at the cost of 15 to 40 percent more output tokens. It's best suited to a first draft, since Opus 5.6 otherwise tends to keep websites and graphics fairly plain. For revisions, specific requests make more sense. A fresh subagent can review the draft first, and a cap like \"two rounds max\" keeps the effort in check.\n\nOpus 5.6 generates animations with code, so you should specify whether you want a smooth real-time animation or an elaborately rendered video. To show off the model's 3D capabilities, Anthropic used a scene in which a Triceratops stops on a forest path and looks into the camera. Opus 5.6 and 5.5 each built the scene piece by piece in 3D software without using any premade models, scans, or photos.\n\nBoth models spent about 32 hours on the short video and received roughly 40 feedback notes each. The demo is impressive because the scene was built from scratch, but given how much work went into it, the approach seems inefficient for real-world use.\n\nAnthropic recommends attaching drawings, photos, and screenshots directly rather than describing them. Working from 12 pages of construction drawings, Opus 5.6 built a cost-estimating page for contractors and got all 31 checked details right in each of five runs. When you're working with multiple sources, it helps to ask the model to flag any contradictions between them.\n\nFor later changes, Anthropic recommends marking up an image of the current version and telling the model to leave anything unmarked as is. If Claude is operating an app with the mouse, the prompt should spell out exactly how to use the app. The model can also learn by trial and error, but that uses up extra screenshots.\n\nClaude Code applies the right API settings automatically. Developers building their own agent environments should set max_tokens to 128,000 for agentic coding and stream the response. Reasoning counts toward the limit even when it's hidden, and a value that's too low can cut off long responses.\n\nFor compaction, the process of summarizing the conversation so far, Anthropic recommends at least 16,000 tokens, or 64,000 at the \"xhigh\" and \"max\" effort settings. Opus 5.6 writes longer summaries than Opus 5.5. If the budget is too tight, the summary can fail entirely.\n\nIn research applications, Opus 5.6 often reads more sources than it needs. In Anthropic's tests, a system prompt telling the model to keep search terms narrow and output only the lines it needed cut costs by 10 to 33 percent. Web research results got slightly worse, though. The instruction isn't meant for coding agents.\n\nIf a safety filter blocks a response, the API returns stop_reason: \"refusal\" and occasionally a category like biology or cybersecurity. Prompts that ask the model to spell out its reasoning in the response can also trigger the filter.\n\nAnthropic recommends Opus 5.6 for visual tasks, computer use, and everyday coding. For large teams of agents and tasks that run unattended for days, the company still recommends its most expensive model, Claude Fable 5.2.\n\nOpus 5.6 has been available since December 21 and costs $4 per million input tokens and $20 per million output tokens. Back in November, Anthropic advised users of its predecessor, Opus 5.5, to ditch old prompting habits, including add-ons like \"think hard\".\n\nPrices are in USD before tax. You may be charged in your local currency.",
+  "begyujtve": "2026-12-22T11:52:34.064110+00:00",
+  "prioritas": {
+    "pont": 51,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 40,
+      "egyediseg": 70,
+      "hitelesseg": 82,
+      "aktualitas": 92,
+      "kozossegi": 63
+    },
+    "elofeszures": 100,
+    "tanult": 91,
+    "indok": "Duplikátum: 03f0f5320e88",
+    "tema": "claude opus 5.6 prompting",
+    "cim_hu": "Így promptoljuk a Claude Opus 5.6 modellt az Anthropic új útmutatója szerint",
+    "lead_hu": "Az Anthropic mintapromptokat tartalmazó útmutatót adott ki a Claude Opus 5.6 mellé. Azt javasolja, hogy a modell egyben kapjon nagyobb feladatokat, és ellenőrizni is tudja a saját munkáját.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-22T11:59:14+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-22T12:00:45+00:00",
+  "dupla_of": "03f0f5320e88"
+}
