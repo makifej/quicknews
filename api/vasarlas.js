@@ -6,6 +6,9 @@
 //   GET  /api/vasarlas?s=<checkout session id>   a köszönőoldal hívja: a Stripe-nál ellenőrzi, hogy kifizették-e;
 //                                                 ha igen: teljesítés (egyszer) és a letöltési link a válaszban
 //   GET  /api/vasarlas?letolt=<sid>.<aláírás>    a PDF letöltése (aláírt link, csak kifizetett vásárlásra)
+//   POST /api/vasarlas {play: {adat, alairas}}   az Android-app hívja a Google Play-fizetés után (Heni 2026-12-22: „hogy ne
+//                                                 stripe legyen”): az aláírást a Play Console nyilvános kulcsával ellenőrzi,
+//                                                 és letöltési linket ad. Itt nincs vevői e-mail-cím, levél és Billingo-számla.
 //   POST /api/vasarlas                           Stripe webhook (checkout.session.completed), ha a vevő bezárná a lapot
 //
 // Teljesítés (vásárlásonként egyszer, Upstash SET NX): Billingo-számla (alanyi adómentes, bankkártyás, kifizetett;
@@ -23,6 +26,10 @@ const ERTESIT = "info@adverr.hu";
 const DOMAIN = "https://quicknews.hu";
 const BILLINGO_BLOKK = 53987;
 const BILLINGO_BANK = 117230;
+
+// A Play Console „Bevételszerzés beállítása / Licencelés” nyilvános kulcsa: nem titok, csak ellenőrizni lehet vele.
+const PLAY_CSOMAG = "hu.quicknews.app";
+const PLAY_KULCS = process.env.PLAY_NYILVANOS_KULCS || "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApu8ue2Im86sJDUGGolsCs0DktkUnDl24bbhVhQJcEdcUAZpNDMibyPhry2r/EksBqHNCkcYoosKa3ybHrCELJoL8WSxrplccBcCsvDIXTS5r7F5FxjGfrHmnlAnYAUcBMAj3ngd82rZR52c1GW4449b8txzLwA5cbhMs/kaG0s9Atm2/ntV/1XKi21i120QlxEuil6dXOPAbKGQM2bahTtm7a/1jxZZDtuALGQ3Uvr1WvAm5rq6kKdl058KzpcgUKai/xlglNlE0euBzvE5Lz1jauCbuabRuBmHJzo906RZwJA9svNwAnzxkl0xXwawarhHeXOMJPT2gdBa2YGO1HQIDAQAB";
 
 async function kv(...parancs) {
   const r = await fetch(process.env.KV_REST_API_URL, {
@@ -138,6 +145,27 @@ async function teljesit(s) {
   return { fizetve: true, letolt: link, cim: a.cim };
 }
 
+// ---- Google Play: a készülék a Google által aláírt vásárlási adatot küldi be, más nem fogadható el
+async function playTeljesit(adat, alairas) {
+  if (typeof adat !== "string" || typeof alairas !== "string" || adat.length > 8000 || alairas.length > 2000) return { fizetve: false };
+  const kulcs = crypto.createPublicKey({ key: Buffer.from(PLAY_KULCS, "base64"), format: "der", type: "spki" });
+  if (!crypto.verify("RSA-SHA1", Buffer.from(adat, "utf8"), kulcs, Buffer.from(alairas, "base64"))) return { fizetve: false };
+  const v = JSON.parse(adat);
+  // a Google JSON-jában 0 a kifizetett, 4 a függőben lévő fizetés
+  if (v.packageName !== PLAY_CSOMAG || v.purchaseState !== 0 || !v.purchaseToken) return { fizetve: false };
+  const [azon, a] = Object.entries(ANYAGOK).find(([, x]) => x.fizetos && x.play_termek && x.play_termek === v.productId) || [];
+  if (!a) return { fizetve: true, hiba: "ismeretlen termék" };
+  const sid = "gp_" + crypto.createHash("sha256").update(v.purchaseToken).digest("hex").slice(0, 40);
+  const ido = new Date().toISOString();
+  const uj = await kv("SET", "qn:vasarlas:" + sid, JSON.stringify({ anyag: azon, email: "", nev: "Google Play-vásárló", play: v.orderId || "teszt", ido }), "NX");
+  if (uj === "OK") {
+    await kv("HSET", "qn:vasarlasok", sid, JSON.stringify({ anyag: azon, email: "", szamla: "Google Play", szamla_hiba: "", level: false, play: v.orderId || "teszt", ido }));
+    await level(ERTESIT, `Új vásárlás az appban: ${a.cim}`, `<p>Google Play-rendelés: ${esc(v.orderId || "teszt")}<br>Termék: ${esc(a.anyag)}</p>`,
+      `Google Play-rendelés: ${v.orderId || "teszt"}\nTermék: ${a.anyag}`).catch(() => false);
+  }
+  return { fizetve: true, letolt: letoltLink(sid), cim: a.cim };
+}
+
 async function nyers(req) {
   const d = [];
   for await (const c of req) d.push(typeof c === "string" ? Buffer.from(c) : c);
@@ -160,6 +188,10 @@ module.exports = async (req, res) => {
     const u = new URL(req.url, DOMAIN);
     if (req.method === "POST") {
       const test = await nyers(req);
+      if (!req.headers["stripe-signature"]) {
+        let play; try { play = JSON.parse(test).play; } catch (e) { /* nem az app hívása */ }
+        if (play) { const r = await playTeljesit(play.adat, play.alairas); return json(res, r.fizetve ? 200 : 402, r); }
+      }
       if (!webhookRendben(test, req.headers["stripe-signature"])) return json(res, 400, { hiba: "érvénytelen aláírás" });
       const e = JSON.parse(test);
       // az előfizetés eseményei ugyanide jönnek (egy végpont, egy titok), azokat az elofizetes.js kezeli
