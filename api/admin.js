@@ -80,7 +80,14 @@ async function apkAdat() {
   const forrasNapok = await Promise.all(Array.from({ length: 14 }, (_, i) => hashSzam("qn:apk_forras_nap:" + pestiNap(i))));
   const forras_napok = {};
   forrasNapok.forEach((o, i) => { forras_napok[pestiNap(i)] = { web: o.web || 0, banner: o.banner || 0 }; });
-  return { osszesen: osszesen - vegyes, napok, frissites, frissites_napok, vegyes, mind: osszesen + frissites, mind_napok,
+  // Google Play-kattintások (Heni 2026-12-22): a gomb már az áruházba visz, ezt az api/apk.js külön is számolja
+  const play = { kezdet: "2026-12-22", web: 0, banner: 0, napok: {}, telepites_napok: await hashSzam("qn:play_telepites_nap") };
+  for (const [m, db] of Object.entries(await hashSzam("qn:play_katt_nap"))) {
+    const [n, f] = m.split(":");
+    if (f !== "web" && f !== "banner") continue;
+    play[f] += db; play.napok[n] = (play.napok[n] || 0) + db;
+  }
+  return { play, osszesen: osszesen - vegyes, napok, frissites, frissites_napok, vegyes, mind: osszesen + frissites, mind_napok,
     forras: { kezdet: APP_MERES_KEZDETE, web: forrasWeb, banner: forrasBanner, frissites, napok: forras_napok },
     aktiv: await aktivAdat(), push: await pushAdat() };
 }

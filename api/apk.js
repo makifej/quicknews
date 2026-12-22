@@ -56,6 +56,8 @@ async function aktiv(req, res) {
       // új telepítés: a telepítés napja szerinti számláló és kohorsz (visszatérés-mérés)
       const tn = napja(telepitve);
       await kv("HINCRBY", "qn:app_telepites_nap", tn, 1);
+      // Heni 2026-12-22: valós Google Play-telepítés. 11:20 óta a letöltés csak a Playre visz, ezért az azóta telepített app onnan jött.
+      if (telepitve >= Date.parse("2026-12-22T11:20:00+01:00")) await kv("HINCRBY", "qn:play_telepites_nap", tn, 1);
       await kv("SADD", "qn:app_cohort:" + tn, e);
       await kv("EXPIRE", "qn:app_cohort:" + tn, 130 * 86400);
     } else {
@@ -104,6 +106,8 @@ module.exports = async (req, res) => {
         await kv("INCR", "qn:apk_forras:" + forras);
         await kv("HINCRBY", "qn:apk_forras_nap:" + nap, forras, 1);
         await kv("EXPIRE", "qn:apk_forras_nap:" + nap, 400 * 86400);
+        // Heni 2026-12-22: külön Google Play-számláló, a régi APK-letöltésektől elválasztva. Mező: "nap:forrás".
+        await kv("HINCRBY", "qn:play_katt_nap", nap + ":" + forras, 1);
       }
       // Heni 2026-11-18: minden letöltés a GA4-be is (Measurement Protocol, minden alkalommal új, véletlen azonosító,
       // ugyanúgy, mint a bannerkattintásnál). Külön eseménynév, hogy ne duplázza a weboldal hozzájárulásos apk_letoltes-ét.
