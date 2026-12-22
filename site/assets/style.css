@@ -2337,3 +2337,20 @@ html.os-android .app-banner .ab-asztal { display: none; }
   .gyu:not(.gyu-egy) .gyu-test > p:not(.gyu-fizet) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .gyu:not(.gyu-egy) .gyu-test .gyu-fizet { font-size: 13px; line-height: 18px; margin-bottom: 4px; padding-top: 0; }
 }
+
+/* Heni 2026-12-22: szponzorált kártya a címlap jobb hasábjában (WhitePress „Kezdőlap” csomagok) és a szponzorált cikk oldala. */
+.szp-cimlap { display: flex; flex-direction: column; gap: 10px; padding: 14px; color: var(--szoveg); text-decoration: none; background: var(--bg-2); border: 1px solid var(--keret); border-radius: 16px; transition: border-color 300ms var(--gorbe); }
+.szp-cimlap:hover { border-color: var(--kiemelo); }
+.szp-cimlap-kep { display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--bg-3); }
+.szp-cimlap-kep img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.szp-cimlap .szp-jel { align-self: flex-start; }
+.szp-cimlap strong { font-size: 20px; line-height: 26px; font-weight: 800; }
+.szp-oldal .szp-jel.nagy { display: table; }
+.szp-cimlap em { font-style: normal; font-size: 15px; line-height: 22px; color: var(--szoveg-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.szp-kepes { margin: 28px 0; }
+.szp-kepes img { width: 100%; height: auto; border-radius: 16px; display: block; }
+.szp-kepes figcaption { margin-top: 8px; font-size: 13px; line-height: 19px; color: var(--szoveg-3); }
+.szp-hirdeto { display: flex; flex-direction: column; gap: 4px; padding: 20px; border: 1px solid var(--keret); border-radius: 16px; background: var(--bg-2); }
+.szp-hirdeto > span { font-size: 13px; color: var(--szoveg-3); }
+.szp-hirdeto b { font-size: 20px; line-height: 26px; }
+.szp-oldal .cikk-fo > .szp-megjegyzes { margin-bottom: 20px; }
