@@ -1208,12 +1208,13 @@ async function apkMert(){
    <div class="vk-megj">A régebbi app-verziók nem jeleznek, ezért a számok alulról közelítenek. Az elhagyó becslés: az eltávolítást nem látjuk, csak azt, ki nem nyitotta meg az appot. A frissítés soha nem számít új telepítésnek.</div></div>`;
   // Heni 2026-12-22: gombkattintás, valós telepítés (az app első indításakor jelez) és az eddigi APK-szám külön
   const pl=j.play||{},pn=pl.napok||{},ptn=pl.telepites_napok||{},plo=(pl.web||0)+(pl.banner||0),plt=Object.values(ptn).reduce((x,y)=>x+(Number(y)||0),0);
+  const gn=pl.google_napok||{},gk=Object.keys(gn).sort(),glo=gk.reduce((x,n)=>x+(Number(gn[n])||0),0),gu=gk[gk.length-1]||"";
   const forr=[["Weboldal",pl.web||0,"#ffb224"],["Cikkoldali app-doboz",pl.banner||0,"#b38cff"]];
   kK.innerHTML=`<div class="vk"><div class="vk-fej"><b>Google Play-letöltések</b><span class="ads-al">2026. december 22. óta</span></div>
-   <div class="vk-racs">${T("Kattintás a letöltés gombra",HU(plo),"ma "+HU(pn[NAP(0)]),true)}${T("Valós telepítés",HU(plt),"ma "+HU(ptn[NAP(0)])+", az appból mérve")}${T("Kattintásból telepítés",plo?PCT(ARANY(plt,plo)):"nincs adat","becslés")}${T("APK-letöltés eddig",HU(Math.max(0,(j.mind||0)-plo)),"a régi mérés, frissítésekkel együtt")}</div>
+   <div class="vk-racs" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${T("Kattintás a letöltés gombra",HU(plo),"ma "+HU(pn[NAP(0)]),true)}${T("Letöltés a Google szerint",gu?HU(glo):"még nincs",gu?(+gu.slice(5,7))+". "+(+gu.slice(8,10))+"-ig, Play Console":"a Google később adja")}${T("Megnyitott telepítés",HU(plt),"ma "+HU(ptn[NAP(0)])+", az appból mérve")}${T("Kattintásból telepítés",plo?PCT(ARANY(plt,plo)):"nincs adat","becslés")}${T("APK-letöltés eddig",HU(Math.max(0,(j.mind||0)-plo)),"a régi mérés, frissítésekkel együtt")}</div>
    <div class="vk-cim">Honnan kattintanak</div><div class="vk-halmoz">${plo?forr.map(([n,x,c])=>x?`<em style="width:${x/plo*100}%;background:${c}" title="${n}: ${x}"></em>`:"").join(""):""}</div>
    <div class="vk-jel">${forr.map(([n,x,c])=>`<span><i style="background:${c}"></i>${n}: <b>${HU(x)}</b></span>`).join("")}</div>
-   <div class="vk-megj">A valós telepítés akkor számít, amikor az appot először megnyitják. Aki letölti, de nem nyitja meg, itt nem látszik, csak a Play Console-ban.</div></div>`;
+   <div class="vk-megj">A Google száma naponta frissül, és pár nap késéssel érkezik. A megnyitott telepítés azonnal látszik, de csak azt számolja, aki az appot el is indította.</div></div>`;
   const p=j.push||{},rs=p.reszletek||[];
   // ugyanaz az értesítés több témára megy ki: címenként és 10 percen belüli küldésenként összevonjuk
   const cs=[];for(const r of rs){const t=Date.parse(r.kuldve||0)||0;const m=cs.find(x=>x.cim===r.cim&&Math.abs(x.t-t)<600000);if(m){m.n+=r.megnyitas||0;m.db++}else cs.push({cim:r.cim,t,n:r.megnyitas||0,db:1})}

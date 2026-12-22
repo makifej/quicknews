@@ -554,7 +554,7 @@ function qnKep(k){ return (typeof k === 'string' && (/^\/assets\/[\w.\/-]+$/.tes
         '<h2 id="app-kapu-cim">Az elemzéseket az alkalmazásban olvashatod</h2>'+
         '<p>A hosszabb, utánajárt elemzések a quicknews Android-alkalmazásban érhetők el. Ingyenes, és pár másodperc alatt telepíthető.</p>'+
         '<div class="app-kapu-lista" data-kapu-lista hidden><small data-kapu-db></small><ul></ul></div>'+
-        '<a class="app-kapu-gomb" href="/api/apk?forras=banner" rel="nofollow">Letöltés a Google Playről</a>'+
+        '<a class="app-kapu-gomb" href="/api/apk?forras=banner" rel="nofollow noopener" target="_blank">Letöltés a Google Playről</a>'+
         (zarhato?'<button type="button" class="app-kapu-masod" data-kapu-zar>Most nem</button>':'<a class="app-kapu-masod" href="/">Vissza a hírekhez</a>')+'</div>';
       document.body.appendChild(d); document.documentElement.classList.add('kapu-nyitva');
       var z=d.querySelector('[data-kapu-zar]'); if(z) z.addEventListener('click',function(){ d.remove(); document.documentElement.classList.remove('kapu-nyitva'); });
