@@ -1209,7 +1209,7 @@ async function apkMert(){
    <div class="vk-cim">Visszatérés a telepítés után</div><div class="vk-kor">${[1,7,30].map(k=>{const x=vs[k]||{};return T(k+". nap",PCT(x.arany),x.telepites?HU(x.vissza)+" / "+HU(x.telepites)+" telepítő":"még nincs telepítő")}).join("")}</div>
    <div class="vk-megj">A régebbi app-verziók nem jeleznek, ezért a számok alulról közelítenek. Az elhagyó becslés: az eltávolítást nem látjuk, csak azt, ki nem nyitotta meg az appot. A frissítés soha nem számít új telepítésnek.</div></div>`;
   const forr=[["Weboldal",f.web||0,"#ffb224"],["Cikkoldali app-doboz",f.banner||0,"#b38cff"],["Frissítési értesítés",f.frissites||0,"#5e5e5e"]],fo=forr.reduce((x,y)=>x+y[1],0);
-  kK.innerHTML=`<div class="vk"><div class="vk-fej"><b>APK-letöltések</b><span class="ads-al">Forrás szerint, ${MERES}</span></div>
+  kK.innerHTML=`<div class="vk"><div class="vk-fej"><b>App-letöltések (dec. 22. óta: kattintás a Google Playre)</b><span class="ads-al">Forrás szerint, ${MERES}</span></div>
    <div class="vk-racs">${T("Új letöltés",HU(letoltes),"ma "+HU(fm.web+fm.banner),true)}${T("Frissítési letöltés",HU(f.frissites))}${T("Letöltésből telepítés",letoltes?PCT(arany):"nincs adat","becslés")}${T("Régi számláló",HU(j.mind),"minden letöltés")}</div>
    <div class="vk-cim">Honnan jönnek a letöltések</div><div class="vk-halmoz">${fo?forr.map(([n,x,c])=>x?`<em style="width:${x/fo*100}%;background:${c}" title="${n}: ${x}"></em>`:"").join(""):""}</div>
    <div class="vk-jel">${forr.map(([n,x,c])=>`<span><i style="background:${c}"></i>${n}: <b>${HU(x)}</b></span>`).join("")}</div></div>`;
@@ -1223,7 +1223,7 @@ async function apkMert(){
    <div class="vk-cim">Értesítések, megnyitás szerint</div>${cs.length?cs.slice(0,12).map(sor).join("")+(cs.length>12?`<details><summary class="ads-al" style="cursor:pointer;margin-top:8px">Még ${cs.length-12} értesítés</summary>${cs.slice(12).map(sor).join("")}</details>`:""):'<span class="vk-ures">Még nincs értesítés.</span>'}
    <div class="vk-megj">Kézbesítést eszközönként nem tudunk mérni, csak azt, hogy a Google elfogadta a küldést.</div></div>`;
  }catch(e){
-  kK.innerHTML=`<div><b>APK-letöltések</b><span class="ads-al">Most nem elérhető.</span></div>`;
+  kK.innerHTML=`<div><b>App-letöltések (dec. 22. óta: kattintás a Google Playre)</b><span class="ads-al">Most nem elérhető.</span></div>`;
   aK.innerHTML=`<div><b>App-felhasználók</b><span class="ads-al">Most nem elérhető.</span></div>`;
   pK.innerHTML=`<div><b>Push-értesítések</b><span class="ads-al">Most nem elérhető.</span></div>`;
  }
