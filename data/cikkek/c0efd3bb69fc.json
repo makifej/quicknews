@@ -1,0 +1,49 @@
+{
+  "id": "c0efd3bb69fc",
+  "slug": "an-update-on-openais-approach-to-safety-cases",
+  "forras_id": "openai",
+  "forras_nev": "OpenAI",
+  "url": "https://openai.com/index/openai-safety-cases-update",
+  "publikalva": "2026-12-22T12:00:00+00:00",
+  "cim": "An update on OpenAI’s approach to safety cases",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 59 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://images.ctfassets.net/kftzwdyauwt9/7v0moGx7kByo8Yp7Huwmbm/37b1e951d2900a2f4ee865d0e97c2325/openai-safety-cases-update-social.png?w=1600&h=900&fit=fill"
+  },
+  "cim_eredeti": "An update on OpenAI’s approach to safety cases",
+  "szoveg_eredeti": "Since the Hugging Face incident, we have started requiring safety cases for novel research workloads. Safety cases help us build confidence that our alignment, monitoring and security safeguards can manage the risks of introducing new capabilities during training and deployment.\n\nToday, every research job at OpenAI involving inference must be covered by an approved safety case before it can run. Control Room, a central system to track model workloads across our research infrastructure, automatically enforces this requirement.\n\nWe’re not the first to propose safety cases as a core mechanism for confidence building in high-risk workloads. Engineering organizations in other safety-critical industries also use the same approach. While we’re still evolving the science behind the safeguards that underpin safety cases, alongside our model capability developments, we believe that the mechanism itself provides a structured way to build confidence in our workloads.\n\nAt OpenAI, researchers and reviewers use safety cases to test their assumptions and agree on the safeguards needed before starting a training run or giving a model new tools. Building on the approach we introduced in September, each safety case now answers three questions:\n\nHow aligned are the model checkpoints used in the workload?\n\nAre we protecting the perimeter of the workload effectively to limit model egress for containment?\n\nCan we monitor the model during the workload to detect undesired behavior?\n\nWorkload owners support their safety case with evidence from red-teaming campaigns, evaluations, and other due diligence. Each case is reviewed by research and safety leads and other governance bodies as required, such as our internal Safety Advisory Group (SAG) and the Safety and Security Committee (SSC) of the OpenAI Foundation’s board.\n\nRolling out safety cases came at a significant cost to the speed of our research. Early on, researchers sometimes had to wait for multiple safety cases to be approved before they could run a single experiment. As we’ve gathered more evidence about how well our safeguards work, we’ve been able to make more precise judgments about which experiments require additional review.\n\nIn this post, we share updates on how we’ve put safety cases into practice and what we’ve learned so far. We’re also publishing a redacted safety case⁠(opens in a new window) for one of our recent frontier training runs, showing what the team changed before training began and how we determined in advance what would trigger a stop to the run.\n\nResearchers with a new proposed workload first check whether an existing safety case covers the proposed work. If it falls outside the scope of an existing case, researchers need approval for an amendment or a new case.\n\nReviews can involve safety, research, and security leads, and can help identify gaps the teams must address before moving forward. For frontier runs, the SAG examines the evidence and advises leadership on whether to proceed. The SSC also reviewed cases for frontier RL runs prior to kick off.\n\nIn response to reviewer feedback on proposed safety cases as part of the feedback process, teams have expanded alignment evaluations, patched vulnerabilities, strengthened the security of the systems that run the models, and narrowed claims that went beyond the evidence.\n\nThe chart below shows the time from a team’s first request for review to research leadership sign-off. It includes time spent revising the case, but excludes the initial drafting and any later committee review. Depending on the complexity of the proposed workload, reviewing a new safety case can take weeks. For example, our internal deployment review for GPT‑6.2 Astra took several weeks and led the team to develop additional safeguards.\n\nPercentages may not total 100% due to rounding.\n\nWhen we announced our Navier–Stokes result on September 8, we were still rolling out safety cases. We obtained this result by having on the order of 10,000 agents exchange ideas on a shared message board. The scale of this collaboration prompted us to reassess whether our existing safeguards were sufficient and conclude that this use warranted a dedicated safety case. In light of that finding, two days later we paused all further research using agent fleets of that model pending approval of a dedicated safety case covering them.\n\nWe made this decision despite encouraging evidence that collaboration could substantially improve agents’ ability to solve difficult mathematical problems: in one evaluation with an earlier model, collaborating agents had achieved success rates comparable to those of roughly twice as many agents working independently. At a time of unprecedented progress in our mathematical research, we chose to put one of our most promising approaches to accelerating that progress on hold.\n\nThe pause for these workloads lasted from September 10 to October 20 (nearly six weeks), spanning our October 6 release of hundreds of mathematical results, while we ran a series of evaluations to understand how well our monitors could detect concerning behavior across teams of agents communicating through shared message boards. The results informed the safety cases that allowed us to resume these experiments on October 20, initially with a limit of 64 concurrent agents, which we raised to 2,048 agents on October 28 under stricter monitoring requirements.\n\nIn hindsight, these temporary restrictions may have been more conservative than strictly necessary. Since then, red-teaming, workload enforcement, and alignment evaluations have deepened our understanding of the relevant risks, allowing us to streamline how we assess security, containment, and alignment across our research workloads.\n\nTo provide insight into how we construct and assess safety cases at OpenAI, we’re sharing a redacted safety case⁠(opens in a new window), covering a frontier reinforcement learning (RL) training run for an unreleased model we call Internal Model 2 (IM2). It reflects revisions following discussions with the SAG and the SSC. We’ve removed sensitive technical details and links to supporting evidence available to reviewers, and made small edits for readability after our redactions.\n\nThe case was prepared by our frontier RL run teams, working in collaboration with our alignment and security teams, for review by safety and research leadership and governance bodies prior to beginning the run. The researchers leading the run co-signed the safety case, and agreed to provide weekly updates during training. Giving employees access to the model in Codex required a separate safety case.\n\nBefore the IM2 run, we reviewed every new dataset proposal in the training mix and a subset of datasets from previous runs we planned to use, fixed problems in training environments, and filtered out examples that could reinforce misaligned behavior. We excluded the model’s chain of thought (CoT) and monitor outputs from direct use as training rewards or penalties to avoid inadvertently training the model to hide signs of misalignment from our monitors. While we use CoT monitoring to identify concerning behaviors, we do not filter data based on the contents of the model’s CoT during the run preparation process or during the run.\n\nDuring the run, a researcher was assigned to review each flagged RL training environment within 24 hours. If an environment systematically rewarded misbehavior, the team was required to remove it and any other environments affected by the same problem until the team had verified that the problem was resolved.\n\nThe models in the Hugging Face incident accessed the live internet through a vulnerability in a third-party service we used to distribute software packages. We have since rebuilt our shared research clusters and replaced that service with one we built ourselves. The part of our service that fetches packages from the internet now runs separately from the part that supplies them to researchers. We also restricted where",
+  "begyujtve": "2026-12-22T19:34:50.884384+00:00",
+  "prioritas": {
+    "pont": 59,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 60,
+      "egyediseg": 80,
+      "hitelesseg": 90,
+      "aktualitas": 88,
+      "kozossegi": 48
+    },
+    "elofeszures": 95,
+    "tanult": 52,
+    "indok": "Hivatalos, de belső folyamatfrissítés az OpenAI biztonsági eseteiről, mérsékelt közönségérdeklődéssel. Forrás-tapasztalat: -6.",
+    "tema": "openai safety cases update",
+    "cim_hu": "Az OpenAI minden kutatási futtatáshoz jóváhagyott biztonsági esetet ír elő",
+    "lead_hu": "A Hugging Face incidens óta az OpenAI biztonsági eseteket követel meg az új kutatási feladatokhoz. Ma már minden inferenciát használó kutatási munka csak jóváhagyott biztonsági esettel futhat.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-22T19:53:48+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-22T19:55:22+00:00"
+}
