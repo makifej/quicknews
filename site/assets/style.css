@@ -2269,3 +2269,32 @@ html.os-android .app-banner .ab-asztal { display: none; }
 /* Főoldal: a hírösszefoglaló közelebb az app-sávhoz (2026-12-17) */
 .cimlap > .esti--fo:first-child { margin-top: -14px; }
 @media (max-width: 767px) { .cimlap > .esti--fo:first-child { margin-top: 0; } }
+
+/* ===== Világos téma átdolgozása (Heni 2026-12-22): melegebb háttér, olvasható feliratok, a hangos hír sötét kártyán.
+   Az alap mindig a sötét téma, ez csak a napocska gombra kapcsol be. ===== */
+:root[data-theme="light"] {
+  --bg: #fbfaf7;
+  --bg-2: #f3f1eb;
+  --bg-3: #e9e6de;
+  --vonal: #e2dfd6;
+  --szoveg-2: #51504b;
+  --szoveg-3: #66645d;
+  --piros: #cf2317;
+  --keret: #d9d5ca;
+  --keret-eros: #b9b4a6;
+  --fejlec-bg: rgba(251, 250, 247, 0.94);
+  --arnyek: rgba(60, 48, 20, 0.16);
+}
+:root[data-theme="light"] .sz-jel.poz { color: #b83200; }
+/* a hangos hírösszefoglaló a világos oldalon is a sötét téma színeivel: így a borostyán hullám és a link jól látszik */
+:root[data-theme="light"] .esti {
+  --bg-2: #181818; --bg-3: #272727; --keret: #4a4a4a; --szoveg: #f2f2f2; --szoveg-2: #b4b4b4;
+  border-color: #181818; box-shadow: 0 10px 28px rgba(60, 48, 20, 0.16);
+}
+:root[data-theme="light"] .esti-eq b i { opacity: .8; }
+:root[data-theme="light"] .esti.szol .esti-eq b i { opacity: 1; }
+/* borostyán betű világos háttéren olvashatatlan: a sötétebb márkaszín kell */
+:root[data-theme="light"] :is(.elz-cimke, .elz-test a, .pb-jog a, .pb-er-szavaz, .scoop-rendszer a, .chat-alap svg, .scoop-adatsav svg) { color: var(--kiemelo-szin); }
+:root[data-theme="light"] .pb-pakli-be .pb-test h4::before { color: var(--kiemelo-szin); }
+/* az Elemzések oldal kétsoros címe mobilon egymásba lógott (mindkét témában) */
+.elz-lista-fej h1 { line-height: 1.15; margin-bottom: 8px; }
