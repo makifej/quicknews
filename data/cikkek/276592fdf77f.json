@@ -1,0 +1,83 @@
+{
+  "id": "276592fdf77f",
+  "slug": "az-ivanti-ai-alapu-tamadas-utan-lekapcsolta-felhos-itsm-platformjat",
+  "forras_id": "techmeme",
+  "forras_nev": "The Register",
+  "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
+  "szerzo": null,
+  "publikalva": "2026-12-23T04:50:01+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://image.theregister.com/5308391.jpg?imageId=5308391&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683"
+  },
+  "cim_eredeti": "Ivanti takes its entire cloud-hosted IT Service Management (ITSM) platform offline after an AI-powered attack gives hackers access to customers' IT credentials (Carly Page/The Register)",
+  "forrasok": [],
+  "szoveg_eredeti": "Stolen application credentials used to rifle through customers' Microsoft environments, with no timeline for service restoration\n\nCorporate IT helpdesks and hubs are feeling the pain after Ivanti pulled its entire cloud-hosted IT Service Management (ITSM) platform offline in the wake of an AI-powered attack that handed hackers the credentials to customers' IT environments.\n\nThe enterprise software slinger said in a security advisory that it first spotted suspicious activity in one of its cloud environments on December 17. By December 20, it was observing suspicious logins across additional environments, initially originating from Hong Kong, mainland China, and Singapore, prompting it to suspend all ITSM cloud services.\n\n\"This has been an automated attack originating from AI tooling, including at least ARTEX, that has abused legitimate functionality,\" Ivanti said. \"At this time, we do not believe that there is a Zero-day vulnerability being used in these attacks.\"\n\nIvanti said the attackers accessed a database containing credentials customers had entrusted to its ITSM platform and that it has since received reports that those credentials were used for nefarious purposes in a limited number of customers' environments.\n\nThe vendor said it is aware of a \"handful\" of customers whose data may have been compromised and had contacted those affected, though it stopped short of providing a precise figure.\n\nMicrosoft said it has been tracking a campaign targeting Ivanti-related service principals and application integrations in customers' Entra ID tenants since December 19. The Windows maker has assigned the attackers the moniker Storm-3429.\n\nThe miscreants have used compromised application credentials to access Microsoft Graph, conduct reconnaissance, search mailboxes, and establish persistent access to customers' environments.\n\n\"We assess that the threat actor used an agentic offensive framework (AOF) to automate the activity,\" Microsoft's threat intelligence team said. \"This highlights how attackers can combine compromised application credentials with AI-enabled tooling to accelerate reconnaissance and access to organizational resources without requiring interactive user sign-ins.\"\n\nDepending on the permissions customers granted their Ivanti integrations, the stolen credentials could give attackers access to connected mailboxes as well as directory and device data held in Microsoft's Entra ID and Intune.\n\nIvanti wants customers to change any credentials and secrets that may have been exposed without waiting for ITSM to come back online. The vendor recommends starting with those used to access email and collaboration tools and identity management systems. Microsoft says customers should also check for rogue credentials added to applications and look for unusual service principal sign-ins.\n\nFor customers wondering when they'll be able to get back to dealing with their IT tickets, Ivanti has little in the way of good news. The vendor has yet to provide an estimated time for service restoration and says the nature of the ARTEX attack ruled out switching customers over to its disaster recovery infrastructure.\n\nCustomers hoping to get their hands on a backup or an export of outstanding support tickets to keep their service desks ticking over in the meantime are similarly out of luck.\n\n\"All Ivanti resources are prioritizing containment and recovery actions,\" the vendor said.\n\nWhile Ivanti says its ITSM cloud infrastructure and codebase are separate from those underpinning its other products, its efforts to contain the attack are causing disruption elsewhere in its portfolio. Geographic IP restrictions imposed by the vendor mean Ivanti Neurons agents in Singapore, Beijing, Hong Kong, and Shanghai may also find themselves locked out.\n\nIvanti has also advised customers running on-premises versions of its ITSM software to disable anonymous user functionality as a precaution.\n\nAs of Tuesday morning, Ivanti's cloud status page continues to list the incident as unresolved. ®\n\nMost of the restrictions were already in force, and what remained were threats of action to be determined at a later date\n\nPARTNER CONTENT: A new center of gravity\n\nPARTNER CONTENT: Enterprises have reasons to bring inference in-house. Finding somewhere to run it - and someone to look after it - is another matter.\n\nUntil we adopt radical transparency, the security beatings will continue\n\nWatchdog wonders whether punters are getting the AI and gaming goodies they paid for",
+  "modell": "claude-opus-5-5",
+  "cim": "Hackerek AI-jal ellopták az Ivanti ügyfeleinek belépési adatait",
+  "lead": "Az Ivanti emiatt leállította teljes felhős IT-szolgáltatását, és nem közölte, mikor indul újra.",
+  "osszefoglalo": "Az **Ivanti** december 20-án felfüggesztette a teljes, felhőben futó [IT Service Management](https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US) (ITSM) szolgáltatását, miután több környezetében gyanús bejelentkezéseket észlelt, eleinte Hongkongból, Kínából és Szingapúrból. A cég szerint a támadók hozzáfértek egy adatbázishoz, amelyben az ügyfelek által a platformra bízott hitelesítő adatok voltak, és ezekkel néhány ügyfél környezetében vissza is éltek. Az Ivanti automatizált, AI-eszközökből (köztük legalább az ARTEX nevű eszközből) indított támadásról beszél, amely legitim funkciókat használt ki, és a cég nem tud nulladik napi sérülékenységről.\n\nA Microsoft december 19. óta követi a Storm-3429 nevű csoport kampányát, amely az ügyfelek [Entra ID](https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id)-jában lévő Ivanti-integrációkat célozza. A támadók a megszerzett alkalmazás-hitelesítő adatokkal a Microsoft Graphon keresztül postafiókokban kutattak és tartós hozzáférést építettek ki, a Microsoft szerint az akciót egy **ágensalapú támadó keretrendszer automatizálta**. Az ügyfél által adott jogosultságoktól függően a támadók postafiókokhoz, valamint az Entra ID és az [Intune](https://www.microsoft.com/en-us/security/business/microsoft-intune) címtár- és eszközadataihoz is hozzáférhettek.\n\nAz Ivanti azt kéri, hogy az ügyfelek **már most cseréljék le az érintett hitelesítő adatokat és titkos kulcsokat**, elsőként az e-mailhez, az együttműködési eszközökhöz és az identitáskezeléshez használtakat. Helyreállítási időpontot a cég nem adott meg, a támadás jellege miatt a tartalék infrastruktúrára sem tudnak átállni, és a nyitott hibajegyekről sem kérhető mentés vagy export. A helyben futó ITSM-et használóknak óvatosságból a névtelen felhasználói funkció kikapcsolását javasolják.",
+  "miert_szamit": "Ha a cég Ivanti ITSM-et használ Microsoft-környezethez kötve, az integrációk **jelszavait és kulcsait érdemes azonnal cserélni**, mert a támadók postafiókokban is kerestek. A Microsoft szerint az eset azt mutatja, hogy az AI-alapú támadóeszközök a már megszerzett hozzáférésekkel **felhasználói bejelentkezés nélkül is gyorsan haladnak**.",
+  "cimkek": [
+    "Ivanti",
+    "kiberbiztonság",
+    "Microsoft Entra ID",
+    "AI-támadás"
+  ],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "IT Service Management",
+    "Entra ID",
+    "Intune",
+    "Microsoft Graph"
+  ],
+  "kiprobalhato": null,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 69,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 65,
+      "hirertek": 75,
+      "egyediseg": 85,
+      "hitelesseg": 84,
+      "aktualitas": 92,
+      "kozossegi": 55
+    },
+    "elofeszures": 86,
+    "tanult": 47,
+    "indok": "AI-alapú támadás miatt egy teljes vállalati felhőplatform állt le, konkrét és súlyos biztonsági incidens. Forrás-tapasztalat: -4.",
+    "tema": "ivanti ai powered attack",
+    "cim_hu": "AI-alapú támadás után lekapcsolta teljes felhős ITSM-platformját az Ivanti",
+    "lead_hu": "A támadók ügyfelek IT-hozzáférési adatait szerezték meg, és ellopott alkalmazás-hitelesítőkkel jártak be Microsoft-környezeteket. A helyreállításnak nincs időpontja.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-23T07:10:40+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-23T07:14:53+00:00",
+  "megjelent": "2026-12-23T07:14:53+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-23T07:20:21+00:00",
+    "esemeny": "Az Ivanti egy biztonsági közleményben arról számolt be, hogy egy automatizált, AI-eszközökből (köztük az ARTEX-ből) indított támadás után leállította teljes felhős ITSM-szolgáltatását. A támadók hozzáfértek az ügyfelek által a platformra bízott hitelesítő adatokhoz, és néhány ügyfél környezetében vissza is éltek velük. A Microsoft december 19. óta követi a kampányt, a támadókat Storm-3429 néven azonosította, és értékelése szerint egy ágensalapú támadó keretrendszert használtak.",
+    "forrasok": [
+      "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false,
+    "korok": 1,
+    "allapot": "rendben",
+    "szoveg_hash": "bebea90e3ca35fe6"
+  },
+  "copy_editor": true,
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-23T07:21:34+00:00",
+  "linkek_ellenorizve": true
+}
