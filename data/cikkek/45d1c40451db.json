@@ -1,0 +1,90 @@
+{
+  "id": "45d1c40451db",
+  "slug": "az-openai-sajat-merese-szerint-iden-felgyorsult-a-modelljei-fejlodese",
+  "forras_id": "techmeme",
+  "forras_nev": "OpenAI",
+  "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+  "szerzo": null,
+  "publikalva": "2026-12-24T11:30:01+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://images.ctfassets.net/kftzwdyauwt9/2YS8yWiGpKflhlEnAkcLU/f51ead4391706f6c3198f0d61a0f147a/research-acceleration-the-jagged-frontier-social.png"
+  },
+  "cim_eredeti": "OpenAI updates its aggregate capability metric (ECI) to add seven internal models, showing a 22-point capability score gain in 2026, up from ~9 points in 2025 (OpenAI)",
+  "forrasok": [],
+  "szoveg_eredeti": "Update on December 23, 2026: We are sharing an interim update to our November report.\n\nThe most significant update is to OpenAI ECI, our aggregate measure of model capabilities, which now includes seven previously unpublished internal models alongside our latest public releases. The updated data suggest that, on this metric, the pace of capability improvements accelerated in 2026. Our scores increased by approximately 9 points in 2025 and a further 22 points in 2026.\n\nWe also extended several other charts through November 2026. Some highlights:\n\nIt’s important to note that these metrics capture only part of how we use AI in research. As models become more efficient, they can accomplish more work with fewer tokens. Our usage metrics continue to focus on interactive usage, as in our original post; this excludes inference used for fleets in automated research projects, which was substantially lower than interactive token usage through late November, but which we expect to grow. Furthermore, in line with our safety case principles⁠ and commitment to preserving human understanding⁠, we are choosing to be deliberate about how we deploy our newest, most powerful models in our research and expand in proportion to our confidence in their safeguards; this also moderates the growth in metrics reported here.\n\nWe are sharing this interim update on a selection of metrics so that readers can follow our progress. As our understanding of research acceleration evolves, the mix and cadence of our metrics releases may vary.\n\nUnless otherwise noted, the original text remains unchanged and describes the charts originally published in November 2026. Use the toggle above each updated chart to switch between Dec 2026 update and Original publication. We also made minor revisions to some methods, so data for earlier dates may differ between versions. Select View methods to see what changed since November.\n\nOver the course of this year, AI systems have become increasingly capable, potentially increasing their ability to contribute to AI research and development themselves. Today, we’re providing an update on the state of research acceleration at OpenAI, based on internal measurements of how coding agents have accelerated and changed the AI development cycle.\n\nThis report builds on our September blog post on research acceleration at OpenAI⁠, adding new quantitative and qualitative measures of (1) AI uplift across research domains and (2) how humans remain involved in the research process. Overall, we believe this update provides a broader, though still partial, picture of how research at OpenAI is changing.\n\nWe are sharing this work because, as we wrote in our frontier policy blueprint⁠⁠ and reiterated in our first research acceleration report⁠, we believe that AI labs should be required to track and publicly report indicators of recursive self-improvement (RSI)—the process by which AI accelerates the development of future AI systems.\n\nAs capabilities improve and dramatic AI-driven research acceleration becomes increasingly possible, we will need to solve novel technical and governance issues to maintain human oversight and safely scale AI systems⁠. Transparency about indicators of RSI is therefore essential to inform a public discussion of the capabilities, risks, and required safeguards for increasingly powerful AI; however, our reporting should not be read as an intention to pursue full RSI. We have been heartened to see that several other organizations have recently contributed to the growing body of work measuring AI R&D acceleration1. Our hope is that this expanded report will help sustain and advance these shared measurement norms across the industry.\n\nWe structure this report in three sections, each focused on a different aspect of AI research:\n\nWe believe organizing the results in this way provides a useful framework for reasoning about how AI is used in research and how that use might contribute to improvements in model capabilities.\n\nAI research uses several inputs, including data, AI tools (e.g., coding agents), human labor, and compute. In this report, we focus on AI tools as an input to research. Specifically, we document how the intensity of coding-agent use varies across teams and changes over time. Further, while we do not directly report changes in labor costs, we examine how the share of spending on research labor has changed relative to spending on other factors over time.\n\nSince our first report⁠, agentic AI usage within the research organization has continued to increase exponentially. At API list prices, the median researcher now uses around $2,400 USD per day on agentic AI tools, and the 90th percentile researcher now around $23,000 USD per day, up 62% and 105% respectively from $1,500 and $11,000 in September.2 This trend in increased agentic usage captures a wide variety of changes including increased activity, shifts to more expensive models, and changes to model behavior and agentic harnesses.\n\nUpdate on December 23, 2026: Between the 28-day periods ending October 18 and November 24, median daily usage valued at API list prices fell 44%, while median blended token usage rose 3%.\n\nSeveral factors contributed to this cost decline, including (1) internal adoption of GPT-6.2 Astra, which has significantly lower Fast and Ultrafast prices than GPT-6 Astra and is more token efficient, (2) a shift toward less expensive models, and (3) changes in the composition of the research organization due to new hires and transfers. We also made several changes to the default settings for subagents during this period.\n\nTo distinguish changes in usage from changes in model pricing, we added a chart of blended tokens per researcher. It uses fixed weights for output, uncached input, and cached input tokens.\n\nGrowth in blended token usage slowed in November, but both percentiles remained near the highs shown in the chart. This measure is still affected by improvements in token efficiency. As models become more token efficient, they can accomplish more work with the same number of tokens.\n\nWe next turn to the average number of “agent workdays” per researcher per day, where we define every eight hours of agent use as one agent workday. In contrast to agentic spend, agent workdays better capture the amount of “wall clock time” agents spend working, but do not account for changes in model capabilities or pricing.\n\nOverall, agent workdays per researcher have risen from 0.5 agent workdays per researcher to 5.7 agent workdays per researcher, an elevenfold increase, with the largest increase in teams focused on pretraining and posttraining. On those teams, agent runtime averaged roughly eight workdays per researcher per calendar day. In scaling and infrastructure, the average was roughly four. We note that this workday metric generally includes interactive use only, so it may undercount automations.\n\nOur September analysis⁠ highlighted increasing use of concurrent agents by researchers, including subagents and multiple sessions. We extend this analysis further in time and provide more granular bucketing. By mid-October, more than two-thirds of included researchers averaged a daily peak of at least four agents working concurrently and more than 10% averaged at least sixteen concurrent agents.\n\nWe next compare monthly API-equivalent spending on agentic AI use with monthly non-equity compensation for human researchers. We track this ratio to see how the allocation between agent and human labor changes as models become more capable. Although the ratio we report excludes equity, which generally accounts for 70 to 80% of target compensation for researchers at OpenAI, we believe it still provides a partial yet informative view of this spending allocation.\n\nAs of September 2026, the API-equivalent value of agentic AI use in OpenAI’s research organization was about twice its non-equity compensation, with higher ratios in pretraining and posttraining than in other parts of the research orga",
+  "modell": "claude-opus-5-5",
+  "cim": "Az OpenAI saját mérése szerint idén felgyorsult a modelljei fejlődése",
+  "lead": "A cég összesített képességmérőjébe 7 eddig be nem mutatott belső modell is bekerült. A pontszám 2025-ben nagyjából 9, idén 22 ponttal nőtt.",
+  "osszefoglalo": "Az OpenAI december 23-án [időközi frissítést tett közzé a kutatás gyorsulásáról szóló novemberi jelentéséhez](https://openai.com/index/research-acceleration-jagged-frontier/). A legnagyobb változás az **OpenAI ECI** nevű összesített képességmérőt érinti: ebbe a legújabb nyilvános kiadások mellé 7 eddig nem publikált belső modell is bekerült. Az adatok szerint a pontszám 2025-ben nagyjából 9, 2026-ban további 22 ponttal nőtt, vagyis ezen a mérőszámon gyorsult a fejlődés.\n\nA jelentés azt is méri, mennyire használják a cég kutatói a kódoló ügynököket. A novemberi jelentés szerint a medián kutató API-listaáron számolva napi mintegy 2400 dollárnyi ügynökhasználatnál tartott, a kutatónként futó ügynökidő pedig **0,5-ről 5,7 ügynöki munkanapra nőtt** (8 óra ügynökhasználat számít 1 munkanapnak). Október és november között a napi költség mediánja 44 százalékkal csökkent, miközben a súlyozott tokenhasználat 3 százalékkal nőtt. A csökkenés egyik oka az olcsóbb és takarékosabb GPT-6.2 Astra belső bevezetése.\n\nAz OpenAI hozzáteszi, hogy a mérőszámok csak részben mutatják, hogyan használja az AI-t a kutatásban: az automatizált kutatási projektekben futó ügynökflották nincsenek benne. A cég **a legújabb, legerősebb modelljeit szándékosan fokozatosan vezeti be** a saját kutatásába, ami szintén fékezi a mutatók növekedését.",
+  "miert_szamit": "Az OpenAI saját adatai szerint a cég kutatóinak napi ügynökköltsége érezhetően csökkent. Ennek egyik oka, hogy egy újabb modell olcsóbb és kevesebb tokennel is beéri, a másik pedig, hogy a kutatók olcsóbb modellekre váltottak. Aki ügynököket vagy API-t használ, annak **a modellválasztás közvetlenül befolyásolja a havi költségét**.",
+  "cimkek": [
+    "OpenAI",
+    "AI-ügynökök",
+    "kutatás",
+    "GPT-6.2 Astra"
+  ],
+  "kategoria": "kutatás",
+  "forras_tipus": "bejelentés",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "OpenAI ECI"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 69,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 72,
+      "hirertek": 70,
+      "egyediseg": 85,
+      "hitelesseg": 84,
+      "aktualitas": 96,
+      "kozossegi": 49
+    },
+    "elofeszures": 90,
+    "tanult": 33,
+    "indok": "Hivatalos OpenAI adat a képességek gyorsulásáról, hét eddig titkos belső modellel, de saját mérőszám, önjelentés Forrás-tapasztalat: -4.",
+    "tema": "openai eci capability update",
+    "cim_hu": "Az OpenAI szerint 2026-ban felgyorsult az MI fejlődése, hét titkos belső modell adatait is közölte",
+    "lead_hu": "Az OpenAI frissítette ECI nevű összesített képességmutatóját, amely már hét korábban nem publikált belső modellt is tartalmaz. Pontszámaik 2025-ben körülbelül 9, 2026-ban 22 ponttal nőttek.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-24T11:48:04+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-24T11:49:20+00:00",
+  "megjelent": "2026-12-24T11:49:20+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-24T11:49:47+00:00",
+    "esemeny": "Az OpenAI 2026. december 23-án időközi frissítést tett közzé a kutatás gyorsulásáról szóló novemberi jelentéséhez. Az ECI nevű összesített képességmérőbe 7 korábban nem publikált belső modellt vett fel, és ezen a mérőszámon a pontszám 2025-ben kb. 9, 2026-ban további 22 ponttal nőtt. Emellett több használati grafikont meghosszabbított 2026 novemberéig.",
+    "forrasok": [
+      "https://openai.com/index/research-acceleration-jagged-frontier/"
+    ],
+    "hibak": [
+      "A napi 2400 dolláros medián érték a novemberi jelentésből származik, nem novemberi adat. A frissítés szerint a medián költség ezután 44 százalékkal csökkent, így a „novemberi adatok szerint” megfogalmazás félrevezető.",
+      "A „miért számít” rész a költségcsökkenést kizárólag az újabb modellnek tulajdonítja. A forrás három okot sorol fel: a GPT-6.2 Astra bevezetését, az olcsóbb modellek felé tolódást és a kutatói szervezet összetételének változását. A súlyozott tokenhasználat közben 3 százalékkal nőtt.",
+      "Hiányzott az elsődleges forrás linkje."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Az OpenAI saját mérése szerint idén felgyorsult a modelljei fejlődése",
+      "lead": "A cég összesített képességmérőjébe 7 eddig be nem mutatott belső modell is bekerült. A pontszám 2025-ben nagyjából 9, idén 22 ponttal nőtt.",
+      "osszefoglalo": "Az OpenAI december 23-án időközi frissítést tett közzé a kutatás gyorsulásáról szóló novemberi jelentéséhez. A legnagyobb változás az **OpenAI ECI** nevű összesített képességmérőt érinti: ebbe a legújabb nyilvános kiadások mellé 7 eddig nem publikált belső modell is bekerült. Az adatok szerint a pontszám 2025-ben nagyjából 9, 2026-ban további 22 ponttal nőtt, vagyis ezen a mérőszámon gyorsult a fejlődés.\n\nA jelentés azt is méri, mennyire használják a cég kutatói a kódoló ügynököket. A novemberi adatok szerint a medián kutató API-listaáron számolva napi mintegy 2400 dollárnyi ügynökhasználatnál tartott, a kutatónként futó ügynökidő pedig **0,5-ről 5,7 ügynöki munkanapra nőtt** (8 óra ügynökhasználat számít 1 munkanapnak). Október és november között a napi költség mediánja 44 százalékkal csökkent, miközben a súlyozott tokenhasználat 3 százalékkal nőtt. A csökkenés egyik oka az olcsóbb és takarékosabb GPT-6.2 Astra belső bevezetése.\n\nAz OpenAI hozzáteszi, hogy a mérőszámok csak részben mutatják, hogyan használja az AI-t a kutatásban: az automatizált kutatási projektekben futó ügynökflották nincsenek benne. A cég **a legújabb, legerősebb modelljeit szándékosan fokozatosan vezeti be** a saját kutatásába, ami szintén fékezi a mutatók növekedését.",
+      "miert_szamit": "Az OpenAI saját adatai szerint egy újabb modell ugyanazt a munkát kevesebb tokenből és olcsóbban végezte el, így a cég kutatóinak napi ügynökköltsége érezhetően csökkent. Aki ügynököket vagy API-t használ, annak **a modellválasztás közvetlenül befolyásolja a havi költségét**."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "4657c84ab1353c34"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-24T11:50:46+00:00",
+  "linkek_ellenorizve": true
+}
