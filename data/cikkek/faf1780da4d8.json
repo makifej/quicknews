@@ -1,0 +1,49 @@
+{
+  "id": "faf1780da4d8",
+  "slug": "apple-fixes-an-ios-mobilebackup-zero-day-possibly-used-in-targeted",
+  "forras_id": "techmeme",
+  "forras_nev": "The Hacker News",
+  "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+  "publikalva": "2026-12-24T17:15:01+00:00",
+  "cim": "Apple fixes an iOS MobileBackup zero-day possibly used in targeted attacks, a Private Relay IP leak, and a traffic interception bug in its BoringSSL integration (The Hacker News)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
+  },
+  "cim_eredeti": "Apple fixes an iOS MobileBackup zero-day possibly used in targeted attacks, a Private Relay IP leak, and a traffic interception bug in its BoringSSL integration (The Hacker News)",
+  "szoveg_eredeti": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks.\n\nThe vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database.\n\nThe iPhone maker said the issue was addressed by restricting folders where SQLite databases are processed during backup.\n\n\"Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3,\" the company said.\n\nMaddie Stone of OpenAI and Bill Marczak of The Citizen Lab at The University of Toronto's Munk School have been credited with discovering and reporting the flaw.\n\nAlthough Apple has not disclosed any specifics about these attacks, the fact that it was reported by the Citizen Lab suggests that the security hole may have been exploited as part of mercenary spyware attacks targeting civil society members.\n\nAlso addressed by Apple in iOS 27.3.1, iPadOS 27.3.1, macOS Golden Gate 27.3.1, and Safari 27.3.1 is a flaw in WebKit (CVE-2026-145443, CVSS score: 6.5) that could be exploited by a website to determine a user's IP address with Private Relay turned on.\n\nThe patch resolves the vulnerability that security researchers Talal Haj Bakry and Tommy Mysk revealed last week. The defect, originally patched in iOS 26.6.1 and macOS 26.6.2 earlier this August, resurfaced with the release of iOS 27.3 last week.\n\n\"The IP leak is fixed in iOS 27.3.1 as Apple mentioned in the security release notes,\" Mysk told The Hacker News via email. \"However, the DNS prefetch requests still leak the iPhone's DNS settings.\"\n\nThe third vulnerability patched by Apple relates to a certificate validation issue in BoringSSL (CVE-2026-114015, CVSS score: 8.1) that an attacker in a privileged network position can exploit to intercept network traffic. The tech giant said the flaw was addressed with improved certificate validation.\n\nMultiple security teams and researchers, including Substrate, Jeffrey Crowell with OpenAI Codex Security, Tyler Nighswander with Anthropic Research, and Katherine Joan Leaver, have been acknowledged for reporting the bug.\n\nThe issue has been patched across all of Apple's products -\n\nSecurity researcher and Supernetworks founder Alex Radocea said that CVE-2026-114015 joins a number of other flaws in Apple iOS and macOS that could open the door to adversary-in-the-middle (AitM) attacks. These include CVE-2010-1802, CVE-2011-0228, and CVE-2014-1266 (aka Goto Fail).\n\nCVE-2010-1802, rooted in the macOS libsecurity component, relates to an issue in the handling of certificate host names that could have allowed an attacker in a privileged network position and who can obtain a domain name that differs only in the last characters from the name of a legitimate domain to impersonate hosts in that domain.\n\n\"For host names containing three or more components, the last characters are not properly compared,\" Apple noted at the time. \"In the case of a name containing exactly three components, only the last character is not checked. For example, if an attacker in a privileged network position could obtain a certificate for www.example.con, the attacker can impersonate www.example.com.\"\n\nCVE-2011-0228, also described as a certificate chain validation issue, stemmed from Apple's incorrect handling of X.509 certificates. As a result, an attacker with a privileged network position could have captured or modified data in sessions protected by SSL/TLS. The issue was patched by Apple in iOS 4.3.5.\n\nCybersecurity vendor Trustwave (now part of LevelBlue), which discovered and reported the issue independently alongside Recurity Labs' Gregor Kopf, said the method made it possible to sign an SSL certificate which was viewed as valid by iOS.\n\n\"Using this technique, an attacker who is able to intercept traffic from a vulnerable iOS device can craft an SSL certificate, and subsequently capture and decrypt the traffic from applications which utilize this certificate,\" Trustwave said. \"No notification is presented to the end user, which allows the attacker to perform this attack without detection.\"\n\nCVE-2014-1266 is perhaps the most significant of the lot, as it relates to a bug in the TLS implementations in iOS and macOS and could allow an attacker to sit in an AitM position and read all traffic. A fix for the vulnerability was released in February 2014 with iOS 7.0.6, iOS 6.1.6, OS X Mavericks 10.9.2, and Apple TV Software (now tvOS) 6.0.2.\n\n\"The impact of CVE-2026-114015 is as critical as Goto Fail, perhaps with a longer exposure window,\" Radocea said. \"I'm estimating that this TLS bug has been in production devices since 2018, when BoringSSL became a default.\"\n\n\"In _boringssl_helper_copy_certificates_from_CRYPTO_BUFFERs, When parsing certificates, if certificate index 0 (the leaf) fails to parse, the loop continues and an invalid certificate is accepted anyway. The fix now aborts on this failure.\"\n\nIn light of suspected active exploitation, users are advised to apply the latest updates for optimal protection.\n\n(The story was updated after publication to include the missing name of one of the security researchers credited with discovering CVE-2026-114015.)\n\nThe U.S. Cybersecurity and Infrastructure Security Agency (CISA), on December 22, 2026, added CVE-2026-145459 to its Known Exploited Vulnerabilities (KEV) catalog, requiring Federal Civilian Executive Branch (FCEB) agencies to apply the fixes by December 25, 2026.\n\nExplore how to prepare for quantum threats, adopt post-quantum cryptography, and maintain visibility into encrypted traffic in this webinar with Zscaler.\n\nLearn how to identify AI agent security risks, assess permissions, and secure agent skills and MCP connections with a practical checklist.\n\nGet the latest news, expert insights, exclusive resources, and strategies from industry leaders, all for free.",
+  "begyujtve": "2026-12-24T17:22:23.131632+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 40,
+      "hirertek": 55,
+      "egyediseg": 85,
+      "hitelesseg": 87,
+      "aktualitas": 98,
+      "kozossegi": 53
+    },
+    "elofeszures": 97,
+    "tanult": 81,
+    "indok": "Fontos iOS biztonsági javítás, de nincs köze a mesterséges intelligenciához.",
+    "tema": "apple ios zero-day patch",
+    "cim_hu": "Az Apple befoltozott egy célzott támadásokban kihasználhatott iOS nulladik napi sebezhetőséget",
+    "lead_hu": "Az Apple új iOS és iPadOS verziót adott ki a MobileBackup egy hibájának javítására, amely kártékony SQLite adatbázissal tetszőleges kódfuttatást tehetett lehetővé.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-24T17:31:23+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-24T17:32:07+00:00"
+}
