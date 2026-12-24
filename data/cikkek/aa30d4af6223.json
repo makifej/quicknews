@@ -1,0 +1,50 @@
+{
+  "id": "aa30d4af6223",
+  "slug": "google-releases-gemini-helium-1m-context-at-1-50-7-50",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/23/google-gemini-helium-release/",
+  "publikalva": "2026-12-24T06:45:15+00:00",
+  "cim": "Google Releases Gemini Helium: 1M Context at $1.50/$7.50",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "duplikátum: c82034aacc23",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-191108-2-1-scaled.png"
+  },
+  "cim_eredeti": "Google Releases Gemini Helium: 1M Context at $1.50/$7.50",
+  "szoveg_eredeti": "Last week, Google DeepMind released Gemini Helium . Gemini Helium is a fast, closed-weight multimodal model from Google for coding, subagents and high-volume work. It keeps Hydrogen’s $1.50/$7.50 pricing but scores 5 points higher on the Artificial Analysis Intelligence Index . For developers, the practical change is fewer output tokens for the same measured intelligence. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n TL;DR \n\n Size: 1,048,576-token context , shared by input, thinking and output.\n\n Runs on: Google’s cloud only, through its API and apps. There are no downloadable weights , so no local GPU, laptop or quantized option.\n\n Performance: 55 on AA Index v5.1 at xhigh thinking, up from 50 for Hydrogen.\n\n Best score: 86.8% on GraphWalks at 256k to 1M tokens, versus 58.5% for Hydrogen.\n\n Worst score: 9.1% on SWE-sweep (mini-SWE harness), though that still leads its 3 listed peers.\n\n Best thing: Long-context retrieval improves sharply at an unchanged token price.\n\n Worst thing: xhigh is verbose. It costs $3.80 per AA task , against $1.08 for GPT-6.1 Terra .\n\n What is Gemini Helium? \n\n Gemini Helium is a text-output model that accepts text, images, audio, video and documents . Its model card states that it is adapted from Gemini 4 Hydrogen . \n\n How do Gemini Helium’s 5 thinking levels work? \n\n Developers choose minimal, low, medium, high or xhigh . High is the default, and minimal is newly restored. More thinking raises scores, tokens and waiting time together.\n\n Thinking level AA Index v5.1 Output tokens per task Minutes per task First answer token xhigh 55 166k 11.6 27.50 s high (default) 50 96.4k 7.0 16.15 s medium 40 44.3k 3.3 7.99 s low 25 13.9k 1.1 3.47 s minimal 21 10.8k 0.9 2.93 s \n\n Source: Artificial Analysis , read Dec 23, 2026. Timing figures are live and will move. \n\n Google claims Helium matches Hydrogen’s top score with over 40% fewer output tokens . Independent data agrees. Helium at high scores 50 using 96.4k tokens per task. Hydrogen needs xhigh and 169k tokens to reach 50.\n\n How does Gemini Helium perform on benchmarks? \n\n Helium leads its listed peers on 10 of the 11 rows in Google’s results table . The largest gain over Hydrogen is GraphWalks, up 28.3 points.\n\n Not every score is Google’s own. Google’s methodology credits Artificial Analysis for the index and Zapier for AutomationBench. Google computed Helium’s SWE-sweep, Terminal-Bench 4.1, GraphWalks and Agents’ Last Exam results itself.\n\n Subagents matter too. Helium reaches 18.9% on SWE-sweep using Antigravity CLI with parallel subagents. It scores 9.1% with the mini-SWE harness. Google positions Gemini 4 Neon as the planner, with Helium handling parallel lookups and implementation.\n\n Gemini Helium vs Hydrogen, GPT-6.1 Terra and Claude Sonnet 5.5 \n\n Feature Gemini Helium Gemini 4 Hydrogen GPT-6.1 Terra Claude Sonnet 5.5 Parameters Not disclosed Not disclosed Not disclosed Not disclosed License Proprietary Proprietary Proprietary Proprietary Context window 1,048,576 1M 1,050,000 1M Input types Text, image, audio, video, documents Text, image, audio, video Text, image Text, image Hardware Hosted only Hosted only Hosted only Hosted only Input / output per 1M tokens $1.50 / $7.50 $1.50 / $7.50 $1.00 / $5.00 * $2.00 / $10.00 Cached input per 1M $0.075 $0.075 $0.05 $0.10 AA Index v5.1 55 50 47 52 AA cost per task, top effort $3.80 $3.61 $1.08 $12.25 AA output speed, top effort 238 tok/s 225 tok/s 63 tok/s 154 tok/s SWE-sweep (mini-SWE) 9.1% 5.3% 6.2% 6.1% Terminal-Bench 4.1 60.0% 59.7% 53.3% 63.9% AutomationBench v1.5 52% 44% 24% 35% GraphWalks, 256k to 1M 86.8% 58.5% 76.0% 77.9% HLE-Diamond 64.7% 58.8% 47.3% 53.3% \n\n How much does Gemini Helium cost? \n\n Standard pricing is $1.50 per million input tokens and $7.50 per million output tokens . Thinking tokens bill as output. Batch and Flex halve both rates. A free tier exists, but Google may use that data to improve its products.\n\n Task cost tells a more mixed story. Artificial Analysis measures Helium at $3.80 per task on xhigh, slightly above Hydrogen’s $3.61. Google instead cites 17% lower median cost than Hydrogen on Agent Arena. Savings depend on the workload and thinking level.\n\n How do developers migrate to Gemini Helium? \n\n Helium is live in the Gemini API, Google AI Studio and Antigravity . It also reaches the Gemini app, Gemini for business and AI Mode for paid subscribers. The model ID is gemini-helium . Google’s migration guide flags several breaking changes:\n\n Remove temperature , top_p and top_k .\n\n Remove cached_content , because only implicit caching works.\n\n Declare tools natively instead of prompting for raw JSON calls.\n\n Expect PDFs to arrive as page images by default.\n\n Key Takeaways \n\n Helium scores 55 on AA Index v5.1 at Hydrogen’s token price.\n\n Default thinking matches Hydrogen’s best score with about 43% fewer tokens.\n\n GraphWalks jumps from 58.5% to 86.8%.\n\n xhigh costs more per AA task than Hydrogen or GPT-6.1 Terra.\n\n Test medium and high before paying for xhigh.\n\n Check out the announcement , model card , evaluation methodology and developer guide for full details. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Google Releases Gemini Helium: 1M Context at $1.50/$7.50 appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-24T07:06:56.205031+00:00",
+  "prioritas": {
+    "pont": 58,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 62,
+      "hirertek": 55,
+      "egyediseg": 85,
+      "hitelesseg": 64,
+      "aktualitas": 78,
+      "kozossegi": 57
+    },
+    "elofeszures": 94,
+    "tanult": 75,
+    "indok": "Duplikátum: c82034aacc23",
+    "tema": "google gemini helium",
+    "cim_hu": "Kiadta a Gemini Helium modellt a Google: egymillió tokenes kontextus az eddigi áron",
+    "lead_hu": "A Google DeepMind gyors multimodális modellje megtartja a Hydrogen 1,50 és 7,50 dolláros árazását. Az Artificial Analysis indexén 5 ponttal jobb eredményt ér el.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-24T07:09:16+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-24T07:10:22+00:00",
+  "dupla_of": "c82034aacc23"
+}
