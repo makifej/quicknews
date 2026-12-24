@@ -1,0 +1,49 @@
+{
+  "id": "c2359775136e",
+  "slug": "how-claude-code-s-creator-boris-cherny-changed-the-way-he-works-with",
+  "forras_id": "the-decoder",
+  "forras_nev": "The Decoder",
+  "url": "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/",
+  "publikalva": "2026-12-24T15:01:33+00:00",
+  "cim": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 45 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://the-decoder.com/wp-content/uploads/2026/12/claude_code_dog.png"
+  },
+  "cim_eredeti": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
+  "szoveg_eredeti": "Boris Cherny created Claude Code in 2024. A year ago, he was still juggling small tasks on his laptop. Today, he hands off much bigger jobs to Claude in the cloud and has automated most of his code reviews.\n\nCherny says he does 95 percent of his work in Claude Code's Projects feature and the remaining 5 percent through Tag on Slack, which lets him talk to the agent directly in Slack. He rarely uses the command line anymore, though many of his colleagues still prefer it. There's no one-size-fits-all approach, he says.\n\nCherny used to keep a slew of terminal windows open with multiple local checkouts of the same repository. He'd constantly switch between them to get stalled sessions moving again. All that switching made it hard to focus, he says.\n\nNow he works on just a few projects at a time in the Code tab of the Claude desktop app, giving each one bigger assignments. Claude coordinates subagents on its own and checks in only when it needs help.\n\nThe bigger shift came about six months ago, when Cherny moved his entire development workflow to the cloud. Two years ago, the ability to run Claude Code locally was a big part of its appeal. But the day-to-day headaches piled up. He had to keep his laptop open and maintain old checkouts and Git worktrees. Too many tsc processes running at once would crash his computer.\n\nAfter a quick setup in the cloud, Cherny says, Claude can now run unattended for hours, days, or even weeks. He only runs it locally for tasks that involve his computer directly, like figuring out why his Wi-Fi is slow or cleaning up his hard drive.\n\nTo keep long sessions from stalling at security prompts, Cherny always uses auto mode. A second instance of Claude decides whether to allow each tool call the first one requests.\n\nAuto mode is included in the Pro, Max, Ultra, and Team plans at no extra charge. It's designed to let commands go through without unnecessary interruptions, and Cherny says it learns as you use it. If it blocks something it shouldn't, you can override that decision once or permanently with /permissions. Anthropic says auto mode makes better security decisions than human developers do.\n\nThe most common mistake Cherny sees is that people still use language models the way they did when they first tried them. More capable models come out every few months, he says, and the work Opus 5.6 can handle today is a far cry from the small tasks people gave Opus 4.\n\nCherny recommends deliberately giving the model bigger jobs than you think it can handle. Instead of asking Claude to fix one test, ask it to fix all of them and keep them working. Rather than having it squash one bug, put it in charge of monitoring the entire feedback queue, fixing the problems people report, and verifying the fixes.\n\nWhen building a new system, Cherny says, developers can hand off the entire design and implementation to Claude and step in only for major architectural decisions. If that doesn't work, he recommends trying again in a month or two.\n\nHis instructions have gotten shorter, too. Older models needed detailed, step-by-step directions: run every test in a particular folder five times, write the results to a text file, have other agents check them, and ask for approval before making each fix.\n\nNow he explains the goal the way he would to a colleague: use the data from automated test runs to track down and fix the root causes of every flaky test, then repeat the process weekly.\n\nCherny relies heavily on scheduled routines to handle recurring work like this without his supervision. Every week, he has Claude remove unused code, test the app for crashes by feeding it random inputs (a technique called fuzzing), and fold completed experiments into the codebase. Claude also fixes flaky tests, speeds up automated runs, shrinks package sizes, and keeps documentation up to date.\n\nTo set up a routine, Cherny just asks Claude or Tag. He doesn't spend much time fine-tuning the prompt.\n\nOne rule matters just as much today as it did a year ago, Cherny says: Claude needs a way to verify its own work from start to finish.\n\nDepending on the task, he uses the iOS simulator built into the Claude desktop app, the Claude extension for Chrome to click through websites, or a Docker container running the service he's working on. That way, the model can spot bugs, test edge cases, and fix visual inconsistencies.\n\nCherny puts a skill called verify in the .claude/skills/ directory. Developers can add as many verification skills as they want to a codebase and nest them inside one another. Claude picks the right one on its own.\n\nWhen Claude makes a bad call or loses sight of the bigger picture, Cherny says, it's usually missing context. So in every session, he uses Claude Code's MCP integrations to connect the tools he relies on in his own work, including GitHub, Datadog, Slack, BigQuery, and Google Docs.\n\nHe's also experimenting with putting ground rules directly in the repository: docs/PRODUCT.md for product principles, docs/DESIGN.md for design rules, and docs/SECURITY.md for security requirements. That way, Claude follows the same principles as the team instead of making its own assumptions.\n\nCherny says documenting threat models is particularly effective. Without them, Claude often assumes the worst and acts too cautiously.\n\nAt Anthropic, Cherny says, Claude already handles most code reviews and even approves pull requests. It also takes on what the company calls stewarding: fixing tests and builds and addressing review comments until a change is ready to merge.\n\nThat's taken work off developers' plates. To Cherny's surprise, it's also improved reliability and quality. Claude reviews code more thoroughly than people do, he says.\n\nUsers can choose how thoroughly Claude reviews their code. They can run /code-review medium directly in a session, for example, or pick a lower setting for faster, cheaper reviews. Cherny runs all his reviews automatically through the continuous integration (CI) system. Anthropic goes into more detail in a blog post on code reviews and on the product page.\n\nClaude has also gotten much better at optimizing performance since Opus 4.8, Cherny says, especially when it can test the results itself.\n\nCherny might ask Claude to get 90 percent of automated CI runs under five minutes and keep working on performance every week. Or he might give it a specific target for a web page: Keep making and testing small changes until the page loads in under 500 milliseconds after a user clicks a particular button.\n\nTo help people navigate unfamiliar codebases or large systems Claude has built, Cherny has it generate interactive artifacts and explainer videos. He likens the experience to working through a problem together at a whiteboard, where he can ask follow-up questions about trade-offs, key decisions, and how the system fits together. He also uses these visual explanations in code reviews and technical discussions with his team.\n\nOther accounts from inside Anthropic illustrate how hard it can be to keep track of that much automation across an entire company. Samuel Marks, who leads scalable oversight at Anthropic, says a vast fleet of AI agents now does most of the work there. It's been months since he's seen a colleague read or write code, he says, describing this network of agents as a \"shadow company\" inside Anthropic.\n\nPrices are in USD before tax. You may be charged in your local currency.",
+  "begyujtve": "2026-12-24T15:06:49.471566+00:00",
+  "prioritas": {
+    "pont": 45,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 30,
+      "egyediseg": 85,
+      "hitelesseg": 80,
+      "aktualitas": 75,
+      "kozossegi": 54
+    },
+    "elofeszures": 94,
+    "tanult": 74,
+    "indok": "Érdekes, de szűk közönségnek szóló fejlesztői munkamódszer-portré, valódi hírérték nélkül Forrás-tapasztalat: -1.",
+    "tema": "claude code workflow",
+    "cim_hu": "Így dolgozik ma saját eszközével a Claude Code megalkotója, Boris Cherny",
+    "lead_hu": "Boris Cherny munkája 95 százalékát a Claude Code Projects funkciójában végzi, a többit Slacken keresztül. Nagyobb feladatokat ad át a felhőnek, és a kódellenőrzések nagy részét automatizálta.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-24T15:20:32+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-24T15:20:46+00:00"
+}
