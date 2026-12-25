@@ -1,0 +1,51 @@
+{
+  "id": "74a7cc788360",
+  "slug": "fel-perc-alatt-dolgoz-fel-egy-evnyi-szamlat-az-ai-interju-a-gyoztes",
+  "forras_id": "hu-novekedes",
+  "forras_nev": "Növekedés",
+  "url": "https://novekedes.hu/interju/ai-hackathon-gptrees-mkik-esg-jelentes",
+  "publikalva": "2026-12-25T18:21:00+00:00",
+  "cim": "Fél perc alatt dolgoz fel egy évnyi számlát az AI – interjú a győztes magyar fejlesztőcsapattal",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 46 pont, magyar forrás, jóváhagyás után fordul",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://novekedes.hu/media/4dd/atc_thumb_4ddea1e0ab8912f79d3bc05aba1f65624887867a.png"
+  },
+  "cim_eredeti": "Fél perc alatt dolgoz fel egy évnyi számlát az AI – interjú a győztes magyar fejlesztőcsapattal",
+  "szoveg_eredeti": "A GPTrees kétfős csapata olyan AI-alapú alkalmazást fejlesztett, amely vállalati számlák és táblázatok feldolgozásával készít ESG-jelentést és beszállítói kérdőívet. Varga György Márk és Lohinai Zsombor az MKIK hackathonján mutatta be a megoldást, amellyel első helyezést értek el. Az interjúban a fejlesztés gyakorlati használhatóságáról, a mesterséges intelligencia vállalati alkalmazásának lehetőségeiről és a szoftverfejlesztés átalakulásáról is kérdeztük őket.\n\nMennyire tekinthető kész terméknek a fejlesztés? Tervezitek a folytatást? Használhatják később más szervezetek is?\n\nEz egy működő első verzió, nem csak bemutató. Az alkalmazás ma is elérhető, és bárki kipróbálhatja telepítés és regisztráció nélkül: behúzza a számláit és az Excel-táblázatait, válaszol néhány egyszerű kérdésre, és megkapja a kész ESG-jelentést meg a kitöltött beszállítói kérdőívet. Aki nem szeretné feltölteni az adatait, a saját gépén is elindíthatja.\n\nA következő lépés, hogy az MKIK támogatásával valódi vállalati környezetben, valódi számlákon is validáljuk. Erről már egyeztetünk is a kamarával.\n\nMivel emelkedett ki a GPTrees csapata? Miért a ti megoldásotokat találta a legjobbnak a zsűri?\n\nSzerintünk három dolog számított. A számolást nem bíztuk a mesterséges intelligenciára. Az AI csak két esetben dolgozik: kiolvassa a szkennelt, képként érkező számlákat, és azokat, amelyeknek a formátumát a program nem ismeri fel. A mutatókat viszont hagyományos program számolja ki, pontosan a megadott módszertan szerint. Így minden szám ellenőrizhető.\n\nA másik, hogy az összes felhasznált adat visszakövethető. Ha a felhasználó rákattint egy értékre, megnyílik a számla, és ki van emelve az a sor, ahonnan az adat jött. Ha valami gyanús, például hiányzik egy számla, vagy más mértékegységben érkezett, azt az eszköz egyszerű magyar mondatban jelzi.\n\nA harmadik a bemutatónk volt: nem videót vetítettünk, hanem élőben végigmentünk az összes működő funkción. Az alkalmazás a verseny végén már élesben futott, és mind a hat bónuszfeladatot megcsináltuk.\n\nMilyen AI-modelleket és eszközöket használtatok, és miért ezekre esett a választás?\n\nAz alkalmazásban meglepően kevés munkát végez az AI. A szöveges PDF-eket és az Excel-táblázatokat hagyományos program olvassa be és számolja ki. Nyelvi modellre csak a szkennelt számláknál és a szokatlan formátumú dokumentumoknál van szükség. Erre a versenyen a francia Mistral Medium 3.5 modellt használtuk, olyan beállítással, amely az adatot az EU-n belül dolgozza fel, és nem tárolja el. Az élő változat azóta a Mistral Large 4-gyel fut, amely a méréseink szerint még olcsóbb is. Aki egyáltalán nem szeretné kiadni az adatait, a saját gépén is futtathatja egy ingyenes, nyílt modellel; a szkennelt képeknél az EU-s felhős modell adja a legpontosabb eredményt.\n\nAzért döntöttünk így, mert vállalkozások számláiról és béradatairól van szó, és fontos volt, hogy az adat ne hagyja el az EU-t. A fejlesztéshez az Anthropic Claude Code nevű eszközét használtuk. Több AI agent dolgozott párhuzamosan az alkalmazás különböző részein, mi pedig megmondtuk, mit kell építeni, meghoztuk a döntéseket, és ellenőriztük az eredményt. A tervezésben és a prezentáció elkészítésében is a Claude segített.\n\nHogyan ellenőriztétek a válaszok pontosságát? Hogyan csökkenthető a hibás AI-információ kockázata?\n\nAz alapötletünk egyszerű volt: az AI olvas, a program számol. A nyelvi modellek jól értik a szöveget, de a számolást nem szívesen bíznánk rájuk, ezért azt hagyományos program végzi. Közben folyamatosan teszteltünk. Minden változtatás után lefuttattuk a verseny hivatalos ellenőrzőjét, és ha valami elromlott, addig nem léptünk tovább, amíg meg nem javítottuk.\n\nEgy külön AI agenttel, amely nem látta a kódunkat, kitaláltattunk új, trükkös tesztcégeket is, kézzel kiszámolt helyes értékekkel, és megnéztük, hol hibázik rajtuk a rendszer. A mintacégek fájljait pedig átneveztük, átrendeztük és összekevertük, hogy kiderüljön, mi történik, ha a valóságban kevésbé rendezettek az adatok.\n\nA felhasználó minden szám mellett látja, honnan jött. Ha egy adatot az AI olvasott ki, azt az eszköz jelzi, és kéri, hogy nézze át. Az utolsó szó mindig az emberé. Szerintünk általában is így lehet csökkenteni a kockázatot: válasszuk szét, mit csinál az AI és mit a hagyományos program, mérjük a rendszert olyan feladatokon, ahol tudjuk a helyes választ, és mindig lehessen látni, honnan származik egy információ.\n\nMely vállalati folyamatokban hozhatja az AI a legnagyobb változást? Hol van már most kézzelfogható megtakarítás?\n\nOtt, ahol ma sok a kézi adatgyűjtés: számlák, szállítólevelek és e-mailben érkező megrendelések feldolgozása, riportok és kötelező adatszolgáltatások összeállítása, ügyfélszolgálati levelek előszűrése, vagy egyszerűen az, hogy valaki gyorsan megtalálja, amit keres a cég belső dokumentumaiban. Ezek sok helyen még mindig másolgatásból és táblázatkezelésből állnak.\n\nKézzelfogható megtakarítás már most ott van, ahol a feladat jól körülhatárolt, és az eredményt könnyű ellenőrizni. Ilyen például az ESG-jelentés: a mi eszközünk egy cég egész éves számlaanyagát fél percen belül feldolgozza, ami kézzel sok óra munka, mert minden számlát egyenként át kell nézni és táblázatba vinni.\n\nA vállalkozás így külső tanácsadó nélkül, saját maga is el tudja készíteni azt a jelentést, amelyet a nagyvállalati vevők és a bankok egyre gyakrabban kérnek tőle, a felszabaduló időt pedig a saját üzletére fordíthatja. A szoftverfejlesztés maga is jó példa: ezt az alkalmazást ketten raktuk össze egyetlen este alatt.\n\nMennyire tudják a KKV-k kihasználni ezeket a lehetőségeket? Mibe kerül a bevezetés, és mi akadályozza az elterjedést?\n\nLehetőség lenne bőven, de a legtöbb kisvállalkozás még csak most ismerkedik vele. Egy tipikus KKV-nál nincs informatikus, az adatok szét vannak szórva papíron, PDF-ekben, Excelben és a könyvelőnél, és sok vezető egyszerűen nem tudja, mire és hogyan használhatja biztonságosan a mesterséges intelligenciát.\n\nA költség szerintünk kisebb akadály, mint sokan gondolják. A mi eszközünk esetében egy jelentés AI-költsége elhanyagolható. Ami valóban időt és pénzt visz, az a bevezetés: végiggondolni a folyamatot, rendbe tenni az adatokat, betanítani a kollégákat, és ami a legfontosabb, ellenőrizni az eredményt. Egy AI-eszköz csak akkor hoz valódi hasznot, ha a cég pontosan tudja, ki és hogyan nézi át, amit a gép készített.\n\nA legnagyobb akadály a bizalom. A cégvezetők tudni szeretnék, hova kerülnek az adataik, ki felel, ha valami hibás, és megéri-e az egész. Ezért szerintünk azok az eszközök fognak elterjedni, amelyeket nagyon könnyen ki lehet próbálni, őszintén megmutatják, hova kerül az adat, és olyan konkrét problémát oldanak meg, amivel a cégnek amúgy is foglalkoznia kell. Ilyen most az ESG-adatszolgáltatás is.\n\nMennyire megbízhatóak ma a vállalati AI-rendszerek? Milyen adatbiztonsági kockázatokkal kell számolni?\n\nA mai AI-modellek nagyon sokat tudnak, de tévedhetnek, és a rossz választ ugyanolyan magabiztosan mondják, mint a jót. Ezért szerintünk nem az a fő kérdés, mennyire megbízható egy modell, hanem az, hogyan épül fel köré a rendszer: mit bízunk rá, mit ellenőrzünk, és hol dönt ember.\n\nAdatvédelemben a leggyakoribb kockázat, hogy a céges adat olyan helyre kerül, ahová nem kellene: az EU-n kívülre, vagy egy olyan szolgáltatóhoz, amely eltárolja, és akár a modellje tanítására is felhasználja. Gyakori az is, hogy a munkatársak jó szándékból bemásolják a céges adatokat egy saját fiókban futó chatbotba. Külön figyelni kell a személyes adatokra, például a bérekre, és arra is, hogy egy dokumentumba rejtett szöveg félrevezetheti az AI-t.\n\nNálunk a feldolgozás nagy része a felhasználó böngészőjében történik. Az AI csak a szkennelt és a szokatlan formátumú számlákat látja, fájlnév és cégnév nélkül, és csak az EU-n belül. A béradatok soha nem kerülnek hozzá. Ha valaki olyan beállítást választ, amellyel az adat az EU-n kívülre menne, az eszköz előtte figyelmeztet. A képernyőn pedig mindig látszik, hova megy az adat, és a f",
+  "begyujtve": "2026-12-25T18:36:58.116231+00:00",
+  "prioritas": {
+    "pont": 46,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 35,
+      "egyediseg": 80,
+      "hitelesseg": 72,
+      "aktualitas": 85,
+      "kozossegi": 62
+    },
+    "elofeszures": 89,
+    "tanult": 94,
+    "indok": "Hazai hackathongyőztes AI-alkalmazásról szóló interjú, kis hatású, inkább érdekesség magyar szemmel Forrás-tapasztalat: -2.",
+    "tema": "gptrees esg hackathon",
+    "cim_hu": "Számlákból és táblázatokból ír ESG-jelentést a cégeknek egy magyar program",
+    "lead_hu": "A kamara versenyét megnyert Varga György Márk és Lohinai Zsombor programjában az AI csak olvas, a számolást hagyományos program végzi.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-25T18:41:41+00:00",
+    "magyar_forras": true,
+    "copy_editor": true
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-25T18:41:45+00:00"
+}
