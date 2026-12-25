@@ -66,7 +66,7 @@ module.exports = async (req, res) => {
   const h = u.searchParams.get("h") || "";
   let cel = HIRDETESEK[h];
   // Heni 2026-12-01: az angol landing Megveszem gombja USD-s ($2.99) Stripe-linkre visz, a magyar marad a 990 Ft-os
-  if (h === "scoop-chat-megveszem" && /^landing-en-/.test(u.searchParams.get("hely") || "")) cel = "https://buy.stripe.com/bJe28s1Du8jO6G0gE55c407";
+  if (h === "scoop-chat-megveszem" && /^landing-en-/.test(u.searchParams.get("hely") || "")) cel = "https://buy.stripe.com/eVqaEY95W7fKfcw73v5c408";
   if (!cel) { res.statusCode = 404; res.end("nincs ilyen hirdetés"); return; }
   const hely = HELYEK.includes(u.searchParams.get("hely")) ? u.searchParams.get("hely") : "ismeretlen";
   // Heni 2026-12-07: a sikeres Scoop Chat-vásárlást csak a Stripe fizetési értesítése számolja (scoop-chat-license
