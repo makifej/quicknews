@@ -13,10 +13,12 @@ const HIRDETESEK = {
   // Heni 2026-11-30: „mérjük hányan kattintottak a scoop megveszem gombjára” (a landing gombja ezen át megy a Stripe-ra;
   // ha a build/scoop_chat.json vasarlas_url-je változik, itt is cserélni kell)
   "scoop-chat-megveszem": "https://buy.stripe.com/8x24gAgyobw0e8s3Rj5c406",
+  // Heni 2026-12-25: a landing „Letöltés a Microsoft Store-ból” gombja (build/scoop_chat.json store_url)
+  "scoop-chat-store": "https://apps.microsoft.com/detail/9MZ9W2Z57ML6",
   // Heni 2026-12-01: sikeres vásárlás (a fizetés utáni ?megvasarolva=1 oldal jelzi, keepalive fetch), nem vezet sehova
   "scoop-chat-vasarlas": "https://quicknews.hu/scoop-chat",
 };
-const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal", "web-rovat", "landing-fent", "landing-lent", "landing-en-fent", "landing-en-lent", "landing-hu", "landing-en"];
+const HELYEK = ["web-asztali", "web-mobil", "app", "web-cikk", "web-fooldal", "web-rovat", "landing-fent", "landing-lent", "landing-en-fent", "landing-en-lent", "landing-koszi", "landing-en-koszi", "landing-hu", "landing-en"];
 const GA_ID = "G-MXSE5QFHHY";
 // Heni 2026-11-29: „mérjük eseményként hányan kattintanak a scoop hirdetésre, mindenhol”. Minden hirdetéskattintás
 // (web cikkhely, web főoldal, app) ezen a végponton megy át, ezért innen megy az Umamiba egy esemény, hozzájárulástól
@@ -110,6 +112,9 @@ module.exports = async (req, res) => {
       const en = /^landing-en-/.test(hely);
       await ga4("scoop_chat_buy_click", { lang: en ? "en" : "hu", position: /lent$/.test(hely) ? "lent" : "fent",
         price: en ? "2.99 USD" : "990 HUF", value: en ? 2.99 : 990, currency: en ? "USD" : "HUF" });
+    }
+    if (!botE && h === "scoop-chat-store") {
+      await ga4("scoop_chat_store_click", { lang: /^landing-en-/.test(hely) ? "en" : "hu", position: hely.replace(/^landing-(en-)?/, "") });
     }
     if (hely === "app" && process.env.GA4_API_SECRET) {
       try {
