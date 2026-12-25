@@ -1,0 +1,49 @@
+{
+  "id": "4a3ad37d1c0f",
+  "slug": "google-finds-a-year-old-backdoor-in-linux-utility-anacron-that-lets",
+  "forras_id": "techmeme",
+  "forras_nev": "BleepingComputer",
+  "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+  "publikalva": "2026-12-25T19:10:01+00:00",
+  "cim": "Google finds a year-old backdoor in Linux utility Anacron that lets local attackers gain root access; it shipped in pre-release Debian and stable Ubuntu 26.10 (Lawrence Abrams/BleepingComputer)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.bleepstatic.com/content/hl-images/2026/12/25/malicious-linux.jpg"
+  },
+  "cim_eredeti": "Google finds a year-old backdoor in Linux utility Anacron that lets local attackers gain root access; it shipped in pre-release Debian and stable Ubuntu 26.10 (Lawrence Abrams/BleepingComputer)",
+  "szoveg_eredeti": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root.\n\nThe backdoor, tracked as CVE-2026-159651, affects Anacron versions 2.3-46 through 2.3-53, which were distributed through Debian's unstable, testing, and experimental branches. Debian's current stable release, Debian 13 (Trixie), ships with version 2.3-43, which was released before the introduction of the backdoor and is unaffected.\n\nThe backdoored Anacron package also shipped with Ubuntu 26.10, a stable release of the Linux distribution, and Kali Linux, with the latter importing the patched Anacron package from Debian on December 25.\n\nAnacron is a Linux utility that runs scheduled tasks on systems that are not always powered on, allowing missed tasks to run when a computer is turned on again.\n\nIn a report published to the OpenWall mailing list on Thursday, Google Security researcher Charlie Schaezlein revealed that the backdoor was discovered during an audit of Debian packages.\n\nThe malicious code was introduced by a person named \"Henri P\" through a commit that claimed to fix a bug report submitted by the same person.\n\n\"Adds option to generate hash of job scripts for anacron to check before running jobs. Updates logging options for more helpful error messages and easier debugging,\" reads the commit description.\n\nAccording to Debian's package changelog, the code changes were added in Anacron version 2.3-46 on December 18, 2025.\n\nWhile the commit added support for verifying the integrity of Anacron files using cryptographic hashes, it also hid a backdoor in the new code.\n\nAccording to Schaezlein, the backdoor was concealed across different parts of Anacron's source code, including functions used to parse configuration files, verify file hashes, execute scheduled jobs, and send email notifications.\n\nThe researcher says the backdoor checks for a 4KB file in the Linux /tmp directory with a specific filename in the format /tmp/anacron-XXXXXXX, with XXXXXXX generated from the system time.\n\nIf the file is found, the backdoor retrieves a Base64-encoded string concealed within an error message in Anacron's source code and decodes it to determine the payload's SHA256 hash.\n\nThe Base64-encoded string contains the following SHA256 hash of the expected malicious payload, followed by the path \"/usr/sbin/anacron\":\n\nd7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d\n\nThe backdoor then calculates the file's SHA256 hash and compares it to the hash extracted from the error message.\n\nIf the hashes match, the malicious code uses Anacron's email notification feature to execute the file's contents as a command with root privileges.\n\nAs the /tmp directory is usually accessible to unprivileged users and processes, threat actors who have already gained low-level access to a Linux system could potentially use the backdoor to gain root privileges.\n\nWhile Google has not recovered the original payload, the researchers suspect it is a stager designed to execute additional code with elevated privileges.\n\nGoogle confirmed the backdoor's functionality by modifying a vulnerable Anacron binary to accept a test payload.\n\nDuring testing, the researchers successfully executed a command with root privileges without configuring any legitimate scheduled tasks.\n\nGoogle privately disclosed its findings to the Debian Security Team on December 23, 2026.\n\nThe following day, Debian Security Team member Sébastien Delafond removed the backdoor in Anacron version 2.3-53.1, reverting the malicious commit introduced a year earlier.\n\nUsers running affected versions of Anacron should upgrade to a package containing the fix and check their systems for signs of compromise.\n\nIt is currently unclear whether the backdoor was ever used in attacks or if any downstream Linux distributions incorporated the affected packages.\n\nOn December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way.\n\nBring your questions and get candid insights!\n\nHackers backdoor Linux servers using trojanized CWP web server\n\nG.SKILL website hacked to distribute malware in software downloads\n\nCritical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules\n\nNew NFS2ROOT Linux flaw can let attackers gain root privileges\n\nPalo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks",
+  "begyujtve": "2026-12-25T19:21:00.332020+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 70,
+      "egyediseg": 85,
+      "hitelesseg": 84,
+      "aktualitas": 95,
+      "kozossegi": 29
+    },
+    "elofeszures": 90,
+    "tanult": 34,
+    "indok": "Komoly Linux biztonsági hír, de a szöveg alapján nincs köze a mesterséges intelligenciához, így nem illik a portál profiljába.",
+    "tema": "anacron linux backdoor",
+    "cim_hu": "Egy éve lapuló hátsó ajtót talált a Google az Anacron Linux segédprogramban",
+    "lead_hu": "A Google kutatói egy évvel ezelőtt elhelyezett hátsó ajtót fedeztek fel a Debian Anacron csomagjaiban, amellyel korlátozott hozzáférésű támadók root jogosultságot szerezhetnek.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-25T19:40:09+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-25T19:40:10+00:00"
+}
