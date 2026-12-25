@@ -143,22 +143,28 @@ test("SEC-006: localhost, IP-literál, más port és belső címre mutató átir
 });
 
 // ---- SEC-004: hosszkorlát a promptban; CQ-003: AI-hiba esetén Heni dönt ----
-test("SEC-004 + CQ-003: óriási cím nem kerül a promptba, és Gemini-hiba esetén nincs csendes elutasítás", async () => {
+test("SEC-004 + CQ-003: óriási cím nem kerül a promptba, a beküldés a Mac Claude-ellenőrzésére vár", async () => {
   ujKv();
   const szuro = require(path.join(API, "_szuro.js"));
   const eredeti = szuro.biztonsagosLekeres;
   szuro.biztonsagosLekeres = async (u) => ({ vegso: u, valasz: { ok: true, headers: { get: () => "text/html" },
     text: async () => `<html><head><title>${"A".repeat(500000)}</title><meta name="description" content="${"B".repeat(100000)}"></head><body><p>${"mesterséges intelligencia hír ".repeat(50)}</p></body></html>` } });
-  vartGemini.valasz = { error: { message: "kvóta" } };
   const r = await keres("bekuld.js", { body: { url: "https://pelda-ai-hir.hu/cikk" } });
   szuro.biztonsagosLekeres = eredeti;
-  const g = kulso.filter((k) => k.url.includes("generativelanguage"));
-  assert.strictEqual(g.length, 1);
-  assert.ok(g[0].opt.body.length < 12000, "a prompt mérete korlátos: " + g[0].opt.body.length);
+  assert.strictEqual(kulso.length, 0, "a beküldés nem hív fizetős modellt");
   assert.strictEqual(r.adat.allapot, "dontesre_var");
-  const rek = [...tar.entries()].find(([k]) => /^qn:bek:[a-f0-9]{16}$/.test(k));
-  assert.strictEqual(JSON.parse(rek[1]).ok, "ai_hiba");
-  vartGemini.valasz = null;
+  const [kulcs, ertek] = [...tar.entries()].find(([k]) => /^qn:bek:[a-f0-9]{16}$/.test(k));
+  assert.ok(ertek.length < 12000, "a prompthoz eltárolt kivonat korlátos: " + ertek.length);
+  assert.strictEqual(JSON.parse(ertek).ok, "ai_var");
+  // a Mac visszaírja a Claude döntését; a kivonat törlődik, a második írás már nem megy át
+  process.env.GEP_KULCS = "g".repeat(32);
+  const id = kulcs.slice(7);
+  const gep = (ok) => keres("admin.js", { url: "/api/admin?mi=bekuldes_ai_gep", body: { id, ok, indok: "Teszt.", cim: "Teszt cím" }, headers: { "x-gep-kulcs": process.env.GEP_KULCS } });
+  assert.strictEqual((await gep("barmi")).kod, 400);
+  assert.strictEqual((await gep("nem_ai")).kod, 200);
+  const kesz = JSON.parse(tar.get(kulcs));
+  assert.strictEqual(kesz.allapot, "elutasitva"); assert.strictEqual(kesz.ok, "nem_ai"); assert.ok(!("nyers" in kesz));
+  assert.strictEqual((await gep("elfogadva")).kod, 409);
 });
 
 // ---- SEC-007: a hirdetői űrlap a korlát után nem kér le weboldalt ----
@@ -305,18 +311,6 @@ test("AI-VÉDELEM: 402-re nincs újrapróba, a zár nyit, és a következő kér
   assert.strictEqual(r2.kod, 200);
   assert.strictEqual(generalas(), 1, "zárt áramkörnél nem megy ki hívás");
   vartClaude.fv = null;
-});
-
-test("AI-VÉDELEM: zárt áramkörnél a beküldés kézi átnézésre kerül, Gemini-hívás nélkül", async () => {
-  ujKv(); tar.set("qn:ai:zar", "fizetes");
-  const szuro = require(path.join(API, "_szuro.js"));
-  const eredeti = szuro.biztonsagosLekeres;
-  szuro.biztonsagosLekeres = async (u) => ({ vegso: u, valasz: { ok: true, headers: { get: () => "text/html" },
-    text: async () => `<html><head><title>AI hír</title></head><body><p>${"mesterséges intelligencia hír ".repeat(5)}</p></body></html>` } });
-  const r = await keres("bekuld.js", { body: { url: "https://pelda-ai-hir.hu/vedelem" } });
-  szuro.biztonsagosLekeres = eredeti;
-  assert.strictEqual(r.adat.allapot, "dontesre_var");
-  assert.strictEqual(kulso.filter((k) => k.url.includes("generativelanguage")).length, 0);
 });
 
 test("AI-VÉDELEM: a sikeres hívás költsége naplózódik, az azonos kérdés 15 percig tárolt választ kap", async () => {

@@ -13,6 +13,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 import urllib.error
 import urllib.request
 
@@ -60,6 +61,7 @@ class Alap(unittest.TestCase):
         self.keret_ir(keret)
         self.env = {"QN_AI_VEDELEM_DB": os.path.join(self.tmp, "data", "helyi", "v.db"),
                     "QN_AI_KERET": self.keret_ut,
+                    "QN_GEMINI": "1",  # a védelem csak a kapcsolóval nyitott fizetős úton fut; a hálózat itt álválasz
                     "QN_KOLTSEG_MAPPA": os.path.join(self.tmp, "koltseg"),
                     "QN_AI_VEDELEM_NAPLO": os.path.join(self.tmp, "v.log")}
         self.regi_env = {k: os.environ.get(k) for k in self.env}
@@ -111,6 +113,18 @@ class Alap(unittest.TestCase):
         req = urllib.request.Request(url, data=json.dumps(t).encode(), headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=5) as v:
             return v.read()
+
+
+class FizetosGeminiKi(Alap):
+    def test_claude_es_kulcs_nelkul_sem_indul_fizetos_hivas(self):
+        os.environ.pop("QN_GEMINI")
+        with mock.patch.object(kozos.claude_hatter, "CLAUDE", "/nincs/claude"), \
+                mock.patch.object(kozos.claude_hatter, "ujjlenyomat_kulcs", lambda: ""):
+            for veg in ("models/gemini-3.5-flash:generateContent", "models/gemini-embedding-2:embedContent", "interactions"):
+                req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/" + veg, data=b"{}")
+                with self.assertRaises(ai_vedelem.Tiltva):
+                    urllib.request.urlopen(req, timeout=5)
+        self.assertEqual(self.hamis.hivasok, 0)
 
 
 class Tenyellenorzes(Alap):

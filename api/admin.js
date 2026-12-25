@@ -829,9 +829,22 @@ module.exports = async (req, res) => {
         if (!v) return json(res, 404, { hiba: "Nincs ilyen beküldés." });
         const r = JSON.parse(v);
         if (r.atveve) return json(res, 409, { hiba: "Ez már bekerült a feldolgozásba." });
-        r.allapot = allapot; if (allapot === "dontesre_var") delete r.kezi; else r.kezi = new Date().toISOString();
+        r.allapot = allapot; if (allapot === "dontesre_var") delete r.kezi; else r.kezi = new Date().toISOString(); delete r.nyers; if (r.ok === "ai_var") { delete r.ok; delete r.indok; }
         await kv("SET", "qn:bek:" + id, JSON.stringify(r), "EX", 90 * 86400);
         if (allapot === "elfogadva") await kv("SADD", "qn:bek:var", id); else await kv("SREM", "qn:bek:var", id);
+        return json(res, 200, { ok: true });
+      }
+      if (mi === "bekuldes_ai_gep" && req.method === "POST") {
+        // a Macen futó Claude előszűrése: csak javaslat, a kézi listába továbbra is Heni elfogadásával kerül
+        const { id, ok, indok, cim } = await torzs(req);
+        if (!/^[a-f0-9]{16}$/.test(id || "") || !["elfogadva", "tiltott", "nem_ai", "nem_hiteles", "ai_hiba"].includes(ok)) return json(res, 400, { hiba: "Rossz kérés." });
+        const v = await kv("GET", "qn:bek:" + id);
+        if (!v) return json(res, 404, { hiba: "Nincs ilyen beküldés." });
+        const r = JSON.parse(v);
+        if (r.ok !== "ai_var" || r.kezi || r.atveve) return json(res, 409, { hiba: "Erről már van döntés." });
+        r.ok = ok; r.indok = String(indok || "").slice(0, 300); if (cim) r.cim = String(cim).slice(0, 140);
+        r.allapot = ok === "elfogadva" || ok === "ai_hiba" ? "dontesre_var" : "elutasitva"; delete r.nyers;
+        await kv("SET", "qn:bek:" + id, JSON.stringify(r), "EX", 90 * 86400);
         return json(res, 200, { ok: true });
       }
       if (mi === "bekuldes_allapot" && req.method === "POST") {
@@ -1087,7 +1100,7 @@ module.exports = async (req, res) => {
     if (mi === "bekuldesek") {
       const idk = (await kv("ZREVRANGE", "qn:bek:lista", 0, 99)) || [];
       const tetel = [];
-      for (const id of idk) { const v = await kv("GET", "qn:bek:" + id); if (v) tetel.push(JSON.parse(v)); }
+      for (const id of idk) { const v = await kv("GET", "qn:bek:" + id); if (v) { const { nyers, ...t } = JSON.parse(v); tetel.push(t); } }
       return json(res, 200, { tetel });
     }
     if (mi === "bekuldes_dontes" && req.method === "POST") {
@@ -1102,7 +1115,7 @@ module.exports = async (req, res) => {
       if (!v) return json(res, 404, { hiba: "Nincs ilyen beküldés." });
       const r = JSON.parse(v);
       if (r.atveve) return json(res, 409, { hiba: "Ez már bekerült a feldolgozásba." });
-      r.allapot = allapot; if (allapot === "dontesre_var") delete r.kezi; else r.kezi = new Date().toISOString();
+      r.allapot = allapot; if (allapot === "dontesre_var") delete r.kezi; else r.kezi = new Date().toISOString(); delete r.nyers; if (r.ok === "ai_var") { delete r.ok; delete r.indok; }
       await kv("SET", "qn:bek:" + id, JSON.stringify(r), "EX", 90 * 86400);
       if (allapot === "elfogadva") await kv("SADD", "qn:bek:var", id); else await kv("SREM", "qn:bek:var", id);
       return json(res, 200, { ok: true });
