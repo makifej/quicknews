@@ -480,6 +480,18 @@ async function vasarlasokAdat() {
   sorok.sort((x, y) => String(y.ido).localeCompare(String(x.ido)));
   return { sorok };
 }
+// Heni 2026-12-26: Scoop Chat vásárlások a Bevétel fülön, külön Macre és Windowsra. A vásárlások a másik Stripe-fiókban
+// vannak, ezért a licencszerver olvassa ki őket (a közös számláló-titokkal).
+async function scoopVasarlasokAdat() {
+  const titok = process.env.SCOOP_SZAMLALO_TITOK || "";
+  if (!titok) return { hiba: "A Scoop Chat vásárlások most nem érhetők el.", sorok: [] };
+  try {
+    const r = await fetch("https://scoop-chat-license.vercel.app/api/vasarlasok", { headers: { "X-Szamlalo-Titok": titok } });
+    const j = await r.json();
+    if (!r.ok) return { hiba: "A Scoop Chat vásárlások most nem érhetők el.", sorok: [] };
+    return { sorok: Array.isArray(j.sorok) ? j.sorok : [] };
+  } catch (e) { return { hiba: "A Scoop Chat vásárlások most nem érhetők el.", sorok: [] }; }
+}
 const UTM_MEGORZES = 365 * 864e5; // az adatvédelmi tájékoztató szerint a kéréseket 1 évig őrizzük (Heni 2026-11-02)
 async function utmutatoAdat() {
   const k = (await kv("HGETALL", UTM)) || [];
@@ -708,6 +720,7 @@ module.exports = async (req, res) => {
       }
       if (mi === "latogatok_gep") return json(res, 200, await latogatokAdat(String(url.searchParams.get("i") || "7d"), String(url.searchParams.get("p") || ""), String(url.searchParams.get("e") || "")));
       if (mi === "vasarlasok_gep") return json(res, 200, await vasarlasokAdat());
+      if (mi === "scoop_vasarlasok_gep") return json(res, 200, await scoopVasarlasokAdat());
       // Heni 2026-12-07: a Scoop Chat „Sikeres vásárlás” számláló lekérése és javítása a Stripe valódi fizetései szerint
       if (mi === "scoop_vasarlas_gep") {
         const h = "scoop-chat-vasarlas";
@@ -960,6 +973,7 @@ module.exports = async (req, res) => {
     // Heni 2026-11-27: látogatottság az adminban (Umami, szerveroldali lekérés)
     if (mi === "latogatok") return json(res, 200, await latogatokAdat(String(url.searchParams.get("i") || "7d"), String(url.searchParams.get("p") || ""), String(url.searchParams.get("e") || "")));
     if (mi === "vasarlasok") return json(res, 200, await vasarlasokAdat());
+    if (mi === "scoop_vasarlasok") return json(res, 200, await scoopVasarlasokAdat());
     if (mi === "apk_letoltes") return json(res, 200, await apkAdat());
     if (mi === "hirdetes_katt") return json(res, 200, await hirdetesAdat(String(url.searchParams.get("h") || "")));    if (mi === "torles" && req.method === "POST") {
       const { pid, felulet, cim } = await torzs(req);
