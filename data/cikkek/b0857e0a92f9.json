@@ -1,0 +1,49 @@
+{
+  "id": "b0857e0a92f9",
+  "slug": "meet-superintelligence-1-a-72-9m-reasoning-model",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/",
+  "publikalva": "2026-12-27T10:47:20+00:00",
+  "cim": "Meet Superintelligence 1: A 72.9M Reasoning Model",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 37 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.youtube.com/embed/b4HmgSu-SDM"
+  },
+  "cim_eredeti": "Meet Superintelligence 1: A 72.9M Reasoning Model",
+  "szoveg_eredeti": "CyberTofue (a developer on GitHub page) has released Superintelligence 1 , a 72.9M-parameter reasoning model with open weights. It was pretrained on 20B tokens and carries an Apache-2.0 license . The name is far bigger than the model. For developers, the value is a full small-model training recipe that is open to inspect. Version 1.1.0 reports 18.95% on GSM8K , up from 17.51% in v1.0.0. All scores are self-reported.\n\n TL;DR \n\n Size: 72.9M parameters (dense), 2,048-token context.\n\n Runs on: No official hardware requirement. GGUF files span 50.8 MB (Q4_K_M) to 146.6 MB (F16). The author suggests Q4_K_M for edge and mobile.\n\n Performance: Strong on GSM8K for its size, close to guessing on several commonsense tests.\n\n Best score: 79.40% on SciQ, where the prompt includes a supporting passage.\n\n Worst score: 4.00% on MATH-500, or 20 of 500 problems.\n\n Best thing: Training code, weights and raw results are public.\n\n Worst thing: No independent replication found, and no published command for the GSM8K run.\n\n What is Superintelligence 1? \n\n Superintelligence 1 is a 72.9M-parameter, text-only language model from CyberTofue that writes reasoning steps before answering. Weights sit on Hugging Face under the plasmova account . Version 1.0.0 shipped on December 25, 2026, and v1.1.0 followed on December 26.\n\n A system prompt sets 1 of 4 reasoning effort levels: none, low, medium or high.\n\n How does the architecture work? \n\n It is a deep, thin decoder: 20 layers with a model width of 512 . Key design choices from the README :\n\n Attention: 8 query heads share 2 key/value heads. Every 4th layer is global, and the rest use a 1,024-token window.\n\n Residuals: Block Attention Residuals span 5 depth blocks. Learned attention over depth replaces fixed residual addition.\n\n Optimizer: A Muon variant called NorMuon runs alongside AdamW.\n\n How was it trained on 20B tokens? \n\n The 20B figure covers pretraining only. 4 post-training stages follow: supervised fine-tuning, reinforcement learning (RL), a chat polish and a 2nd RL round.\n\n The fine-tuning mix gives GSM8K training data a 15% weight and SciQ training data 8%. The 1st RL round draws 80% of its prompts from GSM8K. So the headline benchmarks closely match the training targets.\n\n How does Superintelligence 1 perform on benchmarks? \n\n It solved 250 of 1,319 GSM8K problems in a 0-shot, single-answer test. Majority voting over 8 samples raises that to 23.58%.\n\n The v1.1.0 update was not a clean win. SciQ slipped from 80.60% to 79.40%, and MATH-500 fell from 5.00% to 4.00%. The SciQ drop is within the reported standard error of 1.28 points.\n\n Several scores sit near random guessing:\n\n WinoGrande: 50.91%, on a 2-option test.\n\n ARC-Challenge: 27.30%, on mostly 4-option questions.\n\n HellaSwag: 31.79%, on a 4-option test.\n\n SciQ also needs context. The standard evaluation template puts a support passage before each question. That tests reading as much as science recall.\n\n Does it really beat GPT-3 175B? \n\n With single answers, the README claims that win only on GSM8K. It lists GPT-3 175B at 15.6% and LLaMA-1 13B at 17.8%. Both predate today’s reasoning-tuned small models.\n\n Size-matched peers are more useful. Monad , a 56M reasoning model from PleIAs, reports 8% on GSM8K. The README claims the sub-100M state of the art but does not mention Monad.\n\n Feature Superintelligence 1 v1.1.0 Monad SmolLM2-135M MobileLLM-R1-140M Gemma 3 270M Developer CyberTofue PleIAs Hugging Face Meta Google Parameters 72.9M 56M 135M 140M 270M Pretraining tokens 20B 200B 2T Not disclosed for 140M 6T Context length 2,048 2,048 8,192 32K (base: 4K) 32K License Apache-2.0 Apache-2.0 Apache-2.0 FAIR Noncommercial Gemma terms GSM8K 18.95% (0-shot) 8% 1.4% (5-shot) 4.1% (0-shot); base 16.3% (8-shot) Not disclosed MATH-500 4.00% (0-shot) Not disclosed Not disclosed 6.2% (0-shot); base 4.6% (4-shot) Not disclosed HellaSwag 31.79% Not disclosed 42.1% Not disclosed 40.9% (10-shot) PIQA 58.71% Not disclosed 68.4% Not disclosed 67.7% WinoGrande 50.91% Not disclosed 51.3% Not disclosed 52.0% (5-shot) Training hardware Not disclosed 16 H100, under 6 hours 64 H100 Not disclosed Not disclosed for 270M \n\n Vendors used different shot counts and test harnesses, so treat gaps as directional. \n\n How do you run it? \n\n The vLLM route needs the author’s plugin and the --trust-remote-code flag:\n\n Copy Code Copied Use a different Browser \n\n pip install git+https://github.com/CyberTofue/superintelligence-vllm.git\nvllm serve plasmova/Superintelligence-1 --trust-remote-code --dtype bfloat16 \n\n That flag executes code from the model repository, so review it first. The GGUF files need the author’s llama.cpp branch .\n\n Key Takeaways \n\n Superintelligence 1 packs 72.9M parameters into a 50.8 MB quantized file.\n\n GSM8K rose to 18.95% in v1.1.0, while SciQ slipped to 79.40%.\n\n SmolLM2-135M and Gemma 3 270M still lead on HellaSwag and PIQA.\n\n Test questions guide checkpoint scoring, so independent runs matter.\n\n Treat it as a training recipe to study, not a production model.\n\n Check out the GitHub repo , model weights and GGUF files . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Meet Superintelligence 1: A 72.9M Reasoning Model appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-27T10:50:33.868237+00:00",
+  "prioritas": {
+    "pont": 37,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 12,
+      "hirertek": 25,
+      "egyediseg": 80,
+      "hitelesseg": 54,
+      "aktualitas": 92,
+      "kozossegi": 43
+    },
+    "elofeszures": 94,
+    "tanult": 77,
+    "indok": "Egy egyéni fejlesztő apró, gyenge modellje hangzatos névvel, saját bevallású eredményekkel; csekély jelentőség.",
+    "tema": "superintelligence 1 small model",
+    "cim_hu": "Superintelligence 1: nyílt súlyú, mindössze 72,9 millió paraméteres érvelő modell jelent meg",
+    "lead_hu": "Egy GitHub-fejlesztő Apache-2.0 licenccel kiadta a 72,9 millió paraméteres modellt, amely a GSM8K teszten saját mérés szerint 18,95 százalékot ért el.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-27T10:59:04+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-27T11:01:40+00:00"
+}
