@@ -1,0 +1,49 @@
+{
+  "id": "2b1e9dcd60c5",
+  "slug": "meet-orion-a-new-superhuman-optimization-software",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/26/orion-optimization-solver-slai-autokernel/",
+  "publikalva": "2026-12-27T05:43:54+00:00",
+  "cim": "Meet Orion: A New Superhuman Optimization Software",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 52 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-99288-1-scaled.png"
+  },
+  "cim_eredeti": "Meet Orion: A New Superhuman Optimization Software",
+  "szoveg_eredeti": "Shenzhen Loop Area Institute (SLAI) and AutoKernel have introduced Orion , a mathematical optimization solver that avoids LLMs. The Orion optimization solver targets linear, quadratic, discrete, continuous and nonlinear problems. Its research team states that it outperforms the best commercial software on 1,200 held-out problems.\n\n TL;DR \n\n Size: Parameters are not disclosed, and Orion is presented as solver software. The demo takes files up to 256 MB in 23 formats.\n\n Runs on: A hosted web demo. CPU, GPU and memory requirements are not disclosed.\n\n Performance: About 770 instances reach a 10% gap in 1 hour. The best baseline reaches about 740.\n\n Best: Linear problems at a 0.1% gap: about 158 solved, versus about 146 and 33.\n\n Worst: Quadratic problems at a 10% gap: about 356 versus 344. Orion trails from roughly 1,200 to 2,150 seconds.\n\n Best thing: Fast early progress on linear models.\n\n Worst thing: No paper, code, named baselines or hardware details found.\n\n All results are self-reported. Counts are our pixel readings of the team’s charts, which print no exact values. \n\n What is the Orion optimization solver? \n\n Orion is a mathematical optimization solver from SLAI and AutoKernel that finds the best answer under constraints. Typical uses are supply chain routing, power grid management, scheduling, airlines and network design. The research team claims such software matters to 0.5% of global GDP.\n\n How does Orion work? \n\n Orion is said to tolerate: \n\n reordered or renamed variables and constraints\n\n rescaling and reformulation\n\n extra constraints, extra variables and objective penalties\n\n noisy coefficients\n\n This matters because equivalent models can produce very different solve times in practice. \n\n How does Orion compare with commercial solvers? \n\n Orion finishes ahead on all 3 published charts after 3,600 seconds. The margin depends heavily on problem type.\n\n Held-out chart (1 hour) Gap threshold Orion Commercial 1 Commercial 2 Linear 0.1% ~158 ~146 ~33 Quadratic 10% ~356 ~344 ~203 Overall 10% ~770 ~740 ~446 \n\n Linear is the strongest result : At 300 seconds, Orion has about 121 instances within a 0.1% gap. The best baseline has about 66, and needs roughly 1,650 seconds to reach 120.\n\n Quadratic is close : The best baseline leads for roughly the first 2 minutes. It leads again from about 1,200 to 2,150 seconds, before Orion pulls ahead.\n\n What do the Orion benchmarks leave out? \n\n Several details are missing, and they affect how far the results can be trusted:\n\n Baselines are anonymous. The charts say only “Top Commercial Solution 1” and “2”.\n\n The gap is undefined. It could mean a proven optimality gap or distance from a best known solution.\n\n The overall threshold is loose. A 10% gap is 100 times wider than the 0.1% linear threshold.\n\n Setup is missing. Hardware, threads, solver versions and settings are not listed.\n\n There is no nonlinear chart. Only linear, quadratic and overall views are shown.\n\n The overall chart does not state its total either. If it covers all 1,200 problems, Orion reaches a 10% gap on about 64%. The best baseline would reach about 62%.\n\n Orion vs Gurobi, COPT and HiGHS \n\n These are the natural reference points, not confirmed baselines from Orion’s charts.\n\n Feature Orion Gurobi 14.0 COPT HiGHS Problem types Linear, quadratic, discrete, nonlinear (claimed) Linear, quadratic, conic, nonlinear, mixed-integer LP, QP, QCP, conic, SDP, NLP, mixed-integer LP, MILP, convex QP Model formats read 23 extensions, including MPS, LP, NL MPS, REW, DUA, LP, RLP, DLP, ILP, OPB MPS, LP, SDPA, CBF, COPT binary MPS, LP GPU support Not disclosed Yes, PDHG for large LPs Yes, barrier and PDLP Yes, PDLP for LPs, local build License and access Web demo , license not disclosed Commercial, free evaluation and academic licenses Personal, server, floating, cluster licenses Open source, MIT MIPLIB 2017 solved, independent 2026 report (of 240) No entry No entry 219 (v8.0.3) 162 (v1.13.0) \n\n An entry in Hans Mittelmann’s public benchmarks would give Orion an independent, reproducible comparison.\n\n How can you try Orion? \n\n Open the Orion demo , upload a model file and press “Run Orion”. The page returns a downloadable log. Gzip files work if named like model.mps.gz .\n\n Feature support varies by format. The site also loaded for us over plain HTTP only on December 26. Avoid uploading confidential models, and test with public MIPLIB or QPLIB instances first.\n\n Key Takeaways \n\n Orion is a non-LLM solver for linear, quadratic, discrete and nonlinear problems.\n\n Best result: about 158 linear instances at a 0.1% gap, versus 146.\n\n Quadratic is near parity: about 356 versus 344 at a 10% gap.\n\n Baselines, hardware and gap definition are all undisclosed.\n\n A public demo accepts files up to 256 MB in 23 formats.\n\n Check out the Orion demo and charts and the announcement post . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Meet Orion: A New Superhuman Optimization Software appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-27T07:06:19.061993+00:00",
+  "prioritas": {
+    "pont": 52,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 60,
+      "egyediseg": 85,
+      "hitelesseg": 56,
+      "aktualitas": 92,
+      "kozossegi": 39
+    },
+    "elofeszures": 78,
+    "tanult": 44,
+    "indok": "Érdekes optimalizálási szoftver, de az emberfeletti teljesítményről szóló állítás csak a fejlesztők saját mérése. Forrás-tapasztalat: -6.",
+    "tema": "orion optimization solver",
+    "cim_hu": "Orion: kínai kutatók szerint a legjobb kereskedelmi szoftvereket is veri az új optimalizáló",
+    "lead_hu": "A sencseni SLAI és az AutoKernel bemutatta az Orion matematikai optimalizáló szoftvert, amely nem nagy nyelvi modellekre épül. A kutatók szerint 1200 tesztfeladaton jobb a legjobb kereskedelmi megoldásoknál.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-27T07:15:41+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-27T07:17:20+00:00"
+}
