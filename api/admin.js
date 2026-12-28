@@ -381,7 +381,7 @@ async function latogatokAdat(idoszak, platform, eszkoz) {
   const metr = (type, extra) => umami("/metrics", { ...ab, type, limit: 10, ...(extra || {}) }).catch(() => []);
   const ertek = (event, propertyName) => umami("/event-data/values", { ...ab, event, propertyName }).catch(() => []);
   const [most, elozo, sor, oldalak, forrasok, orszagok, eszkozok, bongeszok, aktiv, esemenyek, esemenySor, kibont,
-    cikkKatt, vegig, utmKer, utmKi, utmVid] = await Promise.all([
+    cikkKatt, vegig, utmKer, utmKi, utmVid, elozoEsem] = await Promise.all([
     umami("/stats", ab), umami("/stats", { ...szuro, startAt: kezd - ms, endAt: kezd }),
     umami("/pageviews", { ...ab, ...tz }),
     metr("path"), metr("referrer"), metr("country"), metr("device"), metr("browser"),
@@ -390,6 +390,8 @@ async function latogatokAdat(idoszak, platform, eszkoz) {
     umami("/metrics/expanded", { ...ab, type: "path", limit: 500 }).catch(() => []),
     ertek("Cikk megnyitása", "cikk"), ertek("Végigolvasás", "cikk"),
     ertek("Útmutató kérése", "utmutato"), ertek("Útmutató kimenő link", "utmutato"), ertek("Útmutató videó", "utmutato"),
+    // Heni 2026-12-28: az előző időszak pontos számai is látszódjanak, a Google Play-kattintásoké is
+    umami("/metrics", { ...szuro, startAt: kezd - ms, endAt: kezd, type: "event", limit: 30 }).catch(() => null),
   ]);
   const ido = (t) => String(t).replace(" ", "T");
   const pont = {};
@@ -432,6 +434,7 @@ async function latogatokAdat(idoszak, platform, eszkoz) {
     aktiv: aktiv == null ? null : umamiSzam(aktiv.visitors ?? aktiv.x ?? aktiv),
     kpi: umamiKpi(most), elozo: umamiKpi(elozo),
     apk: (ev.find(e => e.nev === "App letöltés") || {}).db || 0,
+    apk_elozo: elozoEsem == null ? null : (lista(elozoEsem).find(e => e.nev === "App letöltés") || {}).db || 0,
     sor: Object.values(pont).sort((a, b) => a.t < b.t ? -1 : 1),
     oldalak: lista(oldalak), forrasok: lista(forrasok), orszagok: lista(orszagok), eszkozok: lista(eszkozok), bongeszok: lista(bongeszok),
     esemenyek: ev.filter(e => !NEMKATT.has(e.nev)).slice(0, 12),
