@@ -1,0 +1,92 @@
+{
+  "id": "ca56ab2e3f04",
+  "slug": "az-ai-egyre-inkabb-megszabja-milyen-statisztikat-hasznalnak-a-tudosok",
+  "forras_id": "the-decoder",
+  "forras_nev": "The Decoder",
+  "url": "https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/",
+  "szerzo": "Manuel Uth",
+  "publikalva": "2026-12-28T10:24:36+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://the-decoder.com/wp-content/uploads/2026/12/ai_resaerch_impact.jpg"
+  },
+  "cim_eredeti": "AI agents and AI-assisted peer reviews are standardizing statistical methods across science",
+  "forrasok": [],
+  "szoveg_eredeti": "AI agents reviewing scientific papers tend to ask for the same statistical tests they favor when analyzing data themselves. A large-scale study suggests this feedback loop between authors and peer reviewers is increasingly shaping how scientists conduct research, with mixed consequences for its quality.\n\nMost research on AI in science has focused on how much of the writing AI does or relied on isolated lab experiments. Now a team from the Hasso Plattner Institute, LMU Munich, the Max Planck Institute for Intelligent Systems, and other institutions has gathered extensive evidence that AI agents are changing how scientists design studies, analyze data, and review papers.\n\nFor their analysis, the researchers examined 1.4 million preprints on arXiv, bioRxiv, and medRxiv and more than 512,000 public peer reviews on OpenReview, covering the period from 2022 through November 2026.\n\nSeveral research practices took off on arXiv between January and November 2026. The number of papers claiming the authors had preregistered their study rose 16.2-fold. The idea behind preregistration is to get researchers to commit publicly to an analysis plan before they see the results, so they can't tweak it later to make their findings look better.\n\nScientists also increasingly turned to statistical methods for checking how reliable their results were, especially in computer science. On arXiv, the use of bootstrap confidence intervals, a computational technique for estimating how much a measurement might vary, rose 5.72-fold. The Holm correction, which guards against chance findings when researchers run multiple tests, saw an 11.7-fold increase in use, displacing the previous standard.\n\nThese practices were significantly more common in papers that showed signs of AI use, from passages flagged as likely AI-generated to disclosures that the authors had used AI writing assistants or traces of coding agents like Claude and Codex.\n\nTo explore that connection, the researchers gave six AI models, including Claude Opus 5.5 and GPT-6 Astra, the original data from 200 existing studies and asked them to tackle the same research questions.\n\nThe agents used these statistical methods far more often than the original authors did. The most considerable differences showed up in precisely the practices that had surged in popularity on arXiv in 2026. The models ran statistical tests to check their assumptions in 43.8 percent of cases on average, for instance, compared with just 3 percent for the human authors.\n\nOn OpenReview, mentions of statistical methods in peer reviews rose in near lockstep with their use in preprints. Reviewers mentioned the Holm correction 27.8 times as often as they had in the same period a year earlier.\n\nReviews flagged as likely AI-generated praised these methods more than twice as often and were nearly twice as likely to call for them when a manuscript didn't use them, according to the study. A second experiment confirmed that AI models acting as peer reviewers were more likely to ask for the very tests they favored in their own analyses.\n\nWhat does all this mean for the quality of scientific research? In the sample of arXiv papers the team examined, several aspects of statistical practice improved as these methods caught on. Among studies that ran tests on paired data, the share that correctly accounted for the pairing rose from 50 percent to nearly 91 percent.\n\nPreregistration, meanwhile, risks losing much of its value as a safeguard against selective reporting. In 2024, the team could find a publicly accessible analysis plan for 73 percent of preregistration claims. By the end of 2026, that figure had fallen to just 21 percent.\n\nEven when the researchers tracked down a plan, there was often no independent record of it. Of the plans they found at the end of 2026, 81 percent appeared exclusively in the authors' own code repositories on platforms like GitHub. None of those plans had been filed with an independent registry or archive. Some took the form of machine-readable JSON or YAML files.\n\nThe trouble is that authors can change the contents of those repositories after the fact. Even when the researchers could establish a date for a plan, they often had no way of knowing whether it had been public before the results were in.\n\nThe researchers also warn that scientific methods could grow increasingly uniform. As authors and peer reviewers alike delegate more of their work to AI agents, the two sides reinforce each other's preferences. Entire fields could end up adopting the methodological preferences of a handful of commercial language models as scientific norms without ever questioning them.\n\nPrices are in USD before tax. You may be charged in your local currency.",
+  "modell": "claude-opus-5-5",
+  "cim": "Az AI egyre inkább megszabja, milyen statisztikát használnak a tudósok",
+  "lead": "A Hasso Plattner Intézet és partnerei 1,4 millió tanulmányt vizsgáltak. Több lett a helyes elemzés, de az előzetes regisztrációt nehezebb ellenőrizni.",
+  "osszefoglalo": "A **Hasso Plattner Intézet**, a müncheni LMU, a Max Planck Intelligens Rendszerek Intézete és más intézmények kutatói 1,4 millió preprintet vizsgáltak az [arXiv](https://arxiv.org), a [bioRxiv](https://www.biorxiv.org) és a [medRxiv](https://www.medrxiv.org) oldalán. Emellett több mint 512 000 nyilvános szakmai bírálatot elemeztek az [OpenReview](https://openreview.net) felületén, 2022-től 2026 novemberéig. Az arXiven 2026 januárja és novembere között 16,2-szeresére nőtt az előzetes regisztrációt állító cikkek száma, a Holm-korrekció használata 11,7-szeresére, a bootstrap konfidenciaintervallumoké 5,72-szeresére, és ezek a módszerek jóval gyakoribbak voltak az AI-használat jeleit mutató cikkekben.\n\nAz összefüggés vizsgálatához 6 AI-modell, köztük a Claude Opus 5.5 és a GPT-6 Astra, 200 korábbi tanulmány eredeti adataiból dolgozott ugyanazokra a kutatási kérdésekre. A modellek **átlagosan az esetek 43,8 százalékában** ellenőrizték statisztikai teszttel a feltevéseiket, az emberi szerzők csak 3 százalékban. A bírálatokban a Holm-korrekció 27,8-szor gyakrabban került elő, mint egy évvel korábban, és a valószínűleg AI által írt bírálatok közel kétszer olyan gyakran kérték ezeket a módszereket, ha a kézirat nem használta őket.\n\nA minőségre vegyes a hatás: a párosított adatokon végzett teszteknél a párosítást helyesen kezelő tanulmányok aránya 50 százalékról közel 91 százalékra nőtt. Az előzetes regisztráció viszont veszít az értékéből: 2024-ben az ilyen állítások 73 százalékához találtak nyilvános elemzési tervet, 2026 végén **már csak 21 százalékához**, és ezek 81 százaléka kizárólag a szerzők utólag is módosítható saját kódtárolójában szerepelt, például GitHubon. A kutatók arra figyelmeztetnek, hogy egész tudományterületek vehetik át kérdés nélkül néhány kereskedelmi nyelvi modell módszertani preferenciáit.",
+  "miert_szamit": "Aki AI-ügynökkel elemez kampány-, kérdőív- vagy A/B-teszt-adatokat, annak érdemes tudnia, hogy **a modell a saját módszertani szokásait viszi be az elemzésbe**. Ha ugyanaz a típusú modell elemez és ellenőriz is, **a saját módszertani preferenciáit erősíti meg**, ezért a fontos döntéseknél érdemes emberi szemmel is átnézni a módszert.",
+  "cimkek": [
+    "AI-ügynökök",
+    "tudományos kutatás",
+    "arXiv",
+    "statisztika"
+  ],
+  "kategoria": "kutatás",
+  "forras_tipus": "elemzes",
+  "fontossag": 2,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "arXiv",
+    "bioRxiv",
+    "medRxiv",
+    "OpenReview"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 68,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 60,
+      "hirertek": 70,
+      "egyediseg": 85,
+      "hitelesseg": 78,
+      "aktualitas": 88,
+      "kozossegi": 53
+    },
+    "elofeszures": 86,
+    "tanult": 42,
+    "indok": "Friss, nagy mintás kutatás az AI tudományra gyakorolt hatásáról, illeszkedik a jóváhagyott tudományos integritás témákhoz. Forrás-tapasztalat: -1.",
+    "tema": "ai peer review science",
+    "cim_hu": "Az AI-ügynökök és az AI-val segített lektorálás egységesítik a tudomány statisztikai módszereit",
+    "lead_hu": "Egy nagyszabású kutatás szerint a cikkeket bíráló AI-ügynökök ugyanazokat a statisztikai teszteket kérik, amelyeket maguk is előnyben részesítenek. Ez a visszacsatolás egyre inkább formálja a tudományos munkát, vegyes hatással.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-28T10:56:20+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-28T10:57:33+00:00",
+  "megjelent": "2026-12-28T10:57:33+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-28T10:57:55+00:00",
+    "esemeny": "A Hasso Plattner Intézet, a müncheni LMU, a Max Planck Intelligens Rendszerek Intézete és más intézmények kutatói 1,4 millió preprint és több mint 512 000 OpenReview-bírálat elemzésével kimutatták, hogy az AI-használat jeleit mutató cikkekben és bírálatokban gyakoribbak bizonyos statisztikai módszerek. Kísérleteik szerint az AI-modellek elemzőként és bírálóként is ugyanazokat a módszereket részesítik előnyben, ez javította a statisztikai gyakorlat egyes részeit, de gyengítette az előzetes regisztráció ellenőrizhetőségét.",
+    "forrasok": [
+      "https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/"
+    ],
+    "hibak": [
+      "Az eredeti szerint az elemzési tervek 81 százaléka a szerzők saját kódtárolóiban szerepelt GitHubhoz hasonló platformokon, nem kizárólag GitHubon.",
+      "A „miért számít” rész szerint az azonos típusú ellenőrző modell a hibákat könnyebben elfogadja. Ezt a forrás nem állítja, csak azt, hogy a bírálók és szerzők AI-modelljei egymás módszertani preferenciáit erősítik."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Az AI egyre inkább megszabja, milyen statisztikát használnak a tudósok",
+      "lead": "A Hasso Plattner Intézet és partnerei 1,4 millió tanulmányt vizsgáltak. Több lett a helyes elemzés, de az előzetes regisztrációt nehezebb ellenőrizni.",
+      "osszefoglalo": "A **Hasso Plattner Intézet**, a müncheni LMU, a Max Planck Intelligens Rendszerek Intézete és más intézmények kutatói 1,4 millió preprintet vizsgáltak az arXiv, a bioRxiv és a medRxiv oldalán. Emellett több mint 512 000 nyilvános szakmai bírálatot elemeztek az OpenReview felületén, 2022-től 2026 novemberéig. Az arXiven 2026 januárja és novembere között 16,2-szeresére nőtt az előzetes regisztrációt állító cikkek száma, a Holm-korrekció használata 11,7-szeresére, a bootstrap konfidenciaintervallumoké 5,72-szeresére, és ezek a módszerek jóval gyakoribbak voltak az AI-használat jeleit mutató cikkekben.\n\nAz összefüggés vizsgálatához 6 AI-modell, köztük a Claude Opus 5.5 és a GPT-6 Astra, 200 korábbi tanulmány eredeti adataiból dolgozott ugyanazokra a kutatási kérdésekre. A modellek **átlagosan az esetek 43,8 százalékában** ellenőrizték statisztikai teszttel a feltevéseiket, az emberi szerzők csak 3 százalékban. A bírálatokban a Holm-korrekció 27,8-szor gyakrabban került elő, mint egy évvel korábban, és a valószínűleg AI által írt bírálatok közel kétszer olyan gyakran kérték ezeket a módszereket, ha a kézirat nem használta őket.\n\nA minőségre vegyes a hatás: a párosított adatokon végzett teszteknél a párosítást helyesen kezelő tanulmányok aránya 50 százalékról közel 91 százalékra nőtt. Az előzetes regisztráció viszont veszít az értékéből: 2024-ben az ilyen állítások 73 százalékához találtak nyilvános elemzési tervet, 2026 végén **már csak 21 százalékához**, és ezek 81 százaléka kizárólag a szerzők utólag is módosítható GitHub-tárolójában szerepelt. A kutatók arra figyelmeztetnek, hogy egész tudományterületek vehetik át kérdés nélkül néhány kereskedelmi nyelvi modell módszertani preferenciáit.",
+      "miert_szamit": "Aki AI-ügynökkel elemez kampány-, kérdőív- vagy A/B-teszt-adatokat, annak érdemes tudnia, hogy **a modell a saját módszertani szokásait viszi be az elemzésbe**. Ha ugyanaz a típusú modell elemez és ellenőriz is, **a hibákat és az egyoldalúságot könnyebben elfogadja**, ezért a fontos döntéseknél érdemes emberi szemmel is átnézni a módszert."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "f505f88c45a351a6"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-28T10:59:12+00:00",
+  "linkek_ellenorizve": true
+}
