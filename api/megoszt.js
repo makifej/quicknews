@@ -5,8 +5,9 @@
 // csak egyszer számítson, azt a böngésző helyi tárolója jegyzi (qn-megosztva), nem a szerver.
 // Csak az oldal gombjával indított megosztás számít; a máshol (pl. Facebookon) megosztott linket nem látjuk.
 let ELO = null;
-try { ELO = new Set(require("./_hir_idk.json").idk || []); } catch { ELO = null; }
-const ID = /^[a-f0-9]{12}$/;
+try { const l = require("./_hir_idk.json"); ELO = new Set([...(l.idk || []), ...(l.elz || [])]); } catch { ELO = null; }
+// hír: 12 hexa jegy; elemzés (Heni 2026-12-28): „e” + 12 hexa jegy (build/elemzes.py megoszt_id)
+const ID = /^e?[a-f0-9]{12}$/;
 const K = "qn:megoszt";
 
 async function kv(...parancs) {
