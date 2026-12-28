@@ -1,0 +1,49 @@
+{
+  "id": "919cf138cf12",
+  "slug": "an-attacker-breached-ansible-s-automation-code-registry-galaxy-via-a",
+  "forras_id": "techmeme",
+  "forras_nev": "Lava",
+  "url": "https://lava.security/blog/ansible-galaxy-compromise",
+  "publikalva": "2026-12-28T20:35:23+00:00",
+  "cim": "An attacker breached Ansible's automation code registry Galaxy via a zero-day on December 7; Galaxy has been offline since December 26 as Red Hat investigates (Lava)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.datocms-assets.com/235501/1798470377-lava-blog-brand_gemini-3-nano-banana-pro-2026-12-28_15-06-06.png?w=1200&h=630&fit=crop&auto=format"
+  },
+  "cim_eredeti": "An attacker breached Ansible's automation code registry Galaxy via a zero-day on December 7; Galaxy has been offline since December 26 as Red Hat investigates (Lava)",
+  "szoveg_eredeti": "On December 26, 2026, Lava discovered that an attacker had exploited a zero-day vulnerability to compromise Ansible Galaxy’s production infrastructure.\n\nThe compromise raises the risk of malicious updates being distributed through trusted collections across the registry.\n\nLava reported the compromise to Red Hat the same day. Galaxy has been offline since.\n\nRed Hat acknowledged our report. On December 28, the Ansible Community team publicly confirmed a security incident affecting Galaxy and said the site will remain offline during the investigation.\n\nThe speed of the attacker’s activity raises the possibility that AI tools were used in the attack.\n\nOrganizations that downloaded collections from Ansible Galaxy since December 7, when the attack took place, directly or through a mirror or cache, should verify their integrity using the recommendations below.\n\nWhile Galaxy remains offline, you can use Ansible Check, our free tool, to scan collections and roles directly from GitHub for risky code, misconfigurations and exposed secrets. This does not replace the integrity checks.\n\nWe are withholding technical details of the vulnerability while coordinating disclosure with Red Hat. This article will be updated as additional information becomes available.\n\nAnsible is an open-source automation tool widely used to manage IT infrastructure at scale. Teams use it to configure servers, manage networking equipment, deploy applications and automate infrastructure across on-premises and cloud environments.\n\nAnsible Galaxy is the public registry where developers share automation code as collections and roles.\n\nWith thousands of collections and hundreds of millions of downloads, Ansible Galaxy plays a critical role in automating data center and cloud infrastructure worldwide, from bare-metal servers and network fabrics to GPU clusters and cloud storage.\n\nTeams use Galaxy collections and roles to automate tasks across these environments:\n\nServer infrastructure (bare-metal provisioning, operating systems, firmware and out-of-band management)\n\nNetworking (switches, routers, firewalls and network configuration)\n\nStorage (storage arrays, distributed file systems and storage networks)\n\nAI infrastructure (GPU servers, drivers and cluster configuration)\n\nVirtualization and orchestration (hypervisors, virtual machines and Kubernetes)\n\nCloud infrastructure (compute, networking, storage and identity management)\n\nFor example, a single Ansible playbook can configure a server’s management interface, assign its switch ports to a VLAN and mount shared storage.\n\nInfrastructure automation operates with some of the highest privileges in an organization.\n\nA single automation workflow can make changes across thousands of servers, network devices and storage systems. A compromised collection running within that workflow could inherit those same privileges.\n\nEven organizations that pin their collection versions should review their exposure. Version pinning alone cannot guarantee that the code downloaded from a compromised registry matches the release originally reviewed and approved.\n\nAs a precaution, we recommend that organizations review their use of Ansible Galaxy, particularly in automated deployment pipelines and infrastructure management environments.\n\nIdentify collections downloaded from Ansible Galaxy since December 7, 2026, including those retrieved automatically by CI/CD pipelines, internal artifact repositories and third-party mirrors or proxies.\n\nPreserve relevant build logs, downloaded archives and cached artifacts to support further investigation.\n\nUse the files saved with the original build, because a fresh download only shows what Galaxy serves today.\n\nIf you saved the archive, compare its SHA-256 checksum with the one you recorded when you approved the release.\n\nIf you kept only the installed files, compare them with a trusted copy from an approved build.\n\nIf the collection is signed, verify its manifest with a signing key you trust.\n\nIf something differs, investigate before running it again. A different checksum does not always mean tampering, because repackaging the same files can change it as well, but treat it as suspicious until you can explain the difference. If you cannot explain it, treat the systems where the collection ran as potentially compromised and rotate the credentials your automation could access.\n\nLava reported its findings to Red Hat Product Security on December 26, 2026. Red Hat acknowledged the report and confirmed that it is actively investigating the incident.\n\nGiven the evidence of exploitation and the potential impact on downstream organizations, we are publishing this brief report in coordination with Red Hat to provide users with actionable guidance while the investigation continues.\n\nWe remain committed to coordinated disclosure and will publish our full technical research once it is appropriate to do so.\n\nThis article will be updated with additional findings, remediation information and the full technical analysis.",
+  "begyujtve": "2026-12-28T20:36:53.496521+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 50,
+      "hirertek": 65,
+      "egyediseg": 90,
+      "hitelesseg": 78,
+      "aktualitas": 95,
+      "kozossegi": 38
+    },
+    "elofeszures": 92,
+    "tanult": 66,
+    "indok": "Komoly ellátásilánc-incidens, de nem AI-hír, és a magyar AI-közönséget kevéssé érinti",
+    "tema": "ansible galaxy breach",
+    "cim_hu": "Nulladik napi sebezhetőségen át törték fel az Ansible Galaxy kódregisztert, a szolgáltatás leállt",
+    "lead_hu": "A Lava szerint egy támadó december 7-én feltörte az Ansible Galaxy infrastruktúráját. A Red Hat megerősítette az incidenst, a Galaxy december 26 óta nem elérhető.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-28T20:38:30+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-28T20:38:46+00:00"
+}
