@@ -1,0 +1,50 @@
+{
+  "id": "92d37d322a9c",
+  "slug": "got-ideogram-4-6-to-generate-two-10241024-images-in-under-2-seconds",
+  "forras_id": "linkedin",
+  "forras_nev": "Hugging Face (LinkedIn)",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543259951482363905/",
+  "publikalva": "2026-12-28T10:21:59.426000+00:00",
+  "cim": "Got Ideogram 4.6 to generate two 1024×1024 images in under 2 seconds on a single B200 🔥",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 43 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://media.licdn.com/dms/image/v2/D4D22AQF_jXeeCU_IKg/feedshare-shrink_800/B4DaK7w13tGQAk-/0/1798446473220?e=2147483647&v=beta&t=ctUxhZmxvBX4-nQoru5eEkjzPWUByLDmwst479ohlCE",
+    "linkedin_embed": "https://www.linkedin.com/embed/feed/update/urn:li:activity:7543259951482363905"
+  },
+  "cim_eredeti": "Got Ideogram 4.6 to generate two 1024×1024 images in under 2 seconds on a single B200 🔥",
+  "szoveg_eredeti": "Got Ideogram 4.6 to generate two 1024×1024 images in under 2 seconds on a single B200 🔥\n\nIt used to take ~4.9 seconds with the vanilla 🤗 Diffusers implementation for this particular workload (prompts of different lengths).\n\nSpent the last few days playing around with Astra 6.3 to see how far we could push the performance with some fairly simple optimizations.\n\nRegional compilation, some tinkering with the VAE decoder, and FlashAttention-4 got us up to 2.5x speedup across the workloads we benchmarked.\n\nWe even tried writing a couple of custom Triton kernels but the end-to-end gains weren't worth the trouble 😅\n\nWhat's also cool is that we turned this whole exercise into a reusable skill that you can try on your favorite Diffusers pipeline and GPU.\n\nWrote about the experiments, including the ones that didn't work, here 👇\n https://lnkd.in/d_fDFEsV",
+  "begyujtve": "2026-12-28T11:06:19.712074+00:00",
+  "prioritas": {
+    "pont": 43,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 35,
+      "egyediseg": 80,
+      "hitelesseg": 78,
+      "aktualitas": 85,
+      "kozossegi": 49
+    },
+    "elofeszures": 94,
+    "tanult": 85,
+    "indok": "Szűk szakmai optimalizációs poszt egy fejlesztőtől, kevés közönségérdeklődéssel Forrás-tapasztalat: -4.",
+    "tema": "ideogram diffusers b200 speedup",
+    "cim_hu": "2,5-szörös gyorsulás: két kép két másodperc alatt az Ideogram 4.6-tal egyetlen B200-on",
+    "lead_hu": "Egy Hugging Face-es fejlesztő regionális fordítással, a VAE dekóder hangolásával és FlashAttention-4-gyel 4,9 helyett 2 másodperc alá vitte két 1024×1024-es kép generálását.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-28T11:17:43+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-28T11:18:24+00:00"
+}
