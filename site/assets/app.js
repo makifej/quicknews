@@ -1143,7 +1143,7 @@ document.addEventListener('click', function(ev){
     if (volt.indexOf(id) >= 0) return;
     volt.push(id); try { localStorage.setItem('qn-megosztva', JSON.stringify(volt.slice(-500))); } catch(e){}
     fetch('/api/megoszt', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id: id})})
-      .then(function(r){ return r.json(); }).then(function(d){ if (d && d.db) rajz(g, d.db); }).catch(function(){});
+      .then(function(r){ return r.json(); }).then(function(d){ if (d && d.db) gombok.forEach(function(x){ if (x.getAttribute('data-id') === id) rajz(x, d.db); }); }).catch(function(){});
   };
 })();
 // Találati oldal (/kereses?q=...): az összes találat a napi oldal kártyáival (Heni 2026-10-18).
