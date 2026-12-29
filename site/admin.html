@@ -632,7 +632,7 @@ if(/quicknews-android-admin/.test(navigator.userAgent))document.documentElement.
 .lt-kpi{background:var(--lap);border:1px solid var(--vonal);border-radius:16px;padding:18px 20px;min-width:0}
 .lt-kpi span{display:block;color:var(--halk);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
 .lt-kpi b{display:block;font-size:34px;font-weight:800;line-height:1.15;margin:8px 0 6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.lt-kpi small{font-size:13px;color:var(--halk)}.lt-kpi .fel{color:#34d399;font-weight:700}.lt-kpi .le{color:#f87171;font-weight:700}
+.lt-kpi small{font-size:13px;color:var(--halk)}.lt-kpi small.lt-valt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:600;color:#e5e7eb}.lt-kpi small.lt-valt span{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;font-size:22px;font-weight:800;letter-spacing:0;text-transform:none;line-height:1.1}.lt-kpi small.lt-valt span.fel{color:#34d399;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.5)}.lt-kpi small.lt-valt span.le{color:#f87171;background:rgba(248,113,113,.16);border:1px solid rgba(248,113,113,.5)}.lt-kpi small.lt-elozo{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(255,178,36,.16);border:1px solid rgba(255,178,36,.45);color:#f5f5f5;font-size:15px;font-weight:600}.lt-kpi small.lt-elozo span{display:inline;text-transform:none;letter-spacing:0;color:#f5f5f5;font-size:15px;font-weight:600}.lt-kpi small.lt-elozo b{display:inline;font-size:22px;font-weight:800;color:#ffb224;margin:0;line-height:1.1}.lt-kpi .fel{color:#34d399;font-weight:700}.lt-kpi .le{color:#f87171;font-weight:700}
 .lt-kpi:first-child{border-color:rgba(255,178,36,.35);background:linear-gradient(160deg,rgba(255,178,36,.10),var(--lap) 60%)}
 .lt-kartya{background:var(--lap);border:1px solid var(--vonal);border-radius:16px;padding:18px 20px;min-width:0}
 .lt-kartya h3{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px}.lt-kartya h3 small{color:var(--halk);font-weight:600;font-size:13px}
@@ -1451,9 +1451,12 @@ let LTI="7d";try{LTI=localStorage.getItem("lt-idoszak")||"7d"}catch(e){}
 document.querySelectorAll("[data-lti]").forEach(b=>b.onclick=()=>{LTI=b.dataset.lti;try{localStorage.setItem("lt-idoszak",LTI)}catch(e){}lttolt()});
 const ltSzam=n=>n==null?"nincs adat":Number(n).toLocaleString("hu-HU");
 const ltIdo=s=>{if(s==null)return"nincs adat";s=Math.round(s);if(s<60)return s+" mp";const p=Math.floor(s/60),m=s%60;return p+" p "+(m<10?"0":"")+m+" mp"};
-function ltValt(m,e,forditott){if(m==null||e==null)return'<small>nincs összevetés</small>';if(!e)return m?'<small>előtte nem volt adat</small>':'<small>változatlan</small>';
- const d=(m-e)/e*100,j=Math.abs(d)<.5?0:d>0?1:-1;if(!j)return'<small>változatlan az előzőhöz képest</small>';const jo=forditott?j<0:j>0;
- return`<small><span class="${jo?"fel":"le"}">${j>0?"▲":"▼"} ${Math.abs(d).toLocaleString("hu-HU",{maximumFractionDigits:d<10&&d>-10?1:0})}%</span> az előző időszakhoz képest</small>`}
+/* Heni 2026-12-28: a százalék mellett az előző időszak pontos száma is látszik (előző 24 óra / 7 nap / 30 nap) */
+const LT_ELOZO={"24h":"Előző 24 óra","7d":"Előző 7 nap","30d":"Előző 30 nap"};
+function ltElozo(e,fmt){return e==null?"":`<small class="lt-elozo"><span>${LT_ELOZO[LTI]||"Előző időszak"}</span><b>${(fmt||ltSzam)(e)}</b></small>`}
+function ltValt(m,e,forditott,fmt){if(m==null||e==null)return'<small>nincs összevetés</small>';if(!e)return(m?'<small>előtte nem volt adat</small>':'<small>változatlan</small>')+ltElozo(e,fmt);
+ const d=(m-e)/e*100,j=Math.abs(d)<.5?0:d>0?1:-1;if(!j)return'<small>változatlan az előzőhöz képest</small>'+ltElozo(e,fmt);const jo=forditott?j<0:j>0;
+ return`<small class="lt-valt"><span class="${jo?"fel":"le"}">${j>0?"▲":"▼"} ${Math.abs(d).toLocaleString("hu-HU",{maximumFractionDigits:d<10&&d>-10?1:0})}%</span> az előző időszakhoz képest</small>`+ltElozo(e,fmt)}
 const LT_ORSZ=(()=>{try{return new Intl.DisplayNames(["hu"],{type:"region"})}catch(e){return null}})();
 const ltZaszlo=k=>/^[A-Z]{2}$/.test(k)?String.fromCodePoint(...[...k].map(c=>127397+c.charCodeAt(0)))+" ":"";
 const LT_ESZK={desktop:"Asztali gép",laptop:"Laptop",mobile:"Mobil",tablet:"Tablet"};
@@ -1486,9 +1489,9 @@ async function lttolt(kesz){const T=document.getElementById("lt-tart");document.
  T.innerHTML=`<div class="lt-kpik">
 <div class="lt-kpi"><span>Látogatók</span><b>${ltSzam(k.latogatok)}</b>${ltValt(k.latogatok,e.latogatok)}</div>
 <div class="lt-kpi"><span>Oldalmegtekintések</span><b>${ltSzam(k.megtekintesek)}</b>${ltValt(k.megtekintesek,e.megtekintesek)}</div>
-<div class="lt-kpi"><span>Visszafordulási arány</span><b>${k.visszafordulas==null?"nincs adat":Math.round(k.visszafordulas*100)+"%"}</b>${ltValt(k.visszafordulas,e.visszafordulas,true)}</div>
-<div class="lt-kpi"><span>Átlagos látogatási idő</span><b>${ltIdo(k.atlag_ido)}</b>${ltValt(k.atlag_ido,e.atlag_ido)}</div>
-<div class="lt-kpi"><span>Google Play-kattintások</span><b>${ltSzam(d.apk)}</b><small>átlépés az áruházba</small></div></div>
+<div class="lt-kpi"><span>Visszafordulási arány</span><b>${k.visszafordulas==null?"nincs adat":Math.round(k.visszafordulas*100)+"%"}</b>${ltValt(k.visszafordulas,e.visszafordulas,true,v=>Math.round(v*100)+"%")}</div>
+<div class="lt-kpi"><span>Átlagos látogatási idő</span><b>${ltIdo(k.atlag_ido)}</b>${ltValt(k.atlag_ido,e.atlag_ido,false,ltIdo)}</div>
+<div class="lt-kpi"><span>Google Play-kattintások</span><b>${ltSzam(d.apk)}</b>${d.apk_elozo==null?"<small>átlépés az áruházba</small>":ltValt(d.apk,d.apk_elozo)}</div></div>
 <div class="lt-kartya lt-graf"><h3>Forgalom ${d.egyseg==="hour"?"óránként":"naponta"}<span class="lt-jel"><span><i style="background:#ffb224"></i>Oldalmegtekintések</span><span><i style="background:#9ca3af"></i>Látogatók</span></span></h3>${g.svg}<div class="lt-tip" id="lt-tip"></div></div>
 ${ltCikkBlokk(d)}${ltUtmBlokk(d)}${ltKattBlokk(d)}
 <div class="lt-racs">${ltLista("Top oldalak",d.oldalak,null,"megtekintés")}${ltLista("Forrásoldalak",d.forrasok,x=>x||"közvetlen")}${ltLista("Országok",d.orszagok,x=>ltZaszlo(x)+((LT_ORSZ&&/^[A-Z]{2}$/.test(x)&&LT_ORSZ.of(x))||x||"ismeretlen"))}${ltLista("Eszközök",d.eszkozok,x=>LT_ESZK[x]||x||"ismeretlen")}${ltLista("Böngészők",d.bongeszok,x=>x?x.replace(/(^|-)\w/g,c=>c.toUpperCase()).replace(/-/g," "):"ismeretlen")}</div>`;
