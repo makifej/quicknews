@@ -1,0 +1,49 @@
+{
+  "id": "89f26e2a4449",
+  "slug": "windows-3-1-s-source-code-seems-to-have-leaked-on-the-internet",
+  "forras_id": "techmeme",
+  "forras_nev": "Notebookcheck",
+  "url": "https://www.notebookcheck.net/Windows-3-1-source-code-leaks-on-the-Internet-Archive-via-an-old-IBM-OS-2-disc.1488345.0.html",
+  "publikalva": "2026-12-29T09:40:01+00:00",
+  "cim": "Windows 3.1's source code seems to have leaked on the Internet Archive; developers say it is Microsoft's March 1992 release and have compiled a build for MS-DOS (Yuval Goel/Notebookcheck)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Windows3.1-Splash-Screen.jpg"
+  },
+  "cim_eredeti": "Windows 3.1's source code seems to have leaked on the Internet Archive; developers say it is Microsoft's March 1992 release and have compiled a build for MS-DOS (Yuval Goel/Notebookcheck)",
+  "szoveg_eredeti": "Microsoft shipped Windows 3.1 back in April 1992, when a complete 16-bit operating system still fit on six 1.44 MB floppy disks. More than 34 years later, the code behind it has shown up on the Internet Archive. The upload went live on December 25 as a 647.2 MB raw CD dump titled \"IBM OS/2 v2.x Windows 3.1 source code,\" dated July 19, 1997. Most of that size is preservation data, while the usable disc image comes in at 225.4 MB. Its listing credits both IBM and Microsoft as creators and describes the disc as IBM's implementation of Windows 3.1 for OS/2 2.x.\n\nIBM only had Windows code on hand because of its early partnership with Microsoft on OS/2. After the two companies split, IBM kept the rights to run Windows 3.x inside OS/2 2.x using Virtual DOS Machines, famously pitching the system as \"a better DOS than DOS and a better Windows than Windows.\" What turned up on this disc, however, looks more like Microsoft's raw handoff than IBM's finished Win-OS/2 work. Developers inspecting the files confirmed it holds Microsoft's original March 1992 Windows 3.10 RTM tree (Build 103) largely untouched across 15,071 files, except for minor OS/2 traces in the help viewer.\n\nWith almost no OS/2 hooks in the way, the leaked files can actually be compiled into a regular, standalone copy of Windows 3.1. Alongside the core operating system, the archive includes build tools like XMSMAKE and MASM, DOS utilities such as himem and emm386, drivers for AdLib and Sound Blaster cards, and bundled apps like Minesweeper, Solitaire, Paintbrush, Calculator, and Microsoft Diagnostics (MSD). People testing the dump have already built a working install that boots directly from MS-DOS. One guide on GitHub walks through the setup under MS-DOS 6.22 inside the 86Box emulator, warning against QEMU due to memory issues. All it takes is 500 MB of disk space, an empty C:\\BIN\\BATCH\\CR.TXT file for the time command, and four edits to BUILD.BAT to strip out Microsoft's internal source-control checks, though a full run takes up to five hours on period-accurate emulated hardware.\n\nOutside of getting the OS to boot, people digging through the files have found plenty of 1992 leftovers. The source comments alone are full of blunt remarks and swearing from engineers who never expected outsiders to read them, including a 1990 assembly note in LIBINIT.ASM warning anyone not to delete a critical workaround.\n\nOther finds show off the quirks of early Microsoft culture. A comment in CLIPBRD2.C jokes about \"a user as sneaky as gaben\"—a nod to future Valve co-founder Gabe Newell, who worked on early versions of Windows at Microsoft. In Program Manager (PMINIT.C), another note admits the UI \"fake-paints\" the window background just so users have something pleasant to stare at while Windows reads group files from the disk. There is even a LUNCH.N file inside the WinHelp directory that preserves absurd Microsoft intern lunch emails and joke surveys, apparently repurposed as test data for a compression algorithm.\n\nYouTuber Enderman and others have spotted functional leftovers too. Inside core\\shell\\library\\WATSON.DAT sits an unused .WAV clip of someone saying \"Windows\" that was reportedly cut from the About box credits. Microsoft Diagnostics has two hidden switches as well. Running MSD /sys.Who? and pressing Enter while holding Right Shift pulls up developer credits, and an undocumented /Y flag forces MSD to recognize the system as MS-DOS even when the AARD check fails. AARD was encrypted code Microsoft put into Windows 3.1 betas to trigger fake errors on non-Microsoft DOS systems (mainly Digital Research's rival DR-DOS), which ended in a $280 million antitrust settlement with its later owner, Caldera.\n\nThis is not the first time old Windows source code has leaked online. Parts of Windows 2000 surfaced back in 2004, and larger dumps containing Windows NT 3.5, Windows XP, and Windows Server 2003 followed in 2020. Officially, Microsoft has only open-sourced a few pieces of its early software, including MS-DOS 1.25, 2.0, and 4.0, as well as the original Windows File Manager. No complete version of Windows has ever gotten the same treatment, and even though these files are now public, the code is still copyrighted. That keeps the dump off-limits for clean-room projects like Wine and ReactOS, leaving it strictly for reading and personal tinkering rather than reuse.\n\nAt the time of writing, the upload is still live, and there is no word on whether Microsoft will ask the Internet Archive to pull it. Past Windows leaks have sometimes triggered takedown notices, though copies of the 225.4 MB disc image have already spread across retro computing forums and mirrors.",
+  "begyujtve": "2026-12-29T09:51:34.396014+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 25,
+      "hirertek": 45,
+      "egyediseg": 80,
+      "hitelesseg": 68,
+      "aktualitas": 85,
+      "kozossegi": 47
+    },
+    "elofeszures": 94,
+    "tanult": 64,
+    "indok": "Érdekes technikatörténeti kódszivárgás, de nincs köze a mesterséges intelligenciához, így nem illik a portál profiljába.",
+    "tema": "windows 3.1 source leak",
+    "cim_hu": "Kiszivároghatott a Windows 3.1 forráskódja az Internet Archive oldalára",
+    "lead_hu": "Az Internet Archive oldalára feltöltött CD lemezkép állítólag a Windows 3.1 forráskódját tartalmazza. Fejlesztők szerint ez a Microsoft 1992. márciusi kiadása, és MS-DOS alá le is fordították.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-29T10:03:21+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-29T10:03:22+00:00"
+}
