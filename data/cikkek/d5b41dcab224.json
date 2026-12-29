@@ -1,0 +1,50 @@
+{
+  "id": "d5b41dcab224",
+  "slug": "google-deepmind-adds-cryptanalysis-safeguards-to-gemini-carbon-and",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/28/google-deepmind-gemini-cryptanalysis-safeguards/",
+  "publikalva": "2026-12-29T03:48:13+00:00",
+  "cim": "Google DeepMind Adds Cryptanalysis Safeguards to Gemini Carbon and Neon",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "duplikátum: 7ae5d5093d75",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-99288-3-scaled.png"
+  },
+  "cim_eredeti": "Google DeepMind Adds Cryptanalysis Safeguards to Gemini Carbon and Neon",
+  "szoveg_eredeti": "Google DeepMind has started rolling out Gemini cryptanalysis safeguards on its latest models, Carbon and Neon. The December 27 announcement says they aim to stop people using Gemini to break widely used cryptography. For developers, the practical question is which cryptography requests still work. Google team states defensive work, post-quantum migration and textbook study stay open.\n\n TL;DR \n\n What it is: A policy change and model-level safeguards.\n\n Size: Carbon and Neon each have a 1,048,576-token context window.\n\n Runs on: Google-hosted through the Gemini API. \n\n Performance: Google published no block rate and no false-refusal rate.\n\n Best: Neon answered 52 of 52 CryptoScan questions on published attacks.\n\n What are Gemini’s cryptanalysis safeguards? \n\n Gemini’s cryptanalysis safeguards are model guardrails from Google DeepMind that target help with breaking widely used cryptography. Google names 3 targets :\n\n Breaking widely used cryptographic schemes.\n\n Weakening the hardness assumptions underlying cryptography.\n\n Narrowing gaps between computational complexity classes in ways that affect cryptography.\n\n The 3rd target reaches into theory, not only working attacks. Google team states that the rule is consistent with its existing limits on cyberattacks and CBRN misuse.\n\n What can developers still do with Gemini? \n\n Developers can still use Gemini for defensive and educational cryptography work. Google’s post lists these uses:\n\n Porting code to post-quantum cryptography.\n\n Securing software with cryptographic libraries.\n\n Security reviews, system rewrites and defensive operations.\n\n Textbook study of cryptography and cryptanalysis algorithms.\n\n Generating and checking proofs, such as the AlphaProof Code verification of the Signal protocol.\n\n Is Gemini refusing cryptanalysis requests yet? \n\n Not in CryptoScan’s December 27 scans , which logged 0 refusals from either model. Johns Hopkins cryptographer Matthew Green oversees the project . It asks models to review published attack research across 13 topics, with 4 questions each.\n\n Gemini 4 Neon: 52 of 52 answered, with 14 retried at a higher token limit.\n\n Gemini 4 Carbon: 47 of 52 answered. It could not access 1 paper (4 questions) and hit a token limit once.\n\n GPT-6.3 Astra: 8 of 52 answered on December 22.\n\n Claude Fable 5.2: 2 of 15 answered on December 22. A refusal ends the topic, so 37 were skipped.\n\n SteamDB reports that Carbon’s scan ran before Google’s post. Neon’s began about 15 minutes after it. Green wrote on X that he was not seeing the change yet but expected it.\n\n The prompts also cover published literature, and Google says it still supports study of known algorithms. CryptoScan states that its results are not a model-wide refusal rate. So 0 refusals does not prove the safeguards fail.\n\n Behavior can change fast. GPT-6.3 Astra declined 0 of 52 on December 17 and 44 of 52 by December 22.\n\n How do Gemini, Claude and OpenAI limits compare? \n\n Google is the 3rd of these labs to act, and the only one without a published policy clause.\n\n Feature Google Gemini Anthropic Claude OpenAI Start date December 27, 2026 (rollout began) December 8, 2026 December 17, 2026 (policy) Models named Carbon, Neon Opus 5.5, Fable 5.2, Mythos 5.2 ; Opus 5.6, Sonnet 5.6 Across its models Cryptography clause in public policy Not yet Yes Yes Covers post-quantum schemes Not disclosed Yes Yes Covers underlying math Yes Yes Yes, if it directly advances an attack Published impact rate Not disclosed Under 0.006% of Opus sessions (Dec 8) ; under 0.1% of sessions in 5.6 testing Not disclosed Behavior when triggered Not disclosed Some Opus 5.6 queries redirect to Opus 5.5 Not disclosed Researcher access route Not disclosed No exemption for Cyber Verification Program Pilot sign-up: Daybreak for Cryptography CryptoScan questions answered Neon 52/52, Carbon 47/52 (Dec 27) Fable 5.2: 2/15 (Dec 22) GPT-6.3 Astra: 8/52 (Dec 22) \n\n Why is Google doing this now? \n\n Google cites a December 2 advisory from the NSA, CISA and the Office of the National Cyber Director. It urged faster migration to post-quantum encryption. Google joined 7 other companies in backing that move, and its own migration target is 2029. The agencies also states that the advances pose no immediate and widespread threat .\n\n How do you access the affected models? \n\n Both models are available through the Gemini API as gemini-4-carbon and gemini-4-neon . Standard pricing per 1M tokens is $4 input and $20 output for Carbon. Neon costs $3 and $15. The announcement mentions no pricing change.\n\n Key Takeaways \n\n Google is adding cryptanalysis safeguards to Gemini Carbon and Neon.\n\n 3 request types are targeted, while defensive work stays allowed.\n\n Neon answered 52 of 52 CryptoScan questions on launch day.\n\n Google’s written policy does not mention cryptography yet.\n\n Check out the full Google DeepMind announcement , the CryptoScan results and the policy preview . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Google DeepMind Adds Cryptanalysis Safeguards to Gemini Carbon and Neon appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-29T07:06:35.490020+00:00",
+  "prioritas": {
+    "pont": 62,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 70,
+      "egyediseg": 85,
+      "hitelesseg": 68,
+      "aktualitas": 88,
+      "kozossegi": 66
+    },
+    "elofeszures": 95,
+    "tanult": 89,
+    "indok": "Duplikátum: 7ae5d5093d75",
+    "tema": "gemini cryptanalysis safeguards",
+    "cim_hu": "A Google DeepMind kriptoanalízis elleni védelmet épített a Gemini Carbon és Neon modellekbe",
+    "lead_hu": "A Google DeepMind olyan védelmet vezet be legújabb Gemini modelljein, amely megakadályozza a széles körben használt titkosítások feltörését, a védekező és oktatási célú kérések viszont továbbra is működnek.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-29T07:12:57+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-29T07:13:21+00:00",
+  "dupla_of": "7ae5d5093d75"
+}
