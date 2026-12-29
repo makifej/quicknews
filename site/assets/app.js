@@ -49,21 +49,29 @@
   var mashol = function(x){ var h = hidje(x); return h && [].some.call(document.querySelectorAll('[data-hid="' + h + '"]'), function(y){ return y !== x && !x.contains(y) && latszik(y); }); };
   var tomes = function(){
     if (window.innerWidth <= 900) return;
+    [].forEach.call(document.querySelectorAll('[data-tartalek="kihagy"]'), function(x){ x.setAttribute('data-tartalek', ''); });
     [].forEach.call(document.querySelectorAll('.vezeto, .rovat-racs'), function(r){
       var k = [].slice.call(r.children).filter(latszik); if (k.length < 2) return;
-      for (var n = 0; n < 14; n++) {
+      for (var n = 0; n < 30; n++) {
         var a = vege(k[0]), b = vege(k[1]); if (Math.abs(a - b) < 70) break;
         var rov = a < b ? k[0] : k[1];
-        var t = [].slice.call(rov.querySelectorAll('[data-tartalek][hidden]')).filter(function(x){ return !mashol(x); });
+        var jo = function(x){ return x.getAttribute('data-tartalek') !== 'kihagy' && !mashol(x); };
+        var t = [].slice.call(rov.querySelectorAll('[data-tartalek][hidden]')).filter(jo);
+        // a rövidebb oszlopnak nincs saját tartaléka (pl. a nagy cikkes bal oszlop): a másik oszlop kisebb tartalékát hozza át
+        if (!t.length) t = [].slice.call((rov === k[0] ? k[1] : k[0]).querySelectorAll('[data-tartalek][hidden]')).filter(function(x){ return jo(x) && !x.classList.contains('nagysor'); });
         if (!t.length) break;
-        t[0].hidden = false; t[0].removeAttribute('data-tartalek');
-        [].forEach.call(document.querySelectorAll('.szakasz-rejtett [data-hid="' + hidje(t[0]) + '"]'), function(y){ y.style.display = 'none'; });
+        var x = t[0]; if (!rov.contains(x)) rov.appendChild(x); x.hidden = false;
         var a2 = vege(k[0]), b2 = vege(k[1]);
-        if (Math.abs(a2 - b2) > Math.abs(a - b)) { t[0].hidden = true; break; }
+        // túllőne (pl. egy nagy képes cikk): visszarejti, és a következő, kisebb jelöltet próbálja
+        if (Math.abs(a2 - b2) > Math.abs(a - b)) { x.hidden = true; x.setAttribute('data-tartalek', 'kihagy'); continue; }
+        x.removeAttribute('data-tartalek');
+        [].forEach.call(document.querySelectorAll('.szakasz-rejtett [data-hid="' + hidje(x) + '"]'), function(y){ y.style.display = 'none'; });
       }
     });
   };
   tomes(); window.addEventListener('load', tomes);
+  // a lusta képek a load után töltődnek be, és eltolják az oszlopokat: minden képbetöltés után újra kiegyenlít
+  var tt; document.addEventListener('load', function(ev){ if (ev.target && ev.target.tagName === 'IMG') { clearTimeout(tt); tt = setTimeout(tomes, 200); } }, true);
 })();
 // SEC-001 (2026-10-11): a feed.json mezői külső tartalomból jönnek, innerHTML-be csak escape-elve kerülhetnek
 function qnEsc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
