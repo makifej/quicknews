@@ -15,9 +15,9 @@
   "szoveg_eredeti": "Security teams recently identified unauthorized external access to a standalone testing environment. Here's what we know.\n\nOn December 24 and 25, 2026, Google experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models. The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models — Gemini 4 Hydrogen and Gemini 4 Carbon.\n\nOur security teams blocked the attacker’s access to the testing environment. There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data. We have seen no indication that the perpetrator accessed our other models — including our unreleased, next-generation offerings. Our products and operations continue to operate normally. We are working with law enforcement to investigate the incident and identify the attacker.\n\nMore broadly, we have seen a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies. To counter these attack campaigns, we combine automated detection, anti-distillation sampling, and rapid account enforcement with the layered controls of Google’s Secure AI Framework (SAIF).\n\nCountering fast-moving adversaries targeting leading AI companies requires collective defense. We’ll keep doing our part by sharing threat intelligence, coordinating with partners, restricting misuse, strengthening our defenses, and helping to raise the bar across the industry.",
   "modell": "claude-opus-5-5",
   "cim": "Egy támadó ellopta 2 Gemini-modell kódját a Google tesztrendszeréből",
-  "lead": "A támadó december 24-én és 25-én egy munkatárs belépési adatához kötődő hibán át jutott be. A Google szerint ügyféladatokhoz nem fért hozzá.",
-  "osszefoglalo": "A **Google** bejelentette, hogy egy támadó behatolt egy különálló, Gemini-modelleket futtató felhőalapú tesztkörnyezetébe. A támadó egy munkatársi hitelesítő adathoz kapcsolódó sebezhetőséget használt ki, és **a széles körben elérhető Gemini 4 Hydrogen és Gemini 4 Carbon kódjának másolatait** szerezte meg.\n\nA cég biztonsági csapata elzárta a támadó hozzáférését. A Google szerint **nincs jele a modellek manipulálásának**, belső közreműködésnek, sem annak, hogy illetéktelenek ügyfél-, felhasználói vagy tanítóadatokhoz fértek volna hozzá. Arra sincs utalás, hogy a támadó más modellekhez, köztük a még kiadatlan, következő generációs fejlesztésekhez eljutott volna.\n\nA Google termékei és szolgáltatásai a cég szerint **zavartalanul működnek**, az ügyben a hatóságokkal együtt nyomoz. A cég azt is közölte, hogy több kísérletet észlelt AI-modellek kódjának megszerzésére vagy desztillálására, ezek ellen automatikus észleléssel, desztillációt nehezítő mintavételezéssel, gyors fióktiltással és a [Secure AI Framework](https://safety.google/cybersecurity-advancements/saif/) (SAIF) rétegzett védelmével lép fel.",
-  "miert_szamit": "Aki Gemini-alapú eszközökkel dolgozik, annak a Google szerint **nem kell tartania attól, hogy a saját adatai kiszivárogtak**, a szolgáltatások változatlanul használhatók. Az eset arra is figyelmeztet, hogy **egyetlen munkatársi hozzáférés is elég lehet egy behatoláshoz**, ezért a csapaton belüli fiókvédelem a kisebb cégeknél is számít.",
+  "lead": "A támadó december 24-én és 25-én egy munkatárs belépési adatához kötődő hibán át jutott be. A Google szerint nincs jele, hogy ügyféladatokhoz hozzáfért.",
+  "osszefoglalo": "A **Google** [bejelentette](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/), hogy egy támadó behatolt egy különálló, Gemini-modelleket futtató felhőalapú tesztkörnyezetébe. A támadó egy munkatársi hitelesítő adathoz kapcsolódó sebezhetőséget használt ki, és **a széles körben elérhető Gemini 4 Hydrogen és Gemini 4 Carbon kódjának másolatait** szerezte meg.\n\nA cég biztonsági csapata elzárta a támadó hozzáférését. A Google szerint **nincs jele a modellek manipulálásának**, belső közreműködésnek, sem annak, hogy illetéktelenek ügyfél-, felhasználói vagy tanítóadatokhoz fértek volna hozzá. Arra sincs utalás, hogy a támadó más modellekhez, köztük a még kiadatlan, következő generációs fejlesztésekhez eljutott volna.\n\nA Google termékei és szolgáltatásai a cég szerint **zavartalanul működnek**, az ügyben a hatóságokkal együtt nyomoz. A cég azt is közölte, hogy több kísérletet észlelt AI-modellek kódjának megszerzésére vagy desztillálására, ezek ellen automatikus észleléssel, desztillációt nehezítő mintavételezéssel, gyors fióktiltással és a [Secure AI Framework](https://safety.google/cybersecurity-advancements/saif/) (SAIF) rétegzett védelmével lép fel.",
+  "miert_szamit": "Aki Gemini-alapú eszközökkel dolgozik, annak a Google szerint **nincs jele annak, hogy a saját adatai kiszivárogtak volna**, a szolgáltatások változatlanul használhatók. Az eset arra is figyelmeztet, hogy **egyetlen munkatársi hozzáférés is elég lehet egy behatoláshoz**, ezért a csapaton belüli fiókvédelem a kisebb cégeknél is számít.",
   "cimkek": [
     "Gemini",
     "Google",
@@ -60,23 +60,30 @@
   },
   "jovahagyas_kell": true,
   "forditva": "2026-12-29T15:11:22+00:00",
-  "megjelent": "2026-12-29T15:11:22+00:00",
+  "megjelent": "2026-12-29T15:21:51.863Z",
   "tenyellenorzes": {
-    "ok": false,
-    "ido": "2026-12-29T15:12:38+00:00",
-    "esemeny": "A Google a saját blogján jelentette be, hogy 2026. december 24-én és 25-én egy támadó egy munkatársi hitelesítő adathoz kapcsolódó sebezhetőséget kihasználva behatolt egy különálló, Gemini-modelleket futtató felhőalapú tesztkörnyezetébe, és a Gemini 4 Hydrogen és Gemini 4 Carbon egyes verzióinak kódjáról másolatot szerzett. A cég szerint ügyfél-, felhasználói vagy tanítóadatokhoz nem fértek hozzá, és a hatóságokkal együtt nyomoz.",
+    "ok": true,
+    "ido": "2026-12-29T15:27:12+00:00",
+    "esemeny": "A Google a hivatalos blogján közölte, hogy 2026. december 24-én és 25-én egy támadó egy munkatársi hitelesítő adathoz kapcsolódó sebezhetőséget kihasználva bejutott egy különálló, Gemini-modelleket futtató felhőalapú tesztkörnyezetbe, és a Gemini 4 Hydrogen és Gemini 4 Carbon modellek egyes verzióinak kódjáról másolatot szerzett. A cég szerint nincs jele ügyfél-, felhasználói vagy tanítóadatokhoz való hozzáférésnek, és a hatóságokkal együtt nyomoz.",
     "forrasok": [
       "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
     ],
     "hibak": [
-      "Hiányzik az elsődleges forrás linkje: a Google hivatalos közleménye nincs belinkelve a szövegben.",
-      "a javított változat sem ment át: A lead tényként közli, hogy a támadó nem fért hozzá ügyféladatokhoz, a Google viszont csak azt írja, hogy ennek nincs jele.; A „miért számít” rész azt állítja, hogy a felhasználóknak nem kell tartaniuk adataik kiszivárgásától. A forrás csak annyit mond, hogy illetéktelen hozzáférésnek nincs jele, ez erősebb állítás az eredetinél."
+      "A lead tényként állítja, hogy a támadó nem fért hozzá ügyféladatokhoz, a Google viszont csak azt írta, hogy ennek nincs jele.",
+      "A miért számít rész azt állítja, hogy a felhasználóknak nem kell tartaniuk adataik kiszivárgásától. Ez erősebb állítás annál, amit a Google közölt (nincs jele illetéktelen hozzáférésnek).",
+      "Hiányzik a Google hivatalos közleményének linkje mint elsődleges forrás."
     ],
     "kereses": [],
-    "javitva": false,
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Egy támadó ellopta 2 Gemini-modell kódját a Google tesztrendszeréből",
+      "lead": "A támadó december 24-én és 25-én egy munkatárs belépési adatához kötődő hibán át jutott be. A Google szerint ügyféladatokhoz nem fért hozzá.",
+      "osszefoglalo": "A **Google** bejelentette, hogy egy támadó behatolt egy különálló, Gemini-modelleket futtató felhőalapú tesztkörnyezetébe. A támadó egy munkatársi hitelesítő adathoz kapcsolódó sebezhetőséget használt ki, és **a széles körben elérhető Gemini 4 Hydrogen és Gemini 4 Carbon kódjának másolatait** szerezte meg.\n\nA cég biztonsági csapata elzárta a támadó hozzáférését. A Google szerint **nincs jele a modellek manipulálásának**, belső közreműködésnek, sem annak, hogy illetéktelenek ügyfél-, felhasználói vagy tanítóadatokhoz fértek volna hozzá. Arra sincs utalás, hogy a támadó más modellekhez, köztük a még kiadatlan, következő generációs fejlesztésekhez eljutott volna.\n\nA Google termékei és szolgáltatásai a cég szerint **zavartalanul működnek**, az ügyben a hatóságokkal együtt nyomoz. A cég azt is közölte, hogy több kísérletet észlelt AI-modellek kódjának megszerzésére vagy desztillálására, ezek ellen automatikus észleléssel, desztillációt nehezítő mintavételezéssel, gyors fióktiltással és a [Secure AI Framework](https://safety.google/cybersecurity-advancements/saif/) (SAIF) rétegzett védelmével lép fel.",
+      "miert_szamit": "Aki Gemini-alapú eszközökkel dolgozik, annak a Google szerint **nem kell tartania attól, hogy a saját adatai kiszivárogtak**, a szolgáltatások változatlanul használhatók. Az eset arra is figyelmeztet, hogy **egyetlen munkatársi hozzáférés is elég lehet egy behatoláshoz**, ezért a csapaton belüli fiókvédelem a kisebb cégeknél is számít."
+    },
     "korok": 1,
-    "allapot": "visszatartva",
-    "szoveg_hash": "e179d54d900ef2dc"
+    "allapot": "javitva",
+    "szoveg_hash": "435c442206b67e64"
   },
   "kiprobal_nezve": true,
   "termeklinkek_nezve": true,
