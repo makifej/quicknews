@@ -1456,7 +1456,6 @@ const ltSzam=n=>n==null?"nincs adat":Number(n).toLocaleString("hu-HU");
 const ltIdo=s=>{if(s==null)return"nincs adat";s=Math.round(s);if(s<60)return s+" mp";const p=Math.floor(s/60),m=s%60;return p+" p "+(m<10?"0":"")+m+" mp"};
 /* Heni 2026-12-28: a százalék mellett az előző időszak pontos száma is látszik (előző 24 óra / 7 nap / 30 nap) */
 const LT_ELOZO={"24h":"Előző 24 óra","7d":"Előző 7 nap","30d":"Előző 30 nap"};
-function ltElozoOra(d){if(d.egyseg!=="hour")return"";const kul=ltKulcsok(d);if(kul.length<2)return"";const k=kul[kul.length-2],p=(d.sor||[]).find(x=>x.t.slice(0,13)===k),o=+k.slice(11,13);return`<small class="lt-elozo"><span>Előző óra (${o}:00-${(o+1)%24}:00)</span><b>${ltSzam(p?p.latogato:0)}</b></small>`}
 function ltElozo(e,fmt){return e==null?"":`<small class="lt-elozo"><span>${LT_ELOZO[LTI]||"Előző időszak"}</span><b>${(fmt||ltSzam)(e)}</b></small>`}
 function ltValt(m,e,forditott,fmt){if(m==null||e==null)return'<small>nincs összevetés</small>';if(!e)return(m?'<small>előtte nem volt adat</small>':'<small>változatlan</small>')+ltElozo(e,fmt);
  const d=(m-e)/e*100,j=Math.abs(d)<.05?0:d>0?1:-1;const jo=forditott?j<0:j>0;
@@ -1491,7 +1490,7 @@ async function lttolt(kesz){const T=document.getElementById("lt-tart");document.
  document.getElementById("lt-al").innerHTML=`quicknews.hu ${{osszes:"",app:"(app) ",web:"(web) "}[LTP]||""}${nev}${LTE!=="osszes"?", "+({desktop:"asztali",mobile:"mobil",tablet:"tablet"}[LTE])+" eszközön":""}${d.aktiv!=null?` · <span class="lt-elo"><i></i>${ltSzam(d.aktiv)} most az oldalon</span>`:""}`;
  const g=ltGraf(d);
  T.innerHTML=`<div class="lt-kpik">
-<div class="lt-kpi"><span>Látogatók</span><b>${ltSzam(k.latogatok)}</b>${ltValt(k.latogatok,e.latogatok)}${ltElozoOra(d)}</div>
+<div class="lt-kpi"><span>Látogatók</span><b>${ltSzam(k.latogatok)}</b>${ltValt(k.latogatok,e.latogatok)}</div>
 <div class="lt-kpi"><span>Oldalmegtekintések</span><b>${ltSzam(k.megtekintesek)}</b>${ltValt(k.megtekintesek,e.megtekintesek)}</div>
 <div class="lt-kpi"><span>Visszafordulási arány</span><b>${k.visszafordulas==null?"nincs adat":Math.round(k.visszafordulas*100)+"%"}</b>${ltValt(k.visszafordulas,e.visszafordulas,true,v=>Math.round(v*100)+"%")}</div>
 <div class="lt-kpi"><span>Átlagos látogatási idő</span><b>${ltIdo(k.atlag_ido)}</b>${ltValt(k.atlag_ido,e.atlag_ido,false,ltIdo)}</div>
