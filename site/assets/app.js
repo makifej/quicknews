@@ -40,6 +40,31 @@
   };
   egyensuly(); window.addEventListener('load', egyensuly);
 })();
+// lyuktömés (Heni 2026-12-29: „mindenhol ahol lyuk van töltsd ki”): minden kétoszlopos blokkban (.vezeto, .rovat-racs)
+// a rövidebb oszlop a saját rejtett tartalékából ([data-tartalek]) annyi hírt kap, hogy ne maradjon üres hely
+(function(){
+  var latszik = function(el){ return !el.hidden && el.getBoundingClientRect().height > 0; };
+  var vege = function(el){ var m = el.getBoundingClientRect().top; [].forEach.call(el.children, function(c){ if (latszik(c)) m = Math.max(m, c.getBoundingClientRect().bottom); }); return m; };
+  var hidje = function(x){ var a = x.hasAttribute('data-hid') ? x : x.querySelector('[data-hid]'); return a ? a.getAttribute('data-hid') : ''; };
+  var mashol = function(x){ var h = hidje(x); return h && [].some.call(document.querySelectorAll('[data-hid="' + h + '"]'), function(y){ return y !== x && !x.contains(y) && latszik(y); }); };
+  var tomes = function(){
+    if (window.innerWidth <= 900) return;
+    [].forEach.call(document.querySelectorAll('.vezeto, .rovat-racs'), function(r){
+      var k = [].slice.call(r.children).filter(latszik); if (k.length < 2) return;
+      for (var n = 0; n < 14; n++) {
+        var a = vege(k[0]), b = vege(k[1]); if (Math.abs(a - b) < 70) break;
+        var rov = a < b ? k[0] : k[1];
+        var t = [].slice.call(rov.querySelectorAll('[data-tartalek][hidden]')).filter(function(x){ return !mashol(x); });
+        if (!t.length) break;
+        t[0].hidden = false; t[0].removeAttribute('data-tartalek');
+        [].forEach.call(document.querySelectorAll('.szakasz-rejtett [data-hid="' + hidje(t[0]) + '"]'), function(y){ y.style.display = 'none'; });
+        var a2 = vege(k[0]), b2 = vege(k[1]);
+        if (Math.abs(a2 - b2) > Math.abs(a - b)) { t[0].hidden = true; break; }
+      }
+    });
+  };
+  tomes(); window.addEventListener('load', tomes);
+})();
 // SEC-001 (2026-10-11): a feed.json mezői külső tartalomból jönnek, innerHTML-be csak escape-elve kerülhetnek
 function qnEsc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function qnSlug(s){ return typeof s === 'string' && /^[a-z0-9-]{1,200}$/.test(s); }
