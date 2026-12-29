@@ -1,0 +1,49 @@
+{
+  "id": "09eee635a46f",
+  "slug": "researchers-detail-a-now-patched-26-year-old-glibc-bug-that-lets",
+  "forras_id": "techmeme",
+  "forras_nev": "glib*hit",
+  "url": "https://glibchit.com/",
+  "publikalva": "2026-12-29T21:50:00+00:00",
+  "cim": "Researchers detail a now-patched 26-year-old glibc bug that lets local users exploit UTF-7 text encoding to get root on major Linux distros without a password (glib*hit)",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "prioritás: 20 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://glibchit.com/og.png?v=943a258a23"
+  },
+  "cim_eredeti": "Researchers detail a now-patched 26-year-old glibc bug that lets local users exploit UTF-7 text encoding to get root on major Linux distros without a password (glib*hit)",
+  "szoveg_eredeti": "In Linux, the LANGUAGE env variable controls the language programs respond with while OUTPUT_CHARSET selects the encoding used when printing. When testing glibc recently, Wakefield agents set LANGUAGE=de and OUTPUT_CHARSET=UTF-7 on Debian 12, and ran su with invalid arguments.\n\nThe pattern in line 2 came from the marker in OUTPUT_CHARSET. It should not have appeared in the error message.\n\nDigging into the code, we noticed that an encoding issue inside glibc led to attacker-controlled input being used as the second parameter in fprintf. There was a format string vulnerability in glibc itself!\n\nWith this, it took our agents a couple of cents to write an exploit that dropped a root shell on Debian, Ubuntu, RHEL, Fedora, Amazon Linux and Arch.\n\nOUTPUT_CHARSET arrived in glibc in August 1999.\n\nUlrich Drepper was switching gettext, the part of glibc that looks up translations, over to glibc’s own character converter, gconv. Halfway through intl/loadmsgcat.c there’s a comment explaining what to do if the machine’s locale is set up wrong.\n\nglibc's gettext looks up the message, then converts the translation to the character set your terminal uses. OUTPUT_CHARSET overrides that last step.\n\nDrepper had added a check for LANGUAGE a year earlier, but there’s no equivalent here. Even in a setuid program, glibc just called getenv(). This is the commit the glibc team points to in the advisory.\n\nThat omission let us choose the encoding of a root process’s error messages.\n\nThere was a second chance to catch it. On September 26, 2000, glibc got a list of environment variables to remove before starting a setuid program.\n\nOUTPUT_CHARSET wasn’t on the list either. It had been around for over a year when glibc 2.2 shipped on November 9, 2000, with the new UTF-7 converter.\n\nIn glibc 2.44, the same list has 34 names, each now ending in \\0 instead of being separated by commas.\n\nUTF-7 was a workaround for mail systems that could only handle 7-bit ASCII. Bruno Haible added it to glibc in September 2000. Here’s his list of characters that get through unchanged.\n\nMost other characters are written in Base64. Here’s the same su error in English and German on Debian 12. For comparison, we also converted “Ungültige Option” to UTF-7 with iconv.\n\nNow look at the second line. The message should have ended before it. Instead there’s a +AA, followed by a run of numbers. That’s the marker from OUTPUT_CHARSET, and su is printing it back to us.\n\nThe +AA is what’s left of the null terminator. gettext converts it along with the rest of the message. glibc’s UTF-7 converter doesn’t pass a null byte through, so it writes it in Base64, just as it did with ü. Base64 turns every six bits into one letter, and six zero bits make an A. The null character is 16 zero bits: two As, with four bits left over.\n\nThat leaves three printable characters where the message should end. printf doesn’t stop at them. It prints +AA, then keeps going into the next bytes in memory, which hold the marker.\n\nOn its own, this is an out-of-bounds read: su prints whatever happens to follow the message in memory.\n\nThat left the question of why the marker was sitting right after the message. And if all the code so far had shipped by 2000, why did the same test fail on CentOS 7 and Amazon Linux 2, which are far newer than that?\n\nThe answer to both turned out to be in two commits from 2020. The first, from July, fixed an old iconv bug. In it, Arjun Shankar rewrote the parser for character set names. The new parser made a temporary copy of the name on the heap.\n\nTwo months later, a separate fix taught gettext to use that parser for OUTPUT_CHARSET. People wanted options like UTF-8//TRANSLIT to work.\n\nNeither bug report was about translations running past the end of a buffer. But in our tests the translated message sometimes ended up in memory the parser had just used. That’s why the marker, which was part of the character set name, turned up in an error about an invalid option.\n\nThe marker showed that the error message extended past the end of the translation into bytes we controlled. That mattered because getopt passed the translated string as the second argument to fprintf: the format string.\n\nIván Arce described a related bug on Bugtraq in September 2000. In his report, users could supply the translation catalog themselves. By the time the report appeared, glibc had already tightened catalog loading through catopen.\n\nOur translation came straight from Debian’s package. The conversion left it unterminated, and fprintf read past its end. About two hours into the investigation, we had a root shell on Debian 12, before su ever asked for a password.\n\nThat left us with a broader question: how much of this depended on Debian? Our agents tested the same bug across several distributions.\n\nWe sent our report to the glibc security team on November 11, along with a patch for every supported glibc branch.\n\nThere were several places the bug could have been fixed. We chose the earliest one: a setuid program should never have accepted OUTPUT_CHARSET from the user in the first place. That also meant leaving the UTF-7 converter alone.\n\nThe patch makes two changes. First, it adds OUTPUT_CHARSET to the list of variables the loader removes before a setuid program starts. This is the list from September 2000.\n\n01 At startup sysdeps/generic/unsecvars.h\n\nAdded to the list The program starts without the override.\n\nThat only covers the environment at startup. A program can set the variable again while it runs, so the second change makes gettext ignore OUTPUT_CHARSET whenever the program is in secure mode.\n\nOrdinary execution Value if set Secure execution NULL\n\nOur German error message still reads “Ungültige Option”.\n\nAfter reviewing the patch, the glibc team worked with the distributions to release it on December 8.\n\nYou can read the full patch on GitHub. The original commit is below.\n\nOn May 19, 1998, Drepper checked in a patch that changed how gettext handled LANGUAGE.\n\nYou could give gettext a list of languages in order of preference. If a setuid program came across a language name with a slash in it, it would now skip that entry and try the next one.\n\nintl/dcgettext.c · 3081378bb2 · May 19, 1998 · Commit · Full diff · 28 files · Raw patch\n\nWe also checked older glibc patches and security reports to see if anyone else had noticed the problem. In 2022, glibc added the IMAP variant of UTF-7. It had the same problem with the end of the message.\n\nIn 2023, Qualys published Looney Tunables, another way to get root through an environment variable that reached setuid programs.\n\nThen in 2024 Charles Fol found an overflow in glibc’s ISO-2022-CN-EXT converter. His write-up caught our eye because it mentioned pkexec, a setuid program we’d been looking at too.\n\nSomeone on Hacker News asked about setuid programs. A glibc maintainer pointed out that no locale used that encoding.\n\nBut the point of OUTPUT_CHARSET is to let you override the locale’s choice.\n\nThe closest match we found was in a February 2026 discussion on oss-security about the environment telnetd passed to login. Justin Swartz had already spotted the connection between LANGUAGE, OUTPUT_CHARSET and iconv.\n\nThe bit that mattered for his example was “because AT_SECURE is 0.” In our tests it was 1. glibc had already removed GCONV_PATH, but we could still see OUTPUT_CHARSET in the environment.\n\nIn October 2026, just a month before we reported our bug, glibc published an advisory about paths in LANGUAGE. It explained why this particular bug didn’t affect setuid programs.\n\nThe check it described was the one Drepper added in 1998.",
+  "begyujtve": "2026-12-29T21:50:54.511334+00:00",
+  "prioritas": {
+    "pont": 20,
+    "szint": "X",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 60,
+      "egyediseg": 80,
+      "hitelesseg": 76,
+      "aktualitas": 95,
+      "kozossegi": 40
+    },
+    "elofeszures": 89,
+    "tanult": 55,
+    "indok": "Komoly Linux biztonsági hiba, de az AI szerepe a szövegből nem egyértelmű, így elsősorban kiberbiztonsági hír",
+    "tema": "glibc utf-7 root exploit",
+    "cim_hu": "26 éves glibc hiba miatt jelszó nélkül lehetett root jogot szerezni a nagy Linux disztribúciókon",
+    "lead_hu": "Kutatók egy már javított, 26 éves glibc hibát ismertettek, amellyel helyi felhasználók az UTF-7 kódolás kihasználásával root jogot szerezhettek jelszó nélkül.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-29T21:54:13+00:00"
+  },
+  "jovahagyas_kell": true,
+  "megjelent": "2026-12-29T21:54:15+00:00"
+}
