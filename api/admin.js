@@ -381,7 +381,7 @@ async function latogatokAdat(idoszak, platform, eszkoz) {
   const metr = (type, extra) => umami("/metrics", { ...ab, type, limit: 10, ...(extra || {}) }).catch(() => []);
   const ertek = (event, propertyName) => umami("/event-data/values", { ...ab, event, propertyName }).catch(() => []);
   const [most, elozo, sor, oldalak, forrasok, orszagok, eszkozok, bongeszok, aktiv, esemenyek, esemenySor, kibont,
-    cikkKatt, vegig, utmKer, utmKi, utmVid, elozoEsem] = await Promise.all([
+    cikkKatt, vegig, utmKer, utmKi, utmVid, elozoEsem, kattElem, kattOldal] = await Promise.all([
     umami("/stats", ab), umami("/stats", { ...szuro, startAt: kezd - ms, endAt: kezd }),
     umami("/pageviews", { ...ab, ...tz }),
     metr("path"), metr("referrer"), metr("country"), metr("device"), metr("browser"),
@@ -392,6 +392,8 @@ async function latogatokAdat(idoszak, platform, eszkoz) {
     ertek("Útmutató kérése", "utmutato"), ertek("Útmutató kimenő link", "utmutato"), ertek("Útmutató videó", "utmutato"),
     // Heni 2026-12-28: az előző időszak pontos számai is látszódjanak, a Google Play-kattintásoké is
     umami("/metrics", { ...szuro, startAt: kezd - ms, endAt: kezd, type: "event", limit: 30 }).catch(() => null),
+    // Heni 2026-12-29: a gyűjtő „Kattintás” esemény bontása: melyik gomb/fül és melyik oldalon
+    ertek("Kattintás", "elem"), ertek("Kattintás", "oldal"),
   ]);
   const ido = (t) => String(t).replace(" ", "T");
   const pont = {};
@@ -441,6 +443,8 @@ async function latogatokAdat(idoszak, platform, eszkoz) {
     esemeny_sor: Object.entries(esor).map(([t, db]) => ({ t, db })).sort((a, b) => a.t < b.t ? -1 : 1),
     cikk_kattintas: Object.entries(kattM).map(([slug, db]) => ({ slug, cim: cimek["/hir/" + slug] || slug.replace(/-/g, " "), db })).sort((a, b) => b.db - a.db).slice(0, 10),
     cikkek: cikkReszlet, utmutatok: utmReszlet,
+    kattintas_elem: Object.entries(ertekMap(kattElem)).map(([nev, db]) => ({ nev, db })).sort((a, b) => b.db - a.db).slice(0, 15),
+    kattintas_oldal: Object.entries(ertekMap(kattOldal)).map(([nev, db]) => ({ nev, db })).sort((a, b) => b.db - a.db).slice(0, 10),
   };
   UMAMI_GYORS.set(kulcs, { ido: Date.now(), adat });
   return adat;
