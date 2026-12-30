@@ -1,0 +1,49 @@
+{
+  "id": "89cf52738a1b",
+  "slug": "google-cloud-open-sources-spannercg-a-code-graph-for-coding-agents",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/",
+  "publikalva": "2026-12-30T18:15:29+00:00",
+  "cim": "Google Cloud Open-Sources SpannerCG, a Code Graph for Coding Agents",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 49 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-992881-1-scaled.png"
+  },
+  "cim_eredeti": "Google Cloud Open-Sources SpannerCG, a Code Graph for Coding Agents",
+  "szoveg_eredeti": "Google Cloud has open-sourced SpannerCG , a code graph that AI coding agents query instead of searching files. It targets a real cost for developers. Google team states that agents often spend 40% to 60% of their turns and tokens just finding code. It reports up to 50% fewer tokens in its own tests. Early outside tests are far more mixed.\n\n TL;DR \n\n Size: Version 0.1.19, with 34 languages listed . It is a tool, so it has no parameters or context length.\n\n Runs on: Node.js 22.16+ for the CLI. The graph runs on Spanner Enterprise, or Spanner Omni in Docker (4 vCPUs, 16 GB RAM suggested).\n\n Performance: Fewer tool calls in most tests, but token savings vary by task.\n\n Best: Up to 65% fewer tool calls (Google, self-reported).\n\n Worst: 79% more tokens on 1 Django question in an outside test.\n\n What is SpannerCG? \n\n SpannerCG is an open-source code-graph indexer and Model Context Protocol (MCP) tool from Google Cloud. It stores symbols, calls and references in Spanner , Google’s distributed database. One team indexes each repo, and every engineer’s agent reads the same graph.\n\n It is not built from zero. SpannerCG is derived from CodeGraph , an MIT-licensed local tool by Colby Mchenry. CodeGraph keeps its index in SQLite on one machine. SpannerCG moves that idea to a shared database.\n\n How does SpannerCG work? \n\n The platform team runs census , index and sync . Census picks the files. Index builds and publishes the graph. Sync then sends only changed files, usually from CI.\n\n In the Spanner schema , symbols are nodes and references are edges. A caller search becomes a graph traversal.\n\n By default, references resolve by best-effort name matching . Teams can add a SCIP file from their build for compiler-verified references. In one outside test on Django , resolved references rose from 59% to 97%.\n\n Agents mainly use one tool, spannercg_explore . It returns relevant source, call paths and dependents. It can also answer about repos the engineer never cloned.\n\n Does SpannerCG really cut token costs? \n\n Sometimes. Google reports up to 50% fewer tokens and up to 65% fewer tool calls . Those figures come from internal A/B tests on open-source repositories. The post names no repos, models or run counts. It also says savings vary by codebase, language, reasoning effort and agent harness.\n\n Three independent tests used version 0.1.19 on local setups, not a shared Spanner instance: \n\n Max Nardit ran 72 Claude Code sessions on 6 tasks with Sonnet 5.5. Median tool calls fell on 5 tasks. Total tokens fell on 1, by 52%. A Django question used 79% more tokens.\n\n Rumen Dimov measured 11.2% fewer tokens in Antigravity on a 78-file Python repo. Claude Code used 11.9% more on a 140-file app.\n\n TadadakCode saw tool calls drop from 17 to 8 on one call-chain question. Tokens still rose from 232K to 250K.\n\n These tests are small. They do not cover the case Google targets, which is many repos on one shared graph. They do show that fewer tool calls and fewer tokens are different things.\n\n How does SpannerCG compare with CodeGraph, GitNexus and Serena? \n\n Feature SpannerCG CodeGraph GitNexus Serena What it is Shared code graph Local code graph Local code graph Symbol search and editing toolkit License MIT MIT PolyForm Noncommercial 1.0.0 GPL-3.0-or-later (SolidLSP: MIT) Storage Spanner or Spanner Omni Local SQLite LadybugDB, embedded Uses language servers or a JetBrains plugin Shared team graph Yes, 1 instance Not disclosed Enterprise offering Not disclosed Query other repos Yes, without cloning Yes, if indexed locally Yes, repository groups Yes, external projects Languages 34 listed 20 in native kernel, more by fallback 18 listed, plus R (experimental) 40+ Self-reported token savings Up to 50% 62% average, 7 repos Not disclosed Not disclosed Self-reported tool call savings Up to 65% 88% average, 7 repos Not disclosed Not disclosed Extra infrastructure Spanner Enterprise, or Docker for Omni None Node.js 22.18+ Language servers Price Code free; shared Spanner from $1.23 per node-hour Free Free for noncommercial use Free; JetBrains plugin is paid \n\n Self-reported figures use different repos, models and questions, so they are not directly comparable. \n\n How do you deploy SpannerCG, and what does it cost? \n\n The code is free under the MIT license . Plugins exist for Antigravity, Claude Code and Codex . Other MCP agents can use the CLI:\n\n Copy Code Copied Use a different Browser \n\n npm install -g @google-cloud/spannercg\ngcloud auth application-default login\nspannercg connect\n\n The shared version needs a Spanner Enterprise instance , which autoscales between 1 and 3 nodes by default. Enterprise compute lists at $1.23 per node-hour in Iowa. That is about $898 for a 730-hour month on 1 node, before storage.\n\n Individuals can test it on Spanner Omni. Google’s post mentions 90 days. The Omni documentation says a single server with 4 vCPUs or fewer does not expire. It is free for non-production use only.\n\n Key Takeaways \n\n SpannerCG gives a whole team 1 shared code graph over MCP.\n\n Google claims up to 50% fewer tokens and 65% fewer tool calls.\n\n One outside test cut tokens on only 1 of 6 tasks.\n\n The shared setup needs Spanner Enterprise, from $1.23 per node-hour.\n\n Keep source storage off unless you need it.\n\n Check out the Google Cloud post , the GitHub repo and the codelab . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Google Cloud Open-Sources SpannerCG, a Code Graph for Coding Agents appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-30T18:21:18.859683+00:00",
+  "prioritas": {
+    "pont": 49,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 38,
+      "hirertek": 50,
+      "egyediseg": 85,
+      "hitelesseg": 66,
+      "aktualitas": 90,
+      "kozossegi": 44
+    },
+    "elofeszures": 86,
+    "tanult": 62,
+    "indok": "Szűk fejlesztői réteget érintő nyílt forrású eszköz, a token-megtakarítási állításokat a külső tesztek vegyesen igazolják. Forrás-tapasztalat: -6.",
+    "tema": "google spannercg code graph",
+    "cim_hu": "Nyílt forrásúvá tette a Google Cloud a SpannerCG-t, amely kódgráfot ad a kódoló ügynököknek",
+    "lead_hu": "A Google Cloud nyílt forrásúvá tette a SpannerCG kódgráfot, amelyet az AI kódoló ügynökök fájlkeresés helyett kérdezhetnek le. A cég saját tesztjeiben akár 50 százalékkal kevesebb token kellett, a külső tesztek vegyesek.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-30T18:37:49+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-30T18:39:05+00:00"
+}
