@@ -93,6 +93,18 @@
       "permanent": true
     },
     {
+      "source": "/admin(\\.html)?",
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*quicknews-android-admin.*"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/utmutato",
       "destination": "/#gyu-cim",
       "permanent": false
