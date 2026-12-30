@@ -1,0 +1,49 @@
+{
+  "id": "6216952429ee",
+  "slug": "telegram-releases-tinyasr-a-34-mb-speech-recognition-model",
+  "forras_id": "marktechpost",
+  "forras_nev": "MarkTechPost",
+  "url": "https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/",
+  "publikalva": "2026-12-29T22:26:25+00:00",
+  "cim": "Telegram Releases TinyASR, a 34 MB Speech Recognition Model",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 57 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-99288-4-scaled.png"
+  },
+  "cim_eredeti": "Telegram Releases TinyASR, a 34 MB Speech Recognition Model",
+  "szoveg_eredeti": "Telegram has moved TinyASR to Apache 2.0 . TinyASR is an on-device speech recognition library and model collection from Telegram covering 75 languages and script variants. Each language pack is a 30 to 38 MiB download that runs offline on phones, laptops and browsers. \n\n TL;DR \n\n Size: 30 to 38 MiB per language pack, about 60M parameters . Context length does not apply; long files stream through a sliding window.\n\n Runs on: Phone, laptop or server CPU, and browsers through WebAssembly. INT4 weights, no GPU needed.\n\n Performance: Beats Whisper Small on 193 of 197 shared tests. Splits 35 to 35 with Apple Speech (self-reported).\n\n Best score: 5.0% WER on FLEURS Arabic, against 19.1% for Apple Dictation.\n\n Worst score: 34.8% WER on FLEURS Kurmanji Kurdish.\n\n What is TinyASR and how does it work? \n\n TinyASR pairs a Rust runtime with 38 language packs , quantized to INT4 with about 60M parameters . Earlier packs use the Zipformer encoder. Newer ones use a variant called Zapformer .\n\n Audio is processed in 2 passes. Live text comes from fast greedy decoding. A full-context pass with a beam width of 4 then produces the final transcript. Output includes punctuation, capitalization, word timestamps and paragraph breaks.\n\n Language choice is a separate step. A 4 MiB model named tinylid identifies 78 spoken languages. Each recognition session then accepts exactly 1 language . Switching languages means starting a new session.\n\n How accurate is TinyASR against Apple, Google and Whisper? \n\n TinyASR is strongest outside the major Western European languages. Telegram’s benchmark covers 209 test sets in 73 languages, with up to 400 clips each. The numbers below are self-reported word error rates (WER) on FLEURS, where lower is better.\n\n Language TinyASR Apple Speech Google ML Kit Whisper Small English 7.8% 7.4% 11.6% 6.7% German 7.7% 6.8% 13.6% 10.1% Russian 5.1% Not scored 11.6% 10.0% Hindi 10.4% 26.1% 26.5% 67.6% Arabic 5.0% Not scored Not scored 28.0% \n\n We counted head-to-head results across the full published table. TinyASR beats Whisper Small on 193 of 197 shared test sets. It beats Google ML Kit on 74 of 80.\n\n Apple Speech is a closer match, with TinyASR ahead on 35 of 70. Durov calls TinyASR the best on-device model in 75 languages. Telegram’s own table shows Apple Speech ahead on FLEURS in English, Spanish, French, German and Japanese.\n\n Do independent tests agree? \n\n Partly. ComputingForGeeks ran TinyASR on a 4-vCPU cloud server against faster-whisper. It measured 9.01% WER on 200 FLEURS English clips, against Telegram’s 7.77% on 400. Whisper Base scored 10.93% there. On clean LibriSpeech audio, Whisper Base won narrowly, at 5.10% against 5.55%. On German, TinyASR led 9.11% to 18.95%.\n\n What hardware does TinyASR need? \n\n TinyASR needs only a CPU, and no GPU. Telegram’s 2 public pages disagree on the exact figures:\n\n Speed: The model card lists 39x realtime on a Galaxy Z Fold7 and 120x on an Apple M5 Pro. The GitHub README lists 48x and 155x.\n\n Memory: The model card says about 100 MiB of RAM, and GitHub says about 120 MiB. The independent test peaked at 166 MiB.\n\n The library builds with Cargo and exposes a C API: \n\n Copy Code Copied Use a different Browser \n\n git clone https://github.com/dkaraush/tinyasr.git\ncd tinyasr\ncargo build --release --features c-api \n\n Where does TinyASR fall short? \n\n Uneven languages: FLEURS WER reaches 34.8% for Kurmanji Kurdish, 25.0% for Tamil and 21.2% for Telugu.\n\n Meeting audio: English WER rises to 27.7% on AMI , against 20.6% for Apple Speech.\n\n Larger models win on English: Whisper Large v3 scores 4.1% on FLEURS English , but it is a 3.1 GB download.\n\n Fine-tuning gaps: 10 of the 40 float32 checkpoints are dequantized from INT4 , not original weights.\n\n Training used mainly YODAS v3 , a corpus of Creative Commons YouTube audio.\n\n How does TinyASR compare with other open speech models? \n\n Feature TinyASR Whisper Small Parakeet TDT 0.6B v3 Moonshine Tiny Streaming Developer Telegram OpenAI NVIDIA Moonshine AI Parameters ~60M 244M 600M 34M Download 30 to 38 MiB per pack 967 MB 714 MB (q8) or 2.5 GB Not disclosed Languages 75, including script variants 99 25, European 8 License Apache 2.0 MIT CC BY 4.0 MIT Modality Audio to text Audio to text, plus translation Audio to text Audio to text Audio handling Streaming, then full-context pass 30-second windows Up to 24 minutes, full attention Streaming Hardware Phone, desktop or browser CPU ~2 GB VRAM Optimized for NVIDIA GPUs Phones, Raspberry Pi, browser FLEURS English WER 7.8%* 6.7%* 4.85% Not disclosed FLEURS Hindi WER 10.4%* 67.6%* Not supported Not supported FLEURS Arabic WER 5.0%* 28.0%* Not supported Not disclosed Weights Free Free Free Free \n\n * Measured by Telegram in its public benchmark . Parakeet’s score is NVIDIA’s own. Test settings may differ. \n\n Key Takeaways \n\n TinyASR is now Apache 2.0, so closed-source apps can ship it.\n\n Packs are 30 to 38 MiB and run offline on a CPU.\n\n Hindi WER is 10.4%, against 26.1% for Apple Speech.\n\n Apple Speech still leads in English, German, French and Spanish.\n\n The crates.io package remains GPL-3.0, so build from GitHub.\n\n Check out the model card , GitHub repo , full benchmark and web demo . You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .\n\n Also, feel free to follow us on Twitter and don’t forget to join our 150k+ML SubReddit and Subscribe to our Newsletter . Wait! are you on telegram? now you can join us on telegram as well. \n\n Need to partner with us for promoting your GitHub Repo OR Hugging Face Page OR Product Release OR Webinar etc.? Connect with us \n\n The post Telegram Releases TinyASR, a 34 MB Speech Recognition Model appeared first on MarkTechPost .",
+  "begyujtve": "2026-12-30T07:06:13.154554+00:00",
+  "prioritas": {
+    "pont": 57,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 45,
+      "hirertek": 65,
+      "egyediseg": 90,
+      "hitelesseg": 71,
+      "aktualitas": 83,
+      "kozossegi": 55
+    },
+    "elofeszures": 87,
+    "tanult": 70,
+    "indok": "Nyílt, offline beszédfelismerő modell 75 nyelvre, fejlesztőknek hasznos, de nem átütő. Forrás-tapasztalat: -6.",
+    "tema": "telegram tinyasr open source",
+    "cim_hu": "A Telegram nyílt forrásúvá tette TinyASR nevű, offline működő beszédfelismerő modelljét",
+    "lead_hu": "A Telegram Apache 2.0 licenc alá helyezte a TinyASR-t, amely 75 nyelven ismeri fel a beszédet. A nyelvi csomagok 30 és 38 MiB közöttiek, és telefonon, laptopon vagy böngészőben is offline futnak.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-30T07:15:00+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-30T07:18:34+00:00"
+}
