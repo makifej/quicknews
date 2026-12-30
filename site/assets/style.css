@@ -1712,6 +1712,15 @@ html.qn-ads-ki .qn-ad { display: none; }  /* a pult kapcsolójával kikapcsolva 
 /* ===== Videós útmutató-gyűjtő (Heni 2026-11-02): oldalsáv-doboz a szavazás alatt + felugró ablak a videóval ===== */
 .utm { padding: 20px; background: var(--bg-2); border: 1px solid var(--keret); border-radius: var(--sugar); }
 .utm[hidden] { display: none; }
+/* Heni 2026-12-30: a cikk saját útmutatója a szöveg alatt; gépen a kép balra, a szöveg és a gomb mellette */
+.cikk-fo .utm { margin-top: 24px; }
+@media (min-width: 900px) {
+  .cikk-fo .utm:not([hidden]) { display: grid; grid-template-columns: 300px 1fr; column-gap: 24px; align-items: start; }
+  .cikk-fo .utm-felirat { grid-column: 1 / -1; }
+  .cikk-fo .utm-kep { grid-column: 1; grid-row: 2 / span 3; }
+  .cikk-fo .utm > h2, .cikk-fo .utm > p.utm-szoveg, .cikk-fo .utm-gomb { grid-column: 2; }
+  .cikk-fo .utm-gomb { align-self: end; }
+}
 .utm-felirat { margin: 0 0 12px; color: var(--kiemelo-szin); font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
 .utm-kep { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
 .utm-kep img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #0e0e0e; transition: opacity 700ms var(--gorbe); }
