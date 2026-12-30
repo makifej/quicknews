@@ -37,7 +37,7 @@
       ]
     },
     {
-      "source": "/admin",
+      "source": "/(admin|makifej)",
       "headers": [
         {
           "key": "X-Frame-Options",
@@ -46,6 +46,10 @@
         {
           "key": "Content-Security-Policy",
           "value": "frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     },
@@ -95,6 +99,17 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/admin",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*quicknews-android-admin.*"
+        }
+      ],
+      "destination": "/makifej"
+    },
     {
       "source": "/scoop-chat/adatvedelem",
       "destination": "/scoop-chat-adatvedelem"
