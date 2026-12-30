@@ -1,0 +1,80 @@
+{
+  "id": "932ab6afe653",
+  "slug": "szovegbol-vagy-kepbol-keszit-mozgo-bejarhato-3d-vilagot-a-bytedance",
+  "forras_id": "the-decoder",
+  "forras_nev": "The Decoder",
+  "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
+  "szerzo": "Matthias Bastian",
+  "publikalva": "2026-12-30T14:46:24+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://the-decoder.com/wp-content/uploads/2026/12/seedance_table_demo_screenshot-1200x675.png"
+  },
+  "cim_eredeti": "Bytedance launches SeedWorld, a \"programmable world model\" for creating interactive 4D worlds",
+  "forrasok": [],
+  "szoveg_eredeti": "ByteDance is launching SeedWorld, a world model designed to generate 3D scenes complete with physics and sound and give users precise control over them. The developers say training in the simulator also improved success rates for real-world robots in early experiments.\n\nA world model needs to understand how an environment works, not just what it looks like, ByteDance's developers argue. So far, models that rely entirely on text prompts have struggled to get those rules right consistently.\n\nByteDance's answer is what it calls a \"programmable world model.\" With SeedWorld, users can lay out a scene, set objects in motion, point cameras where they want them, and specify what triggers an event. The developers eventually plan to offer the same controls as an interface for future generations of world models.\n\nSeedWorld 1.0 Preview is initially available to corporate partners by invitation only, though anyone can join the waitlist on the model's website. ByteDance plans to gradually expand access based on feedback, according to its announcement.\n\nA simulated world can start with a text prompt, an image, a video, a sketch, or a 3D shape, according to ByteDance. Users decide where and when each 3D view, object, and camera appears, with separate controls for viewing angles, movement, and events.\n\nUsing a 3D layout and motion paths, SeedWorld stitches together static scenes into a 4D world, a three-dimensional space that changes over time. To give flat images depth, the model distinguishes foreground from background, estimates distances, and figures out which objects obscure others. In one of ByteDance's demos, a boy steps through a picture frame into a series of famous paintings, each of which opens up into a 3D space he can walk through.\n\nGive SeedWorld a video and a camera path, and it can generate new views of the action as it unfolds while keeping the scene consistent. As the camera swings around behind a group of cats in one demonstration, for instance, the model fills in parts of the scene that weren't visible in the original footage.\n\nUsers can even freeze the action at any point while the camera keeps moving, creating a kind of bullet-time effect.\n\nFor real-time interactions, SeedWorld combines keyboard and mouse controls with natural language instructions. ByteDance shows a user steering a character across a tabletop with the keyboard until it reaches a teacup. From there, a single sentence is enough to get the character to grab the tea bag string and climb up to the rim.\n\nUsers can also select an object on the screen and draw a curve for it to follow. In another demo, a user maps out how an egg should roll but gives no instructions to the cat that follows it with its eyes and front paws. ByteDance says SeedWorld figures out how the cat should react from the scene itself.\n\nWhen it comes to physics, users need to specify only the initial action, ByteDance says. SeedWorld takes care of the rest, accounting for gravity, inertia, and what happens when objects collide. Drop a ball onto a trampoline, for instance, and the mat dips under its weight before springing back and launching the ball into the air.\n\nTo keep the world consistent over longer interactions, SeedWorld is supposed to remember objects even after they disappear from view.\n\nDemo: Three doors open onto three different settings, a golden mountain forest, a snow-covered mountain village, and a courtyard with a red maple tree. Even after several trips back and forth, the scene behind each door reportedly looks exactly as it did on the first visit.\n\nSeedWorld generates ambient sounds, dialogue, and music alongside the visuals. In a dinner scene, ByteDance says, the speakers' facial expressions and lip movements match the dialogue as the camera cuts between them, while the background noise stays consistent throughout.\n\nBeyond creative applications in design, gaming, augmented reality, and new content formats, ByteDance sees a role for SeedWorld in robotics. The team used a modified version of the model to simulate tasks like making coffee.\n\nTo find out whether training in the simulator could help physical robots perform those tasks more reliably, the researchers put vision-language-action (VLA) models in charge of the robots. Each time one of these models, known as VLA policies, chose an action, SeedWorld predicted how it would change the environment. The policy then used that prediction to decide what to do next.\n\nThe researchers used these multistep simulations to train the policies through reinforcement learning. On physical robots, the updated policies achieved higher success rates than the originals, according to the developers. Those gains grew steadily as the team increased the computing power devoted to training from 1× to 64×.\n\nIn 2026, AI world models moved well beyond simple video generators and static panoramas toward interactive simulations that users can control. In November, Google DeepMind made Genie 4, its most advanced world model yet, available to Google AI Ultra subscribers through Project Genie. Users can modify interactive 3D worlds in real time with text prompts, changing the weather or swapping out characters, for instance.\n\nOther companies are giving users finer control over individual objects. When Tencent released Hunyuan World Model 1.0 in 2025, its environments felt more like 360-degree panoramas with little room to move around. In Tencent's latest AI worlds, users can even rearrange the furniture.\n\nWorld Labs unveiled a newer world model of its own, Atlas, in early September, two months before AMD acquired the company in November.\n\nIn robotics, startup Embo recently raised $110 million to build AI systems around world models. Researchers in the field see so-called world-action models as the next major shift. The idea is to have a world model generate images of possible futures and feed them into a pretrained robot AI.\n\nBlack Forest Labs, the German AI startup that made its name in image generation, is moving into robotics as well. In September, the company introduced FLUX 3 Action, an open world-action model with 7 billion parameters for robot control. It uses camera footage and joint positions to predict both video and robot actions. The company followed up in December with the acquisition of Zurich-based mimic robotics, whose team will form a new division called Black Forest Labs Robotics.\n\nBut even \"generic\" reasoning models like GPT-6 Astra are making significant strides in robotics, particularly in motion control and 3D understanding. OpenAI cited those gains as the reason it disbanded its dedicated robotics division and reassigned its researchers to teams developing general-purpose models. Those models are getting better at using external software to build simulations, too.\n\nPrices are in USD before tax. You may be charged in your local currency.",
+  "modell": "claude-opus-5-5",
+  "cim": "Szövegből vagy képből készít mozgó, bejárható 3D világot a ByteDance",
+  "lead": "A SeedWorld nevű modellben egérrel és billentyűzettel lehet mozogni, de egyelőre csak meghívott cégek próbálhatják ki, a többiek várólistára iratkozhatnak.",
+  "osszefoglalo": "A ByteDance bemutatta a [SeedWorld](https://seed.bytedance.com/en/blog/world-model-seedworld-launch) nevű világmodellt, amely időben változó 3D tereket, vagyis 4D világokat generál fizikával, hosszú távú memóriával és hanggal. Kiindulópont lehet szöveges prompt, kép, videó, vázlat vagy 3D forma. A felhasználó maga dönti el, hol és mikor jelenjen meg egy tárgy, kamera vagy esemény.\n\nA karaktert billentyűzettel és egérrel lehet mozgatni, egyetlen mondatos utasításra pedig összetettebb mozdulatot is végrehajt. A tárgyaknak útvonalat lehet rajzolni, **a gravitációt, a tehetetlenséget és az ütközéseket a modell számolja**, a környezeti hangot, párbeszédet és zenét pedig a képpel együtt állítja elő. Egy meglévő videóból új kameraszögeket is készít, akár megállított pillanattal, és a ByteDance szerint a látómezőből kikerült tárgyakra is emlékszik.\n\nA fejlesztők szerint a szimulációban továbbtanított robotvezérlő modellek korai kísérletekben valódi robotokon gyakrabban teljesítették a feladataikat. A **SeedWorld 1.0 Preview egyelőre csak meghívott vállalati partnereknek érhető el**, a modell weboldalán bárki feliratkozhat a várólistára, a hozzáférést fokozatosan bővítik.",
+  "miert_szamit": "Tervezőknek, játék- és AR-tartalmak készítőinek a SeedWorld olyan munkamódot ígér, ahol **a kamerát, a mozgást és az eseményeket kézzel lehet beállítani, nem csak promptból**. Egyelőre csak várólistára lehet jelentkezni, így **a napi munkában most még nem használható**.",
+  "cimkek": [
+    "ByteDance",
+    "SeedWorld",
+    "világmodell",
+    "4D"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "elemzes",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "SeedWorld"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 74,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 66,
+      "hirertek": 76,
+      "egyediseg": 90,
+      "hitelesseg": 81,
+      "aktualitas": 96,
+      "kozossegi": 61
+    },
+    "elofeszures": 96,
+    "tanult": 70,
+    "indok": "Nagy labor új, fizikát és hangot kezelő világmodellje robotikai eredményekkel; jelentős, de nem csúcsmodell szintű kiadás. Forrás-tapasztalat: -1.",
+    "tema": "bytedance seedworld world model",
+    "cim_hu": "A ByteDance bemutatta a SeedWorldöt, egy programozható világmodellt interaktív 4D világok létrehozására",
+    "lead_hu": "A SeedWorld fizikával és hanggal teli, pontosan irányítható 3D jeleneteket generál. A fejlesztők szerint a szimulátorban végzett tanítás javította a valódi robotok sikerességét a korai kísérletekben.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-30T14:57:43+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-30T14:58:54+00:00",
+  "megjelent": "2026-12-30T14:58:54+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-30T14:59:07+00:00",
+    "esemeny": "A ByteDance elindította a SeedWorld nevű, általa programozható világmodellnek nevezett rendszert. A rendszer szövegből, képből, videóból, vázlatból vagy 3D formából fizikával és hanggal ellátott, időben változó 3D világokat generál. A SeedWorld 1.0 Preview egyelőre csak meghívott vállalati partnereknek érhető el, mások a várólistára iratkozhatnak fel.",
+    "forrasok": [
+      "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false,
+    "korok": 1,
+    "allapot": "rendben",
+    "szoveg_hash": "986f3da9b6fada5f"
+  },
+  "kiprobal_nezve": true,
+  "termeklinkek_nezve": true,
+  "kep_minoseg_kesz": "2026-12-30T15:00:07+00:00",
+  "linkek_ellenorizve": true
+}
