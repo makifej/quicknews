@@ -1,0 +1,91 @@
+{
+  "id": "90f724a692a3",
+  "slug": "a-river-ai-4-fos-csapata-60-nap-alatt-epitett-oriasi-letoltheto-ai",
+  "forras_id": "techmeme",
+  "forras_nev": "River AI",
+  "url": "https://river.ai/river-1-base",
+  "szerzo": null,
+  "publikalva": "2026-12-31T18:54:34+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://river.ai/assets/river-1-base-og.jpg?v=4"
+  },
+  "cim_eredeti": "xAI co-founder Igor Babuschkin's River AI releases River-1-Base, an open-weight model with 2.66T total and 52.8B active parameters and a 1M-token context window (River AI)",
+  "forrasok": [],
+  "szoveg_eredeti": "Today we are releasing River-1-Base, a 2.66-trillion-parameter open-weight foundation model that activates 52.8B parameters per token (50× sparsity) with a native 1M-token context. Built end-to-end by a team of 4 in ~60 days on NVIDIA GB300 GPUs at unprecedented training efficiency (57% MFU), River-1-Base outperforms base and post-trained models built with 2× to 10× more pretraining compute.\n\nDeveloped in the United States, River-1-Base advances two core goals at River:\n\nMaking frontier open-weight models practical comes down to two numbers that multiply together during pretraining:\n\nDense and moderately sparse models usually need 30+ trillion tokens to reach frontier coding and reasoning quality. Scaling total parameter capacity up while keeping active compute fixed lets the model learn much faster per token.\n\nPublic open-weight MoEs sit between 10× and 35× sparsity. Pushing sparsity higher shrinks per-expert matrix multiplies and increases all-to-all dispatch traffic, which normally drags GPU utilization down to 20%–35% MFU.\n\nWith River-1-Base, we set out to maximize both efficiencies at once. Every transformer layer routes across 1,536 fine-grained experts with only 16 active per token, paired with Engram conditional memory, reaching 2.66T total parameters at 52.8B active per token (50.4× sparsity), the highest sparsity of any public autoregressive foundation model.\n\nEven at 50× sparsity, our Rust and CUDA pretraining stack sustained 57% MFU and 97.7% rolling 24-hour goodput across 2,304 NVIDIA GB300 GPUs, more than double the MFU of prior open MoE runs on Blackwell racks. Trained on 15.42 trillion tokens (half the compute of 33T-token DeepSeek-V4-Pro-Base and an estimated 7×–13× less than Kimi K3.1 Pro), River-1-Base reaches the lowest held-out code and scientific loss of any open model we tested.\n\nExtreme cost efficiency. Combining 50× sample efficiency with 57% MFU and high goodput makes frontier pretraining dramatically more affordable: the entire run consumed roughly 1.38M GB300 GPU-hours, or ~$7.5M all-in at an example $5.45/hr market rate (~$6M at steady-state speed). Cost efficiency is paramount for us because we want River AI to be a profitable company that can power the broad diffusion of user-owned AI models.\n\nA 4-person team at River built the entire project in roughly 60 days: running dozens of architecture ablations, writing our Rust and CUDA training engine and collective library from scratch, calibrating zero-shot μP scaling rules, curating the training curriculum, and executing the full GB300 run.\n\nPrimary-source specifications from released config.json files and technical reports.\n\nWe are releasing the complete open weights of River-1-Base on Hugging Face under a permissive license requiring only that downstream models keep “River” in their name. Teams ready to specialize open weights on their own data, tools, and domain rewards can collaborate with us on post-training using the River API.\n\nRiver-1-Base separates model capacity from per-token compute and KV-cache size. All 62 layers use the same sparse Latent MoE block over a 4-stream residual highway, pairing a 3:1 mix of local and global attention with 235B parameters of Engram conditional memory.\n\nVerified tensor dimensions and parameter accounting across the 4.96 TiB (254-shard) checkpoint export.\n\nAll 62 layers use the same sparse Latent MoE block with zero dense layers, keeping the architecture uniform from input to output. The router reads the full 8,192-dim state to pick the top 16 of 1,536 SwiGLU experts, while a separate projection compresses the token into a 4,096-dim latent space for expert execution before projecting back and adding two shared experts. Running experts in half-width latent space cuts NVLink dispatch traffic in half.\n\nAuxiliary load-balancing losses degrade language-modeling quality when expert counts pass a thousand. River-1-Base trains with zero auxiliary loss, updating expert selection biases after each step from a global FP32 load histogram while keeping Layer 0’s router in full FP32 to prevent BF16 tie-breaking skew.\n\nRiver-1-Base alternates three local sliding-window GQA layers (W = 2,048) with one global full-context layer every fourth block plus the final layer (16 global layers total). Local layers bound long-context compute and KV memory, while global layers carry full trajectory state.\n\nEvery global layer uses Projected Multi-Head Latent Attention (MLA)[1] over a shared 512-dim latent vector. In FP8 serving, each global layer caches just 576 bytes per token (512 B latent + 64 B FP16 norm scales), a 14.2× reduction vs. 32-KV-head FP8 or 16-KV-head BF16 GQA. To reach 1M tokens without YaRN frequency warping, global layers drop rotary embeddings (NoPE) and scale query logits smoothly with length via Clipped Scalable Softmax (SSMax):\n\ns(p) = max(1, ((1 + (p + 1) / 2048) / 3)0.1), staying at 1.0 through 4,096 tokens and scaling smoothly across 262K and 1M contexts.\n\nEvery attention layer also applies Exclusive Self-Attention (XSA) to project out each head’s own value vector so heads focus on cross-token retrieval rather than copying the current token, paired with gated norms and short causal convolutions.\n\nSingle-stream residuals force deep MoE layers to overwrite shared features, while unconstrained multi-stream connections can diverge at scale. River-1-Base maintains 4 parallel residual streams stabilized by Doubly-Stochastic Hyper-Connections (DS-mHC)[2], using 20 Sinkhorn-Knopp steps in FP32 to keep stream-mixing weights norm-preserving across depth.\n\nTo improve lexical and API recall without adding active FLOPs, Layers 1 and 30 prepend Engram conditional memory[3]: two lookup tables totaling 235B parameters, indexed by hashed canonical 2-, 3-, and 4-grams and gated against the layer’s hidden state. Engram tables sit in Grace host memory and stream over NVLink-C2C with negligible compute overhead.\n\nAt 2.66 trillion parameters, there is no budget for full-scale hyperparameter sweeps. Every learning rate, norm radius, and schedule rule was tuned on small proxies and transferred zero-shot to full scale.\n\nPairing constant-radius Frobenius sphere optimizers (MuonH and AdamH)[4] with μP[5] keeps hidden-layer step sizes width-invariant while bounding readout and router logits without softcaps. Across proxy sweeps from width 512 to 3,072, the optimal learning rate stayed nearly flat (drift exponent −0.0035), transferring directly to width 8,192.\n\nAttention projections orthogonalize updates independently per head using 6-step Polar Express polynomials[6] instead of standard 5-step quintic iterations. Enabling it live during the run cut SwiGLU neuron dormancy rates by 40× to 70× and improved validation loss across nearly every domain.\n\nUnder sphere-constrained updates, quiet SwiGLU units gradually shrink toward zero norm, reaching 18.0% of FFN capacity early in the run. Across four checkpoint interventions, we split high-utilization neurons into dormant slots via exact function-preserving splits, reviving 269.6B parameters across the four waves and cutting final dormancy to 8.8% with zero loss jump.\n\nRiver-1-Base trained on 14.05T tokens at 16K context (masking repeated boilerplate in git history while keeping it in context), extended to 262K across 1.19T long code, STEM, and book tokens, and finished with a 178B-token linear cooldown at native 1M context.\n\nTraining a 2.66T model with 1,536 experts per layer efficiently requires solving kernel launch overhead, collective contention, memory pressure, and frequent restarts. We co-designed our distributed training engine (Cork) and collective library (RuCCL) in Rust and CUDA specifically for NVIDIA GB300 NVL72 racks.\n\nSustained BF16-equivalent MFU (2.5 PFLOP/s dense peak per GB300) compared against published large-scale training runs and internal MoE baselines.\n\nRiver-1-Base sustained 57.3% BF16-equivalent MFU (~4,000 tokens/GPU/s) across 2,304 GB300 GPUs at 16K context and peaked at 57.7% document-mask",
+  "modell": "claude-opus-5-5",
+  "cim": "A River AI 4 fős csapata 60 nap alatt épített óriási, letölthető AI-modellt",
+  "lead": "A River-1-Base 2,66 billió paraméteres, és a cég szerint a 2-10-szer több számítással tanított modelleknél is jobban teljesít.",
+  "osszefoglalo": "A River AI kiadta a **[River-1-Base](https://river.ai/river-1-base)** nevű nyílt súlyú alapmodellt, amelynek teljes súlykészlete letölthető a Hugging Face-en. A modell 2,66 billió paraméterből áll, de tokenenként csak 52,8 milliárd dolgozik, a szövegkörnyezete pedig natívan 1 millió token.\n\nUtótanítás nélküli alapmodellről van szó, amelyet a cég szerint a csapatok saját adataikra, eszközeikre és szakterületükre szabhatnak, ebben a River API-n keresztül együttműködést is kínál. A River AI szerint a modell **jobban teljesít, mint a 2-10-szer több tanítási számítással készült modellek**, és a tesztelt nyílt modellek közül programkódon és tudományos szövegen érte el a legjobb eredményt.\n\nA megengedő licenc egyetlen feltétele, hogy a továbbfejlesztett modellek nevében maradjon benne a River szó. A teljes projektet **4 fős csapat nagyjából 60 nap alatt** építette fel, a tanítás 2 304 NVIDIA GB300 GPU-n futott, a cég számítása szerint körülbelül 7,5 millió dolláros költséggel.",
+  "miert_szamit": "Ez nem kész csevegőeszköz, hanem alapanyag: **továbbhangolás nélkül nem használható asszisztensként**. Olyan ügynökségeknek és fejlesztőknek lehet érdekes, amelyek **saját adataikra szabott, nyílt modellt építenének**.",
+  "cimkek": [
+    "River-1-Base",
+    "nyílt modell",
+    "Hugging Face"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "bejelentés",
+  "fontossag": 3,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "River-1-Base",
+    "River API"
+  ],
+  "kiprobalhato": {
+    "nev": "River-1-Base",
+    "url": "https://huggingface.co/riverai-org/River-1-Base"
+  },
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 78,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 78,
+      "hirertek": 85,
+      "egyediseg": 90,
+      "hitelesseg": 81,
+      "aktualitas": 96,
+      "kozossegi": 69
+    },
+    "elofeszures": 95,
+    "tanult": 67,
+    "indok": "Az xAI társalapítójának cége hatalmas nyílt súlyú modellt adott ki rendkívül kis csapattal, ez valódi iparági újdonság Forrás-tapasztalat: -4.",
+    "tema": "river ai river-1 release",
+    "cim_hu": "Igor Babuschkin cége kiadta a River-1-Base nyílt súlyú modellt 2,66 billió paraméterrel",
+    "lead_hu": "Az xAI társalapítója által vezetett River AI nyílt súlyú alapmodellt adott ki 1 millió tokenes kontextussal. A cég szerint négyfős csapat nagyjából 60 nap alatt építette.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-31T19:20:38+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-31T19:21:34+00:00",
+  "megjelent": "2026-12-31T19:21:34+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-31T19:21:44+00:00",
+    "esemeny": "Az xAI társalapítója, Igor Babuschkin által vezetett River AI kiadta a River-1-Base nyílt súlyú alapmodellt (2,66 billió teljes, tokenenként 52,8 milliárd aktív paraméter, 1 millió tokenes kontextus), és a teljes súlykészletet megengedő licenccel elérhetővé tette a Hugging Face-en. A cég szerint a projektet 4 fős csapat nagyjából 60 nap alatt építette fel, a tanítás 2 304 NVIDIA GB300 GPU-n futott, becsült költsége körülbelül 7,5 millió dollár.",
+    "forrasok": [
+      "https://river.ai/river-1-base"
+    ],
+    "hibak": [
+      "A szöveg szerint a 4 fős csapat a tanítást végezte 60 nap alatt, a forrás szerint viszont a teljes projekt (architektúra-kísérletek, saját tanítómotor megírása, adatválogatás és a tanítás) tartott nagyjából 60 napig. Maga a tanítás kb. 1,38 millió GPU-óra volt 2 304 GPU-n, ez rövidebb időt jelent.",
+      "Hiányzott a szövegből az elsődleges forrás, a hivatalos River-1-Base bejelentés linkje."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "A River AI 4 fős csapata 60 nap alatt épített óriási, letölthető AI-modellt",
+      "lead": "A River-1-Base 2,66 billió paraméteres, és a cég szerint a 2-10-szer több számítással tanított modelleknél is jobban teljesít.",
+      "osszefoglalo": "A River AI kiadta a **River-1-Base** nevű nyílt súlyú alapmodellt, amelynek teljes súlykészlete letölthető a Hugging Face-en. A modell 2,66 billió paraméterből áll, de tokenenként csak 52,8 milliárd dolgozik, a szövegkörnyezete pedig natívan 1 millió token.\n\nUtótanítás nélküli alapmodellről van szó, amelyet a cég szerint a csapatok saját adataikra, eszközeikre és szakterületükre szabhatnak, ebben a River API-n keresztül együttműködést is kínál. A River AI szerint a modell **jobban teljesít, mint a 2-10-szer több tanítási számítással készült modellek**, és a tesztelt nyílt modellek közül programkódon és tudományos szövegen érte el a legjobb eredményt.\n\nA megengedő licenc egyetlen feltétele, hogy a továbbfejlesztett modellek nevében maradjon benne a River szó. A tanítást **4 fős csapat nagyjából 60 nap alatt** végezte 2 304 NVIDIA GB300 GPU-n, a cég számítása szerint körülbelül 7,5 millió dolláros költséggel.",
+      "miert_szamit": "Ez nem kész csevegőeszköz, hanem alapanyag: **továbbhangolás nélkül nem használható asszisztensként**. Olyan ügynökségeknek és fejlesztőknek lehet érdekes, amelyek **saját adataikra szabott, nyílt modellt építenének**."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "6162b99ace47cefd"
+  },
+  "kiprobal_nezve": true,
+  "kep_minoseg_kesz": "2026-12-31T19:22:34+00:00",
+  "linkek_ellenorizve": true
+}
