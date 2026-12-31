@@ -1,0 +1,49 @@
+{
+  "id": "5ad9c8e16bd3",
+  "slug": "agentic-resource-discovery-1-0-and-banyan-connecting-agents-to-the",
+  "forras_id": "huggingface",
+  "forras_nev": "Hugging Face",
+  "url": "https://huggingface.co/blog/agentic-resource-discovery",
+  "publikalva": "2026-12-30T00:00:00+00:00",
+  "cim": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+  "lead": "",
+  "osszefoglalo": "",
+  "miert_szamit": "",
+  "cimkek": [],
+  "kategoria": "egyéb",
+  "forras_tipus": "elemzes",
+  "fontossag": 1,
+  "video_szoveg": "",
+  "relevans": false,
+  "kihagyva": "P3: 49 pont",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://huggingface.co/blog/assets/agentic-resource-discovery/thumbnail.gif"
+  },
+  "cim_eredeti": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+  "szoveg_eredeti": "TL;DR: Agentic Resource Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a standard way to find and use data. Banyan, a discovery service built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census. It describes data sources in OKF rather than copying the underlying tables, so agents can find the exact variable they need and fetch live numbers straight from the publisher. The same protocol works across public and private catalogs.\n\nTry it now: Point your MCP client at https://huggingface-banyan-search.hf.space/mcp to search the Hugging Face-hosted catalog. No API key required.\n\nBack in June, we introduced Agentic Resource Discovery alongside hf discover, giving agents a standard way to search for MCP servers, Agent Skills, and Spaces at runtime rather than hardcoding every capability in a config file or crowding thousands of tool descriptions into the context window.\n\nARD reaches 1.0, stabilizing the protocol around three core pieces:\n\nBecause ARD envelopes are keyed by media type, the exact same discovery layer that surfaces an MCP server or an Agent Skill can also surface a dataset. That's where OKF (the Open Knowledge Format) comes in: if MCP describes tools and Skills describe instructions, OKF describes data—what a variable measures, its units and caveats, where it comes from, and how to query it—in plain Markdown and frontmatter that language models read naturally.\n\nTo put ARD 1.0 and OKF to work together, we're making Banyan, which was first published at banyan.neuralweb.dev available on Hugging Face, and federating Hugging Face's existing Discover endpoint with it so agents can search across tools, skills, and open data in one place.\n\nWith Banyan connected, ask your agent a question—without giving it any SEC or World Bank connectors, custom prompts, or pre-configured API docs:\n\nDid Apple spend more on R&D in 2023 than the whole of Spain?\n\nUsing Banyan's search_datasets tool (backed by ARD 1.0 search), the agent looks up Apple's research and development expense, R&D expenditure as a share of GDP, and GDP in current US dollars. Instead of returning a scraped web page or a pre-chunked passage, Banyan returns the matching OKF data records—concise variable cards paired with source-level access templates and caveats:\n\nWith the exact concept name, URL template, and filing caveats in hand—plus the corresponding OKF cards for the World Bank's GB.XPD.RSDV.GD.ZS and NY.GDP.MKTP.CD indicators—the agent calls the original publishers directly:\n\nApple's R&D expense for fiscal 2023 (year ended 2023-09-30) was $29.915B from its 10-K at the SEC. Spain's 2023 R&D expenditure was 1.49% of a $1,619B GDP—about $24.2B—from the World Bank WDI. So yes, by roughly $5.7B.\n\nNothing about the SEC or the World Bank had to be hardcoded into the agent.\n\nBanyan is retrieval-augmented generation, except what gets retrieved is a description of a data source rather than a passage of text—the agent still goes straight to the publisher for live numbers.\n\nEven frontier models that can hunt down public data with a shell and an internet connection routinely burn turns rediscovering unfamiliar schemas from scratch. On one of our test questions about sled-dog populations in Greenland, a frontier model went straight to Statistics Greenland, checked \"farm animals\", came up empty, and spent extra turns exploring before finding the table filed under \"tourism\". Handing the model the right OKF record skips that guesswork.\n\nFor smaller open-weight models, the effect is even more pronounced. Knowledge of which publisher holds which indicator, under what table code and API convention, no longer needs to sit inside model weights—and adding new data sources requires zero retraining.\n\nAcross 18 multi-step public-data questions (five runs per model, 720 attempts per setup), giving agents live discovery cut average wall time by 65% (130.8s to 45.9s), agent context and output tokens by 56% (41.2k to 18.3k uncached + output tokens, and 83% fewer cumulative input tokens across turns), and average inference cost by 50% (4.30¢ to 2.15¢, including discovery inference)—while matching or improving accuracy on every model tested.\n\nLooking at the OKF snippet above makes another finding easy to understand: at Banyan's current size, if you sync the huggingface/banyan-okf bucket straight to disk and let a coding agent access the directory, it already works remarkably well. Because OKF records are plain, self-contained Markdown files, even simple file search gets agents to the right API fast.\n\nWrapping OKF in an ARD 1.0 service solves everything that breaks once you move past a single local directory:\n\nYour private data stays in your warehouse, open data stays with its publishers, and agents navigate both through one interface.\n\nWe're starting with over 125,000 variables spanning companies, countries, states, counties, industries, and ocean regions, described at the level of individual variables so an agent lands on the exact measure it needs rather than a top-level portal:\n\n125,000 variables barely scratches the surface of the world's open data—we'd love your help growing the collection and building new registries.\n\nLearn more: ARD 1.0 Specification · AI Catalog Specification · Open Knowledge Format (OKF) · ARD 0.5 Launch Post",
+  "begyujtve": "2026-12-31T19:19:33.067692+00:00",
+  "prioritas": {
+    "pont": 49,
+    "szint": "P3",
+    "reszpont": {
+      "hatas": 35,
+      "hirertek": 50,
+      "egyediseg": 85,
+      "hitelesseg": 85,
+      "aktualitas": 50,
+      "kozossegi": 33
+    },
+    "elofeszures": 82,
+    "tanult": 44,
+    "indok": "Szakmai, réspiaci protokollbejelentés AI-ügynököknek, kis széles körű hatással és szűk közönséggel. Forrás-tapasztalat: -4.",
+    "tema": "agentic resource discovery protocol",
+    "cim_hu": "Megjelent az Agentic Resource Discovery 1.0 és a Banyan, amely nyílt adatokhoz köti az AI-ügynököket",
+    "lead_hu": "Az ARD 1.0 és az Open Knowledge Format szabványos módot ad az ügynököknek adatok megtalálására. A rájuk épülő Banyan több mint 125 ezer nyilvános változót fed le többek között a SEC, a Világbank és az Eurostat forrásaiból.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-31T19:41:06+00:00"
+  },
+  "jovahagyas_kell": false,
+  "megjelent": "2026-12-31T19:42:42+00:00"
+}

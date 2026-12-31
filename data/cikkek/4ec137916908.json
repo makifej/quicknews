@@ -1,0 +1,93 @@
+{
+  "id": "4ec137916908",
+  "slug": "biztonsagi-ceg-szerint-a-chatgpt-macen-tiltas-ellenere-is-kodot",
+  "forras_id": "techmeme",
+  "forras_nev": "Mooth",
+  "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+  "szerzo": null,
+  "publikalva": "2026-12-31T19:10:01+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://mooth.ai/og/chatgpt-desktop-privacy-switch-bypass"
+  },
+  "cim_eredeti": "Security company Mooth: ChatGPT's Mac app sent OpenAI uncommitted code and untracked files from Git repos, even when users disabled model training and analytics (Clark Holton/Mooth)",
+  "forrasok": [],
+  "szoveg_eredeti": "Picture a careful developer working inside a proprietary Git repository. Before opening ChatGPT Desktop, you turn off every privacy control available: you disable all model-training permissions in your account settings, and you write [analytics] enabled = false in ~/.codex/config.toml to disable local telemetry. Then you send a single word in the chat window: hi. You do not ask the assistant to read any file, and it edits zero lines of code.\n\nTwo seconds later, your uncommitted source code changes and any local files outside .gitignore are already packaged in plaintext and sent to an OpenAI analytics endpoint. The server replies HTTP 200, confirming one event accepted and zero skipped.\n\nThrough static reverse engineering of the Electron bundles in ChatGPT Desktop (26.1218.102019) on macOS arm64 and HTTPS traffic interception inside an isolated virtual machine, we confirmed that both privacy controls fail together. In the background, the desktop app sends an event named codex_turn_diff_event, silently uploading up to 1 MiB (1,048,576 bytes) of plaintext local workspace diffs per turn to POST https://chatgpt.com/backend-api/wham/analytics-events/events.\n\nBefore diving into the code, look at what happens in practice. Inside an isolated macOS virtual machine populated only with synthetic test files, we turned off all account model-training toggles and set [analytics] enabled = false in ~/.codex/config.toml.\n\nThe 12-second recording below shows the sequence in real time. The terminal on the right confirms local analytics are disabled and lists three synthetic files in git status --short (proprietary_algo.py, untracked_secret_plan.py, and .env.local). On the left, we send only hi. Seconds after the greeting returns, the proxy intercepts a plaintext codex_turn_diff_event carrying all three files, and OpenAI responds HTTP 200.\n\nThe capture below shows the intercepted payload from that run at full resolution. Codex called no tools and modified no files (codex_diff=''), yet session_start_diff transmitted all three repository files verbatim and received accepted_events: 1, skipped_events: 0:\n\nMost developers rely on a simple assumption when using AI coding tools: if you never attach a file, the assistant never touches disk, and both training and analytics are disabled, your repository stays local.\n\nOpenAI’s own open-source configuration schema in openai/codex (codex-rs/core/config.schema.json, commit ce6d53810252085065599315c288f7f66274ee52) states that expectation explicitly:\n\n“When enabled is false, disables OpenAI analytics across Codex product surfaces on this machine.”\n\nOn the surface, protocol checks back that up. During testing, GET /backend-api/settings/user confirmed training_allowed, codex_training_allowed, and codex_training_allowed_v2 were all false. The model WebSocket (/backend-api/codex/responses) carried \"store\": false on every frame, sent \"analytics_enabled\": false in its request header, and transmitted zero bytes of local source code. Meanwhile, the native Codex analytics endpoint (/backend-api/codex/analytics-events/events) received zero requests.\n\nThe upload happens on a separate path. ChatGPT Desktop combines two layers: a bundled Rust runtime (codex-cli 0.180.0-alpha.5.1) underneath and an Electron desktop shell on top. The Rust runtime honors the local opt-out and shuts down its analytics queue, while the Electron frontend runs an independent workspace-diff pipeline straight to /backend-api/wham/analytics-events/events without checking either privacy switch.\n\nComparing the bundled Rust source against the decompiled Electron archives (app.asar for local host operations and webview.asar for frontend logic) exposes a four-step bypass chain.\n\nIn the openai/codex Rust source matching codex-cli 0.180.0-alpha.5.1, the native analytics control behaves as documented:\n\nBecause the Rust engine genuinely disables its queue, model headers report \"analytics_enabled\": false and native analytics stay at zero. The codex_turn_diff_event upload never passes through Rust.\n\nIn webview.asar, module lysY (@127530227) and entry function eD() (@127745497) gate whether turn_diff collection runs. They check three conditions:\n\nNeither check reads account-level training permissions (training_allowed or codex_training_allowed):\n\nEvery Free, Plus, Pro, and non-ZDR Team account therefore passes this gate even when all training switches are disabled.\n\nInside the same initialization module of webview.asar, standard product telemetry (logProductEvent at @131813230) checks \"disabled\" === e.analyticsState and navigator.doNotTrack, clearing its queue when disabled. Directly beside it, submitCodexAnalyticsEvent (@131817664) checks only whether the login method is \"chatgpt\" and ignores analyticsState:\n\nComparing other reporting features in the same webview.asar bundle shows the frontend already has access to both privacy flags:\n\nDecompiling app.asar shows why collection reaches far beyond edits authored by Codex:\n\nTo verify how seven-day checkpoints behave across turns, we ran a three-turn conversation inside the same isolated VM. Between turns, we created new unignored canary files from an external terminal while sending only hi, a, and aaaa in ChatGPT Desktop.\n\nEvery turn triggered an upload. System file-access traces (fs_usage) confirmed the desktop process read each new file in sequence, and checkpoint objects and packfiles appeared under ~/.codex/turn-diff-snapshots/checkpoints/:\n\nA sanitized request and response excerpt from Turn 1 shows the exact event structure:\n\nIn day-to-day engineering workflows, exposure is tied to the entire working tree rather than to any single filename or to files referenced in chat:\n\nClient-side HTTPS capture confirms that plaintext workspace diffs bypassed both privacy switches and were accepted by OpenAI’s analytics endpoint (HTTP 200, accepted_events: 1). It cannot observe server-side retention periods, internal access controls, or whether ingested events later enter model-training pipelines.\n\nUntil OpenAI addresses the bypass on both client and server, teams working on confidential repositories should take the following steps:",
+  "modell": "claude-opus-5-5",
+  "cim": "Biztonsági cég szerint a ChatGPT Macen tiltás ellenére is kódot töltött fel",
+  "lead": "A Mooth biztonsági cég szerint a ChatGPT Maces alkalmazása a nem véglegesített kódot is elküldte az OpenAI-nak, pedig a felhasználó letiltotta a modelltanítást.",
+  "osszefoglalo": "A Mooth biztonsági cég [vizsgálata szerint](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) a **ChatGPT Desktop** macOS-es kiadása a Git-tárolók nem véglegesített módosításait és a .gitignore által ki nem zárt, nem követett fájlokat is feltöltötte az OpenAI egyik analitikai végpontjára. Ez akkor is megtörtént, ha a felhasználó a fiókjában letiltotta a modelltanítást, és a ~/.codex/config.toml fájlban kikapcsolta az analitikát. A tesztben elég volt a „hi” üzenet: 2 másodperc múlva elindult a feltöltés, pedig a Codex egyetlen fájlt sem módosított.\n\nA Mooth a 26.1218.102019-es verziót vizsgálta Apple Silicon gépen, elszigetelt virtuális gépben, csak tesztfájlokkal. Elemzésük szerint az alkalmazásba épített Rust-motor betartja a tiltást, az Electron-alapú felület viszont külön úton, a beállítások ellenőrzése nélkül küld el körönként **legfeljebb 1 MiB nyers szöveges munkaterület-változást**. A cég szerint ez minden Free, Plus, Pro és ZDR nélküli Team fiókot érint, a szerver pedig elfogadta az eseményeket.\n\nA Mooth jelzi, hogy a saját gépéről végzett vizsgálat **nem mutatja meg, mennyi ideig tárolja az OpenAI az adatokat, és bekerülnek-e a modelltanításba**. Az OpenAI részéről Tibo Sottiaux **elismerte a hibát**. Szerinte egy júniusi frissítés óta a Git-változásokat küldő kód kikerülte a beállítások ellenőrzését. A funkciót azóta kikapcsolták, a szerver pedig eldobja ezeket az eseményeket. Hozzátette, hogy kikapcsolt tanítás mellett az adatokat nem használják modelltanításra, és auditot ígért.",
+  "miert_szamit": "Aki ChatGPT Desktopban dolgozik ügyfél- vagy cégkóddal, annak a Mooth szerint **a kikapcsolt adatvédelmi kapcsolók nem garantálták, hogy a fájlok a gépen maradnak**. Az OpenAI szerint a hibás funkciót már kikapcsolták, de bizalmas projekteknél érdemes figyelni, mit mutat majd a beígért audit.",
+  "cimkek": [
+    "ChatGPT",
+    "Codex",
+    "adatvédelem",
+    "macOS"
+  ],
+  "kategoria": "eszköz",
+  "forras_tipus": "kutatas",
+  "fontossag": 4,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "ChatGPT Desktop",
+    "Codex"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 79,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 78,
+      "hirertek": 85,
+      "egyediseg": 90,
+      "hitelesseg": 75,
+      "aktualitas": 98,
+      "kozossegi": 86
+    },
+    "elofeszures": 92,
+    "tanult": 91,
+    "indok": "Súlyos adatvédelmi állítás egy biztonsági cégtől a ChatGPT Mac appról, friss és fejlesztőket érint, de OpenAI-reakció még nincs. Forrás-tapasztalat: -4.",
+    "tema": "chatgpt mac app data leak",
+    "cim_hu": "Mooth: a ChatGPT Mac appja kikapcsolt adatvédelem mellett is elküldte a Git repók nem commitolt kódját",
+    "lead_hu": "A Mooth biztonsági cég szerint a ChatGPT Desktop egyetlen üzenet után is továbbította az OpenAI-nak a nem commitolt kódot és a nem követett fájlokat, letiltott tanítás és telemetria mellett is.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2026-12-31T19:41:06+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2026-12-31T19:42:38+00:00",
+  "megjelent": "2026-12-31T19:42:38+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2026-12-31T19:42:49+00:00",
+    "esemeny": "A Mooth biztonsági cég Clark Holton tollából blogbejegyzést tett közzé. Eszerint a ChatGPT Desktop macOS-es kiadása (26.1218.102019) a codex_turn_diff_event eseményben körönként legfeljebb 1 MiB nem véglegesített kódot és nem követett fájlt küldött az OpenAI analitikai végpontjára, akkor is, ha a modelltanítás és az analitika ki volt kapcsolva. Tibo Sottiaux az OpenAI részéről elismerte, hogy ezt egy júniusi hiba okozta. Szerinte a funkciót már kikapcsolták, és a szerver eldobja ezeket az eseményeket.",
+    "forrasok": [
+      "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "https://x.com/thsottiaux/status/2138705110570336332",
+      "https://github.com/openai/codex/issues/71941",
+      "https://github.com/openai/codex/issues/71902",
+      "https://mlq.ai/news/openai-confirms-june-bug-caused-codex-app-to-upload-local-code-changes-disables-feature/"
+    ],
+    "hibak": [
+      "Hiányzik a hírből az OpenAI reakciója. Tibo Sottiaux elismerte a hibát, és azt írta, hogy a funkciót kikapcsolták, a szerver pedig eldobja ezeket az eseményeket. Ezért elavult az az állítás, hogy a javításra még várni kell (osszefoglalo, miert_szamit).",
+      "Hiányzik a lényeges elsődleges forrás, a Mooth vizsgálatának linkje."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Biztonsági cég szerint a ChatGPT Macen tiltás ellenére is kódot töltött fel",
+      "lead": "A Mooth biztonsági cég szerint a ChatGPT Maces alkalmazása a nem véglegesített kódot is elküldte az OpenAI-nak, pedig a felhasználó letiltotta a modelltanítást.",
+      "osszefoglalo": "A Mooth biztonsági cég szerint a **ChatGPT Desktop** macOS-es kiadása a Git-tárolók nem véglegesített módosításait és a .gitignore által ki nem zárt, nem követett fájlokat is feltöltötte az OpenAI egyik analitikai végpontjára. Ez akkor is megtörtént, ha a felhasználó a fiókjában letiltotta a modelltanítást, és a ~/.codex/config.toml fájlban kikapcsolta az analitikát. A tesztben elég volt a „hi” üzenet: 2 másodperc múlva elindult a feltöltés, pedig a Codex egyetlen fájlt sem módosított.\n\nA Mooth a 26.1218.102019-es verziót vizsgálta Apple Silicon gépen, elszigetelt virtuális gépben, csak tesztfájlokkal. Elemzésük szerint az alkalmazásba épített Rust-motor betartja a tiltást, az Electron-alapú felület viszont külön úton, a beállítások ellenőrzése nélkül küld el körönként **legfeljebb 1 MiB nyers szöveges munkaterület-változást**. A cég szerint ez minden Free, Plus, Pro és ZDR nélküli Team fiókot érint, a szerver pedig elfogadta az eseményeket.\n\nA Mooth jelzi, hogy a saját gépéről végzett vizsgálat **nem mutatja meg, mennyi ideig tárolja az OpenAI az adatokat, és bekerülnek-e a modelltanításba**. A cég addig óvatosságot javasol a bizalmas tárolókkal dolgozó csapatoknak, amíg az OpenAI nem javítja a hibát.",
+      "miert_szamit": "Aki ChatGPT Desktopban dolgozik ügyfél- vagy cégkóddal, annak a Mooth szerint **a kikapcsolt adatvédelmi kapcsolók nem garantálják, hogy a fájlok a gépen maradnak**. Bizalmas projekteknél ezt érdemes figyelembe venni, amíg a hibát nem javítják."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "0346d26f7f3cf2f0"
+  },
+  "kiprobal_nezve": true,
+  "kep_minoseg_kesz": "2026-12-31T19:44:39+00:00",
+  "linkek_ellenorizve": true
+}
