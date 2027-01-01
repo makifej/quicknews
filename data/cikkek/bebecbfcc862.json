@@ -16,7 +16,7 @@
   "modell": "claude-opus-5-5",
   "cim": "Az USA megnevezte, mely titkosításokat kell sürgősen lecserélni",
   "lead": "Az OpenAI és az Anthropic modelljeit tesztelő kutatók gyengeségeket találtak a titkosításban. Elsőként a DSA-t és egyes régi Diffie-Hellman-változatokat kell kiváltani.",
-  "osszefoglalo": "Amerikai kormányzati tisztviselők szerdán [közös közleményükben](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) első ízben nevezték meg, mely titkosítási módszereket veszélyeztetik az amerikai AI-laborok által feltárt matematikai gyengeségek. Azonnali védekezést sürgetnek a **DSA** digitális aláírási szabványnál, egyes elavult Diffie-Hellman-változatoknál, amelyekkel az eszközök titkos kulcsban egyeznek meg, és a párosításalapú elliptikus görbés kriptográfiánál.\n\nA 4. kategóriába a szélesebb körben használt elliptikus görbés eljárások tartoznak, köztük a P-256 szabványra épülő kulcscsere és aláírás, valamint az [Ed25519](https://ed25519.cr.yp.to/). Ezeket is gyorsan ki kell vezetni, de az első 3 kategória élvez elsőbbséget, a P-384 és a P-521 görbében pedig a kormány továbbra is megbízik. A tisztviselők szerint az AI-laborok módszereivel **a nyilvános adatokból jóval gyorsabban visszafejthető a titkos kulcs**, és egyes szabványok feltöréséhez kvantumszámítógép sem feltétlenül kell.\n\nAz OpenAI és az Anthropic decemberben közölte, hogy kiadatlan modelljeiket tesztelő kutatók egymástól függetlenül találtak gyengeségeket az internetet védő titkosítás matematikájában, akkor még konkrét algoritmusok megnevezése nélkül. A tisztviselők azt kérik, hogy a szervezetek **térjenek át a kormány által jóváhagyott, kvantumbiztos szabványokra**, a katonai és hírszerzési rendszereknél pedig az NSA a CNSA 2.0 készletet ajánlja. Kiemelt kockázatnak tartják a kritikus infrastruktúra DSA-t használó, internetre kötött rendszereit.",
+  "osszefoglalo": "Amerikai kormányzati tisztviselők szerdán [közös közleményükben](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) első ízben nevezték meg, mely titkosítási módszereket veszélyeztetik az amerikai AI-laborok által feltárt matematikai gyengeségek. Azonnali védekezést sürgetnek a **DSA** digitális aláírási szabványnál, egyes elavult Diffie-Hellman-változatoknál, amelyekkel az eszközök titkos kulcsban egyeznek meg, és a párosításalapú elliptikus görbés kriptográfiánál.\n\nA 4. kategóriába a szélesebb körben használt elliptikus görbés eljárások tartoznak, köztük a P-256 szabványra épülő kulcscsere és aláírás, valamint az [Ed25519](https://ed25519.cr.yp.to/). Ezeket is gyorsan ki kell vezetni, de az első 3 kategória élvez elsőbbséget, a P-384 és a P-521 görbében pedig a kormány továbbra is megbízik. A tisztviselők szerint az AI-laborok módszereivel **a nyilvános adatokból jóval gyorsabban visszafejthető a titkos kulcs**, és egyes szabványok feltöréséhez kvantumszámítógép sem feltétlenül kell.\n\nAz OpenAI és az Anthropic [decemberben közölte](https://www.anthropic.com/engineering/joint-statement-cryptography), hogy kiadatlan modelljeiket tesztelő kutatók egymástól függetlenül találtak gyengeségeket az internetet védő titkosítás matematikájában, akkor még konkrét algoritmusok megnevezése nélkül. A tisztviselők azt kérik, hogy a szervezetek **térjenek át a kormány által jóváhagyott, kvantumbiztos szabványokra**, a katonai és hírszerzési rendszereknél pedig az NSA a CNSA 2.0 készletet ajánlja. Kiemelt kockázatnak tartják a kritikus infrastruktúra DSA-t használó, internetre kötött rendszereit.\n\n**[Dokumentum letöltése](https://www.nist.gov/node/1927576)**",
   "miert_szamit": "Aki webshopot, ügyfélportált vagy aláírt dokumentumokra épülő folyamatot üzemeltet, annak **érdemes megkérdeznie az IT-partnerét vagy tárhelyszolgáltatóját, használnak-e DSA-t vagy P-256-ot**. Ha igen, **a kvantumbiztos szabványokra való átállást most kell betervezni**, mert a kormány szerint a legsürgősebb kategóriák, köztük a DSA elleni támadások viszonylag kevés erőforrással kivitelezhetők.",
   "cimkek": [
     "kiberbiztonság",
@@ -89,5 +89,27 @@
   "kiprobal_nezve": true,
   "termeklinkek_nezve": true,
   "kep_minoseg_kesz": "2026-12-31T07:31:07+00:00",
-  "linkek_ellenorizve": true
+  "linkek_ellenorizve": true,
+  "media_kutatas": {
+    "ido": "2027-01-01T11:27:11+00:00",
+    "video": "nincs",
+    "linkek": "ellenorizve",
+    "statusz": "KESZ",
+    "kiemelt_video": null,
+    "tovabbi_videok": [],
+    "beepitett_linkek": [
+      "https://www.nist.gov/node/1927576",
+      "https://www.anthropic.com/engineering/joint-statement-cryptography"
+    ],
+    "alapanyag": {
+      "oldal_ok": true,
+      "videok": [],
+      "letoltesek": []
+    },
+    "jegyzet": [
+      "link nem releváns: https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/ (Az NSA 2022-es CNSA 2.0 bejelentése csak háttéranyag, nem a hírben szereplő friss kormányzati közleményről szól.)",
+      "nincs releváns videó: Nem találtam hivatalos videót sem a december 30-i kormányzati nyilatkozatról, sem az OpenAI és az Anthropic közös bejelentéséről."
+    ],
+    "utolagos": true
+  }
 }
