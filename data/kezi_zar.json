@@ -2496,5 +2496,40 @@
       "kategoria": "kutatás"
     },
     "ido": "2027-01-01T16:24:54+01:00"
+  },
+  "effd2048131e": {
+    "mezok": {
+      "cim": "Nyílt forrású lett a Superdream, amellyel 3D-ben játszható a Pokémon Emerald iPhone-on",
+      "lead": "Anshu Chimala fejlesztő nyílt forrásként kiadta a **[Superdream](https://github.com/achimala/superdream)** nevű iOS-emulátort, amely a Game Boy Advance-es Pokémon Emeraldnak 3D-s grafikát ad. Saját közlése szerint **1500** AI-ügynök dolgozott rajta, nagyjából **10 milliárd** tokent használtak fel, és **24 óra** alatt elkészült.",
+      "osszefoglalo": "[Anshu Chimala](https://x.com/anshuc) **2026. december 30-án** [mutatta meg az X-en](https://x.com/anshuc/status/2138314290339971079), hogy telefonon 3D-s grafikával futtatja a Game Boy Advance-es Pokémon Emeraldot. A bejegyzés több mint **8,5 millió** megtekintést kapott.\n\n**2027. január 1-jén** a GitHubon is kiadta, nyílt forrásként, **[Superdream](https://github.com/achimala/superdream)** néven. Ez egy iOS-emulátor, amely klasszikus játékoknak ad modern grafikát, elsőként a Pokémon Emeraldnak. A repó az első napon több mint **500** csillagot kapott.\n\nSaját közlése szerint **1500** Astra-ügynök dolgozott a projekten, nagyjából **10 milliárd** tokent használtak fel, és **24 óra** alatt „minden sprite-ot, csempét és mozdulatot” lefedtek. Az Astra az OpenAI GPT-6.3 Astra modellje. Az egész belefért egyetlen **200 dolláros** OpenAI-előfizetésbe, mert a heti keret többször visszaállt. Amikor elfogyott, Claude-tokenekkel folytatta (ezek is benne vannak a 10 milliárdban), a Gemini Neon pedig egy kicsit a képkockaszám optimalizálásában segített. Chimala szerint a 6.3-as Astra az első modell, amellyel ez sikerült, pedig többször is próbálkozott.\n\nA program nem írja újra a játékot. Emulátorban az eredeti, módosítatlan ROM fut, a szoftver pedig a játék memóriáját olvassa, és ezzel szinkronban külön 3D-s jelenetet rajzol. Játék közben bármikor vissza lehet váltani a pixeles grafikára.\n\nMivel sokan makettnek hitték, még december 30-án [nyers képernyőfelvételt tett közzé](https://x.com/anshuc/status/2138420929638359542) egy tesztváltozatról. Sok apró hiba van benne, de elejétől végéig végigjátszható. December 31-én egy [shiny Pokémonnal való találkozást](https://x.com/anshuc/status/2138746981040443553) is megmutatott.\n\nEgy X-válaszában azt is leírta, mit tanult a munkából:\n\n- **Leltár függőségi gráfban:** az Astrával minden régiót, sprite-ot és mozdulatot felvett egy nagy függőségi gráfba, így mindig látta, hány százaléknál tart a lefedettség.\n- **Közös minta:** Littleroot városát és az első csatát együtt tervezték meg, és ez lett a minta a többi ügynöknek.\n- **Emberszerű figurák:** ezekhez a Pixal3D nevű, eszközön futó modellt használta, amely 2D-s képből 3D-t készít.\n- **Mac az iOS-szimulátor helyett:** natív Mac-változatot építettek.\n- **Swift:** hibának tartja a lassú fordítás miatt.\n- **Nincs ellenőrző kör:** nem engedte, hogy az Astra átnézze az alügynökök munkáját. Ami nagyjából jó volt és lefordult, azt beolvasztották, a javítás külön feladat lett.\n\nA ROM-ot és a Pokémonok 3D-s modelljeit ő adta. A modelleket a GitHubon találta, és saját felelősségére használta.\n\nA nyilvános csomagban 3D-s tájak és animációk vannak, de a Pokémonok és az edzők helyén ideiglenes modellek állnak, Nintendo-modell nincs benne. Saját GLB-modellek betölthetők, ennek módját [külön leírás](https://github.com/achimala/superdream/blob/main/ios/Tools/EMERALD-MODELS.md) ismerteti. A ROM-ot mindenkinek magának kell legálisan beszereznie, és az angol Emeraldra van szükség.\n\n- **Eszközök:** iOS 18 vagy újabb rendszerű iPhone, valamint Apple-chipes Mac Xcode-dal.\n- **Telepítés:** az appot a felhasználó maga fordítja és telepíti, az App Store-ban nem érhető el.\n- **Játékok:** a Game Boy, a Game Boy Color és a GBA játékai klasszikus módban futnak, 3D-s grafikát egyelőre csak az Emerald kap.\n- **Android:** még nincs, a szerző más platformokat is tervez.\n- **Licenc:** a platform MIT-licences, a kiegészítőknek saját feltételeik lehetnek ([részletek](https://github.com/achimala/superdream/blob/main/LICENSING.md)).\n\nA [Tao Media](https://www.tao.media/x-user-anshu-reveals-ai-built-3d-pokemon-emerald-using-1500-astra-ai-agents/) is beszámolt a projektről. Az **1500** ügynököt és a **10 milliárd** tokent független forrás nem ellenőrizte, ezek a fejlesztő saját adatai.",
+      "miert_szamit": "Egy fejlesztő saját közlése szerint egyetlen nap alatt, AI-ügynökök seregével dolgozta át egy régi játék teljes grafikáját, és az eredményt bárki kipróbálhatja nyílt forrású iPhone-appként. A megoldás nem nyúl az eredeti játékhoz: a módosítatlan ROM fut, a 3D-s kép csak ráépül. A Superdreamet klasszikus játékokhoz szánták, de egyelőre csak az Emerald kap benne 3D-s grafikát, a munkáról közölt számokat pedig senki nem ellenőrizte függetlenül.",
+      "media": {
+        "tipus": "mp4",
+        "url": "https://video.twimg.com/amplify_video/2138313661303365634/vid/avc1/1080x1080/o6e_ZWbsNFz3Uz3j.mp4?tag=29",
+        "kep": "https://pbs.twimg.com/amplify_video_thumb/2138313661303365634/img/hCQD6LxtF-GrnxNj.jpg",
+        "hossz_mp": 71.35,
+        "szelesseg": 1080,
+        "magassag": 1080,
+        "x_url": "https://x.com/anshuc/status/2138314290339971079",
+        "eredeti_keszito": "Anshu Chimala (@anshuc)",
+        "eredeti_url": "https://x.com/anshuc/status/2138314290339971079"
+      },
+      "kategoria": "eszköz",
+      "kiprobalhato": {
+        "nev": "Superdream a GitHubon",
+        "url": "https://github.com/achimala/superdream"
+      },
+      "cimkek": [
+        "Superdream",
+        "Pokémon Emerald",
+        "AI-ügynökök",
+        "OpenAI",
+        "GPT-6.3 Astra",
+        "nyílt forráskód",
+        "iOS",
+        "emulátor"
+      ]
+    },
+    "ido": "2027-01-01T17:11:30+00:00"
   }
 }
