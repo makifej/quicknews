@@ -1,0 +1,90 @@
+{
+  "id": "7601b4219dea",
+  "slug": "hosszu-szovegekre-es-programozasra-tanitotta-uj-modelljeit-az-arcee-ai",
+  "forras_id": "techmeme",
+  "forras_nev": "Arcee AI",
+  "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+  "szerzo": null,
+  "publikalva": "2027-01-01T20:45:45+00:00",
+  "media": {
+    "tipus": "kep",
+    "kep": "https://cdn.sanity.io/images/qmhg7q8j/prod/2e11b88f2296864cdfe8abef28a5cd8376f0c8f2-2400x1080.png?rect=172,0,2057,1080&w=1200&h=630&q=80&auto=format"
+  },
+  "cim_eredeti": "US-based Arcee releases open-weight base models, the 426B-parameter Neo-Flash, trained in ~19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens (Arcee AI)",
+  "forrasok": [],
+  "szoveg_eredeti": "To kick off the new year, we’re sharing our latest pre-training results and a look at how we’ve improved our training pipeline since we released the Trinity family. We’re releasing the first two members of Arcee’s second generation of pre-trained models, Neo-Flash-Base, the base model from our latest training run, and Neo-Lite-Base, an earlier model we trained for internal use.\n\nNeo-Lite-Base is a 206B-parameter model with 4.07B active parameters per token trained for 65 trillion tokens, to our knowledge the largest publicly reported training token budget for an open-weight language model. Neo-Flash-Base is a looped transformer with 426B total parameters, 7.04B active parameters per single pass, and 13.19B weight activations per token when accounting for layer looping. The model was trained in approximately 19 days on 18 trillion tokens with layer looping enabled for the final 7.5 trillion tokens.\n\nBuilding on the 64× expert sparsity of Trinity Large, Neo-Lite and Neo-Flash are extremely sparse with expert sparsity ratios of 128× and 144×, respectively. To maintain stable expert load balancing at these sparsities, we used our SMEBU technique for Neo-Lite and Aleph Alpha’s Exact Quantile Balancing (EQB) technique for Neo-Flash.\n\nThe biggest architectural difference between Lite and Flash is the introduction of layer looping. By making three passes through the middle 24 layers of the model, we doubled the effective depth from 48 to 96 layers. Across five model sizes in our scaling ladder, introducing looping for approximately the final 30% of pre-training improved performance across all four of our evaluation categories, with particularly strong gains in math and reasoning. We also show our new pre-training recipe delivers significant compute multipliers on coding capabilities, with Neo-Flash achieving Pareto frontier for the Uncheatable Eval code loss.\n\nArcee trained Neo Flash and Neo Lite to be natively long-context. Neo-Flash was pre-trained entirely at 64K context length, followed by 3T tokens of mid-training at 512K, enabled by our work in training efficiency discussed in subsequent sections. Additionally, global layers use NoPE (No Positional Encoding) and a biased Scalable-Softmax, with the same per-head query scaling used in Mistral Large 4 for better long context performance.\n\nLong-context training also enabled Arcee to explicitly target agentic coding capabilities during pre-training. 40% of Neo-Flash’s pre-training tokens consisted of code, including repo-packed code augmented with pull requests or synthetic tasks such as writing a walkthrough or generating a set of questions and answers about the repository. High-quality synthetic data generation was a significant focus of our work on Neo and was instrumental in scaling our training dataset to 65T tokens.\n\nIn developing Lite and Flash, we integrated agentic tools into every part of our model development process, from improving training throughput and resolving cluster failures to optimizing inference for synthetic data generation and judging the outputs. These improvements, combined with the tooling we’ve developed, has given our small team a pre-training and mid-training pipeline that allows us to quickly customize and scale models with predictable outcomes.\n\nArcee continues to drive compute efficiency with our models, pushing Mixture-of-Experts sparsity aggressively among open models. Our previous model, Trinity Large, activated the top-4 out of 256 routed experts, and our new model, Neo Flash, pushes this to activating top-4 out of 576 routed experts. While being efficient to pre-train, this allows us to keep the effective active parameter count low even when introducing layer looping.\n\nTo measure our improvements on pre-training compared to our previous models, we look at both perplexity metrics as well as downstream evals to get a comprehensive view on our improvements.\n\nWe use the Code subset of Uncheatable Eval (October set) and plot the loss in bits-per-byte alongside many other open models. This lets us measure how well our models compress code. We didn’t optimize against this metric, making it a good measure to compare the improvement in our model recipe. For models that don’t disclose their training compute, we instead estimate the number of tokens and plot estimated pre-training compute. In addition to the Neo-Flash base model, we also evaluated the pre-train checkpoint (before any mid-training).\n\nWe also evaluated points in our scaling ladder, denoted by L-N where N indicates how many layers the model checkpoint has. This allows us to plot our compute efficiency over the recipe that produced Trinity Large. Based on the fitted scaling curve, our new pre-training recipe matches Trinity Large’s code loss on Uncheatable Eval using 156× less training compute.\n\nTo see how these improvements translate to downstream coding capabilities, we evaluated a collection of open-weight base models on the code subset of our pre-training evaluation suite (see appendix). Neo-Flash-Base outperforms Trinity Large by 5.16 points on this suite while using approximately 24% less training compute.\n\nNeo Flash runs the middle half of its layers three times per token. We tested this change across five different scales on our scaling ladder before scaling it up for our final run, seeing strong gain in downstream evaluations, and a minor gain in training loss. First, we ran the smaller rungs of the scaling ladder with looping turned on from scratch, and we noticed that on our scaling ladder enabling layer looping didn’t affect the optimal learning rate. We then experimented with enabling layer looping midway through training.\n\nEach experiment compared a pre-training run with layer looping enabled about 70% of the way through training to a checkpoint that continued without enabling layer looping. Initially, we experimented with naive looping - repeating the middle half of the layers, passing the residual from the end of the looping block back into the start of it. Though some papers present this setup as unstable, we found no such instability. Training loss increased briefly at the point of enabling looping, and then quickly recovered to its previous levels, quickly dropping below the loss of the non-looped run.\n\nWith this setup, we observed lower training loss at every rung on the scaling ladder, and we observed gains carry over to downstream evaluations. On our 69-task base-model suite, looping raises the overall score by 2.0 to 4.7 points across the five sizes (see appendix for details on the evaluation suite). All scores are between 0 and 100, with 100 corresponding to perfect performance. Every category improves at every size, with reasoning and math improving the most on the larger models. These checkpoints are also the same checkpoints used in the comparison against Trinity Large.\n\nAdditionally, branching off at the same point, we trained models with up to 9 repetitions of the middle half of the layers per forward pass. We saw more repetitions result in better downstream evaluations, with larger models appearing to gain more from additional repetitions. All the runs were stable during training, and we didn’t notice a gain in downstream evals or loss from an additional learning rate warmup during the introduction of the loops.\n\nWe also varied the point in the run at which we enabled looping. By plotting out the additional flops required for training, and the expected downstream evaluation gain over the non-looped model, we settled on enabling looping for Neo Flash, 70% of the way through training, for 3 repetitions.\n\nWhen GLM-5.4 was announced, the launch blog mentioned their use of a write gate for the additional loops’ contributions to the residual stream. We experimented with multiple forms of the gating, and found that most forms of gating resulted in an increase in downstream evaluations. We found that the tokenwise formulation of the gate helped the most, and validated it at L16 for our scaling",
+  "modell": "claude-opus-5-5",
+  "cim": "Hosszú szövegekre és programozásra tanította új modelljeit az Arcee AI",
+  "lead": "A nagyobbikat a cég szerint körülbelül 19 nap alatt tanították, és saját kódolási tesztjén 5,16 ponttal jobb az előző Trinity Large modellnél.",
+  "osszefoglalo": "Az amerikai **Arcee AI** az új modellcsaládja első 2 tagját adta ki: a [Neo-Flash-Base és a Neo-Lite-Base](https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base) nyílt súlyú alapmodell. A nagyobbik, a Neo-Flash-Base 426 milliárd paraméteres, de tokenenként csak töredéke dolgozik. A cég szerint **körülbelül 19 nap alatt, 18 billió tokenen tanították**. A kisebb, 206 milliárd paraméteres Neo-Lite-Base eredetileg belső használatra készült. A vállalat szerint a 65 billió tokenes tanítóanyaga a legnagyobb, amelyet nyílt súlyú nyelvi modellnél nyilvánosan közöltek.\n\nA Neo-Flash újdonsága, hogy a középső 24 rétegén 3-szor fut át, így 48 helyett 96 rétegnyi mélységgel dolgozik. Az Arcee mérései szerint ez főleg a matematikai és következtetési feladatokban hozott javulást. A tanítóanyag 40 százaléka programkód volt, és **a modell 512 ezer tokenes szövegkörnyezetre is tanult**, ami hosszú dokumentumok és teljes kódtárak feldolgozását segíti.\n\nA cég saját kódolási tesztsorán a Neo-Flash-Base **5,16 ponttal jobb az előző Trinity Large modellnél**, miközben nagyjából 24 százalékkal kevesebb számítási kapacitással tanították. A kiadott modellek alapmodellek, az eredmények az Arcee saját mérései.",
+  "miert_szamit": "Magyar kisvállalkozónak ez nem azonnal használható eszköz, hanem **nyílt súlyú alap, amelyre fejlesztők saját asszisztenseket építhetnek**. Ha céges adatokkal dolgozó, saját üzemeltetésű AI-megoldást terveztek, érdemes **a fejlesztőtől rákérdezni az ilyen nyílt modellekre**.",
+  "cimkek": [
+    "Arcee AI",
+    "Neo-Flash",
+    "nyílt súlyú modell",
+    "nyelvi modell"
+  ],
+  "kategoria": "modell",
+  "forras_tipus": "bejelentés",
+  "fontossag": 2,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "Neo-Flash-Base",
+    "Neo-Lite-Base",
+    "Trinity Large"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
+  "prioritas": {
+    "pont": 65,
+    "szint": "P2",
+    "reszpont": {
+      "hatas": 55,
+      "hirertek": 70,
+      "egyediseg": 90,
+      "hitelesseg": 86,
+      "aktualitas": 96,
+      "kozossegi": 47
+    },
+    "elofeszures": 93,
+    "tanult": 58,
+    "indok": "Hivatalos bejelentés nagy nyílt súlyú alapmodellekről, de egy kisebb labortól, szűk szakmai közönségnek Forrás-tapasztalat: -4.",
+    "tema": "arcee neo open-weight models",
+    "cim_hu": "Az Arcee két nagy nyílt súlyú alapmodellt adott ki, a 426 milliárd paraméteres Neo-Flash 19 nap alatt tanult",
+    "lead_hu": "Az amerikai Arcee kiadta második generációs alapmodelljeit: a 426 milliárd paraméteres Neo-Flash-Base nagyjából 19 nap alatt tanult, a 206 milliárdos Neo-Lite-Base 65 ezer milliárd tokenen.",
+    "klaszter": null,
+    "ai": true,
+    "ido": "2027-01-01T21:01:44+00:00"
+  },
+  "jovahagyas_kell": true,
+  "forditva": "2027-01-01T21:02:45+00:00",
+  "mediaszabaly": 1,
+  "megjelent": "2027-01-01T21:02:45+00:00",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2027-01-01T21:02:55+00:00",
+    "esemeny": "Az amerikai Arcee AI kiadta második generációs előtanított modelljeinek első 2 tagját, a 426 milliárd paraméteres Neo-Flash-Base és a 206 milliárd paraméteres Neo-Lite-Base nyílt súlyú alapmodellt. A cég szerint a Neo-Flash-Base-t körülbelül 19 nap alatt, 18 billió tokenen tanították, a Neo-Lite-Base pedig 65 billió tokenen tanult.",
+    "forrasok": [
+      "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base"
+    ],
+    "hibak": [
+      "A szövegből hiányzik az elsődleges forrás, az Arcee AI hivatalos bejelentésének linkje."
+    ],
+    "kereses": [],
+    "javitva": true,
+    "javitas_elotti": {
+      "cim": "Hosszú szövegekre és programozásra tanította új modelljeit az Arcee AI",
+      "lead": "A nagyobbikat a cég szerint körülbelül 19 nap alatt tanították, és saját kódolási tesztjén 5,16 ponttal jobb az előző Trinity Large modellnél.",
+      "osszefoglalo": "Az amerikai **Arcee AI** az új modellcsaládja első 2 tagját adta ki: a Neo-Flash-Base és a Neo-Lite-Base nyílt súlyú alapmodell. A nagyobbik, a Neo-Flash-Base 426 milliárd paraméteres, de tokenenként csak töredéke dolgozik. A cég szerint **körülbelül 19 nap alatt, 18 billió tokenen tanították**. A kisebb, 206 milliárd paraméteres Neo-Lite-Base eredetileg belső használatra készült. A vállalat szerint a 65 billió tokenes tanítóanyaga a legnagyobb, amelyet nyílt súlyú nyelvi modellnél nyilvánosan közöltek.\n\nA Neo-Flash újdonsága, hogy a középső 24 rétegén 3-szor fut át, így 48 helyett 96 rétegnyi mélységgel dolgozik. Az Arcee mérései szerint ez főleg a matematikai és következtetési feladatokban hozott javulást. A tanítóanyag 40 százaléka programkód volt, és **a modell 512 ezer tokenes szövegkörnyezetre is tanult**, ami hosszú dokumentumok és teljes kódtárak feldolgozását segíti.\n\nA cég saját kódolási tesztsorán a Neo-Flash-Base **5,16 ponttal jobb az előző Trinity Large modellnél**, miközben nagyjából 24 százalékkal kevesebb számítási kapacitással tanították. A kiadott modellek alapmodellek, az eredmények az Arcee saját mérései.",
+      "miert_szamit": "Magyar kisvállalkozónak ez nem azonnal használható eszköz, hanem **nyílt súlyú alap, amelyre fejlesztők saját asszisztenseket építhetnek**. Ha céges adatokkal dolgozó, saját üzemeltetésű AI-megoldást terveztek, érdemes **a fejlesztőtől rákérdezni az ilyen nyílt modellekre**."
+    },
+    "korok": 1,
+    "allapot": "javitva",
+    "szoveg_hash": "52370c5cb179751a"
+  },
+  "kiprobal_nezve": true,
+  "kep_minoseg_kesz": "2027-01-01T21:04:44+00:00",
+  "linkek_ellenorizve": true
+}
