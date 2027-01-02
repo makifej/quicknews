@@ -1,28 +1,40 @@
 {
   "id": "01138cc64b42",
-  "slug": "ai-megis-ez-lehet-2026-legfontosabb-felfedezese-hifibuheratoroknak",
+  "slug": "tu-helyett-telefonkamera-olvasta-le-a-hangot-egy-bakelitlemezrol",
   "forras_id": "hu-bitport",
   "forras_nev": "Bitport",
   "url": "https://bitport.hu/ai-megis-ez-lehet-2026-legfontosabb-felfedezese-hifibuheratoroknak",
+  "szerzo": "Bitport",
   "publikalva": "2027-01-02T10:13:00+00:00",
-  "cim": "AI, mégis ez lehet 2026 legfontosabb felfedezése hifibuherátoroknak",
-  "lead": "",
-  "osszefoglalo": "",
-  "miert_szamit": "",
-  "cimkek": [],
-  "kategoria": "egyéb",
-  "forras_tipus": "elemzes",
-  "fontossag": 1,
-  "video_szoveg": "",
-  "relevans": false,
-  "kihagyva": "P3: 55 pont, magyar forrás, jóváhagyás után fordul",
   "media": {
     "tipus": "kep",
     "kep": "https://bitport.hu/images/content/202701/focus/turntable_pexels-maxence-godefroid-18651164-35275726.jpg"
   },
   "cim_eredeti": "AI, mégis ez lehet 2026 legfontosabb felfedezése hifibuherátoroknak",
+  "forrasok": [],
   "szoveg_eredeti": "Kidobtuk az Unitra lemezjátszót, és nem tudjuk lejátszani őseink féltve őrzött bakelitjeit? Nincs örök csendre kárhoztatva a sarokban porosodó zárayvámosi-életmű, ha van egy közepesen jó iPhone-unk (elsősorban a kamerája) és egy hatékony AI-algoritmus. Előbbi csak pénzkérdés, utóbbihoz pedig jó kiindulópont Matt Beton munkássága. A nyílt forráskódú AI-fejlesztéssel foglalkozó EXO Labs egyik alapítója azzal töltötte a most búcsúztatott év utolsó napjait, hogy egy iPhone 17 Pro Max ultraszéles látószögű kamerája és egy, az OpenAI GPT-6.3 Astra modelljével összerakott szoftver segítségével tapogassa le a mikrobarázdákat.\n\nAz ötlet szinte magától értetődő: kamerával nagy felbontásban rögzítjük a barázdákat, a szoftver pedig visszaállítja belőlük a hangot. A gyakorlatban (technikai részletfinomságok a Hugging Face-en) azonban meglehetősen komoly képfeldolgozási feladat kerekedett a hobbiprojektből. Beton első lépésként videofelvételt készített a lemezről 60 képkocka/másodperces sebességgel és 1/8000 másodperces záridővel.\n\nA felvétel értelmezése és hanggá alakítása azonban nem volt triviális feladat. A kísérlethez használt lemezen a mikrobarázdák középpontjai között ugyanis ennél a felbontásnál mindössze tíz pixel volt a távolság, ráadásul a felvételhez használt ultraszéles látószögű lencse optikai aberrációi csökkentették az egyes képkockák elemzéshez használható területét, emiatt nehézséget okozott az egyes barázdák középpontjának a meghatározása. Utóbbira ugyanis a pixelek fényereje alapján végzett meghatározás nem adott jó megoldást.\n\nItt jött képbe a matematikai varázslás: a kutató egy szinuszhullámot illesztett a pixelek fényerőértékeihez, ami lehetővé tette a barázda középpontjának becslését egy pixel töredékének megfelelő pontossággal. Lemezfordulatonként körülbelül 38 ezer mintát lehetett kinyerni a lemezről ezzel a módszerrel, ami 33⅓ fordulat/perc mellett megközelítőleg 21 kHz effektív mintavételi frekvenciát eredményezett. A képek elvégzett szokásos lépések (pl. zajszűrés) után tompa, de összességében felismerhető hang keletkezett.\n\nA kísérlet – tudniillik hogy egy hétköznapi okostelefon kamerájával is kiolvasható a \"bakelitbe\" (a lemez anyaga valójában PVC) préselt hanginformáció – tehát működött. Kipróbáltuk: a Shazam minden nehézség nélkül azonosította, bár a felvétel minőségben legfeljebb a Sokol rádióval versenyezhetne, és nem biztos, hogy győzne. Az eljárás tehát egyelőre nem fenyegeti a sok milliós high-end rendszerek piacát. Betont nem a hifi szempontok érdekelték, hanem az, hogy mire képesek az új modellek egy szokatlan mérnöki feladatban. A kísérletből ugyanakkor látszik az is, hogy a hangminőség javítható lenne a felbontás növelésével és a mozgáselmosódás csökkentésével.\n\nAmi a kísérlet hifista vonatkozását illeti: az analóg hanglemezek tű nélküli lejátszásának ötlete közel sem új. Az a vágy szülte, hogy a gyűjtők megóvják lemezeiket a tű okozta kopástól. A legismertebb – és a mai napig alkalmazott – eljárás a lézeres letapogatás. A módszert a 80-as évek elején dolgozta ki Robert E. Stoddard, aki akkoriban a Stanford Egyetemen tanult villamosmérnöknek. A technológiára vállalatot is alapított (Finial Technology). Ötlete azonban megkésve érkezett, a CD ugyanis gyorsan leuralta a konzervhang-piacot. A japán ELP Corporation azonban látott fantáziát ebben a niche piacban. 1997 óta gyártja megrendelésre a Stoddard technológiáján alapuló lejátszóit. A barázdainformációkat lézersugárral kiolvasni vágyók manapság 15–20 ezer dollárból óvhatják meg lemezeiket a mechanikai kopástól.\n\nKözelebb áll Matt Beton megközelítéséhez a Lawrence Berkeley National Laboratoryban kidolgozott módszer. A 2000-es évek elején fejlesztett IRENE (Image, Reconstruct, Erase Noise, Etc.) rendszer optikai digitalizálással operál, és abból rekonstruálja szoftveresen a hangot. A rendszert az amerikai Kongresszusi Könyvtár használja a hangarchívumában.\n\nHasonló eljárással próbálkoztak a Tokiói Egyetem kutatói is. 2025-ben publikálták azt a kísérletsorozatukat, amelynek során egy hagyományos digitális kamerával készített felvételekből állították vissza egy 78-as fordulatszámú lemez hangját. A lemezt nyolc részletben fényképezték le, majd a képekből rekonstruálták a barázdák alakját. Az eredmény zajosabb lett a hagyományos tűs lejátszásnál, de a felvétel részletei felismerhetők voltak.\n\nCIO Podcast #74: Nem a kora teszi a legacyt!\n\nProjektek O-gyűrűje. Mit tanulhat egy projektvezető a Challenger tragédiájából?\n\nRengeteg ország áll át helyi MI-platformra",
-  "begyujtve": "2027-01-02T10:23:16.926459+00:00",
+  "modell": "claude-opus-5-5",
+  "cim": "Tű helyett telefonkamera olvasta le a hangot egy bakelitlemezről",
+  "lead": "Matt Beton, az EXO Labs egyik alapítója, videót készített a barázdákról, az OpenAI modelljével írt szoftver ebből tompa, de felismerhető zenét állított vissza.",
+  "osszefoglalo": "**Matt Beton**, a nyílt forráskódú AI-fejlesztéssel foglalkozó EXO Labs egyik alapítója 2026 utolsó napjaiban egy iPhone 17 Pro Max ultraszéles kamerájával rögzítette egy hanglemez mikrobarázdáit. A felvételből az OpenAI GPT-6.3 Astra modelljével összerakott szoftver állította vissza a hangot, az eredmény tompa, de felismerhető zene lett.\n\nBeton 60 képkocka/másodperces sebességgel és 1/8000 másodperces záridővel videózta a lemezt. A barázdák középpontjai között mindössze 10 pixel volt, ezért a fényerőértékekre illesztett szinuszhullámmal becsülte meg a középpontokat, egy pixel töredékének megfelelő pontossággal. Így fordulatonként nagyjából 38 000 mintát nyert ki, ami 33⅓ fordulat/perc mellett **körülbelül 21 kHz mintavételi frekvenciát** jelent.\n\nBetont nem a hifi érdekelte, hanem az, hogy mire képesek az új modellek egy szokatlan mérnöki feladatban, a hangminőségen nagyobb felbontással és kisebb mozgáselmosódással lehetne javítani. A tű nélküli lejátszás ötlete nem új: a lézeres lejátszók ma **15-20 ezer dollárba kerülnek**, az amerikai Kongresszusi Könyvtár pedig a Lawrence Berkeley National Laboratoryban fejlesztett IRENE optikai rendszert használja.",
+  "miert_szamit": "A kísérlet azt mutatja, hogy egy nem hétköznapi képfeldolgozási feladatra is **össze lehet rakni működő szoftvert egy AI-modell segítségével**. Régi lemezek archiválására egyelőre nem alkalmas, a hangminőség messze elmarad a hagyományos lejátszásétól.",
+  "cimkek": [
+    "GPT-6.3 Astra",
+    "iPhone",
+    "hangrekonstrukció",
+    "EXO Labs"
+  ],
+  "kategoria": "kutatás",
+  "forras_tipus": "elemzes",
+  "fontossag": 2,
+  "video_szoveg": "",
+  "relevans": true,
+  "linkelendo_nevek": [
+    "IRENE"
+  ],
+  "kiprobalhato": null,
+  "copy_editor": true,
+  "linkszabaly": 3,
   "prioritas": {
     "pont": 55,
     "szint": "P3",
@@ -47,5 +59,20 @@
     "copy_editor": true
   },
   "jovahagyas_kell": true,
-  "megjelent": "2027-01-02T10:44:23+00:00"
+  "forditva": "2027-01-02T10:58:36+00:00",
+  "megjelent": "2027-01-02T10:54:02.092Z",
+  "tenyellenorzes": {
+    "ok": true,
+    "ido": "2027-01-02T10:58:39+00:00",
+    "esemeny": "Matt Beton, az EXO Labs egyik alapítója 2026 utolsó napjaiban egy iPhone 17 Pro Max ultraszéles kamerájával videót rögzített egy hanglemez barázdáiról. Az OpenAI GPT-6.3 Astra modelljével összerakott szoftver ebből tompa, de felismerhető hangot állított vissza.",
+    "forrasok": [
+      "https://bitport.hu/ai-megis-ez-lehet-2026-legfontosabb-felfedezese-hifibuheratoroknak"
+    ],
+    "hibak": [],
+    "kereses": [],
+    "javitva": false,
+    "korok": 1,
+    "allapot": "rendben",
+    "szoveg_hash": "985fcb8442dfeb9b"
+  }
 }
